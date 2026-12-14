@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.1.0] · Estrutura inicial - 2026-12-14
+
 ### Adicionado
 
 - Estrutura inicial do repositório: README, CLAUDE.md, licença, guias de contribuição, conduta, segurança, suporte e governança, modelos de issue e de PR, e proteção local da `main`.
@@ -14,3 +16,5 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Lista de fontes a pesquisar, sem citações, em `documentacoes/fontes-a-pesquisar.md`.
 - Termos centrais do livro e a grafia adotada no glossário.
 - Comandos de compilação, pré-visualização e validação do EPUB no `CLAUDE.md`.
+- Workflows do livro na versão 2 do repositório central: o `livro` gera o EPUB e o PDF em cada PR, o `publicar` cria a tag e o release com os dois arquivos depois do merge na `main`, e o `changelog` chama o modelo compartilhado.
+
