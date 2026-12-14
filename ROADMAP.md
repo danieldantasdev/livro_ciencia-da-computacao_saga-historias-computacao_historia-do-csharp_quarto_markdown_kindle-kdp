@@ -4,11 +4,10 @@ O planejamento vivo fica no GitHub Project do repositório (visualizações Tabe
 
 ## Agora
 
-- v0.1.0 · Estrutura inicial: configuração do repositório, documentação e primeiras tarefas.
+- v0.2.0 · Parte I (jan/2027): capítulos 1 e 2.
 
 ## Próximo
 
-- v0.2.0 · Parte I (jan/2027): capítulos 1 e 2.
 - v0.3.0 · Parte II (fev/2027): capítulos 3 e 4.
 - v0.4.0 · Parte III (mar a abr/2027): capítulos 5 a 8.
 
