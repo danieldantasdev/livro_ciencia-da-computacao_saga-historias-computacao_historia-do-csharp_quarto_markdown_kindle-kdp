@@ -1,6 +1,18 @@
-# livro_ciencia-da-computacao_saga-historias-computacao_historia-do-csharp_quarto_markdown_kindle-kdp
+# A História do C#: da Origem ao Presente
 
-Biblioteca de Computação › Ciência da Computação › Saga Histórias da Computação, vol. 1: A História do C#: da Origem ao Presente (Quarto, Kindle KDP, pt-BR)
+Livro 1 da saga Histórias da Computação: a história completa e detalhada da linguagem C#, da origem às versões atuais, com as decisões de design, o ecossistema, as pessoas e o contexto de mercado.
+
+## Lugar na série
+
+| Nível | Nome |
+| --- | --- |
+| Coleção | Biblioteca de Computação |
+| Categoria | Ciência da Computação |
+| Saga | Histórias da Computação |
+| Volume | 1 |
+
+Livro em português do Brasil, escrito em Quarto (Markdown) e publicado como e-book Kindle (Amazon KDP). A série tem identidade própria e não reproduz a marca nem a identidade visual de nenhuma editora.
+
 
 ## Fluxo de trabalho
 
