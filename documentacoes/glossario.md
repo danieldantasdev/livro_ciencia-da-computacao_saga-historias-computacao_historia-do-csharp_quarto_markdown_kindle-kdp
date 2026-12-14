@@ -4,3 +4,29 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 
 | Termo | O que é | Evitar |
 | --- | --- | --- |
+| C# | A linguagem de programação do livro. Grafia sempre `C#` (nunca "C Sharp" nem "CSharp" no texto; em nome de arquivo e código, `csharp`) | C Sharp, CSharp, C-Sharp |
+| *COOL* (linguagem orientada a objetos tipo C) | Nome de projeto da linguagem antes de se chamar C#. Grafia `COOL`, em itálico na primeira ocorrência, com a tradução. Origem e data a verificar | Cool, C-O-O-L |
+| .NET | A plataforma, assunto do volume 2. Aqui só entra em remissão para o volume 2. Grafia `.NET`; `.NET Framework` e `.NET` (moderno) são nomes distintos e sempre se escreve qual | DotNet, dot net |
+| CLR (*Common Language Runtime*, ambiente de execução comum de linguagens) | Ambiente de execução do .NET. Só remissão ao volume 2; este livro não detalha o CLR | máquina virtual do .NET (sem explicar a diferença) |
+| Roslyn | O compilador do C# (e do Visual Basic) escrito em C#, aberto como plataforma de serviços de compilador. Detalhado no capítulo 9 | compilador novo, compilador nativo |
+| *LDM* (*Language Design Meeting*, reunião de design da linguagem) | Reunião da equipe de design do C#; as notas ficam públicas no `csharplang`. Sigla LDM depois da primeira ocorrência | reunião de design (sem a sigla) |
+| `csharplang` | O repositório dotnet/csharplang, onde ficam propostas e notas do LDM. Sempre em código | repo do C# |
+| proposta | Documento que descreve uma mudança possível na linguagem, no `csharplang`. A proposta não é promessa | feature request, RFC (como sinônimo) |
+| versão da linguagem | O número do C# (por exemplo, 8.0), distinto do número do compilador e do da plataforma. Sempre dizer qual versão se quer dizer | versão do C# sem dizer da linguagem |
+| *generics* (genéricos) | Parâmetros de tipo em classes, métodos e interfaces (`List<T>`). No texto, "genéricos" depois da primeira ocorrência | templates (só ao comparar com C++) |
+| *LINQ* (*Language Integrated Query*, consulta integrada à linguagem) | Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência | Linq, linq |
+| expressão lambda | Função anônima escrita com `=>`. Plural: expressões lambda | lambdas (só em conversa informal) |
+| método de extensão | Método estático que se chama como se fosse da instância. Plural: métodos de extensão | extension method |
+| *async/await* (assíncrono/aguardar) | Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código; "programação assíncrona" no texto corrido | assincronismo, async-await |
+| *nullable reference types* (tipos de referência anuláveis) | Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas | tipos nuláveis, nulabilidade |
+| tipo anulável | Tipo de valor que aceita `null` (`int?`), do C# 2.0. Distinto dos tipos de referência anuláveis | nullable (sozinho) |
+| *record* (registro) | Tipo com igualdade por valor e sintaxe curta, do C# 9. "registro" no texto, `record` em código | struct de dados (como sinônimo) |
+| *pattern matching* (correspondência de padrões) | Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido | casamento de padrões |
+| *top-level statements* (instruções de nível superior) | Programa sem classe `Main` explícita, do C# 9. "instruções de nível superior" no texto | comandos de topo |
+| tupla | Agrupamento leve de valores, do C# 7. Plural: tuplas | tuple |
+| `Span<T>` | Tipo que representa uma região contígua de memória, do C# 7.2. Sempre em código | span (solto) |
+| analisador | Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta | analyzer (sem tradução) |
+| *source generator* (gerador de código-fonte) | Componente que gera código durante a compilação, sobre o Roslyn | gerador de código (sem "-fonte") |
+| ECMA-334 | Padrão da ECMA para a linguagem C#. Grafia `ECMA-334` | ECMA 334 |
+| ISO/IEC 23270 | Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270` | ISO 23270 |
+| a verificar | Marca no texto e nos documentos para data, versão ou fato ainda não conferido em fonte. Some quando a fonte é lida e citada | a confirmar, TODO |
