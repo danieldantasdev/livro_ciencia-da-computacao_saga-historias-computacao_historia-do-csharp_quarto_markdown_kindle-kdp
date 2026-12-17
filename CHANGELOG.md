@@ -14,6 +14,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Capítulo 6 (C# 3.0 e o LINQ): o anúncio de 2005, as peças por trás do LINQ (inferência de tipo, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão), sintaxe de consulta e de método, execução adiada, o LINQ frente ao SQL e à programação funcional, linha do tempo, exercícios e gabarito (#10).
 - Exemplo de código do capítulo 6 em `codigos-fontes/codigo/cap06-linq-e-csharp-3/` e os testes dele, que incluem a compilação no modo C# 3 e a recusa das propriedades automáticas e dos métodos de extensão no modo C# 2 (`CS8023`).
 - Doze fontes lidas do capítulo 6 no `referencias.bib` (comunicado de 2005, duas postagens de blog da época, o artigo de Box e Hejlsberg e oito páginas da Microsoft Learn) e seis termos no glossário.
+- Capítulo 7 (C# 4.0): a motivação do COM e das linguagens dinâmicas, argumentos nomeados e opcionais, o tipo `dynamic`, a variância dos tipos genéricos (arrays, interfaces e delegados) e o que o `dynamic` mudou na identidade estática da linguagem, com linha do tempo, exercícios e gabarito (#11).
+- Exemplo de código do capítulo 7 em `codigos-fontes/codigo/cap07-dynamic-e-csharp-4/` e os testes dele, que incluem a compilação no modo C# 4 e a recusa do parâmetro opcional no modo C# 3 (`CS8024`).
+- Quatorze fontes lidas do capítulo 7 no `referencias.bib` (sete páginas da Microsoft Learn, cinco postagens da série de Lippert sobre variância, o FAQ do C# e a postagem sobre o whitepaper do C# 4.0) e sete termos no glossário.
 - Regras de texto no `PADROES.md`, agrupadas em código e testes, fontes e afirmações, estrutura do capítulo e termos, cada uma com a forma de conferir (#37).
 
 ### Alterado
@@ -21,6 +24,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Capítulos 1 a 4 ajustados às regras novas: sem aspas em tradução nem em resposta de exercício, siglas expandidas na primeira ocorrência, remissões ao volume 2 com "previsto e ainda não publicado", respostas nos exemplos que não tinham e a frase do comunicado da JavaSoft atribuída a Alan Baratz sem o slogan entre aspas (#37).
 - No capítulo 5, "lambdas" passa a "expressões lambda", como manda o glossário (#10).
 - Regra nova no `PADROES.md`: o campo `note` do `.bib` descreve a fonte, não como ela foi lida (#10).
+- Regra nova no `PADROES.md`: fonte sem autor na página leva ressalva na primeira menção do autor e no `note` do `.bib` (#11).
 
 ## [0.3.0] · Parte II - 2026-12-17
 

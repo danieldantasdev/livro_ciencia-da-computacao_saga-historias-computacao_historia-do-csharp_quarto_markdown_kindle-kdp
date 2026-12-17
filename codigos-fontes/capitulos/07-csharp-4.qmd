@@ -1,0 +1,219 @@
+# C# 4.0: `dynamic`, argumentos nomeados e variância {#sec-csharp-4}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Explicar o tipo `dynamic` e a motivação dele: a interoperabilidade com o COM (*Component Object Model*, modelo de objetos de componentes) e com linguagens dinâmicas
+- Mostrar argumentos nomeados, argumentos opcionais e a variância dos tipos genéricos, com um exemplo executável de cada um
+- Discutir, separando o que as fontes dizem do que o livro lê, o que o `dynamic` mudou na identidade estática da linguagem
+
+## Conteúdo
+
+### O que o C# 4.0 trouxe
+
+A página de histórico de versões da Microsoft Learn dá o C# 4.0 como lançado em abril de 2010, com o Visual Studio 2010, e lista quatro recursos: ligação dinâmica (*dynamic binding*), argumentos nomeados e opcionais, covariância e contravariância genéricas e tipos de interoperabilidade embutidos [@msl-historia-csharp]. Segundo a página, os tipos embutidos aliviaram o trabalho de distribuir os *assemblies* de interoperabilidade com o COM. A variância ajuda sobretudo quem escreve bibliotecas e *frameworks*, e os argumentos nomeados e opcionais dispensam várias sobrecargas de métodos [@msl-historia-csharp].
+
+A mesma página faz um julgamento: nenhum desses recursos muda o paradigma da linguagem, e o recurso principal foi o `dynamic`, que permite ignorar a tipagem em tempo de compilação [@msl-historia-csharp]. O capítulo começa pela motivação, passa aos argumentos nomeados e opcionais e então trata do `dynamic` e da variância.
+
+### A motivação: o COM, o Office e as linguagens dinâmicas
+
+A página da Learn sobre o acesso a objetos do Office, que usa a interoperabilidade com o COM, diz que o C# tem recursos que simplificam esse acesso: argumentos nomeados e opcionais, o tipo `dynamic` e a passagem de valores direto a parâmetros `ref` de métodos do COM [@msl-interop-office]. A página sobre argumentos nomeados e opcionais diz que eles facilitam muito as chamadas a interfaces do COM [@msl-argumentos-nomeados]. A página sobre o tipo `dynamic` acrescenta que o programador não precisa saber se o valor vem do COM, do IronPython, do DOM (*Document Object Model*, modelo de objetos do documento) do HTML (*HyperText Markup Language*, linguagem de marcação de hipertexto) ou de reflexão [@msl-tipo-dynamic].
+
+O DLR (*Dynamic Language Runtime*, ambiente de execução de linguagens dinâmicas) fica para o volume 2 (previsto e ainda não publicado); aqui basta saber que a documentação o aponta como a infraestrutura por trás do `dynamic` [@msl-dlr].
+
+### Argumentos nomeados e opcionais
+
+Um argumento nomeado associa o valor ao nome do parâmetro, e não à posição; um argumento opcional permite omitir o parâmetro, que tem um valor padrão. Valem para métodos, indexadores, construtores e delegados [@msl-argumentos-nomeados]. No programa do capítulo, `Descrever(string produto, int quantidade = 1, string moeda = "BRL")` pode ser chamado só com o produto, com a moeda nomeada ou com os três argumentos fora de ordem.
+
+A página registra as regras: os parâmetros opcionais ficam no fim da lista, o valor padrão tem de ser uma constante (ou `new` de um tipo de valor, ou `default`), não se pode deixar lacunas com vírgulas, um argumento posicional não pode vir depois de um nomeado fora de ordem (erro `CS1738`) e os argumentos são avaliados na ordem em que aparecem na chamada [@msl-argumentos-nomeados]. O recurso é de tempo de compilação: o modo de linguagem do C# 3 recusa o programa com o erro `CS8024`, que o compilador aponta para o argumento opcional, como o teste do programa confere.
+
+### O tipo `dynamic`
+
+A Learn descreve o `dynamic` como um tipo estático cujos objetos "bypasses static type checking" (contornam a verificação estática de tipos) [@msl-tipo-dynamic]. Na maioria dos casos ele se comporta como `object`, mas o compilador não confere as operações: assume que qualquer operação é possível e deixa a resolução, inclusive a das sobrecargas, para a execução [@msl-tipo-dynamic; @msl-tipos-referencia]. O resultado da maioria das operações com `dynamic` também é `dynamic`, e qualquer valor converte implicitamente para `dynamic` [@msl-tipo-dynamic]. Em tempo de execução, o tipo `dynamic` não existe: vira `object` [@msl-tipos-referencia].
+
+O custo é descrito sem rodeios: se o código não é válido, os erros aparecem só na execução, e a página mostra uma chamada a um método inexistente que compila sem erro [@msl-tipo-dynamic]. No programa, a variável `valor` guarda primeiro um inteiro (a soma dá 42), depois um texto (`ToUpper` dá `TEXTO`), e a chamada de `Inexistente` compila e falha em tempo de execução com uma exceção `RuntimeBinderException`.
+
+A página de histórico resume o ganho e o risco: construções parecidas com as das linguagens de tipagem dinâmica, como o JavaScript, com o potencial de erros e também de grande poder [@msl-historia-csharp]. Para o COM, a página do Office diz que, com os tipos de interoperabilidade embutidos, o `object` das assinaturas do COM passa a ser tratado como `dynamic`, e que eliminar a dependência dos *assemblies* de interoperabilidade primários dá independência de versão [@msl-interop-office].
+
+### Variância
+
+Variância é a regra sobre quando um tipo genérico construído com um tipo pode ser usado no lugar de outro construído com um tipo relacionado. Uma série de postagens do blog de Eric Lippert sobre covariância e contravariância (as páginas não trazem o nome do autor; a autoria vem do endereço do blog) descreve a ideia: uma operação sobre tipos é covariante quando mantém a relação entre os tipos de entrada e de saída, e contravariante quando a inverte; o exemplo é uma hierarquia de animais, em que uma variável do tipo `Mammal` guarda uma `Giraffe`, mas não uma `Turtle` [@lippert-variancia-1]. As páginas do blog não trazem a data de publicação; os comentários mais antigos são de outubro de 2007. [a verificar: a data de publicação da série de Lippert e do FAQ do C# sobre variância, em página que a traga]
+
+**A variância dos *arrays*.** A série lembra que, desde o C# 1.0, os *arrays* cujo elemento é de tipo de referência são covariantes. O autor a chama de quebrada: o erro que o compilador poderia pegar passa para a execução, porque cada atribuição ao *array* precisa de uma verificação, com exceção se o tipo não couber [@lippert-variancia-2]. A Learn dá o caso: a atribuição de um número a um `object[]` que guarda textos produz uma exceção em tempo de execução [@msl-variancia-csharp]. No programa, essa exceção é a `ArrayTypeMismatchException`.
+
+**A variância de interfaces e delegados.** Na mesma série, a variância das interfaces genéricas aparece como uma proposta para uma versão futura do C#. Um parâmetro de tipo que só aparece em posição de saída, como o `T` de `IEnumerable<T>`, poderia ser covariante, e um que só aparece em posição de entrada, como o de `IComparer<T>`, contravariante. Sem isso, passar uma sequência de girafas a um método que recebe uma sequência de animais exigiria uma conversão cara e sem sentido [@lippert-variancia-6]. Ler é seguro; os *arrays*, que também permitem escrever, não são [@lippert-variancia-6].
+
+Na oitava parte, o autor lista as opções de sintaxe consideradas: a convenção `+` e `-` do CLR, que até membros do comitê de design têm dificuldade de lembrar qual é qual, notações com `:`, a restrição `where`, atributos e as palavras `out` e `in`; dessa última opção ele diz que gosta muito [@lippert-variancia-8].
+
+A página não diz qual opção foi escolhida; quem diz é o FAQ (*frequently asked questions*, perguntas frequentes) do C#: `out` marca o parâmetro covariante e `in` o contravariante [@csharpfaq-variancia]. O FAQ também diz que a variância dos parâmetros de tipo de interfaces e delegados é um recurso do C# 4.0, que a dos *arrays* vem do C# 1.0 e que a conversão de grupos de métodos para delegados já tinha variância desde o C# 2.0; o recurso foi projetado para o C# 4.0 por Eric Lippert, segundo o texto, que aponta para o blog dele [@csharpfaq-variancia].
+
+As restrições estão na Learn e no FAQ: só interfaces e delegados genéricos (classes e *structs* não), só tipos de referência (com um tipo de valor, o parâmetro fica invariante), e a covariância exige que o parâmetro só apareça como retorno, a contravariância que só apareça como parâmetro [@msl-variancia-genericos; @csharpfaq-variancia]. A variância não vale para a combinação de delegados [@msl-variancia-genericos].
+
+No programa, `List<string>` é passado a um método que recebe `IEnumerable<object>` (covariância do `T` de `IEnumerable<out T>`), e um `Action<object>` é atribuído a um `Action<string>` (contravariância do `T` de `Action<in T>`).
+
+**O que a variância podia quebrar.** Na nona parte, Lippert examina as mudanças que quebram a compatibilidade. Para ele, só acrescentar variância às regras de conversão nunca deveria quebrar nada, mas combiná-la com parâmetros de tipo variantes pode: um teste com `is` passa a dar verdadeiro para outro tipo, e a resolução de sobrecarga pode ficar ambígua. A intuição dele era que a variância habilitaria mais cenários interessantes do que quebraria [@lippert-variancia-9].
+
+### O que o `dynamic` mudou na identidade estática da linguagem
+
+Esta seção separa a fonte da leitura. A fonte diz, de um lado, que o `dynamic` é um tipo estático cujos objetos contornam a verificação estática [@msl-tipo-dynamic], e, de outro, que a versão marca a capacidade de o programador passar por cima do compilador na tipagem [@msl-historia-csharp]. A mesma página considera que nenhum dos recursos do C# 4.0 muda o paradigma [@msl-historia-csharp].
+
+A leitura do livro é esta: o C# continua uma linguagem de tipagem estática, em que o `dynamic` é uma escolha feita variável por variável, sem mudar as regras do resto do programa. Essa leitura se apoia no que as fontes dizem, mas nenhuma delas a afirma assim. [a verificar: o *whitepaper* "New Features in C# 4.0", de Mads Torgersen, ou outra fonte de época do time de design sobre a motivação do `dynamic`]
+
+### O que veio depois
+
+A página sobre variância registra que, a partir do C# 9, os tipos de retorno covariantes em sobrescritas passaram a ser aceitos [@msl-variancia-genericos]. É outro recurso, que não deriva da variância genérica do C# 4.0, mas que usa a mesma palavra.
+
+### O programa do capítulo
+
+O programa reúne os recursos do capítulo. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. Está escrito só com recursos do C# 4.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `4`) e confere que o modo do C# 3 o recusa, com o erro `CS8024`, que o compilador aponta para o argumento opcional.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using Microsoft.CSharp.RuntimeBinder;
+
+namespace RecursosDoCSharp4
+{
+    static class Pedido
+    {
+        public static string Descrever(string produto, int quantidade = 1, string moeda = "BRL")
+        {
+            return produto + " x" + quantidade + " em " + moeda;
+        }
+    }
+
+    class Program
+    {
+        static int Contar(IEnumerable<object> itens)
+        {
+            int total = 0;
+            foreach (object item in itens)
+            {
+                total++;
+            }
+            return total;
+        }
+
+        static void Main()
+        {
+            Console.WriteLine("Padrão: " + Pedido.Descrever("caneta"));
+            Console.WriteLine("Nomeado: " + Pedido.Descrever("caderno", moeda: "USD"));
+            Console.WriteLine("Fora de ordem: " + Pedido.Descrever(moeda: "EUR", produto: "lápis", quantidade: 3));
+
+            dynamic valor = 40;
+            Console.WriteLine("Dynamic soma: " + (valor + 2));
+            valor = "texto";
+            Console.WriteLine("Dynamic troca de tipo: " + valor.ToUpper());
+            try
+            {
+                valor.Inexistente();
+            }
+            catch (RuntimeBinderException)
+            {
+                Console.WriteLine("Dynamic erra só na execução");
+            }
+
+            List<string> nomes = new List<string> { "ana", "bia", "caio" };
+            Console.WriteLine("Covariância: " + Contar(nomes));
+
+            Action<object> mostrar = delegate(object item) { Console.WriteLine("Contravariância: " + item); };
+            Action<string> mostrarTexto = mostrar;
+            mostrarTexto("olá");
+
+            object[] array = new string[1];
+            try
+            {
+                array[0] = 10;
+            }
+            catch (ArrayTypeMismatchException excecao)
+            {
+                Console.WriteLine("Array covariante: " + excecao.GetType().Name);
+            }
+        }
+    }
+}
+```
+
+A saída tem nove linhas:
+
+```text
+Padrão: caneta x1 em BRL
+Nomeado: caderno x1 em USD
+Fora de ordem: lápis x3 em EUR
+Dynamic soma: 42
+Dynamic troca de tipo: TEXTO
+Dynamic erra só na execução
+Covariância: 3
+Contravariância: olá
+Array covariante: ArrayTypeMismatchException
+```
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-csharp4 reúne os marcos do capítulo. As datas das postagens são as dos comentários mais antigos, porque as páginas não trazem a data de publicação.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| out. 2007 | Primeiros comentários na série de Lippert sobre variância | [@lippert-variancia-1] |
+| nov. 2007 | C# 3.0, com o Visual Studio 2008 | [@msl-historia-csharp] |
+| nov. 2008 | Primeiros comentários na postagem sobre o whitepaper do C# 4.0, que a postagem atribui a Mads Torgersen | [@blog-2008-csharp4-whitepaper] |
+| abr. 2010 | C# 4.0, com o Visual Studio 2010 | [@msl-historia-csharp] |
+
+: Marcos do C# 4.0 {#tbl-linha-csharp4}
+
+## Exemplos
+
+### Exemplo 1: ler os argumentos nomeados
+
+Na saída do programa, a chamada `Descrever(moeda: "EUR", produto: "lápis", quantidade: 3)` imprime `lápis x3 em EUR`. Por que a ordem dos argumentos não muda o resultado?
+
+Resposta: porque cada valor é associado ao nome do parâmetro, e não à posição; os argumentos são avaliados na ordem em que aparecem na chamada, mas a ligação é pelo nome [@msl-argumentos-nomeados].
+
+### Exemplo 2: explicar o erro do `dynamic`
+
+A chamada `valor.Inexistente()` compila. Por que, e quando o erro aparece?
+
+Resposta: porque o compilador não confere as operações sobre um valor `dynamic`; a resolução fica para a execução, e o erro aparece lá, como a exceção `RuntimeBinderException` do programa [@msl-tipo-dynamic].
+
+### Exemplo 3: separar fato de interpretação
+
+Considere a frase "O `dynamic` transformou o C# em uma linguagem de tipagem dinâmica". Separe o que as fontes sustentam do que não sustentam e reescreva a frase.
+
+Resposta: as fontes dizem que o `dynamic` é um tipo estático cujos objetos contornam a verificação estática [@msl-tipo-dynamic] e que nenhum recurso do C# 4.0 muda o paradigma da linguagem [@msl-historia-csharp]. Elas não dizem que o C# virou dinâmico. A frase reescrita: o C# 4.0 introduziu o `dynamic`, um tipo cujos objetos escapam da verificação estática, sem mudar o paradigma da linguagem.
+
+## Resumo
+
+- O C# 4.0, de abril de 2010, com o Visual Studio 2010, trouxe ligação dinâmica, argumentos nomeados e opcionais, variância genérica e tipos de interoperabilidade embutidos [@msl-historia-csharp].
+- Parte da motivação foi o acesso ao COM e ao Office, e a interoperabilidade com linguagens dinâmicas [@msl-interop-office; @msl-tipo-dynamic].
+- Argumentos nomeados ligam o valor ao nome do parâmetro, e argumentos opcionais têm valor padrão e ficam no fim da lista [@msl-argumentos-nomeados].
+- O `dynamic` adia a verificação das operações para a execução, e os erros aparecem só lá [@msl-tipo-dynamic].
+- A covariância dos *arrays* existe desde o C# 1.0 e pode falhar na execução; a variância das interfaces e dos delegados genéricos entrou no C# 4.0, com `out` e `in`, só para tipos de referência [@lippert-variancia-2; @csharpfaq-variancia; @msl-variancia-genericos].
+
+## Exercícios
+
+1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem nove linhas. Anote a versão do SDK.
+2. Quais são os quatro recursos do C# 4.0 que a página de histórico lista?
+3. Em que mês e ano o C# 4.0 foi lançado, e com qual versão do Visual Studio?
+4. Em qual versão do C# os argumentos opcionais foram introduzidos?
+5. Cite duas regras sobre argumentos opcionais.
+6. O que acontece, em tempo de compilação e em tempo de execução, quando se chama um método inexistente em uma variável `dynamic`?
+7. Qual palavra marca o parâmetro de tipo covariante e qual marca o contravariante?
+8. Por que a variância não vale para `List<int>` convertido em `IEnumerable<object>`?
+9. O que a série de postagens sobre variância diz da covariância dos *arrays*?
+10. A Learn registra que, a partir de qual versão, os tipos de retorno covariantes em sobrescritas são aceitos, e por que isso não é a variância do C# 4.0?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as nove linhas da saída mostrada.
+2. Ligação dinâmica, argumentos nomeados e opcionais, covariância e contravariância genéricas e tipos de interoperabilidade embutidos [@msl-historia-csharp].
+3. Em abril de 2010, com o Visual Studio 2010 [@msl-historia-csharp].
+4. No C# 4.0, abril de 2010; o modo de linguagem do C# 3 recusa o programa de exemplo, com o erro `CS8024`, que o compilador aponta para o argumento opcional [@msl-historia-csharp].
+5. Por exemplo: os parâmetros opcionais ficam no fim da lista; o valor padrão tem de ser uma constante, `new` de um tipo de valor ou `default`; não há lacunas com vírgulas na chamada [@msl-argumentos-nomeados].
+6. O compilador não confere a chamada e o código compila; o erro aparece só na execução [@msl-tipo-dynamic].
+7. `out` marca o parâmetro covariante e `in` o contravariante [@csharpfaq-variancia; @msl-variancia-genericos].
+8. Porque a variância só vale para tipos de referência; com um tipo de valor como `int`, o parâmetro é invariante [@msl-variancia-genericos].
+9. Que existe desde o C# 1.0 e que o autor a considera quebrada, porque transfere para a execução um erro que o compilador poderia pegar [@lippert-variancia-2].
+10. A partir do C# 9; é outro recurso, aplicado a sobrescritas, e não a variância dos parâmetros de tipo de interfaces e delegados [@msl-variancia-genericos].

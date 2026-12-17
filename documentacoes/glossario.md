@@ -60,3 +60,10 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | tipo anônimo | Tipo sem nome escrito no código, criado pelo compilador a partir de `new { ... }`, com propriedades somente de leitura | classe anônima |
 | execução adiada | A consulta só é avaliada quando se percorre o resultado, e de novo a cada percurso | *lazy*, execução preguiçosa |
 | inferência de tipo | O compilador deduz o tipo de uma variável local declarada com `var` a partir da expressão de inicialização | tipagem dinâmica (outro conceito) |
+| argumento nomeado | Argumento que associa o valor ao nome do parâmetro, e não à posição | parâmetro nomeado |
+| argumento opcional | Argumento que se pode omitir porque o parâmetro tem valor padrão; os parâmetros opcionais ficam no fim da lista | parâmetro opcional (só no código) |
+| `dynamic` | Tipo estático do C# 4.0 cujas operações não são conferidas pelo compilador e se resolvem na execução | tipo dinâmico |
+| variância | Regra sobre quando um tipo genérico construído com um tipo pode ser usado no lugar de outro construído com um tipo relacionado | *variance* |
+| covariância e contravariância | Os dois sentidos da variância: preservar ou inverter a relação entre os tipos; no C# 4.0, marcadas com `out` e `in` | covariante e contravariante (adjetivos) |
+| COM | Sigla de *Component Object Model* (modelo de objetos de componentes), tecnologia de componentes do Windows; sigla COM depois da primeira ocorrência | |
+| DLR | Sigla de *Dynamic Language Runtime* (ambiente de execução de linguagens dinâmicas); só em remissão ao volume 2 | |
