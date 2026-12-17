@@ -1,0 +1,204 @@
+# O projeto COOL, a equipe e as decisões de design iniciais {#sec-projeto-cool}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Dizer quem fez parte da equipe original de design do C# e como essa equipe trabalhava, conforme o próprio Hejlsberg
+- Contar o que se sabe, em fonte lida, sobre o codinome COOL e sobre a escolha do nome C#
+- Explicar quatro decisões iniciais de design (sistema de tipos unificado, propriedades, eventos e delegados) e o problema que cada uma buscava resolver
+- Separar o que as fontes documentam do que ainda é pergunta em aberto, como a data de início do projeto
+
+## Conteúdo
+
+### Quem projetou o C#
+
+Nem todo capítulo de história tem a sorte de contar com o depoimento do protagonista. Este tem. Entre julho de 2003 e fevereiro de 2004, Bill Venners e Bruce Eckel, da Artima, publicaram uma série de entrevistas com Anders Hejlsberg, feita em Redmond em 30 de julho de 2003. A primeira parte, "The C# Design Process", é a fonte principal desta seção [@artima-2003-processo].
+
+Hejlsberg enumera a equipe original de design do C#: Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e ele mesmo [@artima-2003-processo]. Na mesma entrevista, ele lista a equipe do C# 2.0, formada por Peter Hallam, Shon Katzenberger e Todd Proebsting, além dele, e dá o crédito principal dos genéricos a Don Syme e Andrew Kennedy, da Microsoft Research [@artima-2003-processo]. Os genéricos são assunto do capítulo 5.
+
+A especificação oficial da linguagem traz uma lista mais curta, com outra finalidade: ela nomeia como inventores principais da linguagem Anders Hejlsberg, Scott Wiltamuth e Peter Golde [@msl-especificacao-introducao]. As duas listas não se contradizem. Uma descreve o grupo que se reunia para projetar; a outra, quem a especificação reconhece como inventor.
+
+Eric Gunnerson, o quarto nome da equipe original, descrevia a si mesmo em um post de blog, hospedado hoje no arquivo da Microsoft Learn, como *program manager* (gerente de programa) da equipe do Visual C#, responsável pelo sistema de projetos do C# e pelas iniciativas com a comunidade, e como autor de *A Programmer's Introduction to C#* [@msl-gunnerson-introducoes]. A página não traz a data do post, e a cronologia do seu trabalho nos primeiros anos do projeto não consta nela. [a verificar: o papel de Gunnerson, Wiltamuth, Golde e Sollich nos primeiros anos, em fontes de época que sejam possíveis de ler]
+
+### Como a equipe trabalhava
+
+Hejlsberg descreve, em 2003, um processo de design bastante regular. A equipe se reunia às segundas, quartas e sextas-feiras, das 13h às 15h. Ele mantinha uma lista permanente (a *living agenda*, agenda viva) com as questões em aberto, e um *wiki* (site de edição colaborativa) interno guardava cada questão e a sua resolução [@artima-2003-processo]. Os assuntos chegavam do retorno de clientes, de revisões de design e de grupos de discussão, e Hejlsberg se descreve como o desempatador, aquele que decide quando o grupo já discutiu o suficiente [@artima-2003-processo].
+
+Na mesma entrevista, ele faz um contraste com o trabalho anterior: o Turbo Pascal, diz, foi feito quase só por ele, e o Delphi por um grupo pequeno, sem processo formal [@artima-2003-processo]. Sobre estudos de usabilidade, a conversa diz que houve estudos, mas principalmente para recursos do ambiente de desenvolvimento; para a sintaxe da linguagem, Hejlsberg afirma que o que conta é reunir pessoas de bom gosto [@artima-2003-processo].
+
+Uma ressalva de método: esse é o processo que Hejlsberg descreve em 2003, depois de lançadas as duas primeiras versões da linguagem. A entrevista não diz como a equipe trabalhava em 1998 ou 1999, e o livro não projeta o processo de 2003 para trás.
+
+### COOL: o codinome e o nome C#
+
+O nome COOL aparece em uma única fonte lida para este capítulo: uma entrevista de Richard Morris com Hejlsberg, publicada em 2009 na seção "Geek of the Week" do Simple-Talk [@redgate-2009-hejlsberg]. Segundo o que ele diz ali, COOL era o codinome da linguagem e queria dizer *C-style Object Oriented Language* (linguagem orientada a objetos no estilo do C) [@redgate-2009-hejlsberg].
+
+A equipe gostou do nome e chegou a considerar mantê-lo no produto final, mas os advogados de marca registrada não aprovaram: nas palavras de Hejlsberg, "the trademark lawyers weren't, um, cool with it" [@redgate-2009-hejlsberg]. Foi então formado um comitê para escolher o nome. Ele queria uma referência à herança do C e chegou a C#. Hejlsberg recorda outros candidatos, entre eles e-C, Safe C, C-square, C-cube, C-prime, C-star e Cesium, e diz estar satisfeito com a escolha final [@redgate-2009-hejlsberg].
+
+O que a entrevista não traz é a data. Ela não diz quando o projeto começou nem quando o nome mudou. O comunicado de imprensa da Microsoft de 26 de junho de 2000, o primeiro texto público que lemos sobre a linguagem, já a chama de C# e não menciona o codinome [@ms-2000-anuncio-csharp]. Isso permite dizer que a troca aconteceu antes do anúncio, mas não diz quanto antes. [a verificar: a data de início do projeto COOL e a data em que o nome mudou para C#, em fonte de época; relatos secundários que circulam sobre isso não foram lidos]
+
+Uma ressalva também sobre a expansão da sigla: a fonte é uma entrevista de 2009, nove anos depois do anúncio, em que Hejlsberg fala de memória. O livro registra a expansão que ele deu e o resto como pendência.
+
+### O anúncio de 2000, só o necessário
+
+O capítulo 4 conta o anúncio e a padronização em detalhe. Aqui bastam três fatos para marcar a fronteira do capítulo. Primeiro, o comunicado de 26 de junho de 2000 apresenta o C# como uma linguagem moderna e orientada a objetos, feita desde a base para aproveitar os serviços Web baseados em XML da plataforma .NET [@ms-2000-anuncio-csharp]. Segundo, o mesmo texto liga a linguagem à herança do Visual C++ e diz que ela permitiria a milhões de desenvolvedores de C e C++ reaproveitar o que já sabiam [@ms-2000-anuncio-csharp]. Terceiro, ele anuncia que os detalhes e uma versão técnica preliminar seriam apresentados na Professional Developers Conference (PDC), em 11 de julho, em Orlando [@ms-2000-anuncio-csharp].
+
+A especificação oficial acrescenta que a primeira implementação amplamente distribuída saiu da Microsoft em julho de 2000, como parte da iniciativa do .NET Framework, e que o grupo de tarefa TG2 da Ecma, encarregado de padronizar o C#, foi formado em setembro de 2000 [@msl-especificacao-introducao]. O comunicado e a especificação falam, portanto, de dois momentos em 2000: o anúncio de junho e a distribuição de julho. O quadro de versões do capítulo 1 usa outra data para o C# 1.0, janeiro de 2002, que é a que a página de histórico da Microsoft atribui à versão; o capítulo 4 trata dessa diferença.
+
+### As metas de design
+
+A introdução da especificação lista as metas da linguagem. A paráfrase, em ordem:
+
+- uma linguagem simples, moderna, de propósito geral e orientada a objetos;
+- apoio à engenharia de software: verificação rigorosa de tipos, checagem de limites de vetores, detecção do uso de variáveis não inicializadas e coleta automática de lixo (a memória deixa de ser liberada à mão);
+- uso na construção de componentes de software para ambientes distribuídos;
+- portabilidade do código-fonte;
+- apoio à internacionalização;
+- adequação a sistemas hospedados e embarcados [@msl-especificacao-introducao].
+
+Essa lista descreve a linguagem como ela foi especificada, e não, necessariamente, o que a equipe escreveu no primeiro dia. Como o capítulo 2 mostrou, a Microsoft diz hoje que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]; as metas acima são o que a própria especificação declara.
+
+### Quatro decisões de design
+
+Hejlsberg explica, nas entrevistas da Artima, o raciocínio por trás de várias escolhas. Quatro delas são o foco do capítulo.
+
+**Um sistema de tipos unificado.** Na parte VIII da série, Hejlsberg descreve duas escolas para o assunto. Uma torna tudo objeto e paga o custo de desempenho, e ele conta que a experiência com Smalltalk o convenceu de que alocar tudo no *heap* (área de memória dinâmica) rende desempenho ruim. A outra divide o sistema de tipos em primitivos e classes, como Java e C++ [@artima-2004-clr]. O C# e o ambiente de execução tomaram um terceiro caminho: os tipos de valor são tão eficientes quanto os primitivos de Java ou de C++ e são tratados como valores, e só viram objetos no *heap*, sob demanda, por *boxing* (empacotamento) e *unboxing* (desempacotamento) [@artima-2004-clr].
+
+**Propriedades e eventos.** Na parte III, Hejlsberg liga as duas ideias a um modelo de componente: uma classe que se expõe por propriedades, métodos e eventos, tratados como cidadãos de primeira classe da linguagem [@artima-2003-delegados]. Ele reconhece que isso pode parecer açúcar sintático, mas diz que, em linguagens sem esse apoio, o programador precisa forçar a vista para enxergar o modelo. O exemplo dele é o Java, em que uma propriedade é um par de métodos `getX` e `setX`, enquanto uma ferramenta de inspeção mostra apenas `x` [@artima-2003-delegados].
+
+**Delegados.** Ainda na parte III, Hejlsberg contrasta o Java, em que os eventos exigem interfaces de ouvintes e adaptadores, com o C#, em que basta que as assinaturas sejam compatíveis [@artima-2003-delegados]. Ele afirma que a chamada por um delegado pode ser mais eficiente que o despacho por interface, porque a busca do método virtual é feita uma só vez, na criação do delegado, e que o envio a vários destinos (*multicast*) é um assunto ortogonal [@artima-2003-delegados]. Para ele, os delegados acrescentam um tipo de expressividade que classes e interfaces não oferecem [@artima-2003-delegados].
+
+O programa abaixo mostra as quatro decisões em poucas linhas. Os quatro recursos já existiam no C# 1.0, mas a sintaxe do programa usa recursos mais recentes (instruções de nível superior e interpolação de texto), por isso ele exige um SDK atual. Foi executado com o SDK 10.0.202 (C# 14, alvo `net10.0`). O projeto completo está em `codigos-fontes/codigo/cap03-decisoes-iniciais/`.
+
+```csharp
+int idade = 42;
+object caixa = idade;                    // boxing: o valor vai para o heap
+int devolvida = (int)caixa;              // unboxing: o valor volta
+Console.WriteLine($"int como object: {caixa} ({caixa.GetType().Name})");
+Console.WriteLine($"Texto de um literal: {42.ToString()}");
+
+Termometro termometro = new Termometro();
+termometro.Celsius = 25;
+Console.WriteLine($"Celsius: {termometro.Celsius}, Fahrenheit: {termometro.Fahrenheit}");
+
+termometro.Mudou += new AvisoDeMudanca(AoMudar);
+termometro.Celsius = 30;
+
+static void AoMudar(double novoValor)
+{
+    Console.WriteLine($"Aviso: a temperatura mudou para {novoValor}");
+}
+
+delegate void AvisoDeMudanca(double novoValor);
+
+class Termometro
+{
+    private double celsius;
+
+    public event AvisoDeMudanca? Mudou;
+
+    public double Celsius
+    {
+        get { return celsius; }
+        set
+        {
+            celsius = value;
+            if (Mudou != null)
+            {
+                Mudou(value);
+            }
+        }
+    }
+
+    public double Fahrenheit
+    {
+        get { return celsius * 9 / 5 + 32; }
+    }
+}
+```
+
+A saída do programa é:
+
+```text
+int como object: 42 (Int32)
+Texto de um literal: 42
+Celsius: 25, Fahrenheit: 77
+Aviso: a temperatura mudou para 30
+```
+
+Cada linha mostra pelo menos uma das decisões. O `int` guardado em um `object` é o sistema de tipos unificado. O `Celsius` e o `Fahrenheit` são propriedades, e o `Fahrenheit` nem tem campo próprio: é uma conta feita na leitura, com a aparência de um campo. O `AvisoDeMudanca` é um delegado, e o `Mudou`, um evento, ao qual o assinante liga o método `AoMudar` com o operador `+=`. O `?` em `AvisoDeMudanca?` só indica que o evento pode estar sem assinante.
+
+### O que as fontes não dizem
+
+Três pontos merecem ser ditos com franqueza. O primeiro é que nenhuma fonte lida informa quando o projeto COOL começou. Hejlsberg diz, na entrevista de 2003, que a equipe ficou na mesma sala por quatro anos, mas a página não dá o ponto de partida desse período, e o livro não faz a conta [@artima-2003-processo]. O segundo é que nenhuma fonte lida diz quem propôs cada recurso: as entrevistas falam do raciocínio de design e do grupo, não da autoria individual das ideias. O terceiro é que as entrevistas comparam o C# com o Java e o C++ (nos delegados, nos eventos e nos tipos de valor) [@artima-2003-delegados; @artima-2004-clr], mas o que elas documentam é uma comparação de decisões, e não uma genealogia: o que se herdou de quem, e se foi deliberado, continua sem fonte de época. [a verificar: depoimento de época dos projetistas sobre a influência de C, C++ e Java no desenho do C#]
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-cool reúne as datas deste capítulo e diz, na coluna da direita, de qual fonte vem cada uma. As datas das entrevistas e das páginas aparecem para o leitor saber quão perto cada fonte está dos fatos.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| 26 jun. 2000 | A Microsoft apresenta o C# em comunicado de imprensa | [@ms-2000-anuncio-csharp] |
+| 11 jul. 2000 | PDC em Orlando, prevista no comunicado para detalhes e versão preliminar | [@ms-2000-anuncio-csharp] |
+| jul. 2000 | Primeira implementação amplamente distribuída | [@msl-especificacao-introducao] |
+| set. 2000 | A Ecma forma o grupo TG2 para padronizar o C# | [@msl-especificacao-introducao] |
+| 30 jul. 2003 | Hejlsberg dá a entrevista publicada pela Artima | [@artima-2003-processo] |
+| 4 ago. 2003 | A Artima publica a parte I, sobre o processo de design | [@artima-2003-processo] |
+| 1 set. 2003 | A Artima publica a parte III, sobre delegados e componentes | [@artima-2003-delegados] |
+| 2 fev. 2004 | A Artima publica a parte VIII, sobre os tipos de valor | [@artima-2004-clr] |
+| 19 mar. 2009 | Simple-Talk publica a entrevista em que Hejlsberg fala do COOL | [@redgate-2009-hejlsberg] |
+
+: Datas do capítulo e das fontes {#tbl-linha-cool}
+
+## Exemplos
+
+### Exemplo 1: ligar a saída do programa às decisões
+
+Execute o programa do capítulo. Para cada linha impressa, diga qual das quatro decisões ela demonstra: sistema de tipos unificado, propriedade, delegado ou evento. A linha "Aviso: a temperatura mudou para 30" mostra duas ao mesmo tempo, qual é o evento e qual é o delegado?
+
+Resposta: a linha mostra o evento `Mudou` disparado, e o delegado `AvisoDeMudanca` é o tipo que descreve o método que o assinante liga.
+
+### Exemplo 2: ler a @tbl-linha-cool
+
+Pergunta: a entrevista em que Hejlsberg fala do nome COOL é de antes ou de depois do anúncio do C#? De quantos anos?
+
+Resposta: é de depois. O anúncio foi em 26 de junho de 2000, e a entrevista foi publicada em 19 de março de 2009, quase nove anos mais tarde [@ms-2000-anuncio-csharp; @redgate-2009-hejlsberg]. É por isso que o livro registra a expansão da sigla como o que ele recorda, e não como documento de época.
+
+### Exemplo 3: separar fato de interpretação
+
+Considere a frase "O C# foi projetado como uma cópia do Java". Separe o que as fontes do capítulo sustentam (Hejlsberg compara decisões do C# com as do Java e do C++; a Microsoft diz que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]) do que elas não sustentam (que tenha sido uma cópia, ou que a influência tenha sido deliberada). Reescreva a frase de modo que só contenha o que as fontes dizem.
+
+## Resumo
+
+- A equipe original de design do C#, segundo Hejlsberg, tinha Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e ele mesmo; a especificação nomeia como inventores principais Hejlsberg, Wiltamuth e Golde.
+- Em 2003, a equipe se reunia às segundas, quartas e sextas, mantinha uma agenda viva de questões e tinha Hejlsberg como desempatador.
+- COOL era o codinome da linguagem, e a equipe gostava do nome; segundo Hejlsberg, os advogados de marca registrada não aprovaram, e um comitê escolheu C#.
+- O comunicado de 26 de junho de 2000 apresenta o C# como linguagem moderna e orientada a objetos para a plataforma .NET, com herança do Visual C++.
+- Quatro decisões iniciais: um sistema de tipos unificado com *boxing*, propriedades e eventos como parte da linguagem, e delegados no lugar das interfaces de ouvintes.
+- As fontes lidas não dizem quando o projeto começou, quando o nome mudou, nem quem propôs cada recurso; o capítulo registra isso como pendência.
+
+## Exercícios
+
+1. Execute o programa do capítulo, se tiver o SDK do .NET, e anote a versão do SDK e a saída.
+2. Quem fazia parte da equipe original de design do C#, segundo Hejlsberg?
+3. A especificação oficial nomeia três inventores principais. Quais?
+4. O que significa a sigla COOL, segundo Hejlsberg, e por que o nome não foi mantido?
+5. Quais são as duas "escolas" de sistema de tipos que Hejlsberg descreve, e qual caminho o C# tomou?
+6. Que problema dos eventos em Java os delegados resolvem, segundo Hejlsberg?
+7. O programa do capítulo tem uma propriedade sem campo próprio. Qual é ela e como é calculada?
+8. Em quanto tempo, e em qual ordem, aconteceram o anúncio do C# e a entrevista em que Hejlsberg fala do COOL?
+9. Por que o livro não afirma que o projeto COOL começou em determinado ano? Responda em até cinco linhas.
+10. Escreva um programa que declare um delegado e um evento próprios (por exemplo, um contador que avisa quando chega a dez) e execute-o.
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as quatro linhas da saída mostrada no capítulo.
+2. Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e Anders Hejlsberg [@artima-2003-processo].
+3. Anders Hejlsberg, Scott Wiltamuth e Peter Golde [@msl-especificacao-introducao].
+4. *C-style Object Oriented Language*; a equipe gostava do nome, mas os advogados de marca registrada não aprovaram [@redgate-2009-hejlsberg].
+5. Tornar tudo objeto, com custo de desempenho, ou dividir os tipos em primitivos e classes, como Java e C++; o C# tomou um terceiro caminho, com tipos de valor eficientes que só viram objetos por *boxing* quando preciso [@artima-2004-clr].
+6. No Java, os eventos exigem interfaces de ouvintes e adaptadores; com delegados, basta que as assinaturas sejam compatíveis [@artima-2003-delegados].
+7. `Fahrenheit`: é calculada na leitura, a partir de `celsius`, pela conta `celsius * 9 / 5 + 32`.
+8. O anúncio veio primeiro, em 26 de junho de 2000, e a entrevista foi publicada em 19 de março de 2009, quase nove anos depois [@ms-2000-anuncio-csharp; @redgate-2009-hejlsberg].
+9. Porque nenhuma fonte lida dá a data de início. A entrevista de 2003 só diz que a equipe ficou quatro anos na mesma sala, sem dizer a partir de quando [@artima-2003-processo]. Calcular um ano a partir disso seria inferência, e o livro só registra fato com fonte.
+10. A resposta depende da sua solução. O ponto é declarar o tipo do delegado, declarar o evento com esse tipo e disparar o evento quando a condição for cumprida.

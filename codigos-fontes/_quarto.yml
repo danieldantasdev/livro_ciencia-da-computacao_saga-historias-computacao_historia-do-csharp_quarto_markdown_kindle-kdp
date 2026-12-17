@@ -18,6 +18,7 @@ book:
     - index.qmd
     - capitulos/01-introducao.qmd
     - capitulos/02-mundo-antes.qmd
+    - capitulos/03-projeto-cool.qmd
     - referencias.qmd
 
 bibliography: referencias.bib

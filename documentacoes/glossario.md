@@ -5,7 +5,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | Termo | O que é | Evitar |
 | --- | --- | --- |
 | C# | A linguagem de programação do livro. Grafia sempre `C#` (nunca "C Sharp" nem "CSharp" no texto; em nome de arquivo e código, `csharp`) | C Sharp, CSharp, C-Sharp |
-| *COOL* (linguagem orientada a objetos tipo C) | Nome de projeto da linguagem antes de se chamar C#. Grafia `COOL`, em itálico na primeira ocorrência, com a tradução. Origem e data a verificar | Cool, C-O-O-L |
+| *COOL* (linguagem orientada a objetos tipo C) | Nome de projeto da linguagem antes de se chamar C#. Grafia `COOL`, em itálico na primeira ocorrência, com a tradução. Segundo Hejlsberg (entrevista de 2009), expande-se *C-style Object Oriented Language*; a data do nome a verificar | Cool, C-O-O-L |
 | .NET | A plataforma, assunto do volume 2. Aqui só entra em remissão para o volume 2. Grafia `.NET`; `.NET Framework` e `.NET` (moderno) são nomes distintos e sempre se escreve qual | DotNet, dot net |
 | CLR (*Common Language Runtime*, ambiente de execução comum de linguagens) | Ambiente de execução do .NET. Só remissão ao volume 2; este livro não detalha o CLR | máquina virtual do .NET (sem explicar a diferença) |
 | Roslyn | O compilador do C# (e do Visual Basic) escrito em C#, aberto como plataforma de serviços de compilador. Detalhado no capítulo 9 | compilador novo, compilador nativo |
@@ -28,6 +28,10 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | método de extensão | Método estático que se chama como se fosse da instância. Plural: métodos de extensão | extension method |
 | *async/await* (assíncrono/aguardar) | Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código; "programação assíncrona" no texto corrido | assincronismo, async-await |
 | *nullable reference types* (tipos de referência anuláveis) | Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas | tipos nuláveis, nulabilidade |
+| propriedade | Membro de uma classe que se usa como campo e se executa como método (`get` e `set`). Decisão de design do C# 1.0, capítulo 3. Grafia `propriedade`, não "property" | atributo (outro conceito em C#), property |
+| delegado (*delegate*) | Tipo que representa uma referência a um método com uma assinatura. Base dos eventos no C#. Grafia `delegado`, com *delegate* em itálico na primeira ocorrência | ponteiro de função (só como comparação) |
+| evento (*event*) | Membro que permite a uma classe avisar assinantes por meio de um delegado. Grafia `evento` | event |
+| *boxing* e *unboxing* (empacotamento e desempacotamento) | Conversão de um tipo de valor para `object`, que o coloca no *heap*, e a conversão de volta. Capítulo 3 | encaixotamento |
 | tipo anulável | Tipo de valor que aceita `null` (`int?`), do C# 2.0. Distinto dos tipos de referência anuláveis | nullable (sozinho) |
 | *record* (registro) | Tipo com igualdade por valor e sintaxe curta, do C# 9. "registro" no texto, `record` em código | struct de dados (como sinônimo) |
 | *pattern matching* (correspondência de padrões) | Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido | casamento de padrões |
