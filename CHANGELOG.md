@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.2.0] · Parte I - 2026-12-17
+
 ### Adicionado
 
 - Capítulo 1 (Introdução): o que o livro cobre, a fronteira com o volume 2, a diferença entre versão da linguagem, da plataforma e do compilador, a linha do tempo do C# de 2002 a 2026, o mapa do livro e as convenções, com exercícios e gabarito (#5).
