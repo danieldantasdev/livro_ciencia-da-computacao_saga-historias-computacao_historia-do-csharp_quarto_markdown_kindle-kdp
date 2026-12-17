@@ -24,7 +24,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | 12 | C# 8: tipos de referência anuláveis e async streams | Parte V | ~30 | 07/06/2027 | 18/06/2027 | v0.6.0 · Parte V |
 | 13 | C# 9 e 10: records, top-level statements, global usings | Parte V | ~30 | 21/06/2027 | 02/07/2027 | v0.6.0 · Parte V |
 | 14 | C# 11 e 12: raw strings, generic math, primary constructors | Parte V | ~30 | 05/07/2027 | 16/07/2027 | v0.6.0 · Parte V |
-| 15 | C# 13 e 14: o presente e o que está em discussão | Parte V | ~25 | 19/07/2027 | 23/07/2027 | v0.6.0 · Parte V |
+| 15 | C# 13, 14 e 15: o presente e o que está em discussão | Parte V | ~25 | 19/07/2027 | 23/07/2027 | v0.6.0 · Parte V |
 | 16 | Ferramentas: Visual Studio, VS Code, Rider, analyzers | Parte VI | ~25 | 26/07/2027 | 30/07/2027 | v0.7.0 · Parte VI e apêndices |
 | 17 | Pessoas e comunidade | Parte VI | ~20 | 02/08/2027 | 06/08/2027 | v0.7.0 · Parte VI e apêndices |
 | 18 | C# frente a Java, Kotlin, TypeScript e Rust | Parte VI | ~30 | 09/08/2027 | 20/08/2027 | v0.7.0 · Parte VI e apêndices |
@@ -203,15 +203,15 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Apresentar construtores primários, expressões de coleção e as discussões que levaram a elas.
 - Fontes a pesquisar: Notas de versão do C# 11 e 12, propostas e notas do LDM.
 
-### Capítulo 15. C# 13 e 14: o presente e o que está em discussão
+### Capítulo 15. C# 13, 14 e 15: o presente e o que está em discussão
 
 - Páginas: ~25. Cronograma: 19/07/2027 a 23/07/2027.
-- Arquivo: `codigos-fontes/capitulos/15-csharp-13-14.qmd`
+- Arquivo: `codigos-fontes/capitulos/15-csharp-13-14-15.qmd`
 - Objetivos de aprendizagem:
-  - Registrar os recursos do C# 13 e do C# 14 conforme as notas de versão oficiais na data da escrita.
+  - Registrar os recursos do C# 13, do C# 14 e do C# 15 conforme as notas de versão oficiais na data da escrita.
   - Mapear as propostas em discussão em dotnet/csharplang sem tratá-las como promessa.
   - Estabelecer a convenção para atualizar o capítulo a cada nova versão da linguagem.
-- Fontes a pesquisar: Notas de versão do C# 13 e 14, dotnet/csharplang (propostas em andamento), blog do .NET.
+- Fontes a pesquisar: Notas de versão do C# 13, 14 e 15, dotnet/csharplang (propostas em andamento), blog do .NET.
 - Fronteira: Capítulo mais sujeito a mudança: conferir tudo na data da revisão final.
 
 ## Parte VI. Ao redor da linguagem
