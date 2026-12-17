@@ -1,11 +1,229 @@
-# Introdução {#sec-introducao}
+# Introdução: o que é o C# e como ler este livro {#sec-introducao}
 
 ## Objetivos
 
+Ao terminar este capítulo, você será capaz de:
+
+- Explicar o que o livro cobre, para quem ele é e como está organizado, incluindo a fronteira com o volume 2 (A História do .NET)
+- Apresentar a linha do tempo da linguagem em uma página, como mapa para o restante do livro, distinguindo a versão da linguagem da versão da plataforma e da versão do SDK
+- Definir a convenção do livro para versões, datas e termos em inglês
+
 ## Conteúdo
+
+### Um programa que depende da versão da linguagem
+
+Antes de qualquer definição, vamos compilar um programa e depois pedir ao compilador que aceite só uma versão mais antiga da linguagem. Crie uma pasta, salve os dois arquivos abaixo e execute `dotnet run`.
+
+O primeiro é o arquivo de projeto, `VersaoDaLinguagem.csproj`:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>
+```
+
+O segundo é o código, `Program.cs`:
+
+```csharp
+// Cada recurso abaixo entrou na linguagem em uma versão diferente.
+// O comentário ao lado diz qual, segundo o histórico de versões do C#.
+
+Ponto origem = new(0, 0);                       // expressão new com tipo inferido: C# 9
+Ponto destino = origem with { X = 3, Y = 4 };   // record e expressão with: C# 9
+List<string> versoes = ["C# 1.0", "C# 2.0"];    // expressão de coleção: C# 12
+
+Console.WriteLine($"Plataforma: {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}");
+Console.WriteLine($"Origem: {origem}");
+Console.WriteLine($"Destino: {destino}");
+Console.WriteLine($"Versões: {string.Join(", ", versoes)}");
+
+public record Ponto(int X, int Y);
+```
+
+Testado com o SDK 10.0.202 (C# 14, alvo `net10.0`). Em um Mac com processador Arm, a saída foi:
+
+```text
+Plataforma: .NET 10.0.6
+Origem: Ponto { X = 0, Y = 0 }
+Destino: Ponto { X = 3, Y = 4 }
+Versões: C# 1.0, C# 2.0
+```
+
+Agora acrescente ao arquivo de projeto, dentro de `PropertyGroup`, a linha `<LangVersion>11.0</LangVersion>` e rode `dotnet build`. O mesmo código deixa de compilar, com o erro `CS9058: Feature 'collection expressions' is not available in C# 11.0. Please use language version 12.0 or greater.` Nada mudou na plataforma: o programa continua mirando o `net10.0`. O que mudou foi a versão da linguagem que o compilador aceita. Essa diferença entre linguagem e plataforma organiza o resto do capítulo, e o código completo está no repositório do livro, em `codigos-fontes/codigo/cap01-versao-da-linguagem/`.
+
+### O que este livro cobre
+
+Este é o volume 1 da saga Histórias da Computação e conta a história da linguagem de programação C#. O escopo tem quatro frentes:
+
+- **A linguagem.** De onde ela veio, que decisões de design a moldaram e o que cada versão acrescentou.
+- **O compilador.** Em especial o Roslyn, o compilador do C# escrito em C#, tratado em detalhe no capítulo 9.
+- **O processo de design.** Como as mudanças são propostas, discutidas e decididas, hoje de forma pública, no repositório `csharplang`.
+- **As pessoas.** Quem desenhou, implementou e discutiu a linguagem, sempre com fonte pública.
+
+O livro é escrito para quem programa, ou quer entender como se programa, e se interessa pelo porquê das coisas serem como são. Não é preciso conhecer C# para acompanhar a narrativa, mas quem já o conhece reconhecerá recursos do dia a dia e descobrirá de onde cada um veio. Os trechos de código são curtos, executados de verdade e servem para ilustrar uma ideia, não para ensinar a programar.
+
+### A fronteira com o volume 2
+
+A linguagem C# nasceu junto com uma plataforma, e as duas histórias se cruzam o tempo todo. A plataforma (o .NET, o ambiente de execução CLR, as bibliotecas, as implementações como Mono, Xamarin e Unity, e as pilhas de aplicação como o Blazor e o MAUI) é assunto do volume 2, *A História do .NET*, que está previsto e ainda não foi publicado.
+
+A regra que seguimos é simples. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste volume. Se é "onde e como o programa roda, e quem mantém a plataforma?", é do volume 2. Quando um tema pertence às duas histórias, este livro dá um parágrafo e indica a remissão. O Roslyn é a única peça "de plataforma" que recebe tratamento detalhado aqui, porque é o compilador da própria linguagem; o volume 2 o cita só como marco.
+
+A documentação oficial reconhece o vínculo: a linguagem depende de tipos e métodos que a especificação chama de biblioteca padrão, entregues pela plataforma .NET em vários pacotes, e cada versão da linguagem pode acrescentar exigências [@msl-historia-csharp]. É por isso que a fronteira, nítida no papel, é porosa na prática.
+
+### Três números que não se confundem
+
+A frase "uso o C# 14" parece clara, mas esconde uma pergunta: de que número se está falando? Neste livro, três números nunca se misturam.
+
+1. **A versão da linguagem**: o número do C# (por exemplo, 14). É o que define quais construções de sintaxe são aceitas. A documentação lista valores como `14.0`, `13.0` e assim por diante, além de `latest` e `preview`, e diz que cada valor numérico faz o compilador aceitar apenas a sintaxe daquela versão ou de versões anteriores [@msl-versionamento].
+2. **A versão da plataforma**: o número do .NET ao qual o programa se destina (por exemplo, `net10.0`).
+3. **A versão do SDK**: o número da ferramenta instalada (por exemplo, o SDK 10.0.202 do nosso teste).
+
+Cada SDK traz um compilador, e é o SDK que se instala; por isso o livro fala de versão do SDK, e não de versão do compilador. Se você não fixa a versão da linguagem, o compilador escolhe uma a partir da plataforma de destino. A documentação traz a tabela de padrões, da qual extraímos, em seleção nossa, as linhas mais úteis para este livro [@msl-versionamento]:
+
+| Plataforma de destino | Versão padrão da linguagem |
+| --- | --- |
+| .NET Framework (todas) | C# 7.3 |
+| .NET Core 2.x | C# 7.3 |
+| .NET Core 3.x | C# 8.0 |
+| .NET 5 | C# 9.0 |
+| .NET 8 | C# 12 |
+| .NET 10 | C# 14 |
+| .NET 11 | C# 15 |
+
+: Versão padrão da linguagem por plataforma de destino (seleção) [@msl-versionamento] {#tbl-padrao}
+
+Dois detalhes importam para a leitura. Primeiro, a mesma documentação afirma que usar uma versão da linguagem mais nova do que a associada à plataforma de destino não é suportado, e que isso pode causar erros difíceis de diagnosticar [@msl-versionamento]. Segundo, o ritmo ficou regular: a partir do C# 8.0, cada versão está ligada a uma versão da plataforma, e desde o C# 9 todas saem em novembro [@msl-historia-csharp]. Foi assim que o nosso exemplo de abertura se comportou: o `net10.0` já traz o C# 14 como padrão, e o `LangVersion` apenas recuou a linguagem sem tocar na plataforma.
+
+### A linha do tempo em uma página
+
+O @tbl-linha-tempo reúne as versões da linguagem em uma só tabela. É o mapa deste livro: quase todos os capítulos das partes III a V começam em uma de suas linhas. As datas vêm da página de histórico de versões da Microsoft Learn e, para a plataforma de cada versão a partir do C# 11, do arquivo de histórico do repositório `csharplang` [@msl-historia-csharp; @csharplang-versoes]. A coluna "Destaque" é a leitura que a própria documentação faz de cada versão, resumida por nós.
+
+| Versão | Lançamento | Acompanhou | Destaque |
+| --- | --- | --- | --- |
+| C# 1.0 | jan. 2002 | Visual Studio .NET 2002 | classes, structs, interfaces, eventos, propriedades, delegados |
+| C# 1.2 | abr. 2003 | Visual Studio .NET 2003 | pequenos ajustes (como o `foreach` chamar `Dispose`) |
+| C# 2.0 | nov. 2005 | Visual Studio 2005 | genéricos, iteradores, tipos anuláveis, métodos anônimos |
+| C# 3.0 | nov. 2007 | Visual Studio 2008 | LINQ, expressões lambda, métodos de extensão |
+| C# 4.0 | abr. 2010 | Visual Studio 2010 | `dynamic`, argumentos nomeados e opcionais, variância |
+| C# 5.0 | ago. 2012 | Visual Studio 2012 | `async`/`await` |
+| C# 6.0 | jul. 2015 | Visual Studio 2015 | interpolação de cadeias de caracteres, `?.`, `nameof`; o Roslyn |
+| C# 7.0 a 7.3 | mar. 2017 a mai. 2018 | Visual Studio 2017 (7.0); depois, versões pontuais | tuplas, correspondência de padrões, `ref` locais |
+| C# 8.0 | set. 2019 | .NET Core 3.0 | tipos de referência anuláveis, fluxos assíncronos |
+| C# 9 | nov. 2020 | .NET 5 | registros, instruções de nível superior |
+| C# 10 | nov. 2021 | .NET 6 | `global using`, espaços de nomes de escopo de arquivo |
+| C# 11 | nov. 2022 | .NET 7 | cadeias de caracteres brutas, matemática genérica |
+| C# 12 | nov. 2023 | .NET 8 | construtores primários, expressões de coleção |
+| C# 13 | nov. 2024 | .NET 9 | `params` com coleções, o tipo `Lock` |
+| C# 14 | nov. 2025 | .NET 10 | membros de extensão, a palavra-chave `field` |
+| C# 15 | nov. 2026 | .NET 11 | uniões, hierarquias fechadas |
+
+: Versões do C#, de 2002 a 2026 [@msl-historia-csharp; @csharplang-versoes] {#tbl-linha-tempo}
+
+Cinco observações ajudam a ler a tabela.
+
+A primeira: a numeração pula o 1.1. Depois do C# 1.0 vem o 1.2; a documentação registra o 1.2 como a versão que acompanhou o Visual Studio .NET 2003 [@msl-historia-csharp]. O livro registra o fato sem tentar explicá-lo.
+
+A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O lançamento público do Visual Studio .NET foi um evento posterior, e o volume 2 trata das datas da plataforma. [a verificar: a data de lançamento do C# 1.0 em fonte primária de 2002, e a diferença entre a disponibilidade inicial e o evento de lançamento]
+
+A terceira: as "versões pontuais" começaram no C# 7.1, em agosto de 2017, e é por isso que o C# 7 ocupa quatro versões, de 7.0 a 7.3 [@msl-historia-csharp]. A tabela as reúne em uma linha para caber em uma página.
+
+A quarta: até o C# 7.3, a linguagem acompanhava o Visual Studio; a partir do C# 8.0, a documentação passa a ligar cada versão à plataforma .NET, e o recorte "um C# novo por ano, em novembro" se estabelece [@msl-historia-csharp]. A tabela de padrões (@tbl-padrao) mostra a consequência prática: quem mira o .NET Framework fica, por padrão, no C# 7.3.
+
+A quinta: a última linha é recente. A página "What's new in C#" descreve o C# 15 como a versão padrão para projetos que miram o `net11.0` no SDK do .NET 11, e marca um de seus recursos, a segurança de memória, como prévia (em inglês, *preview*) que exige `<LangVersion>preview</LangVersion>` [@msl-novidades-csharp]. O capítulo 15 do livro parte desse estado. [a verificar: o título do capítulo 15 no sumário fala em C# 13 e 14; decidir com o autor se o capítulo passa a cobrir também o C# 15]
+
+### Padrões e especificação
+
+Uma peculiaridade do C# é ser, desde cedo, uma linguagem padronizada. Segundo a documentação oficial, a especificação da linguagem C# passou por padronização na Ecma International, e a primeira edição do padrão foi publicada em dezembro de 2001; as revisões seguintes foram desenvolvidas por um grupo de trabalho dedicado à linguagem e adotadas depois pela ISO/IEC por um processo acelerado (*Fast-Track*, trilha rápida) [@msl-padroes-ecma]. A mesma página lista o padrão atual da Ecma, o ECMA-334 (sétima edição, dezembro de 2023), e a versão ISO/IEC 23270:2018 [@msl-padroes-ecma]. O capítulo 4 conta essa padronização; por ora, basta saber que existe uma especificação formal, com edições próprias.
+
+### Onde a história é escrita hoje
+
+Quem quiser acompanhar a linguagem enquanto ela muda tem dois lugares públicos. As notas de cada versão e o estado dos recursos em andamento ficam na documentação e no repositório do compilador, e o histórico de qual recurso entrou em qual versão fica no arquivo `Language-Version-History.md` do repositório `csharplang` [@msl-historia-csharp; @csharplang-versoes]. As propostas e as notas das reuniões de design (LDM, *Language Design Meeting*) também ficam ali. O capítulo 10 mostra como esse processo funciona. Neste capítulo, importa apenas a regra de leitura: uma proposta não é uma promessa, e este livro nunca trata como entregue o que ainda está em discussão.
+
+### O mapa do livro
+
+O livro tem seis partes, mais os apêndices.
+
+| Parte | Tema | Capítulos |
+| --- | --- | --- |
+| I. Antes do C# | O mundo anterior à linguagem (1990–1999) | 1 e 2 |
+| II. Nascimento | O projeto *COOL* (linguagem orientada a objetos tipo C), o C# 1.0 e a padronização (1998–2002) | 3 e 4 |
+| III. A linguagem amadurece | C# 2.0 a 5.0 (2005–2012) | 5 a 8 |
+| IV. Roslyn e a abertura | Roslyn, o design em aberto e o C# 7 (2014–2017) | 9 a 11 |
+| V. C# moderno | C# 8 em diante (2019 até hoje) | 12 a 15 |
+| VI. Ao redor da linguagem | Ferramentas, pessoas, comparações e lições | 16 a 19 |
+
+: As seis partes do livro {#tbl-partes}
+
+A ordem é cronológica na maior parte do caminho. Duas exceções são deliberadas: o capítulo 9 junta o Roslyn ao C# 6 porque os dois chegaram juntos, e o capítulo 10 interrompe a sequência de versões para explicar o processo de design aberto antes de seguir para o C# 7. Atrás das partes há quatro apêndices: a linha do tempo, os recursos por versão, o glossário e as fontes.
+
+### Convenções do livro
+
+**Versões.** Sempre dizemos de qual versão se fala. "C# 12" é a linguagem; "`net8.0`" ou ".NET 8" é a plataforma; "SDK 10.0.202" é a ferramenta. Quando o número é ambíguo, escrevemos a palavra: "versão da linguagem", "versão da plataforma".
+
+**Datas.** Toda data do livro vem de uma fonte, citada no texto. Quando duas fontes divergem, dizemos qual escolhemos e por quê. Data ou fato ainda não conferido recebe a marca "a verificar" e some quando a fonte é lida e citada. Os capítulos trazem a data de acesso de cada fonte online na lista de referências.
+
+**Termos em inglês.** Na primeira vez que um termo técnico em inglês aparece, ele vem em *itálico*, seguido da tradução ou de uma explicação entre parênteses. Depois disso, usamos a tradução quando ela é de uso corrente, ou a sigla quando ela é o nome consagrado (LINQ, LDM). Em código, a grafia é sempre a original (`async`, `await`, `record`). A linguagem se escreve `C#`, e o nome de pasta e de arquivo usa `csharp`. Os termos e a grafia adotada estão no glossário.
+
+**Código.** Só entra código que foi executado. Cada exemplo indica a versão do SDK e da linguagem com que foi testado, e o código completo fica em `codigos-fontes/codigo/`, organizado por capítulo.
+
+**Fatos e interpretações.** Quando contamos o que aconteceu, citamos a fonte. Quando interpretamos, por exemplo ao explicar por que uma decisão foi tomada, dizemos que é interpretação. Intenções que nenhuma fonte documenta não são atribuídas a ninguém, e sobre pessoas só registramos o que é público e relevante para a história.
+
+**Citações e direitos autorais.** O texto é original. Não reproduzimos trechos extensos de livros, de documentação ou de padrões; resumimos com palavras próprias e remetemos à fonte.
 
 ## Exemplos
 
+### Exemplo 1: ler uma linha do @tbl-linha-tempo
+
+Pergunta: qual era a versão mais recente do C# em dezembro de 2019, e a que plataforma ela estava ligada?
+
+Resposta: a linha "C# 8.0, set. 2019, .NET Core 3.0" mostra que a versão 8.0 saiu em setembro de 2019, e a seguinte, o C# 9, só em novembro de 2020; logo, o C# 8.0 era a mais recente em dezembro de 2019 [@msl-historia-csharp].
+
+### Exemplo 2: classificar o número
+
+Considere a frase "Meu projeto mira o `net8.0` e usa o C# 12 com o SDK 10.0.202". Três números convivem: `net8.0` é a versão da plataforma; C# 12 é a versão da linguagem (e, pelo @tbl-padrao, é o padrão para o .NET 8); e o SDK 10.0.202 é a ferramenta, mais nova que a plataforma de destino, o que é permitido, porque o SDK novo sabe compilar para plataformas mais antigas. O que a documentação desaconselha é o contrário: pedir uma linguagem mais nova do que a plataforma comporta [@msl-versionamento].
+
+### Exemplo 3: recuar a linguagem
+
+Volte ao programa da abertura e experimente três valores de `LangVersion`, um de cada vez:
+
+1. Use `12.0`. A compilação volta a funcionar, porque as expressões de coleção entraram no C# 12 [@csharplang-versoes].
+2. Use `9.0`. O `record` e a expressão `with` são do C# 9 e continuam permitidos, mas a compilação falha, e a primeira reclamação é inesperada: o erro `CS8773` cita o recurso `global using directive`, que só existe a partir do C# 10, em um arquivo que você não escreveu (`VersaoDaLinguagem.GlobalUsings.g.cs`, dentro de `obj/`). Ele é gerado pelo SDK por causa da linha `<ImplicitUsings>enable</ImplicitUsings>`. A lição é que a versão da linguagem vale também para o código que o SDK gera por você.
+3. Ainda com `9.0`, troque `enable` por `disable` em `ImplicitUsings` e acrescente `using System;` e `using System.Collections.Generic;` ao início de `Program.cs`. Agora o compilador rejeita a expressão de coleção, com o código `CS8773` (e não `CS9058`, que apareceu com o 11.0): o número do erro depende da versão pedida, mas a mensagem sempre indica o C# 12 como a versão mínima.
+
 ## Resumo
 
+- Este é o volume 1 e conta a história da linguagem C#: a linguagem, o compilador, o processo de design e as pessoas. A plataforma .NET é assunto do volume 2, ainda não publicado.
+- A regra de fronteira: "o que a linguagem permite escrever?" é deste volume; "onde e como o programa roda?" é do volume 2. O Roslyn é a exceção que recebe tratamento detalhado aqui.
+- Três números não se confundem: a versão da linguagem, a da plataforma e a do SDK. Sem `LangVersion`, o compilador escolhe a versão da linguagem pela plataforma de destino.
+- O C# teve uma versão por ano em novembro desde o C# 9; o C# 15, de novembro de 2026, é a mais recente em dezembro de 2026, mês em que o capítulo foi redigido.
+- O livro tem seis partes e quatro apêndices, em ordem em geral cronológica.
+- Toda data tem fonte; o que não foi conferido leva a marca "a verificar"; todo código foi executado.
+
 ## Exercícios
+
+1. Execute o programa da abertura na sua máquina. Que versão de plataforma ele mostrou? Ela é a mesma do exemplo do texto?
+2. Acrescente `<LangVersion>11.0</LangVersion>` ao projeto e rode `dotnet build`. Qual foi o recurso que o compilador rejeitou?
+3. Segundo o @tbl-padrao, qual é a versão padrão da linguagem para um projeto que mira o .NET Framework? E para o .NET 8?
+4. Explique, em uma frase, a diferença entre a versão da linguagem e a versão da plataforma.
+5. Usando o @tbl-linha-tempo, quantos anos separam o C# 2.0 do C# 5.0, em anos completos?
+6. Por que o livro diz que "uma proposta não é uma promessa"? Onde ficam as propostas?
+7. Classifique cada número como versão da linguagem, da plataforma ou do SDK: (a) `net9.0`; (b) C# 13; (c) 10.0.202.
+8. Descreva com suas palavras a regra usada neste livro para decidir se um assunto pertence a este volume ou ao volume 2.
+9. Segundo o @tbl-linha-tempo, qual versão do C# acompanhou o .NET 7, quando saiu e que dois destaques a tabela lhe atribui?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. A resposta depende da sua máquina. Com o SDK 10, a saída deve começar com `Plataforma: .NET 10.` seguido do número da versão corrente do runtime. No exemplo do texto, o resultado foi `.NET 10.0.6`.
+2. As expressões de coleção, como `List<string> versoes = ["C# 1.0", "C# 2.0"];`. O erro é o `CS9058`, que pede o C# 12 ou mais novo.
+3. C# 7.3 para o .NET Framework (todas as versões) e C# 12 para o .NET 8 [@msl-versionamento].
+4. A versão da linguagem define a sintaxe que o compilador aceita; a da plataforma diz em que ambiente de execução e com que bibliotecas o programa roda.
+5. O C# 2.0 saiu em novembro de 2005 e o C# 5.0 em agosto de 2012; são 6 anos completos (6 anos e 9 meses) [@msl-historia-csharp].
+6. Porque uma proposta descreve uma mudança possível e pode ser alterada, adiada ou descartada. As propostas ficam no repositório `csharplang` [@csharplang-versoes].
+7. (a) plataforma; (b) linguagem; (c) SDK.
+8. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste volume; se é "onde e como o programa roda, e quem mantém a plataforma?", é do volume 2.
+9. O C# 11, em novembro de 2022; os destaques são as cadeias de caracteres brutas e a matemática genérica [@msl-historia-csharp; @csharplang-versoes].

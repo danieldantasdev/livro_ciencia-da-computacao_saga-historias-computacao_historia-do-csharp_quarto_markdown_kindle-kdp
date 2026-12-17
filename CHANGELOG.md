@@ -6,6 +6,12 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- Capítulo 1 (Introdução): o que o livro cobre, a fronteira com o volume 2, a diferença entre versão da linguagem, da plataforma e do compilador, a linha do tempo do C# de 2002 a 2026, o mapa do livro e as convenções, com exercícios e gabarito (#5).
+- Exemplo de código do capítulo 1 em `codigos-fontes/codigo/cap01-versao-da-linguagem/`, testado com o SDK 10.0.202.
+- Cinco fontes lidas no `referencias.bib` (Microsoft Learn e `dotnet/csharplang`) e três termos no glossário (`LangVersion`, versão da plataforma e versão pontual).
+
 ## [0.1.0] · Estrutura inicial - 2026-12-14
 
 ### Adicionado
