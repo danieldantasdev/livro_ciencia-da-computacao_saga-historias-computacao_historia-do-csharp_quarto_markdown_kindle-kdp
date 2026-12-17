@@ -23,6 +23,7 @@ book:
     - capitulos/05-csharp-2.qmd
     - capitulos/06-csharp-3.qmd
     - capitulos/07-csharp-4.qmd
+    - capitulos/08-csharp-5.qmd
     - referencias.qmd
 
 bibliography: referencias.bib

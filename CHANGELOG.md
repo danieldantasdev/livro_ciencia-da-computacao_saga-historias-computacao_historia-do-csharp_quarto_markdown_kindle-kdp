@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.4.0] · Parte III - 2026-12-17
+
 ### Adicionado
 
 - Capítulo 5 (C# 2.0): genéricos frente aos *templates* do C++ e aos *generics* do Java, iteradores, tipos de valor anuláveis, métodos anônimos e classes parciais, com o que veio depois de cada um, linha do tempo, exercícios e gabarito (#9).
@@ -17,6 +19,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Capítulo 7 (C# 4.0): a motivação do COM e das linguagens dinâmicas, argumentos nomeados e opcionais, o tipo `dynamic`, a variância dos tipos genéricos (arrays, interfaces e delegados) e o que o `dynamic` mudou na identidade estática da linguagem, com linha do tempo, exercícios e gabarito (#11).
 - Exemplo de código do capítulo 7 em `codigos-fontes/codigo/cap07-dynamic-e-csharp-4/` e os testes dele, que incluem a compilação no modo C# 4 e a recusa do parâmetro opcional no modo C# 3 (`CS8024`).
 - Quatorze fontes lidas do capítulo 7 no `referencias.bib` (sete páginas da Microsoft Learn, cinco postagens da série de Lippert sobre variância, o FAQ do C# e a postagem sobre o whitepaper do C# 4.0) e sete termos no glossário.
+- Capítulo 8 (C# 5.0): o código assíncrono antes do C# 5 (APM, EAP e Task), o anúncio do Async CTP, `async` e `await`, a máquina de estados que o compilador gera e os erros comuns (`async void` e bloqueio de contexto), com linha do tempo, exercícios e gabarito (#12).
+- Exemplo de código do capítulo 8 em `codigos-fontes/codigo/cap08-async-e-csharp-5/` e os testes dele, que incluem a compilação no modo C# 5 e a recusa da função assíncrona no modo C# 4 (`CS8025`).
+- Treze fontes lidas do capítulo 8 no `referencias.bib` (sete páginas da Microsoft Learn, quatro postagens do Async CTP, o artigo de Cleary na MSDN Magazine e o artigo de Toub) e cinco termos no glossário.
 - Regras de texto no `PADROES.md`, agrupadas em código e testes, fontes e afirmações, estrutura do capítulo e termos, cada uma com a forma de conferir (#37).
 
 ### Alterado
@@ -25,6 +30,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - No capítulo 5, "lambdas" passa a "expressões lambda", como manda o glossário (#10).
 - Regra nova no `PADROES.md`: o campo `note` do `.bib` descreve a fonte, não como ela foi lida (#10).
 - Regra nova no `PADROES.md`: fonte sem autor na página leva ressalva na primeira menção do autor e no `note` do `.bib` (#11).
+- Duas regras novas no `PADROES.md`: a ressalva de autor vem antes de qualquer frase que use o nome, e os nomes citados no texto são iguais aos do código (#12).
 
 ## [0.3.0] · Parte II - 2026-12-17
 

@@ -67,3 +67,9 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | covariância e contravariância | Os dois sentidos da variância: preservar ou inverter a relação entre os tipos; no C# 4.0, marcadas com `out` e `in` | covariante e contravariante (adjetivos) |
 | COM | Sigla de *Component Object Model* (modelo de objetos de componentes), tecnologia de componentes do Windows; sigla COM depois da primeira ocorrência | |
 | DLR | Sigla de *Dynamic Language Runtime* (ambiente de execução de linguagens dinâmicas); só em remissão ao volume 2 | |
+| método assíncrono | Método marcado com `async`, que pode usar `await` e devolve em geral `Task` ou `Task<TResult>` | método async |
+| máquina de estados | Estrutura que o compilador gera para o método assíncrono, com o estado de cada `await` e os locais do método | *state machine* |
+| contexto de sincronização | Objeto (`SynchronizationContext`) que decide em que linha de execução o código continua depois de um `await` | *sync context* |
+| `async void` | Método assíncrono que devolve `void`, usado só em tratadores de evento, porque o chamador não o aguarda nem pega a exceção dele | |
+| APM, EAP e TAP | Os três padrões assíncronos do .NET: modelo com `IAsyncResult`, padrão baseado em eventos e padrão baseado em tarefas; o TAP é o recomendado | |
+| *thread* (linha de execução) | Sequência de execução de um programa; no texto, a primeira ocorrência traz as duas formas, e depois se usa *thread* | |
