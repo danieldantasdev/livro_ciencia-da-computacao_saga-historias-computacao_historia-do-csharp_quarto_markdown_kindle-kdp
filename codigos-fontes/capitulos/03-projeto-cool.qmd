@@ -5,7 +5,7 @@
 Ao terminar este capítulo, você será capaz de:
 
 - Dizer quem fez parte da equipe original de design do C# e como essa equipe trabalhava, conforme o próprio Hejlsberg
-- Contar o que se sabe, em fonte lida, sobre o codinome COOL e sobre a escolha do nome C#
+- Contar o que se sabe, nas fontes do capítulo, sobre o codinome COOL (*C-style Object Oriented Language*, linguagem orientada a objetos de estilo C) e sobre a escolha do nome C#
 - Explicar quatro decisões iniciais de design (sistema de tipos unificado, propriedades, eventos e delegados) e o problema que cada uma buscava resolver
 - Separar o que as fontes documentam do que ainda é pergunta em aberto, como a data de início do projeto
 
@@ -31,7 +31,7 @@ Uma ressalva de método: esse é o processo que Hejlsberg descreve em 2003, depo
 
 ### COOL: o codinome e o nome C#
 
-O nome COOL aparece em uma única fonte lida para este capítulo: uma entrevista de Richard Morris com Hejlsberg, publicada em 2009 na seção "Geek of the Week" do Simple-Talk [@redgate-2009-hejlsberg]. Segundo o que ele diz ali, COOL era o codinome da linguagem e queria dizer *C-style Object Oriented Language* (linguagem orientada a objetos no estilo do C) [@redgate-2009-hejlsberg].
+O nome COOL aparece em uma única fonte deste capítulo: uma entrevista de Richard Morris com Hejlsberg, publicada em 2009 na seção "Geek of the Week" do Simple-Talk [@redgate-2009-hejlsberg]. Segundo o que ele diz ali, COOL era o codinome da linguagem e queria dizer *C-style Object Oriented Language* (linguagem orientada a objetos no estilo do C) [@redgate-2009-hejlsberg].
 
 A equipe gostou do nome e chegou a considerar mantê-lo no produto final, mas os advogados de marca registrada não aprovaram: nas palavras de Hejlsberg, "the trademark lawyers weren't, um, cool with it" [@redgate-2009-hejlsberg]. Foi então formado um comitê para escolher o nome. Ele queria uma referência à herança do C e chegou a C#. Hejlsberg recorda outros candidatos, entre eles e-C, Safe C, C-square, C-cube, C-prime, C-star e Cesium, e diz estar satisfeito com a escolha final [@redgate-2009-hejlsberg].
 
@@ -130,7 +130,7 @@ Cada linha mostra pelo menos uma das decisões. O `int` guardado em um `object` 
 
 ### O que as fontes não dizem
 
-Três pontos merecem ser ditos com franqueza. O primeiro é que nenhuma fonte lida informa quando o projeto COOL começou. Hejlsberg diz, na entrevista de 2003, que a equipe ficou na mesma sala por quatro anos, mas a página não dá o ponto de partida desse período, e o livro não faz a conta [@artima-2003-processo]. O segundo é que nenhuma fonte lida diz quem propôs cada recurso: as entrevistas falam do raciocínio de design e do grupo, não da autoria individual das ideias. O terceiro é que as entrevistas comparam o C# com o Java e o C++ (nos delegados, nos eventos e nos tipos de valor) [@artima-2003-delegados; @artima-2004-clr], mas o que elas documentam é uma comparação de decisões, e não uma genealogia: o que se herdou de quem, e se foi deliberado, continua sem fonte de época. [a verificar: depoimento de época dos projetistas sobre a influência de C, C++ e Java no desenho do C#]
+Três pontos merecem ser ditos com franqueza. O primeiro é que nenhuma fonte do capítulo informa quando o projeto COOL começou. Hejlsberg diz, na entrevista de 2003, que a equipe ficou na mesma sala por quatro anos, mas a página não dá o ponto de partida desse período, e o livro não faz a conta [@artima-2003-processo]. O segundo é que nenhuma fonte do capítulo diz quem propôs cada recurso: as entrevistas falam do raciocínio de design e do grupo, não da autoria individual das ideias. O terceiro é que as entrevistas comparam o C# com o Java e o C++ (nos delegados, nos eventos e nos tipos de valor) [@artima-2003-delegados; @artima-2004-clr], mas o que elas documentam é uma comparação de decisões, e não uma genealogia: o que se herdou de quem, e se foi deliberado, continua sem fonte de época. [a verificar: depoimento de época dos projetistas sobre a influência de C, C++ e Java no desenho do C#]
 
 ### Linha do tempo do capítulo
 
@@ -168,14 +168,14 @@ Resposta: é de depois. O anúncio foi em 26 de junho de 2000, e a entrevista fo
 
 Considere a frase "O C# foi projetado como uma cópia do Java". Separe o que as fontes do capítulo sustentam (Hejlsberg compara decisões do C# com as do Java e do C++; a Microsoft diz que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]) do que elas não sustentam (que tenha sido uma cópia, ou que a influência tenha sido deliberada). Reescreva a frase de modo que só contenha o que as fontes dizem.
 
-Resposta: nas entrevistas de 2003, Hejlsberg compara decisões do C# com as do Java e do C++, como os delegados frente às interfaces de ouvintes do Java, e a Microsoft diz que o C# 1.0 se parecia muito com o Java; as fontes lidas não dizem que o C# foi uma cópia [@artima-2003-delegados; @msl-historia-csharp].
+Resposta: nas entrevistas de 2003, Hejlsberg compara decisões do C# com as do Java e do C++, como os delegados frente às interfaces de ouvintes do Java, e a Microsoft diz que o C# 1.0 se parecia muito com o Java; as fontes do capítulo não dizem que o C# foi uma cópia [@artima-2003-delegados; @msl-historia-csharp].
 
 - A equipe original de design do C#, segundo Hejlsberg, tinha Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e ele mesmo; a especificação nomeia como inventores principais Hejlsberg, Wiltamuth e Golde.
 - Em 2003, a equipe se reunia às segundas, quartas e sextas, mantinha uma agenda viva de questões e tinha Hejlsberg como desempatador.
 - COOL era o codinome da linguagem, e a equipe gostava do nome; segundo Hejlsberg, os advogados de marca registrada não aprovaram, e um comitê escolheu C#.
 - O comunicado de 26 de junho de 2000 apresenta o C# como linguagem moderna e orientada a objetos para a plataforma .NET, com herança do Visual C++.
 - Quatro decisões iniciais: um sistema de tipos unificado com *boxing*, propriedades e eventos como parte da linguagem, e delegados no lugar das interfaces de ouvintes.
-- As fontes lidas não dizem quando o projeto começou, quando o nome mudou, nem quem propôs cada recurso; o capítulo registra isso como pendência.
+- As fontes do capítulo não dizem quando o projeto começou, quando o nome mudou, nem quem propôs cada recurso; o capítulo registra isso como pendência.
 
 ## Exercícios
 
@@ -200,5 +200,5 @@ Resposta: nas entrevistas de 2003, Hejlsberg compara decisões do C# com as do J
 6. No Java, os eventos exigem interfaces de ouvintes e adaptadores; com delegados, basta que as assinaturas sejam compatíveis [@artima-2003-delegados].
 7. `Fahrenheit`: é calculada na leitura, a partir de `celsius`, pela conta `celsius * 9 / 5 + 32`.
 8. O anúncio veio primeiro, em 26 de junho de 2000, e a entrevista foi publicada em 19 de março de 2009, quase nove anos depois [@ms-2000-anuncio-csharp; @redgate-2009-hejlsberg].
-9. Porque nenhuma fonte lida dá a data de início. A entrevista de 2003 só diz que a equipe ficou quatro anos na mesma sala, sem dizer a partir de quando [@artima-2003-processo]. Calcular um ano a partir disso seria inferência, e o livro só registra fato com fonte.
+9. Porque nenhuma fonte do capítulo dá a data de início. A entrevista de 2003 só diz que a equipe ficou quatro anos na mesma sala, sem dizer a partir de quando [@artima-2003-processo]. Calcular um ano a partir disso seria inferência, e o livro só registra fato com fonte.
 10. A resposta depende da sua solução. O ponto é declarar o tipo do delegado, declarar o evento com esse tipo e disparar o evento quando a condição for cumprida.
