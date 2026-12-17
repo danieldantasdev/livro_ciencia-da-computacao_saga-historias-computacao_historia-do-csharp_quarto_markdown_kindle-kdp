@@ -13,6 +13,10 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | `csharplang` | O repositório dotnet/csharplang, onde ficam propostas e notas do LDM. Sempre em código | repo do C# |
 | proposta | Documento que descreve uma mudança possível na linguagem, no `csharplang`. A proposta não é promessa | feature request, RFC (como sinônimo) |
 | versão da linguagem | O número do C# (por exemplo, 8.0), distinto do número do compilador e do da plataforma. Sempre dizer qual versão se quer dizer | versão do C# sem dizer da linguagem |
+| `LangVersion` | Propriedade do arquivo de projeto que fixa a versão da linguagem aceita pelo compilador (por exemplo, `<LangVersion>11.0</LangVersion>`). Sempre em código | versão do compilador (como sinônimo) |
+| versão da plataforma | O número do .NET ao qual o programa se destina (por exemplo, `net10.0`). Distinta da versão da linguagem e da do SDK | versão do framework (sem dizer qual) |
+| *SDK* (*software development kit*, kit de desenvolvimento de software) | Conjunto de ferramentas instalado na máquina, com o compilador e o comando `dotnet`. Sigla SDK depois da primeira ocorrência; "versão do SDK" é o número dessa ferramenta (por exemplo, 10.0.202) | versão do compilador (como número do que se instala) |
+| versão pontual | Versão intermediária da linguagem, como o C# 7.1, 7.2 e 7.3, lançadas entre duas versões principais | patch, minor (em inglês) |
 | *generics* (genéricos) | Parâmetros de tipo em classes, métodos e interfaces (`List<T>`). No texto, "genéricos" depois da primeira ocorrência | templates (só ao comparar com C++) |
 | *LINQ* (*Language Integrated Query*, consulta integrada à linguagem) | Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência | Linq, linq |
 | expressão lambda | Função anônima escrita com `=>`. Plural: expressões lambda | lambdas (só em conversa informal) |
