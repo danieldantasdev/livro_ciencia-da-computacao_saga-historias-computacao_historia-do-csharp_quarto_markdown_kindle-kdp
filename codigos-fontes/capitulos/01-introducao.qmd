@@ -128,7 +128,7 @@ Cinco observações ajudam a ler a tabela.
 
 A primeira: a numeração pula o 1.1. Depois do C# 1.0 vem o 1.2; a documentação registra o 1.2 como a versão que acompanhou o Visual Studio .NET 2003 [@msl-historia-csharp]. O livro registra o fato sem tentar explicá-lo.
 
-A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O lançamento público do Visual Studio .NET foi um evento posterior, e o volume 2 trata das datas da plataforma. [a verificar: a data de lançamento do C# 1.0 em fonte primária de 2002, e a diferença entre a disponibilidade inicial e o evento de lançamento]
+A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O comunicado da Microsoft de 13 de fevereiro de 2002 diz que a versão final do Visual Studio .NET estava disponível desde janeiro para assinantes do MSDN e que o lançamento oficial foi nesse dia [@ms-2002-lancamento-vsnet]; o capítulo 4 detalha isso, e o volume 2 trata das datas da plataforma.
 
 A terceira: as "versões pontuais" começaram no C# 7.1, em agosto de 2017, e é por isso que o C# 7 ocupa quatro versões, de 7.0 a 7.3 [@msl-historia-csharp]. A tabela as reúne em uma linha para caber em uma página.
 

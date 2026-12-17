@@ -1,0 +1,276 @@
+# C# 1.0, o anúncio de 2000 e a padronização {#sec-csharp-1}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Listar os recursos que a documentação atribui ao C# 1.0 e dizer o que a versão ainda não tinha
+- Explicar três decisões de design que Hejlsberg contrasta com Java e C++ nas entrevistas de 2003
+- Contar o caminho do anúncio de 2000 até o lançamento do Visual Studio .NET, e como as duas datas do C# 1.0 se conciliam
+- Explicar a padronização na Ecma (ECMA-334) e na ISO/IEC (23270), quem a conduz e quais edições existem
+
+## Conteúdo
+
+### O que era o C# 1.0
+
+A página de histórico de versões da Microsoft Learn atribui ao C# 1.0 a data de janeiro de 2002 e o Visual Studio .NET 2002. Os recursos listados são classes, *structs*, interfaces, eventos, propriedades, delegados, operadores e expressões, instruções e atributos [@msl-historia-csharp]. A mesma página registra o que a versão ainda não tinha: genéricos, LINQ e recursos assíncronos integrados [@msl-historia-csharp].
+
+A versão seguinte da numeração é a 1.2, de abril de 2003, que acompanhou o Visual Studio .NET 2003. A página descreve a 1.2 como uma versão de pequenas melhorias e destaca uma: o código gerado por um `foreach` passou a chamar `Dispose` sobre o enumerador quando ele implementa `IDisposable` [@msl-historia-csharp]. Não existe C# 1.1, como o capítulo 1 já avisou.
+
+Os recursos dessa lista foram vistos, em parte, no capítulo 3: o tipo unificado, as propriedades, os eventos e os delegados. Falta mostrar o conjunto funcionando junto. O programa a seguir usa todos os itens da lista: um *struct* (`Ponto`) com operador, uma interface (`IForma`), um delegado e um evento, uma propriedade, um atributo lido por reflexão e instruções de controle. Ele foi escrito em um estilo que cabe no C# 1.0 e executado com o SDK 10.0.202 (C# 14, alvo `net10.0`); o projeto completo está em `codigos-fontes/codigo/cap04-recursos-do-csharp-1/`.
+
+```csharp
+using System;
+using System.Reflection;
+
+[AttributeUsage(AttributeTargets.Class)]
+class DescricaoAttribute : Attribute
+{
+    private string texto;
+
+    public DescricaoAttribute(string texto)
+    {
+        this.texto = texto;
+    }
+
+    public string Texto
+    {
+        get { return texto; }
+    }
+}
+
+struct Ponto
+{
+    public int X;
+    public int Y;
+
+    public Ponto(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public static Ponto operator +(Ponto a, Ponto b)
+    {
+        return new Ponto(a.X + b.X, a.Y + b.Y);
+    }
+
+    public override string ToString()
+    {
+        return "(" + X + ", " + Y + ")";
+    }
+}
+
+interface IForma
+{
+    double Area();
+}
+
+delegate void AvisoDeArea(string nome, double area);
+
+[Descricao("Forma base: não sabe calcular a própria área.")]
+class Forma : IForma
+{
+    public event AvisoDeArea Calculada;
+
+    public virtual double Area()
+    {
+        return 0;
+    }
+
+    public void Calcular(string nome)
+    {
+        double area = Area();
+        if (Calculada != null)
+        {
+            Calculada(nome, area);
+        }
+    }
+}
+
+class Retangulo : Forma
+{
+    private double largura;
+    private double altura;
+
+    public Retangulo(double largura, double altura)
+    {
+        this.largura = largura;
+        this.altura = altura;
+    }
+
+    public double Largura
+    {
+        get { return largura; }
+    }
+
+    public override double Area()
+    {
+        return largura * altura;
+    }
+}
+
+class Programa
+{
+    static void Main()
+    {
+        Ponto soma = new Ponto(1, 2) + new Ponto(3, 4);
+        Console.WriteLine("Struct e operador: " + soma);
+
+        Retangulo retangulo = new Retangulo(3, 4);
+        retangulo.Calculada += new AvisoDeArea(Mostrar);
+        retangulo.Calcular("retângulo");
+
+        IForma forma = retangulo;
+        Console.WriteLine("Interface: " + forma.Area());
+
+        Forma comoBase = retangulo;
+        Console.WriteLine("Virtual e override: " + comoBase.Area());
+
+        object[] atributos = typeof(Forma).GetCustomAttributes(typeof(DescricaoAttribute), false);
+        DescricaoAttribute descricao = (DescricaoAttribute)atributos[0];
+        Console.WriteLine("Atributo: " + descricao.Texto);
+
+        for (int i = 1; i <= 3; i++)
+        {
+            if (i % 2 == 1)
+            {
+                Console.WriteLine("Instruções: " + i + " é ímpar");
+            }
+        }
+    }
+
+    static void Mostrar(string nome, double area)
+    {
+        Console.WriteLine("Evento: " + nome + " tem área " + area);
+    }
+}
+```
+
+A saída do programa é:
+
+```text
+Struct e operador: (4, 6)
+Evento: retângulo tem área 12
+Interface: 12
+Virtual e override: 12
+Atributo: Forma base: não sabe calcular a própria área.
+Instruções: 1 é ímpar
+Instruções: 3 é ímpar
+```
+
+O compilador atual ainda aceita o modo de linguagem que corresponde ao C# 1 (`LangVersion` igual a `ISO-1`), e o programa compila nesse modo. Para isso, foi preciso desligar no projeto de teste a geração de dois arquivos que o SDK moderno acrescenta e que usam recursos posteriores ao C# 1. Nesse mesmo modo, uma classe genérica é recusada com o erro `CS8022`, o que confirma, na prática, a frase da documentação sobre os genéricos. Os testes que fazem essas duas conferências estão em `testes/unitarios/ExemplosDoLivro.Testes/`.
+
+### Três decisões frente a Java e C++
+
+Nas entrevistas da Artima, Hejlsberg explica por que o C# difere de Java e C++ em três pontos. As conversas são de 2003, quando a versão em uso era a 1.2 e o C# 2.0 ainda estava em desenho, e elas não chamam a linguagem de "C# 1.0". Por isso o livro as apresenta como decisões da linguagem em 2003, e não como uma lista fechada do que a 1.0 trazia.
+
+**Métodos não virtuais por padrão.** Em C#, um método só é virtual se for declarado `virtual`, e só é sobrescrito se a subclasse usar `override` [@artima-2003-virtual]. Hejlsberg dá duas razões. A primeira é o desempenho: em Java, diz, os programadores esquecem de marcar `final`, e os métodos ficam virtuais sem necessidade. A segunda é o versionamento: declarar um método virtual em uma API é prometer um contrato de saída, e não só de entrada, porque cada método virtual é um ponto em que o código da biblioteca chama o do usuário [@artima-2003-virtual]. A palavra `override` existe para separar dois significados de "virtual", criar um método virtual novo ou sobrescrever um herdado, e evita que um método novo na classe base seja tratado, sem querer, como sobrescrita de um método de mesmo nome na classe derivada [@artima-2003-virtual]. Na conversa, Eckel lembra que ele fizera algo parecido no Delphi, e Hejlsberg confirma [@artima-2003-virtual]. O `Area()` do programa acima é o exemplo: `virtual` na classe `Forma`, `override` na classe `Retangulo`.
+
+**Sem exceções verificadas.** O C# não tem exceções verificadas, aquelas que o compilador obriga o programador a declarar e tratar. Hejlsberg diz que a equipe concordava em linhas gerais e que, na época, a linguagem ficava neutra sobre o tema, sem excluir a possibilidade de acrescentar algo no futuro [@artima-2003-excecoes]. Ele aponta dois problemas. O primeiro é o versionamento: acrescentar uma exceção à declaração de um método já publicado quebra quem o chama, do mesmo modo que acrescentar um método a uma interface publicada. O segundo é a escala: em sistemas grandes, a lista de exceções declaradas cresce a cada camada, e as pessoas acabam escrevendo `throws Exception` ou blocos `catch` vazios [@artima-2003-excecoes]. Para ele, o mais importante não é tratar cada exceção, e sim proteger o estado com `try/finally`, ou com `using` em C#, e centralizar o tratamento [@artima-2003-excecoes].
+
+**Interoperabilidade com código nativo.** Na parte V, Hejlsberg diz que o ambiente de execução é neutro quanto à linguagem e que o C# tem código inseguro (*unsafe*), com ponteiros, para quando é preciso chegar mais perto da máquina [@artima-2003-contratos]. Ele compara com o JNI, a interface do Java para código nativo, que considera complicada, e diz que chamar bibliotecas nativas a partir do C# é muito mais simples [@artima-2003-contratos]. Na mesma conversa, trata do problema de versões de componentes: a forma mais segura de não quebrar nada é não mudar nada, e por isso importa poder executar várias versões do mesmo componente lado a lado, algo que o .NET suporta e o modelo antigo de DLL não suportava [@artima-2003-contratos]. Esse tema pertence ao volume 2.
+
+Dois cuidados de leitura. O primeiro: as três decisões são o que Hejlsberg diz em 2003 sobre a linguagem, e o capítulo 3 já avisou que as entrevistas não documentam quem propôs cada recurso. O segundo: "novo em relação a Java e C++" não é uma afirmação das fontes. O que elas dizem é que a equipe escolheu de modo diferente em pontos específicos, e dão as razões.
+
+### Do anúncio ao lançamento
+
+O capítulo 3 já contou o anúncio de 26 de junho de 2000, quando a Microsoft apresentou o C# como uma linguagem moderna e orientada a objetos para a plataforma .NET, e a previsão de apresentar detalhes na PDC de 11 de julho em Orlando [@ms-2000-anuncio-csharp]. A especificação acrescenta que a primeira implementação amplamente distribuída saiu em julho de 2000, como parte da iniciativa do .NET Framework [@msl-especificacao-introducao]. [a verificar: material da PDC de julho de 2000 (o que foi distribuído e a data), em documento de época]
+
+O lançamento do produto veio depois. O comunicado de 13 de fevereiro de 2002, em San Francisco, anuncia o lançamento oficial do Visual Studio .NET e do .NET Framework, durante o evento VSLive! 2002 [@ms-2002-lancamento-vsnet]. O mesmo texto informa que a versão final já estava disponível desde janeiro para assinantes do MSDN, o programa de assinatura de ferramentas para desenvolvedores da Microsoft [@ms-2002-lancamento-vsnet]. Quanto ao C#, o comunicado cita apenas o produto, o Visual C# .NET, entre os que custavam 109 dólares na edição padrão, sem número de versão da linguagem [@ms-2002-lancamento-vsnet].
+
+Isso permite ler sem contradição as duas datas que apareciam nos capítulos anteriores. A página de histórico de versões da Microsoft Learn dá janeiro de 2002 para o C# 1.0 [@msl-historia-csharp], e coincide com o mês em que, segundo o comunicado, a versão final do Visual Studio .NET ficou disponível para assinantes do MSDN. O dia 13 de fevereiro de 2002 é o do evento de lançamento oficial [@ms-2002-lancamento-vsnet]. As duas fontes não ligam uma data à outra de forma explícita. A fonte de 2002 não diz "C# 1.0", e a ligação entre a versão e o Visual Studio .NET 2002 vem da página da Learn. Cada coisa é registrada com a sua fonte.
+
+O Visual Studio .NET e o .NET Framework 1.0 são assunto do volume 2. Aqui só interessa a fronteira: o C# 1.0 chegou ao público junto com a plataforma, e a linguagem tem uma história própria, a de seu padrão.
+
+### A padronização na Ecma e na ISO
+
+Um traço incomum do C# é ter sido padronizado desde cedo. A introdução da especificação conta que ela se baseia em uma submissão da Hewlett-Packard, da Intel e da Microsoft, e que o comitê técnico TC39 da Ecma foi formado em setembro de 2000, depois renomeado TC49. Dentro dele, o grupo de tarefa TG2 produz o padrão do C#, e o TG3, o da *Common Language Infrastructure* (CLI, infraestrutura comum de linguagens) [@msl-especificacao-introducao]. A página do TC49 na Ecma descreve o escopo do comitê como C#, Eiffel, a CLI e uma vinculação da CLI para C++, e lista Rex Jaeschke, da Microsoft, como presidente interino e secretário [@ecma-tc49-pagina]. A mesma página lista, entre as tarefas do comitê, contribuir com os padrões para a ISO/IEC JTC 1 e manter ligação com o subcomitê SC 22 [@ecma-tc49-pagina].
+
+O caminho até a ISO é descrito na documentação da Microsoft: os padrões foram publicados pela primeira vez pela Ecma em dezembro de 2001, e as revisões, feitas pelos grupos TG2 e TG3, são adotadas pela Assembleia Geral da Ecma e depois pela ISO/IEC JTC 1, pelo processo conhecido como *Fast-Track* (via rápida) [@msl-padroes-ecma]. A página da Ecma sobre o ECMA-334 lista as edições que a tabela @tbl-edicoes reúne.
+
+| Edição | Data |
+| --- | --- |
+| 1ª | dezembro de 2001 |
+| 2ª | dezembro de 2002 |
+| 3ª | junho de 2005 |
+| 4ª | junho de 2006 |
+| 5ª | dezembro de 2017 |
+| 6ª | junho de 2022 |
+| 7ª | dezembro de 2023 |
+
+: Edições do ECMA-334, segundo a página da Ecma [@ecma-334-pagina] {#tbl-edicoes}
+
+A mesma página traz uma segunda lista, uma tabela de correspondência entre as versões da linguagem, que ela chama de V1 a V7, e o padrão da Ecma e o da ISO. Segundo essa tabela, a V1 corresponde ao ECMA-334:2003 e ao ISO/IEC 23270:2003; a V2, ao ECMA-334:2006 e ao ISO/IEC 23270:2006; a V5, ao ECMA-334:2017 e ao ISO/IEC 23270:2018; a V6, ao ECMA-334:2022, sem número ISO; e a V7, ao ECMA-334:2023 e ao ISO/IEC 20619:2023, que inclui por referência a edição mais recente do padrão da Ecma. A V3 e a V4 não têm padrão correspondente [@ecma-334-pagina]. Os rótulos de ano dessa tabela (2003, 2006) não coincidem, em parte, com a lista de edições da @tbl-edicoes, e a página não reconcilia as duas. O livro registra as duas como a fonte as dá. [a verificar: a correspondência exata entre as edições numeradas do ECMA-334, as versões V1 a V7 e os números ISO, na página da ISO sobre o ISO/IEC 23270 ou em outra fonte que reconcilie as listas]
+
+Um dado de 2026 completa o quadro. A página da Microsoft Learn sobre a especificação, atualizada em 25 de novembro de 2026, diz que o comitê da Ecma (TC49-TG2) está finalizando a versão 8 do padrão, e que o rascunho que a Microsoft publica é uma versão alfa inicial do C# 14, ainda não revista nem adotada pelo comitê. O trabalho do comitê acontece no repositório `dotnet/csharpstandard`, e a Microsoft contribui com propostas e notas das reuniões de design [@msl-especificacao-padrao]. A mesma página diz que a especificação ficou atrás da implementação atual [@msl-especificacao-padrao]. A consequência prática é a que o capítulo 1 deixou implícita: o padrão e a linguagem em uso são coisas diferentes, e o primeiro anda atrás da segunda.
+
+### Linha do tempo do capítulo
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| 26 jun. 2000 | A Microsoft apresenta o C# em comunicado de imprensa | [@ms-2000-anuncio-csharp] |
+| jul. 2000 | Primeira implementação amplamente distribuída | [@msl-especificacao-introducao] |
+| set. 2000 | A Ecma forma o comitê TC39 (depois TC49), com o grupo TG2 para o C# | [@msl-especificacao-introducao] |
+| dez. 2001 | A Ecma publica a 1ª edição do ECMA-334 | [@ecma-334-pagina; @msl-padroes-ecma] |
+| jan. 2002 | Versão final do Visual Studio .NET disponível para assinantes do MSDN; a Learn dá o C# 1.0 nesse mês | [@ms-2002-lancamento-vsnet; @msl-historia-csharp] |
+| 13 fev. 2002 | Lançamento oficial do Visual Studio .NET e do .NET Framework | [@ms-2002-lancamento-vsnet] |
+| dez. 2002 | A Ecma publica a 2ª edição do ECMA-334 | [@ecma-334-pagina] |
+| abr. 2003 | C# 1.2, com o Visual Studio .NET 2003 | [@msl-historia-csharp] |
+| 2003 | ISO/IEC 23270:2003, na tabela de correspondência da Ecma | [@ecma-334-pagina] |
+
+: Marcos do C# 1.0 e da padronização {#tbl-linha-csharp1}
+
+## Exemplos
+
+### Exemplo 1: ligar a saída do programa à lista de recursos
+
+Execute o programa do capítulo. Para cada linha impressa, diga qual recurso da lista da Microsoft Learn (classes, *structs*, interfaces, eventos, propriedades, delegados, operadores e expressões, instruções e atributos) ela demonstra. A linha "Evento: retângulo tem área 12" depende de dois deles, quais?
+
+Resposta: de um evento (`Calculada`) e de um delegado (`AvisoDeArea`), que é o tipo do método ligado ao evento.
+
+### Exemplo 2: conciliar as duas datas
+
+Pergunta: o capítulo 1 diz janeiro de 2002 para o C# 1.0, e o comunicado de 2002 dá 13 de fevereiro para o lançamento oficial. As duas datas se contradizem?
+
+Resposta: não. Janeiro de 2002 é o mês que a Learn atribui ao C# 1.0 e também o mês em que, segundo o comunicado, a versão final do Visual Studio .NET ficou disponível para assinantes do MSDN; 13 de fevereiro de 2002 é o dia do lançamento oficial. As fontes não ligam as duas datas de forma explícita [@ms-2002-lancamento-vsnet; @msl-historia-csharp].
+
+### Exemplo 3: separar fato de interpretação
+
+Considere a frase "O C# 1.0 foi o primeiro padrão de linguagem da Microsoft". Separe o que as fontes do capítulo sustentam (a primeira edição do ECMA-334 saiu em dezembro de 2001, e o comitê foi formado em setembro de 2000) do que elas não dizem (que tenha sido a primeira da empresa). Reescreva a frase de modo que só contenha o que as fontes dizem.
+
+Resposta: "A primeira edição do ECMA-334, o padrão do C#, foi publicada pela Ecma em dezembro de 2001, depois de um comitê formado em setembro de 2000" [@ecma-334-pagina; @msl-especificacao-introducao].
+
+## Resumo
+
+- O C# 1.0, que a Learn dá como de janeiro de 2002, trazia classes, *structs*, interfaces, eventos, propriedades, delegados, operadores e expressões, instruções e atributos; não tinha genéricos, LINQ nem recursos assíncronos integrados.
+- O C# 1.2, de abril de 2003, acompanhou o Visual Studio .NET 2003 e fez o `foreach` chamar `Dispose` sobre enumeradores que implementam `IDisposable`.
+- Em 2003, Hejlsberg explicou três decisões: métodos não virtuais por padrão, com `virtual` e `override`; ausência de exceções verificadas; e interoperabilidade com código nativo mais simples que o JNI do Java.
+- O comunicado de 13 de fevereiro de 2002 informa que a versão final do Visual Studio .NET estava disponível desde janeiro para assinantes do MSDN e que o lançamento oficial foi nessa data.
+- O C# é padronizado na Ecma (ECMA-334, primeira edição em dezembro de 2001) e na ISO/IEC (23270), pelo comitê TC49 e o grupo TG2, a partir de uma submissão da HP, da Intel e da Microsoft.
+
+## Exercícios
+
+1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem sete linhas. Anote a versão do SDK.
+2. Que recursos a documentação atribui ao C# 1.0, e que três coisas ela diz que a versão não tinha?
+3. O que mudou no `foreach` com o C# 1.2?
+4. Por que, segundo Hejlsberg, os métodos do C# não são virtuais por padrão? Dê as duas razões.
+5. Que problema Hejlsberg aponta nas exceções verificadas quando uma biblioteca é atualizada?
+6. Que órgãos conduzem a padronização do C#, e que grupo de tarefa cuida da linguagem?
+7. Quantos meses se passaram entre o anúncio do C# e o lançamento oficial do Visual Studio .NET, em números aproximados?
+8. Quantos anos separam a 1ª edição do ECMA-334 da 7ª?
+9. Por que o livro registra duas listas de edições do ECMA-334 sem reconciliá-las? Responda em até cinco linhas.
+10. Escreva um programa com uma classe base e uma derivada, com um método `virtual` sobrescrito com `override`, e execute-o. O que acontece se você tirar o `override`?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as sete linhas da saída mostrada.
+2. Classes, *structs*, interfaces, eventos, propriedades, delegados, operadores e expressões, instruções e atributos; não tinha genéricos, LINQ nem recursos assíncronos integrados [@msl-historia-csharp].
+3. A partir do C# 1.2, o código gerado por um `foreach` chama `Dispose` sobre o enumerador quando ele implementa `IDisposable` [@msl-historia-csharp].
+4. Desempenho, porque os programadores esquecem de marcar `final` e os métodos ficam virtuais sem necessidade; e versionamento, porque declarar um método virtual é prometer um contrato de saída [@artima-2003-virtual].
+5. Acrescentar uma exceção à declaração de um método já publicado quebra os chamadores, como acrescentar um método a uma interface publicada [@artima-2003-excecoes].
+6. A Ecma International e a ISO/IEC; na Ecma, o grupo de tarefa TG2 do comitê TC49 (antes TC39) cuida do C# [@msl-especificacao-introducao; @msl-padroes-ecma].
+7. De 26 de junho de 2000 a 13 de fevereiro de 2002, cerca de 19 meses [@ms-2000-anuncio-csharp; @ms-2002-lancamento-vsnet].
+8. De dezembro de 2001 a dezembro de 2023, 22 anos [@ecma-334-pagina].
+9. Porque a página da Ecma traz as duas sem dizer como se relacionam: os anos dos rótulos da tabela de correspondência não coincidem, em parte, com os da lista de edições. Reconciliar seria supor, e a página da ISO, que poderia resolver, não pôde ser lida. A pendência fica marcada para a conferência da Parte II.
+10. A resposta depende da sua solução. Sem o `override`, o compilador avisa que o método esconde o da classe base, e a chamada pela referência da classe base executa o método da base, e não o da derivada. O que a entrevista sustenta é o motivo da regra: o `override` explícito evita que um método novo na base seja tratado, sem querer, como sobrescrita [@artima-2003-virtual].

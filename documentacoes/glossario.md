@@ -28,6 +28,10 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | método de extensão | Método estático que se chama como se fosse da instância. Plural: métodos de extensão | extension method |
 | *async/await* (assíncrono/aguardar) | Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código; "programação assíncrona" no texto corrido | assincronismo, async-await |
 | *nullable reference types* (tipos de referência anuláveis) | Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas | tipos nuláveis, nulabilidade |
+| Ecma (*Ecma International*) | Organização de padrões que mantém o ECMA-334 (C#) e o ECMA-335 (CLI), pelo comitê TC49 (antes TC39). Grafia `Ecma` para a organização, `ECMA-334` só no número do padrão | ECMA (para a organização) |
+| *Fast-Track* (via rápida) | Processo pelo qual a ISO/IEC JTC 1 adota um padrão já aprovado pela Ecma. Capítulo 4 | via expressa |
+| exceção verificada (*checked exception*) | Exceção que o compilador obriga a declarar e tratar, como em Java. O C# não as tem. Capítulo 4 | exceção checada |
+| método virtual | Método que uma classe derivada pode sobrescrever. No C# exige `virtual` na base e `override` na derivada. Capítulo 4 | método polimórfico |
 | propriedade | Membro de uma classe que se usa como campo e se executa como método (`get` e `set`). Decisão de design do C# 1.0, capítulo 3. Grafia `propriedade`, não "property" | atributo (outro conceito em C#), property |
 | delegado (*delegate*) | Tipo que representa uma referência a um método com uma assinatura. Base dos eventos no C#. Grafia `delegado`, com *delegate* em itálico na primeira ocorrência | ponteiro de função (só como comparação) |
 | evento (*event*) | Membro que permite a uma classe avisar assinantes por meio de um delegado. Grafia `evento` | event |
@@ -40,6 +44,6 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | `Span<T>` | Tipo que representa uma região contígua de memória, do C# 7.2. Sempre em código | span (solto) |
 | analisador | Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta | analyzer (sem tradução) |
 | *source generator* (gerador de código-fonte) | Componente que gera código durante a compilação, sobre o Roslyn | gerador de código (sem "-fonte") |
-| ECMA-334 | Padrão da ECMA para a linguagem C#. Grafia `ECMA-334` | ECMA 334 |
+| ECMA-334 | Padrão da Ecma para a linguagem C#. Grafia `ECMA-334`; a organização é `Ecma` | ECMA 334 |
 | ISO/IEC 23270 | Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270` | ISO 23270 |
 | a verificar | Marca no texto e nos documentos para data, versão ou fato ainda não conferido em fonte. Some quando a fonte é lida e citada | a confirmar, TODO |
