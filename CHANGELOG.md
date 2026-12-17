@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.4.0] · Parte III - 2026-12-17
+
 ### Adicionado
 
 - Capítulo 5 (C# 2.0): genéricos frente aos *templates* do C++ e aos *generics* do Java, iteradores, tipos de valor anuláveis, métodos anônimos e classes parciais, com o que veio depois de cada um, linha do tempo, exercícios e gabarito (#9).
