@@ -134,7 +134,7 @@ A terceira: as "versões pontuais" começaram no C# 7.1, em agosto de 2017, e é
 
 A quarta: até o C# 7.3, a linguagem acompanhava o Visual Studio; a partir do C# 8.0, a documentação passa a ligar cada versão à plataforma .NET, e o recorte "um C# novo por ano, em novembro" se estabelece [@msl-historia-csharp]. A tabela de padrões (@tbl-padrao) mostra a consequência prática: quem mira o .NET Framework fica, por padrão, no C# 7.3.
 
-A quinta: a última linha é recente. A página "What's new in C#" descreve o C# 15 como a versão padrão para projetos que miram o `net11.0` no SDK do .NET 11, e marca um de seus recursos, a segurança de memória, como prévia (em inglês, *preview*) que exige `<LangVersion>preview</LangVersion>` [@msl-novidades-csharp]. O capítulo 15 do livro parte desse estado. [a verificar: o título do capítulo 15 no sumário fala em C# 13 e 14; decidir com o autor se o capítulo passa a cobrir também o C# 15]
+A quinta: a última linha é recente. A página "What's new in C#" descreve o C# 15 como a versão padrão para projetos que miram o `net11.0` no SDK do .NET 11, e marca um de seus recursos, a segurança de memória, como prévia (em inglês, *preview*) que exige `<LangVersion>preview</LangVersion>` [@msl-novidades-csharp]. O capítulo 15 do livro parte desse estado e cobre o C# 13, o 14 e o 15.
 
 ### Padrões e especificação
 

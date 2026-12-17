@@ -13,6 +13,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Capítulo 2 (O mundo antes): C, C++, Java, Delphi, Hejlsberg e a disputa entre Sun e Microsoft até o acordo de 2001, com linha do tempo, exercícios e gabarito (#6).
 - Exemplo de código do capítulo 2 em `codigos-fontes/codigo/cap02-mesmo-programa-em-tres-linguagens/`, o mesmo programa em C, C++ e C#.
 - Testes automatizados dos exemplos de código dos capítulos 1 e 2 em `testes/unitarios/ExemplosDoLivro.Testes/` (xUnit), com a conferência da recusa do `LangVersion` 11.0 (`CS9058`) e regras de teste no `PADROES.md` (#30).
+- Decisões do capítulo 1: sem figura (tabelas bastam) e capítulo 15 ampliado para cobrir o C# 13, o 14 e o 15 (#31).
 - Cinco fontes lidas no `referencias.bib` (Microsoft Learn e `dotnet/csharplang`) e três termos no glossário (`LangVersion`, versão da plataforma e versão pontual). O capítulo 2 acrescenta oito fontes e cinco termos (C++, Java, Visual J++, Turbo Pascal e Delphi).
 
 ## [0.1.0] · Estrutura inicial - 2026-12-14
