@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.3.0] · Parte II - 2026-12-17
+
 ### Adicionado
 
 - Capítulo 3 (O projeto COOL): a equipe original de design, o codinome COOL e a escolha do nome C#, e quatro decisões iniciais de design (sistema de tipos unificado, propriedades, eventos e delegados), com linha do tempo, exercícios e gabarito (#7).
