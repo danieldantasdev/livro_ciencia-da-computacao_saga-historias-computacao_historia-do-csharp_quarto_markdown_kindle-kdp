@@ -11,11 +11,16 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Capítulo 5 (C# 2.0): genéricos frente aos *templates* do C++ e aos *generics* do Java, iteradores, tipos de valor anuláveis, métodos anônimos e classes parciais, com o que veio depois de cada um, linha do tempo, exercícios e gabarito (#9).
 - Exemplo de código do capítulo 5 em `codigos-fontes/codigo/cap05-recursos-do-csharp-2/` e os testes dele, que incluem a compilação no modo C# 2 (`ISO-2`) e a recusa da lambda nesse modo.
 - Onze fontes lidas no `referencias.bib` (uma entrevista de Hejlsberg, o artigo de Kennedy e Syme, duas páginas do tutorial do Java e sete da Microsoft Learn) e sete termos no glossário.
+- Capítulo 6 (C# 3.0 e o LINQ): o anúncio de 2005, as peças por trás do LINQ (inferência de tipo, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão), sintaxe de consulta e de método, execução adiada, o LINQ frente ao SQL e à programação funcional, linha do tempo, exercícios e gabarito (#10).
+- Exemplo de código do capítulo 6 em `codigos-fontes/codigo/cap06-linq-e-csharp-3/` e os testes dele, que incluem a compilação no modo C# 3 e a recusa das propriedades automáticas e dos métodos de extensão no modo C# 2 (`CS8023`).
+- Doze fontes lidas do capítulo 6 no `referencias.bib` (comunicado de 2005, duas postagens de blog da época, o artigo de Box e Hejlsberg e oito páginas da Microsoft Learn) e seis termos no glossário.
 - Regras de texto no `PADROES.md`, agrupadas em código e testes, fontes e afirmações, estrutura do capítulo e termos, cada uma com a forma de conferir (#37).
 
 ### Alterado
 
 - Capítulos 1 a 4 ajustados às regras novas: sem aspas em tradução nem em resposta de exercício, siglas expandidas na primeira ocorrência, remissões ao volume 2 com "previsto e ainda não publicado", respostas nos exemplos que não tinham e a frase do comunicado da JavaSoft atribuída a Alan Baratz sem o slogan entre aspas (#37).
+- No capítulo 5, "lambdas" passa a "expressões lambda", como manda o glossário (#10).
+- Regra nova no `PADROES.md`: o campo `note` do `.bib` descreve a fonte, não como ela foi lida (#10).
 
 ## [0.3.0] · Parte II - 2026-12-17
 

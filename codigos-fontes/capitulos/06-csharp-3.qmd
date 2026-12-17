@@ -1,0 +1,258 @@
+# C# 3.0 e o LINQ: expressões lambda, métodos de extensão e consultas {#sec-csharp-3}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Reconstruir como a inferência de tipo, os tipos anônimos, os métodos de extensão, as expressões lambda e as árvores de expressão sustentam o LINQ (*Language-Integrated Query*, consulta integrada à linguagem)
+- Explicar a sintaxe de consulta e a sintaxe de método do LINQ, com um exemplo executável
+- Situar o LINQ frente às consultas em SQL e à programação funcional, dizendo o que as fontes lidas afirmam e o que não afirmam
+
+## Conteúdo
+
+### O que o C# 3.0 trouxe
+
+A página de histórico de versões da Microsoft Learn dá o C# 3.0 como lançado em novembro de 2007, com o Visual Studio 2008, e diz que o conjunto completo de recursos só chegou com o .NET Framework 3.5. Ela lista nove recursos: propriedades automáticas, tipos anônimos, expressões de consulta, expressões lambda, árvores de expressão, métodos de extensão, variáveis locais de tipo implícito (inferência de tipo), métodos parciais e inicializadores de objeto e de coleção [@msl-historia-csharp].
+
+Para a página, o recurso decisivo da versão foi a expressão de consulta, também conhecida como LINQ. Ela acrescenta uma leitura mais fina: as árvores de expressão, as expressões lambda e os tipos anônimos são a base sobre a qual o LINQ é construído, e o C# 3.0 começou a preparar o terreno para uma linguagem híbrida, orientada a objetos e funcional. O exemplo da página é pequeno: em vez de um `for` para calcular a média de uma lista de inteiros, passa-se a chamar `list.Average()` [@msl-historia-csharp]. O resto do capítulo explica o que existe por trás dessa chamada.
+
+### O anúncio de 2005
+
+O LINQ apareceu dois anos antes do C# 3.0. O comunicado de imprensa da Microsoft de 13 de setembro de 2005, em Los Angeles, durante a *Professional Developers Conference* (conferência de desenvolvedores profissionais, PDC), descreve o projeto assim: "LINQ comprises a set of language extensions to C# and Visual Basic" [@ms-2005-pdc-anuncio]. O comunicado diz que o projeto oferece consultas integradas a objetos, bancos de dados e XML (*Extensible Markup Language*, linguagem de marcação extensível), e que o desenvolvedor passa a escrever as consultas na própria linguagem, sem recorrer a outras, como SQL (*Structured Query Language*, linguagem de consulta estruturada) ou XQuery, a linguagem de consulta para XML [@ms-2005-pdc-anuncio].
+
+Uma postagem de blog da época registra que, na terça-feira, 13 de setembro de 2005, Anders Hejlsberg fez a primeira demonstração pública do LINQ, na palestra de abertura de Jim Allchin [@blog-2005-linq-demo]. Outra postagem, assinada apenas como Scott, diz que a Microsoft liberou visões prévias do LINQ para o C# e para o Visual Basic, compatíveis só com o Visual Studio 2005 Beta 2, e que o trabalho em curso incluía o C# 3.0, enquanto a equipe ainda entregava o Visual Studio 2005, com o C# 2.0 [@blog-2005-linq-preview]. [a verificar: a versão de setembro de 2005 do artigo "The LINQ Project", de Box e Hejlsberg, e a especificação preliminar do C# 3.0, em documentos de época]
+
+Entre o anúncio, em setembro de 2005, e o lançamento do C# 3.0, em novembro de 2007, passaram-se pouco mais de dois anos [@ms-2005-pdc-anuncio; @msl-historia-csharp].
+
+### As peças por trás do LINQ
+
+O artigo "LINQ: .NET Language-Integrated Query", de Don Box e Anders Hejlsberg, na edição de fevereiro de 2007, explica o desenho. Em vez de acrescentar às linguagens e ao ambiente de execução recursos específicos de dados relacionais ou de XML, a equipe escolheu uma abordagem geral, que vale para qualquer fonte de informação, e o LINQ se apoia em recursos de uso geral da linguagem, alguns novos no C# 3.0 e no Visual Basic 9.0 [@box-hejlsberg-2007-linq]. A página da Learn sobre os recursos que sustentam o LINQ lista os mesmos: expressões de consulta, variáveis de tipo implícito, inicializadores, tipos anônimos, métodos de extensão e expressões lambda [@msl-recursos-linq]. Veja abaixo cada peça, com o que as fontes dizem dela.
+
+**Inferência de tipo (`var`).** Uma variável local declarada com `var` tem o tipo inferido pelo compilador a partir da expressão de inicialização, e continua fortemente tipada. Com tipos anônimos, o `var` é obrigatório, porque o tipo não tem nome que se possa escrever [@msl-var].
+
+**Inicializadores e propriedades automáticas.** Um inicializador de objeto cria o objeto e atribui os membros na mesma instrução; um inicializador de coleção exige um tipo enumerável com um método `Add`. A Learn diz que são especialmente úteis em consultas LINQ, porque os tipos anônimos só podem ser inicializados assim [@msl-inicializadores]. A propriedade automática deixa o compilador criar o campo de apoio quando os acessores não têm lógica [@msl-propriedades-automaticas]. A classe `Produto` do programa usa as duas coisas.
+
+**Tipos anônimos.** São objetos com propriedades somente de leitura, sem declarar um tipo nomeado antes; o compilador gera o nome, e a página diz que eles aparecem com mais frequência na cláusula `select` [@msl-tipos-anonimos].
+
+**Métodos de extensão.** São métodos estáticos chamados como se fossem de instância, e a página diz que os mais comuns são os operadores de consulta padrão do LINQ [@msl-metodos-extensao]. Box e Hejlsberg mostram o `Where` como método estático de uma classe estática, com `this` no primeiro parâmetro, aplicável a qualquer `IEnumerable<T>`, e dizem que um método de instância tem prioridade sobre o de extensão [@box-hejlsberg-2007-linq]. No programa, `EhPar` estende o `int` e `Primeiros` estende qualquer sequência, com um iterador do C# 2.0 (capítulo 5) por dentro.
+
+**Expressões lambda.** Segundo Box e Hejlsberg, são a evolução natural dos métodos anônimos do C# 2.0, vistos no capítulo 5 [@box-hejlsberg-2007-linq]. A Learn diz que uma expressão lambda converte, em tempo de compilação, para um delegado ou para uma árvore de expressão [@msl-recursos-linq].
+
+**Árvores de expressão.** Representam código como dado, em uma estrutura de nós em que cada nó é uma expressão. O compilador monta uma árvore quando a expressão lambda é atribuída a um `Expression<TDelegado>`, e só a partir de expressões lambda com corpo de expressão, não das de bloco de instruções [@msl-arvores-expressao].
+
+A ligação entre as peças e o LINQ está nas fontes. Que as peças tenham sido criadas, uma a uma, com esse fim, é uma leitura: as fontes dizem que o LINQ se apoia nelas, mas a ordem em que cada recurso foi decidido não consta do que foi lido.
+
+### Sintaxe de consulta e sintaxe de método
+
+Uma expressão de consulta é uma consulta escrita na sintaxe de consulta, com `from`, `where`, `orderby` e `select`. A Learn diz que a consulta pode ser escrita na sintaxe de consulta, na sintaxe de método ou em uma combinação das duas [@msl-consulta-basico]. Box e Hejlsberg explicam a relação: a expressão de consulta passa por uma tradução mecânica para chamadas de métodos com nomes específicos, de modo que toda consulta tem uma forma equivalente, mais longa, com a notação de ponto (`Where`, `OrderBy`, `Select`) [@box-hejlsberg-2007-linq]. Quais métodos o compilador chama depende do tipo consultado e dos métodos de extensão no escopo, e, como o `foreach`, a expressão de consulta é um atalho declarativo sobre código que se poderia escrever à mão [@box-hejlsberg-2007-linq]. A Learn acrescenta que algumas consultas só se escrevem na sintaxe de método [@msl-escrever-consultas].
+
+O programa mostra a equivalência: as duas formas devolvem os mesmos três nomes.
+
+### Execução adiada
+
+Uma consulta é uma descrição, e não um resultado. Segundo Box e Hejlsberg, ela só é avaliada quando se percorre o resultado, e é avaliada de novo a cada percurso; `ToArray` e `ToList` forçam a avaliação imediata [@box-hejlsberg-2007-linq]. A Learn diz o mesmo de outro modo: a variável da consulta guarda a consulta, e não os dados [@msl-consulta-basico]. A linha "Execução adiada" do programa mostra isso: a consulta é definida, conta 2 itens, ganha mais um produto na lista e passa a contar 3, enquanto a cópia feita antes por `ToList` continua com 2. Essa é a mesma ideia da execução adiada dos iteradores do capítulo 5.
+
+### Delegados e árvores de expressão
+
+Uma mesma expressão lambda pode virar dois objetos diferentes. A Learn mostra que `Enumerable.Select`, usado em LINQ sobre objetos e sobre XML, recebe um delegado `Func`, enquanto `Queryable.Select`, usado em LINQ sobre bancos de dados, recebe uma árvore, `Expression<Func<...>>` [@msl-lambdas]. É a árvore que permite a um provedor de consulta traduzir o código para outra linguagem: Box e Hejlsberg descrevem que o LINQ to SQL traduz a árvore de expressão para uma expressão SQL, e a Learn diz que o provedor pode não saber traduzir um método que apareça na expressão lambda [@box-hejlsberg-2007-linq; @msl-lambdas]. O programa guarda a mesma expressão lambda `x => x * 2` em um delegado e em uma árvore: a árvore se imprime como texto, informa que o corpo é uma multiplicação e pode ser compilada e executada.
+
+### O LINQ frente ao SQL e à programação funcional
+
+**Frente ao SQL.** A Learn diz que, antes do LINQ, as consultas a dados eram escritas como texto simples, sem conferência de tipos em tempo de compilação, e que era preciso aprender uma linguagem de consulta por tipo de fonte (bancos de dados SQL, XML, serviços); com o LINQ, a consulta é uma construção da linguagem, como as classes e os métodos [@msl-linq-introducao]. A página de histórico chama as expressões de consulta de consultas declarativas no estilo do SQL sobre coleções [@msl-historia-csharp]. O comunicado de 2005 diz que o desenvolvedor escreve a consulta na própria linguagem, sem usar outras, como o SQL [@ms-2005-pdc-anuncio]. No artigo de 2007, o LINQ to SQL traduz a árvore de expressão para uma expressão SQL [@box-hejlsberg-2007-linq]. O livro lê disso que o LINQ não elimina o SQL, mas as fontes não afirmam isso.
+
+**Frente à programação funcional.** A Learn descreve o LINQ como uma API (*application programming interface*, interface de programação) de funções de ordem superior, com a forma declarativa da consulta [@msl-linq-visao-geral], e a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp]. As fontes lidas não dizem se o desenho do LINQ foi influenciado pelas linguagens funcionais ou pelas linguagens de consulta, e este livro não afirma isso. [a verificar: depoimento de época de Hejlsberg ou da equipe de design sobre as influências do LINQ]
+
+### O que veio depois
+
+A @tbl-depois-csharp3 reúne as novidades posteriores que a página de histórico lista em torno de alguns recursos do C# 3.0. A relação é de tema: as fontes lidas não dizem que uma novidade derivou da outra.
+
+| Recurso do C# 3.0 | Novidade posterior | Versão |
+| --- | --- | --- |
+| Métodos de extensão | Blocos `extension`, com propriedades e operadores | 14 |
+| Expressões lambda | Modificadores nos parâmetros de expressões lambda simples | 14 |
+| Tipos anônimos | Tuplas; *records* | 7 e 9 |
+| Propriedades automáticas | Inicializadores; acessores só de inicialização; `field` | 6, 9 e 14 |
+| `var` | Expressões `new` com o tipo inferido pelo destino | 9 |
+
+: Novidades posteriores ligadas aos recursos do C# 3.0 {#tbl-depois-csharp3}
+
+Os fatos vêm da página de histórico, e os blocos `extension` da página sobre os métodos de extensão [@msl-historia-csharp; @msl-metodos-extensao]. A página sobre os recursos que sustentam o LINQ também diz que, a partir do C# 7, tuplas criam tipos sem nome [@msl-recursos-linq]. A página sobre tipos anônimos sugere tuplas para código novo, salvo quando se precisa de árvores de expressão [@msl-tipos-anonimos].
+
+### O programa do capítulo
+
+O programa abaixo reúne as peças. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. Está escrito só com recursos do C# 3.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `3`) e confere que o modo do C# 2 o recusa, com o erro `CS8023`, que o compilador aponta para as propriedades automáticas e os métodos de extensão (os demais recursos do C# 3.0 que o programa usa também não existem no C# 2).
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+
+namespace LinqECSharp3
+{
+    class Produto
+    {
+        public string Nome { get; set; }
+        public string Categoria { get; set; }
+        public int Preco { get; set; }
+    }
+
+    static class Extensoes
+    {
+        public static bool EhPar(this int numero)
+        {
+            return numero % 2 == 0;
+        }
+
+        public static IEnumerable<T> Primeiros<T>(this IEnumerable<T> fonte, int quantidade)
+        {
+            int contados = 0;
+            foreach (T item in fonte)
+            {
+                if (contados >= quantidade)
+                {
+                    yield break;
+                }
+                yield return item;
+                contados++;
+            }
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            var produtos = new List<Produto>
+            {
+                new Produto { Nome = "caneta", Categoria = "escrita", Preco = 3 },
+                new Produto { Nome = "caderno", Categoria = "papel", Preco = 15 },
+                new Produto { Nome = "lápis", Categoria = "escrita", Preco = 2 },
+                new Produto { Nome = "mochila", Categoria = "bolsa", Preco = 80 },
+                new Produto { Nome = "régua", Categoria = "medida", Preco = 6 },
+            };
+
+            Console.WriteLine("Extensão: " + 10.EhPar() + ", " + 7.EhPar());
+            Console.WriteLine("Extensão genérica: " + string.Join(", ", produtos.Select(p => p.Nome).Primeiros(2).ToArray()));
+
+            var anonimo = new { Nome = "estojo", Preco = 12 };
+            Console.WriteLine("Tipo anônimo: " + anonimo.Nome + " custa " + anonimo.Preco);
+
+            var porConsulta = from p in produtos
+                              where p.Preco < 10
+                              orderby p.Nome
+                              select p.Nome;
+            var porMetodo = produtos.Where(p => p.Preco < 10).OrderBy(p => p.Nome).Select(p => p.Nome);
+            Console.WriteLine("Sintaxe de consulta: " + string.Join(", ", porConsulta.ToArray()));
+            Console.WriteLine("Sintaxe de método: " + string.Join(", ", porMetodo.ToArray()));
+
+            var caros = from p in produtos where p.Preco >= 10 select p.Nome;
+            int antes = caros.Count();
+            var copia = caros.ToList();
+            produtos.Add(new Produto { Nome = "estojo", Categoria = "bolsa", Preco = 12 });
+            Console.WriteLine("Execução adiada: antes " + antes + ", depois " + caros.Count() + ", cópia " + copia.Count);
+
+            var totais = from p in produtos
+                         group p by p.Categoria into grupo
+                         orderby grupo.Key
+                         select new { Categoria = grupo.Key, Total = grupo.Sum(p => p.Preco) };
+            foreach (var total in totais)
+            {
+                Console.WriteLine("Grupo: " + total.Categoria + " = " + total.Total);
+            }
+
+            Func<int, int> dobro = x => x * 2;
+            Expression<Func<int, int>> arvore = x => x * 2;
+            Console.WriteLine("Delegado: " + dobro(21));
+            Console.WriteLine("Árvore: " + arvore + "; corpo " + arvore.Body.NodeType + "; executada " + arvore.Compile()(21));
+        }
+    }
+}
+```
+
+A saída tem doze linhas:
+
+```text
+Extensão: True, False
+Extensão genérica: caneta, caderno
+Tipo anônimo: estojo custa 12
+Sintaxe de consulta: caneta, lápis, régua
+Sintaxe de método: caneta, lápis, régua
+Execução adiada: antes 2, depois 3, cópia 2
+Grupo: bolsa = 92
+Grupo: escrita = 5
+Grupo: medida = 6
+Grupo: papel = 15
+Delegado: 42
+Árvore: x => (x * 2); corpo Multiply; executada 42
+```
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-csharp3 reúne os marcos do capítulo.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| 13 set. 2005 | O LINQ é anunciado no PDC, em Los Angeles, com a primeira demonstração pública de Hejlsberg | [@ms-2005-pdc-anuncio; @blog-2005-linq-demo] |
+| nov. 2005 | C# 2.0, com o Visual Studio 2005 | [@msl-historia-csharp] |
+| fev. 2007 | Box e Hejlsberg publicam o artigo "LINQ: .NET Language-Integrated Query" | [@box-hejlsberg-2007-linq] |
+| nov. 2007 | C# 3.0, com o Visual Studio 2008 e o .NET Framework 3.5 | [@msl-historia-csharp] |
+
+: Marcos do C# 3.0 e do LINQ {#tbl-linha-csharp3}
+
+## Exemplos
+
+### Exemplo 1: ligar a saída do programa às peças
+
+Execute o programa. As linhas "Sintaxe de consulta" e "Sintaxe de método" imprimem o mesmo resultado. O que isso mostra sobre as duas sintaxes?
+
+Resposta: mostra que são duas formas de escrever a mesma consulta, que se pode usar uma, a outra ou uma combinação das duas [@msl-consulta-basico; @box-hejlsberg-2007-linq].
+
+### Exemplo 2: explicar a execução adiada
+
+Explique por que a linha "Execução adiada" diz "antes 2, depois 3, cópia 2".
+
+Resposta: a variável `caros` guarda a consulta, e não o resultado; ela foi avaliada ao contar, com 2 itens, e avaliada de novo depois de entrar o produto novo, com 3. A cópia feita antes por `ToList` é um resultado já avaliado e não muda [@box-hejlsberg-2007-linq; @msl-consulta-basico].
+
+### Exemplo 3: separar fato de interpretação
+
+Considere a frase "O LINQ foi inspirado na programação funcional". Separe o que as fontes do capítulo sustentam do que elas não sustentam e reescreva a frase de modo que só contenha o que as fontes dizem.
+
+Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp], e a Learn descreve o LINQ como uma API de funções de ordem superior [@msl-linq-visao-geral]. As fontes não dizem que a programação funcional inspirou o desenho do LINQ. A frase reescrita: a Learn descreve o LINQ como uma API de funções de ordem superior e o C# 3.0 como o início de uma linguagem híbrida, mas as fontes lidas não dizem que o desenho do LINQ tenha sido inspirado pelas linguagens funcionais.
+
+## Resumo
+
+- O C# 3.0, de novembro de 2007, com o Visual Studio 2008 e o .NET Framework 3.5, trouxe nove recursos, entre eles a expressão de consulta, que a página de histórico chama também de LINQ [@msl-historia-csharp].
+- O LINQ foi anunciado em 13 de setembro de 2005, no PDC, como extensões das linguagens C# e Visual Basic para consultar objetos, bancos de dados e XML na própria linguagem [@ms-2005-pdc-anuncio].
+- O LINQ se apoia em recursos de uso geral: inferência de tipo, inicializadores, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
+- A expressão de consulta é traduzida de forma mecânica em chamadas de métodos, e as duas sintaxes descrevem a mesma consulta [@box-hejlsberg-2007-linq; @msl-consulta-basico].
+- A consulta só é avaliada quando se percorre o resultado; a mesma expressão lambda pode virar delegado, em LINQ sobre objetos, ou árvore de expressão, em LINQ sobre bancos de dados [@box-hejlsberg-2007-linq; @msl-lambdas].
+- As fontes lidas não dizem que o LINQ tenha sido inspirado pela programação funcional ou pelo SQL; a ligação feita pelo livro é de tema.
+
+## Exercícios
+
+1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem doze linhas. Anote a versão do SDK.
+2. Quais são os nove recursos do C# 3.0 que a página de histórico lista?
+3. Quando e onde o LINQ foi anunciado, e quem fez a primeira demonstração pública?
+4. Que recursos do programa o compilador aponta no modo de linguagem do C# 2, e com que código de erro?
+5. Qual é a diferença entre `Enumerable.Select` e `Queryable.Select` quanto ao parâmetro que recebem?
+6. O que significa dizer que a expressão de consulta passa por uma tradução mecânica?
+7. Por que a linha "Execução adiada" mostra 2 e depois 3, e a cópia continua com 2?
+8. Escreva uma consulta que devolva os nomes dos produtos da categoria "escrita", na sintaxe de consulta e na sintaxe de método, e execute-a.
+9. Por que um tipo anônimo exige `var`?
+10. Quantos meses se passaram entre o anúncio do LINQ, em setembro de 2005, e o lançamento do C# 3.0, em novembro de 2007?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as doze linhas da saída mostrada.
+2. Propriedades automáticas, tipos anônimos, expressões de consulta, expressões lambda, árvores de expressão, métodos de extensão, variáveis locais de tipo implícito, métodos parciais e inicializadores de objeto e de coleção [@msl-historia-csharp].
+3. Em 13 de setembro de 2005, no PDC, em Los Angeles; a primeira demonstração pública foi de Anders Hejlsberg, na palestra de abertura de Jim Allchin [@ms-2005-pdc-anuncio; @blog-2005-linq-demo].
+4. O compilador aponta as propriedades automáticas e os métodos de extensão, com o erro `CS8023`, segundo o teste automatizado do exemplo; os demais recursos do C# 3.0 que o programa usa também não existem no C# 2.
+5. `Enumerable.Select` recebe um delegado `Func`; `Queryable.Select` recebe uma árvore de expressão, `Expression<Func<...>>` [@msl-lambdas].
+6. Que o compilador converte cada cláusula em chamadas de métodos com nomes específicos, como `Where`, `OrderBy` e `Select`, e que toda consulta tem uma forma equivalente na notação de ponto [@box-hejlsberg-2007-linq].
+7. Porque a variável guarda a consulta e a reavalia a cada percurso, enquanto `ToList` guarda um resultado já avaliado [@box-hejlsberg-2007-linq; @msl-consulta-basico].
+8. A consulta filtra `p.Categoria` igual a "escrita" e projeta `p.Nome`, na forma das consultas do programa (`from ... where ... select` e `Where(...).Select(...)`). Pelos dados do programa, o resultado é caneta e lápis.
+9. Porque o compilador gera o nome do tipo e ele não é acessível no código-fonte, e por isso a variável não pode ter um tipo escrito [@msl-var; @msl-tipos-anonimos].
+10. Cerca de 26 meses [@ms-2005-pdc-anuncio; @msl-historia-csharp].

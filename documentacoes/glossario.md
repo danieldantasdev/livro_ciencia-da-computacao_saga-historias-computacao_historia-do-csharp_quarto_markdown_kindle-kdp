@@ -23,7 +23,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | Turbo Pascal | Ambiente integrado de desenvolvimento da Borland, de que Hejlsberg foi o autor original. Data de lançamento a verificar | Turbo-Pascal |
 | Delphi | Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Data de lançamento a verificar | Delphi Pascal (como nome do Delphi) |
 | *generics* (genéricos) | Parâmetros de tipo em classes, métodos e interfaces (`List<T>`). No texto, "genéricos" depois da primeira ocorrência | templates (só ao comparar com C++) |
-| *LINQ* (*Language Integrated Query*, consulta integrada à linguagem) | Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência | Linq, linq |
+| *LINQ* (*Language-Integrated Query*, consulta integrada à linguagem) | Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência | Linq, linq |
 | expressão lambda | Função anônima escrita com `=>`. Plural: expressões lambda | lambdas (só em conversa informal) |
 | método de extensão | Método estático que se chama como se fosse da instância. Plural: métodos de extensão | extension method |
 | *async/await* (assíncrono/aguardar) | Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código; "programação assíncrona" no texto corrido | assincronismo, async-await |
@@ -54,3 +54,9 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | tipo de valor anulável | Tipo `T?` sobre um tipo de valor (`int?`), instância do *struct* genérico `System.Nullable<T>`. Não confundir com tipo de referência anulável (C# 8.0) | nullable (sem tradução) |
 | método anônimo | Bloco escrito com `delegate` e convertido em um delegado, sem nome próprio; as expressões lambda são a forma recomendada a partir do C# 3.0 | função anônima |
 | classe parcial | Classe declarada com `partial`, cuja definição se divide em dois ou mais arquivos e se junta na compilação | classe dividida |
+| expressão de consulta | Consulta escrita na sintaxe de consulta do C# (`from`, `where`, `select`), traduzida pelo compilador em chamadas de métodos | consulta LINQ (como termo geral) |
+| sintaxe de consulta e sintaxe de método | As duas formas de escrever uma consulta LINQ: com `from ... select` ou com chamadas encadeadas (`Where`, `Select`) | *query syntax*, *method syntax*, *fluent* |
+| árvore de expressão | Estrutura de dados em que cada nó é uma expressão, montada pelo compilador a partir de uma expressão lambda atribuída a `Expression<...>` | *expression tree* |
+| tipo anônimo | Tipo sem nome escrito no código, criado pelo compilador a partir de `new { ... }`, com propriedades somente de leitura | classe anônima |
+| execução adiada | A consulta só é avaliada quando se percorre o resultado, e de novo a cada percurso | *lazy*, execução preguiçosa |
+| inferência de tipo | O compilador deduz o tipo de uma variável local declarada com `var` a partir da expressão de inicialização | tipagem dinâmica (outro conceito) |

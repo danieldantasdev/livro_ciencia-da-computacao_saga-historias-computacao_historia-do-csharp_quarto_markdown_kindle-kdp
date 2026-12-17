@@ -70,7 +70,7 @@ A mesma página descreve o que se faz com ele: testar com `HasValue`, obter o va
 
 Antes de existirem as expressões lambda, o C# 2.0 deixou escrever um bloco de código no lugar onde um delegado é esperado. A Learn descreve o operador `delegate` como o que cria um método anônimo, que se converte para um tipo de delegado [@msl-operador-delegate]. O programa o usa duas vezes: para ordenar uma lista por tamanho do texto e para contar os nomes mais curtos que um limite, variável do método que o bloco anônimo usa.
 
-A página atual da Learn dá a lição de hoje: a omissão da lista de parâmetros é o único recurso dos métodos anônimos que as lambdas não têm, e, nos demais casos, a recomendação é usar lambda [@msl-operador-delegate]. As lambdas entraram no C# 3.0, tema do capítulo 6 [@msl-historia-csharp]. O compilador confirma a ordem: no modo de linguagem do C# 2, o código com lambda é recusado com o erro `CS8023`, que manda usar a versão 3 ou posterior.
+A página atual da Learn dá a lição de hoje: a omissão da lista de parâmetros é o único recurso dos métodos anônimos que as expressões lambda não têm, e, nos demais casos, a recomendação é usar expressão lambda [@msl-operador-delegate]. As expressões lambda entraram no C# 3.0, tema do capítulo 6 [@msl-historia-csharp]. O compilador confirma a ordem: no modo de linguagem do C# 2, o código com lambda é recusado com o erro `CS8023`, que manda usar a versão 3 ou posterior.
 
 ### Classes parciais
 
@@ -94,7 +94,7 @@ Os fatos da tabela vêm da página de histórico [@msl-historia-csharp]. Duas ob
 
 ### O programa do capítulo
 
-O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. Está escrito só com a sintaxe do C# 2.0: sem `var`, sem lambdas, sem interpolação de texto. O teste automatizado compila os três arquivos no modo de linguagem do C# 2 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
+O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. Está escrito só com a sintaxe do C# 2.0: sem `var`, sem expressões lambda, sem interpolação de texto. O teste automatizado compila os três arquivos no modo de linguagem do C# 2 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
 
 Arquivo `Program.cs`:
 
@@ -252,7 +252,7 @@ Classe parcial: conta com saldo 150
 | 2001 | Kennedy e Syme publicam o desenho de genéricos para o CLR | [@kennedy-syme-2001] |
 | 26 jan. 2004 | Hejlsberg compara os genéricos de C#, Java e C++ em entrevista | [@artima-2004-generics] |
 | nov. 2005 | C# 2.0, com o Visual Studio 2005 | [@msl-historia-csharp] |
-| nov. 2007 | C# 3.0: lambdas, LINQ e métodos parciais | [@msl-historia-csharp] |
+| nov. 2007 | C# 3.0: expressões lambda, LINQ e métodos parciais | [@msl-historia-csharp] |
 | set. 2019 | C# 8.0: tipos de referência anuláveis e fluxos assíncronos | [@msl-historia-csharp] |
 | nov. 2022 | C# 11: matemática genérica | [@msl-historia-csharp] |
 | nov. 2025 | C# 14: eventos e construtores parciais | [@msl-historia-csharp] |
@@ -286,7 +286,7 @@ Resposta: em 2004, Hejlsberg explicou que operadores são membros estáticos e n
 - Uma restrição, escrita com `where`, diz o que o argumento de tipo precisa oferecer; sem ela, só se chamam os métodos de `Object` [@artima-2004-generics].
 - Um iterador, com `yield return`, só executa quando a sequência é percorrida [@msl-iteradores].
 - `T?` é uma instância do *struct* genérico `Nullable<T>`, e os operadores elevados devolvem `null` se um operando for `null` [@msl-anulaveis].
-- As lambdas, do C# 3.0, passaram a ser a forma recomendada de escrever o que o método anônimo escrevia, e `partial` ganhou novos usos em versões posteriores [@msl-operador-delegate; @msl-classes-parciais; @msl-historia-csharp].
+- As expressões lambda, do C# 3.0, passaram a ser a forma recomendada de escrever o que o método anônimo escrevia, e `partial` ganhou novos usos em versões posteriores [@msl-operador-delegate; @msl-classes-parciais; @msl-historia-csharp].
 
 ## Exercícios
 
