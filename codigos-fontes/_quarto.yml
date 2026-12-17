@@ -17,6 +17,7 @@ book:
   chapters:
     - index.qmd
     - capitulos/01-introducao.qmd
+    - capitulos/02-mundo-antes.qmd
     - referencias.qmd
 
 bibliography: referencias.bib
