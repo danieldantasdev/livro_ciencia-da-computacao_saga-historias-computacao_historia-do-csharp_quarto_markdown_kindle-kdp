@@ -8,6 +8,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 5 (C# 2.0): genéricos frente aos *templates* do C++ e aos *generics* do Java, iteradores, tipos de valor anuláveis, métodos anônimos e classes parciais, com o que veio depois de cada um, linha do tempo, exercícios e gabarito (#9).
+- Exemplo de código do capítulo 5 em `codigos-fontes/codigo/cap05-recursos-do-csharp-2/` e os testes dele, que incluem a compilação no modo C# 2 (`ISO-2`) e a recusa da lambda nesse modo.
+- Onze fontes lidas no `referencias.bib` (uma entrevista de Hejlsberg, o artigo de Kennedy e Syme, duas páginas do tutorial do Java e sete da Microsoft Learn) e sete termos no glossário.
 - Regras de texto no `PADROES.md`, agrupadas em código e testes, fontes e afirmações, estrutura do capítulo e termos, cada uma com a forma de conferir (#37).
 
 ### Alterado

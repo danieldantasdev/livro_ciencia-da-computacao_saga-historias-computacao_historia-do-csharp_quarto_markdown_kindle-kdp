@@ -47,3 +47,10 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | ECMA-334 | Padrão da Ecma para a linguagem C#. Grafia `ECMA-334`; a organização é `Ecma` | ECMA 334 |
 | ISO/IEC 23270 | Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270` | ISO 23270 |
 | a verificar | Marca no texto e nos documentos para data, versão ou fato ainda não conferido em fonte. Some quando a fonte é lida e citada | a confirmar, TODO |
+| parâmetro de tipo | O nome que um tipo ou método genérico recebe no lugar de um tipo (o `T` de `List<T>`); o tipo escolhido no uso é o argumento de tipo | tipo genérico (para o parâmetro) |
+| restrição (*constraint*) | Condição que o C# exige de um argumento de tipo, escrita com `where` (por exemplo, `where T : IComparable<T>`) | limite |
+| apagamento de tipo (*type erasure*) | Técnica do Java em que o compilador tira os parâmetros de tipo e usa `Object` no bytecode; o C# não faz isso | eliminação de tipo |
+| iterador | Método com `yield return` que produz uma sequência de valores, um de cada vez, e só executa quando alguém a percorre | gerador (outro nome, de outras linguagens) |
+| tipo de valor anulável | Tipo `T?` sobre um tipo de valor (`int?`), instância do *struct* genérico `System.Nullable<T>`. Não confundir com tipo de referência anulável (C# 8.0) | nullable (sem tradução) |
+| método anônimo | Bloco escrito com `delegate` e convertido em um delegado, sem nome próprio; as expressões lambda são a forma recomendada a partir do C# 3.0 | função anônima |
+| classe parcial | Classe declarada com `partial`, cuja definição se divide em dois ou mais arquivos e se junta na compilação | classe dividida |
