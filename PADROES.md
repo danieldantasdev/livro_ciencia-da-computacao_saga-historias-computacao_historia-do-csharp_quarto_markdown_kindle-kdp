@@ -11,7 +11,9 @@ As regras que este repositório segue. O agente lê este arquivo antes de mudar 
 
 ## Regras
 
-(preencher: as regras de código ou de texto deste repositório, uma por linha, por exemplo "Nenhum exemplo de código sem teste em `testes/`")
+- Todo exemplo de código do livro, em `codigos-fontes/codigo/`, tem teste em `testes/unitarios/ExemplosDoLivro.Testes/`, em xUnit. O teste copia o exemplo para uma pasta temporária, roda o `dotnet` de verdade e confere a saída que o capítulo mostra.
+- Quando o capítulo afirma que uma versão da linguagem recusa um recurso, o teste confere o código de erro do compilador (por exemplo, `CS9058` com `LangVersion` 11.0).
+- Exemplo em outra linguagem (C, C++), sem projeto .NET, só entra no capítulo depois de compilado e executado à mão, com as versões do compilador no texto. O que não puder ser executado fica de fora, e o exercício pede ao leitor.
 
 ## Portas sem volta
 

@@ -25,4 +25,4 @@ Num projeto `book`, cada `quarto render` limpa o `_book/`. Para ter os dois form
 
 **Validar o EPUB.** Antes de qualquer upload na Amazon KDP, abra o `.epub` gerado no [Kindle Previewer](https://kdp.amazon.com/pt_BR/help/topic/G202131170) e confira a conversão, o sumário e as figuras em tela pequena. Erros do Previewer viram tarefa com o rótulo `área: publicação-kdp`.
 
-**Testes.** Ainda não há testes automatizados. Os exemplos de código do livro ficam em `codigos-fontes/codigo/` e, quando existirem, os testes deles em `testes/`.
+**Testes.** Os exemplos de código do livro ficam em `codigos-fontes/codigo/` e os testes deles em `testes/unitarios/ExemplosDoLivro.Testes/` (xUnit). Para rodar: `dotnet test testes/unitarios/ExemplosDoLivro.Testes`. Requer o SDK do .NET 10.
