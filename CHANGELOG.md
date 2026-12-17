@@ -6,6 +6,14 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- Regras de texto no `PADROES.md`, agrupadas em código e testes, fontes e afirmações, estrutura do capítulo e termos, cada uma com a forma de conferir (#37).
+
+### Alterado
+
+- Capítulos 1 a 4 ajustados às regras novas: sem aspas em tradução nem em resposta de exercício, siglas expandidas na primeira ocorrência, remissões ao volume 2 com "previsto e ainda não publicado", respostas nos exemplos que não tinham e a frase do comunicado da JavaSoft atribuída a Alan Baratz sem o slogan entre aspas (#37).
+
 ## [0.3.0] · Parte II - 2026-12-17
 
 ### Adicionado

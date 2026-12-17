@@ -41,7 +41,7 @@ Uma ressalva também sobre a expansão da sigla: a fonte é uma entrevista de 20
 
 ### O anúncio de 2000, só o necessário
 
-O capítulo 4 conta o anúncio e a padronização em detalhe. Aqui bastam três fatos para marcar a fronteira do capítulo. Primeiro, o comunicado de 26 de junho de 2000 apresenta o C# como uma linguagem moderna e orientada a objetos, feita desde a base para aproveitar os serviços Web baseados em XML da plataforma .NET [@ms-2000-anuncio-csharp]. Segundo, o mesmo texto liga a linguagem à herança do Visual C++ e diz que ela permitiria a milhões de desenvolvedores de C e C++ reaproveitar o que já sabiam [@ms-2000-anuncio-csharp]. Terceiro, ele anuncia que os detalhes e uma versão técnica preliminar seriam apresentados na Professional Developers Conference (PDC), em 11 de julho, em Orlando [@ms-2000-anuncio-csharp].
+O capítulo 4 conta o anúncio e a padronização em detalhe. Aqui bastam três fatos para marcar a fronteira do capítulo. Primeiro, o comunicado de 26 de junho de 2000 apresenta o C# como uma linguagem moderna e orientada a objetos, feita desde a base para aproveitar os serviços Web baseados em XML (linguagem de marcação extensível) da plataforma .NET [@ms-2000-anuncio-csharp]. Segundo, o mesmo texto liga a linguagem à herança do Visual C++ e diz que ela permitiria a milhões de desenvolvedores de C e C++ reaproveitar o que já sabiam [@ms-2000-anuncio-csharp]. Terceiro, ele anuncia que os detalhes e uma versão técnica preliminar seriam apresentados na Professional Developers Conference (PDC), em 11 de julho, em Orlando [@ms-2000-anuncio-csharp].
 
 A especificação oficial acrescenta que a primeira implementação amplamente distribuída saiu da Microsoft em julho de 2000, como parte da iniciativa do .NET Framework, e que o grupo de tarefa TG2 da Ecma, encarregado de padronizar o C#, foi formado em setembro de 2000 [@msl-especificacao-introducao]. O comunicado e a especificação falam, portanto, de dois momentos em 2000: o anúncio de junho e a distribuição de julho. O quadro de versões do capítulo 1 usa outra data para o C# 1.0, janeiro de 2002, que é a que a página de histórico da Microsoft atribui à versão; o capítulo 4 trata dessa diferença.
 
@@ -68,7 +68,7 @@ Hejlsberg explica, nas entrevistas da Artima, o raciocínio por trás de várias
 
 **Delegados.** Ainda na parte III, Hejlsberg contrasta o Java, em que os eventos exigem interfaces de ouvintes e adaptadores, com o C#, em que basta que as assinaturas sejam compatíveis [@artima-2003-delegados]. Ele afirma que a chamada por um delegado pode ser mais eficiente que o despacho por interface, porque a busca do método virtual é feita uma só vez, na criação do delegado, e que o envio a vários destinos (*multicast*) é um assunto ortogonal [@artima-2003-delegados]. Para ele, os delegados acrescentam um tipo de expressividade que classes e interfaces não oferecem [@artima-2003-delegados].
 
-O programa abaixo mostra as quatro decisões em poucas linhas. Os quatro recursos já existiam no C# 1.0, mas a sintaxe do programa usa recursos mais recentes (instruções de nível superior e interpolação de texto), por isso ele exige um SDK atual. Foi executado com o SDK 10.0.202 (C# 14, alvo `net10.0`). O projeto completo está em `codigos-fontes/codigo/cap03-decisoes-iniciais/`.
+O programa abaixo mostra as quatro decisões em poucas linhas. Os quatro recursos já existiam no C# 1.0, mas a sintaxe do programa usa recursos mais recentes (instruções de nível superior e interpolação de texto), por isso ele exige um *SDK* (kit de desenvolvimento de software) atual. Foi executado com o SDK 10.0.202 (C# 14, alvo `net10.0`). O projeto completo está em `codigos-fontes/codigo/cap03-decisoes-iniciais/`.
 
 ```csharp
 int idade = 42;
@@ -168,7 +168,7 @@ Resposta: é de depois. O anúncio foi em 26 de junho de 2000, e a entrevista fo
 
 Considere a frase "O C# foi projetado como uma cópia do Java". Separe o que as fontes do capítulo sustentam (Hejlsberg compara decisões do C# com as do Java e do C++; a Microsoft diz que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]) do que elas não sustentam (que tenha sido uma cópia, ou que a influência tenha sido deliberada). Reescreva a frase de modo que só contenha o que as fontes dizem.
 
-## Resumo
+Resposta: nas entrevistas de 2003, Hejlsberg compara decisões do C# com as do Java e do C++, como os delegados frente às interfaces de ouvintes do Java, e a Microsoft diz que o C# 1.0 se parecia muito com o Java; as fontes lidas não dizem que o C# foi uma cópia [@artima-2003-delegados; @msl-historia-csharp].
 
 - A equipe original de design do C#, segundo Hejlsberg, tinha Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e ele mesmo; a especificação nomeia como inventores principais Hejlsberg, Wiltamuth e Golde.
 - Em 2003, a equipe se reunia às segundas, quartas e sextas, mantinha uma agenda viva de questões e tinha Hejlsberg como desempatador.

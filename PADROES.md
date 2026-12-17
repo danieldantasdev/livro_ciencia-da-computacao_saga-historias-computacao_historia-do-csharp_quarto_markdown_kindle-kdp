@@ -11,9 +11,49 @@ As regras que este repositório segue. O agente lê este arquivo antes de mudar 
 
 ## Regras
 
-- Todo exemplo de código do livro, em `codigos-fontes/codigo/`, tem teste em `testes/unitarios/ExemplosDoLivro.Testes/`, em xUnit. O teste copia o exemplo para uma pasta temporária, roda o `dotnet` de verdade e confere a saída que o capítulo mostra.
-- Quando o capítulo afirma que uma versão da linguagem recusa um recurso, o teste confere o código de erro do compilador (por exemplo, `CS9058` com `LangVersion` 11.0).
-- Exemplo em outra linguagem (C, C++), sem projeto .NET, só entra no capítulo depois de compilado e executado à mão, com as versões do compilador no texto. O que não puder ser executado fica de fora, e o exercício pede ao leitor.
+Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de-texto` confere o diff contra elas.
+
+### Código e testes
+
+| Regra | Como conferir |
+| --- | --- |
+| Todo exemplo de código do livro, em `codigos-fontes/codigo/`, tem teste em `testes/unitarios/ExemplosDoLivro.Testes/`, em xUnit; o teste copia o exemplo para uma pasta temporária, roda o `dotnet` de verdade e confere cada linha de saída que o capítulo mostra | `dotnet test testes/unitarios/ExemplosDoLivro.Testes` passa, e cada pasta de `codigos-fontes/codigo/` aparece em um teste |
+| Quando o capítulo afirma que uma versão da linguagem recusa um recurso, o teste confere o código de erro do compilador (por exemplo, `CS9058` com `LangVersion` 11.0) | Ler o teste do capítulo ao lado da frase |
+| Quando o capítulo diz que um exemplo cabe em uma versão da linguagem (por exemplo, "só C# 1.0"), o teste compila o exemplo com essa `LangVersion`; se o exemplo usa sintaxe mais nova, o texto diz isso | Procurar no capítulo "cabe no C#", "só recursos do" e conferir o teste |
+| O bloco de código que o capítulo mostra é igual ao arquivo executado em `codigos-fontes/codigo/`, salvo os comentários, que podem ficar de fora | Comparar o bloco com o `Program.cs` do exemplo, linha a linha, sem os comentários |
+| Exemplo em outra linguagem (C, C++), sem projeto .NET, só entra no capítulo depois de compilado e executado à mão, com as versões do compilador no texto; o que não puder ser executado fica de fora, e o exercício pede ao leitor | Conferir as versões do compilador no texto |
+
+### Fontes e afirmações
+
+| Regra | Como conferir |
+| --- | --- |
+| Toda afirmação sobre o que aconteceu (data, número, nome, causa) tem fonte lida e citada com `[@chave]`, e a chave existe em `referencias.bib`; fonte que não foi lida não entra no `.bib` | Toda chave citada existe no `.bib`; revisão do diff do `.bib` |
+| A citação cobre só o que a fonte diz: fala de um entrevistador não vai para o entrevistado, e o que a fonte permite concluir mas não afirma é escrito como interpretação; datas de um documento diferentes das de outro aparecem como a data de cada fonte, sem unir as duas | Para cada `[@chave]`, ler o trecho da fonte que sustenta a frase |
+| Fonte lida por subagente volta com o trecho que apoia cada fato, o autor e a data tirados da página; fato sem trecho de apoio não entra no capítulo | Pedir o trecho na leitura e conferir o campo `note` do `.bib` |
+| Citação literal só na língua original, com `[@chave]`, no máximo uma por capítulo e com até 15 palavras; tradução, paráfrase e resposta de exercício vão sem aspas, e o termo estrangeiro vai em itálico. Aspas continuam permitidas em frase discutida no enunciado de exemplo ou exercício, em título de obra ou de página, em marca e em termo mencionado (como "escolas") | Procurar aspas retas fora de blocos de código e classificar cada uma; só citação literal conta para o limite |
+| Quando nenhuma fonte documenta um fato, o texto diz isso ao leitor em uma frase; o corpo do livro não traz marca de processo ("subagente", "prompt", "retornou erro", "foi bloqueada") | `grep -rniE "subagente\|prompt\|retornou erro\|bloquead\|403" codigos-fontes/capitulos` volta vazio |
+| A marca `[a verificar: ...]` diz só o que falta conferir e em que tipo de fonte; o relato da busca vai no PR. O resumo do capítulo não traz item de pendência além da frase fixa sobre as marcas | `grep -rn "a verificar" codigos-fontes/capitulos` e ler cada marca |
+
+### Estrutura do capítulo
+
+| Regra | Como conferir |
+| --- | --- |
+| Os objetivos prometem só o que o capítulo entrega | Ler cada objetivo e achar a seção que o cumpre |
+| Todo exemplo resolvido traz a resposta, e todo exercício traz gabarito; resposta que é um fato cita a fonte, e resposta aberta ("Resposta livre") não precisa | Contar os `### Exemplo` e as linhas `Resposta:` de cada capítulo |
+| Número no enunciado (quantos termos, quantas linhas) e linhas de saída conferem com o gabarito, a tabela e o código | Reler cada exercício contra o gabarito e a saída do teste |
+| Os exercícios cobram o conteúdo do capítulo; nenhum pergunta como o autor pesquisou ou conferiu | Pergunta de revisão: algum exercício trata do método de pesquisa? |
+| Remissão a outro capítulo confere com `documentacoes/sumario.md` | Comparar cada "capítulo N" do texto com o sumário |
+| Sobre o outro volume da saga só há remissão ("fica para o volume 2"), nunca afirmação do que ele contém; enquanto ele não for publicado, a primeira menção de cada capítulo diz "previsto e ainda não publicado", e as seguintes podem dizer só "volume 2" | `grep -rn "volume 2"` nos capítulos, apêndices e prefácio |
+
+### Termos e língua
+
+| Regra | Como conferir |
+| --- | --- |
+| Sigla e termo em inglês vêm com a expansão ou a tradução na primeira ocorrência em texto corrido de cada capítulo (SDK, CLR, XML, DLL, API, LINQ, PDC, MSDN, JNI), sem exceção por capítulo anterior; a expansão fica no texto, e só o termo que o livro define entra no glossário; termo em inglês vai em itálico | Primeira ocorrência de cada sigla fora de tabela, título e bloco de código, por arquivo |
+| "Ecma" para a organização; "ECMA" só nos números dos padrões (o ECMA-334, no masculino) e no título de documento citado | `grep -rnP "\bECMA\b(?!-)" codigos-fontes/capitulos` só acha título de documento |
+| Os termos seguem o [glossário](documentacoes/glossario.md); termo novo entra primeiro no glossário | Comparar com o glossário |
+| Português do Brasil, norma culta, sem anglicismo desnecessário | Leitura do capítulo |
+| Tabela de capítulo tem até quatro colunas (o `sumario.md` é exceção) | Contar as colunas da linha separadora (`\| --- \|`) |
 
 ## Portas sem volta
 
