@@ -4,8 +4,8 @@
 
 Ao terminar este capítulo, você será capaz de:
 
-- Explicar o que o livro cobre, para quem ele é e como está organizado, incluindo a fronteira com o volume 2 (A História do .NET)
-- Apresentar a linha do tempo da linguagem em uma página, como mapa para o restante do livro, distinguindo a versão da linguagem da versão da plataforma e da versão do SDK
+- Explicar o que o livro cobre, para quem ele é e como está organizado, incluindo a fronteira com o volume 2 (*A História do .NET*, previsto e ainda não publicado)
+- Apresentar a linha do tempo da linguagem em uma página, como mapa para o restante do livro, distinguindo a versão da linguagem da versão da plataforma e da versão do SDK (kit de desenvolvimento de software)
 - Definir a convenção do livro para versões, datas e termos em inglês
 
 ## Conteúdo
@@ -69,7 +69,7 @@ O livro é escrito para quem programa, ou quer entender como se programa, e se i
 
 ### A fronteira com o volume 2
 
-A linguagem C# nasceu junto com uma plataforma, e as duas histórias se cruzam o tempo todo. A plataforma (o .NET, o ambiente de execução CLR, as bibliotecas, as implementações como Mono, Xamarin e Unity, e as pilhas de aplicação como o Blazor e o MAUI) é assunto do volume 2, *A História do .NET*, que está previsto e ainda não foi publicado.
+A linguagem C# nasceu junto com uma plataforma, e as duas histórias se cruzam o tempo todo. A plataforma (o .NET, o ambiente de execução CLR (*Common Language Runtime*), as bibliotecas, as implementações como Mono, Xamarin e Unity, e as pilhas de aplicação como o Blazor e o MAUI) é assunto do volume 2, *A História do .NET*, que está previsto e ainda não foi publicado.
 
 A regra que seguimos é simples. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste volume. Se é "onde e como o programa roda, e quem mantém a plataforma?", é do volume 2. Quando um tema pertence às duas histórias, este livro dá um parágrafo e indica a remissão. O Roslyn é a única peça "de plataforma" que recebe tratamento detalhado aqui, porque é o compilador da própria linguagem; o volume 2 o cita só como marco.
 
@@ -128,11 +128,11 @@ Cinco observações ajudam a ler a tabela.
 
 A primeira: a numeração pula o 1.1. Depois do C# 1.0 vem o 1.2; a documentação registra o 1.2 como a versão que acompanhou o Visual Studio .NET 2003 [@msl-historia-csharp]. O livro registra o fato sem tentar explicá-lo.
 
-A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O comunicado da Microsoft de 13 de fevereiro de 2002 diz que a versão final do Visual Studio .NET estava disponível desde janeiro para assinantes do MSDN e que o lançamento oficial foi nesse dia [@ms-2002-lancamento-vsnet]; o capítulo 4 detalha isso, e o volume 2 trata das datas da plataforma.
+A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O comunicado da Microsoft de 13 de fevereiro de 2002 diz que a versão final do Visual Studio .NET estava disponível desde janeiro para assinantes do MSDN (o programa de assinatura de ferramentas para desenvolvedores da Microsoft) e que o lançamento oficial foi nesse dia [@ms-2002-lancamento-vsnet]; o capítulo 4 detalha isso, e as datas da plataforma ficam para o volume 2, ainda por publicar.
 
 A terceira: as "versões pontuais" começaram no C# 7.1, em agosto de 2017, e é por isso que o C# 7 ocupa quatro versões, de 7.0 a 7.3 [@msl-historia-csharp]. A tabela as reúne em uma linha para caber em uma página.
 
-A quarta: até o C# 7.3, a linguagem acompanhava o Visual Studio; a partir do C# 8.0, a documentação passa a ligar cada versão à plataforma .NET, e o recorte "um C# novo por ano, em novembro" se estabelece [@msl-historia-csharp]. A tabela de padrões (@tbl-padrao) mostra a consequência prática: quem mira o .NET Framework fica, por padrão, no C# 7.3.
+A quarta: até o C# 7.3, a linguagem acompanhava o Visual Studio; a partir do C# 8.0, a documentação passa a ligar cada versão à plataforma .NET, e o recorte de um C# novo por ano, em novembro, se estabelece [@msl-historia-csharp]. A tabela de padrões (@tbl-padrao) mostra a consequência prática: quem mira o .NET Framework fica, por padrão, no C# 7.3.
 
 A quinta: a última linha é recente. A página "What's new in C#" descreve o C# 15 como a versão padrão para projetos que miram o `net11.0` no SDK do .NET 11, e marca um de seus recursos, a segurança de memória, como prévia (em inglês, *preview*) que exige `<LangVersion>preview</LangVersion>` [@msl-novidades-csharp]. O capítulo 15 do livro parte desse estado e cobre o C# 13, o 14 e o 15.
 
