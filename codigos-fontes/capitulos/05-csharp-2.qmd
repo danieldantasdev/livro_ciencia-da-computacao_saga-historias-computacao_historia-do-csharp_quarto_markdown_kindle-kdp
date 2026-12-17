@@ -1,0 +1,315 @@
+# C# 2.0: genéricos, iteradores e tipos anuláveis {#sec-csharp-2}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Explicar o que são genéricos em C# e em que eles diferem dos *templates* do C++ e dos *generics* do Java
+- Descrever iteradores, tipos de valor anuláveis, métodos anônimos e classes parciais, com um exemplo executável de cada
+- Dizer o que cada recurso permitiu nas versões seguintes da linguagem
+
+## Conteúdo
+
+### O que o C# 2.0 trouxe
+
+A página de histórico de versões da Microsoft Learn dá o C# 2.0 como lançado em novembro de 2005, com o Visual Studio 2005. Ela lista seis recursos principais: genéricos, tipos parciais, métodos anônimos, tipos de valor anuláveis, iteradores e covariância e contravariância. Outros recursos da versão ampliam o que já existia: acessibilidade separada para o `get` e o `set` de uma propriedade, conversão de grupo de métodos para delegado, classes estáticas e inferência de delegado [@msl-historia-csharp].
+
+Este capítulo trata de cinco recursos: genéricos, iteradores, tipos anuláveis, métodos anônimos e classes parciais. A covariância e a contravariância, que a Learn lista no C# 2.0, são um assunto de genéricos e ficam como menção; na tabela do final do capítulo, a variância genérica de interfaces e delegados aparece como novidade do C# 4.0 [@msl-historia-csharp]. [a verificar: a data do anúncio do C# 2.0 e a da primeira especificação preliminar, em documento de época]
+
+A mesma página resume a mudança com uma frase: o C# começou como uma linguagem orientada a objetos de uso geral (a página escreve *generic*, no sentido de comum, e não de genérico), e a versão 2.0 mudou isso depressa, porque os genéricos deixaram tipos e métodos operarem sobre um tipo qualquer sem perder a segurança de tipos [@msl-historia-csharp]. O resto do capítulo mostra o que isso quer dizer, recurso por recurso. Os exemplos de código foram escritos só com a sintaxe do C# 2.0, de modo que o programa compila também no modo de linguagem dessa versão; a seção sobre o programa explica como isso foi conferido.
+
+### Genéricos
+
+Um tipo ou método genérico tem um ou mais *parâmetros de tipo*, que o código escolhe no momento do uso. A página da Learn sobre o assunto diz que se escreve uma versão do código com parâmetros de tipo, o compilador confere os tipos em tempo de compilação e não há necessidade de conversões em tempo de execução [@msl-genericos-tipos]. A página de histórico dá o exemplo da lista: com `List<T>` há `List<string>` e `List<int>`, cada uma com operações seguras para o seu tipo, o que é melhor do que criar um tipo `ListInt` derivado de `ArrayList` ou converter a partir de `Object` a cada operação [@msl-historia-csharp].
+
+O programa deste capítulo usa a classe `Par<T>`, que guarda dois valores e devolve o maior, e o método genérico `Maior<T>`. Os dois exigem que `T` implemente `IComparable<T>`. Essa exigência é uma *restrição* (em inglês, *constraint*), escrita com `where`.
+
+#### Por que a restrição existe
+
+Hejlsberg explicou o motivo em janeiro de 2004, na sétima parte de uma entrevista a Bill Venners e Bruce Eckel intitulada "Generics in C#, Java, and C++". Sem restrição, os únicos métodos que se pode chamar em um valor do tipo `T` são os de `Object`, e por isso o compilador só aceita operações que funcionem para qualquer argumento de tipo. Com uma restrição, o código passa a acessar os membros da interface sem conversão, e o compilador e o ambiente de execução conferem que o argumento de tipo a cumpre [@artima-2004-generics]. Se o programa tirar a restrição de `Par<T>`, a chamada a `CompareTo` deixa de compilar, com o erro `CS1061` (código de erro do compilador).
+
+Hejlsberg descreve as restrições possíveis como uma classe, zero ou mais interfaces e uma restrição de construtor; ao entrevistador, que resumiu isso como restrição por tipo, e não por assinatura, ele respondeu que sim [@artima-2004-generics]. Um operador é membro estático, e por isso, nas palavras dele, não pode ser membro de uma interface, o que impede restringir um tipo pelos operadores que ele tem [@artima-2004-generics]. Guarde esse limite: ele volta na seção sobre o que veio depois.
+
+#### Genéricos em C# e *templates* de C++
+
+Para o C++, Hejlsberg usa uma comparação direta: "C++ templates are really just like macros, except they look like classes." [@artima-2004-generics]. A diferença prática que ele descreve é de momento. O C++ faz a instanciação do *template* em tempo de compilação ou, talvez, de ligação, antes de o programa rodar. No C#, o tipo genérico compila para linguagem intermediária e metadados como qualquer outro tipo, e a instanciação acontece em tempo de execução, sob demanda [@artima-2004-generics].
+
+A página da Learn que compara os dois sistemas acrescenta diferenças de projeto [@msl-genericos-cpp]:
+
+- o C# não admite parâmetros que não sejam tipos, como um número;
+- não há especialização explícita nem parcial, isto é, uma implementação própria para um tipo ou para um subconjunto de argumentos;
+- o código do tipo genérico precisa funcionar com qualquer tipo que cumpra as restrições, enquanto o C++ aceita código que só falha quando o *template* é instanciado com um tipo que não o suporta.
+
+#### Genéricos em C# e *generics* de Java
+
+A diferença com o Java está na implementação. O tutorial da Oracle explica o *apagamento de tipo* (*type erasure*): o compilador troca os parâmetros de tipo por seus limites ou por `Object`, insere as conversões necessárias e gera métodos-ponte para manter o polimorfismo; o código resultante tem só classes, interfaces e métodos comuns, e nenhuma classe nova nasce para um tipo parametrizado [@oracle-tutorial-erasure]. Hejlsberg descreve a mesma técnica pelo lado do C#: o compilador do Java tira o parâmetro de tipo e põe `Object` no lugar, e, segundo ele, a razão do desenho era poder rodar em uma máquina virtual sem alterações [@artima-2004-generics].
+
+Duas consequências aparecem no próprio tutorial. Um tipo primitivo não pode ser argumento de tipo: `Pair<int, char>` é erro de compilação, e o programador escreve `Pair<Integer, Character>`, com o compilador fazendo a conversão automática. E, como o parâmetro de tipo é apagado, não se pode conferir em tempo de execução qual tipo parametrizado está em uso, nem criar uma instância do parâmetro de tipo, nem um vetor de tipos parametrizados [@oracle-tutorial-restricoes]. [a verificar: a versão e a data em que os genéricos entraram no Java, em fonte primária da Oracle ou do processo de padronização do Java]
+
+No C#, o ambiente de execução (*Common Language Runtime*, CLR) guarda o tipo genérico instanciado. A Learn diz que, por reflexão, se descobre em tempo de execução o tipo real e o seu parâmetro de tipo [@msl-genericos-tempo-execucao]. O programa do capítulo mostra isso: `List<int>` e `List<string>` têm tipos diferentes, e o argumento de tipo de `List<int>` é `System.Int32`. Para tipos de valor, a Learn diz que o ambiente cria uma versão especializada para cada tipo de valor distinto e que, por isso, as conversões deixam de ser necessárias; para tipos de referência, cria uma só versão, com referências a objeto no lugar dos parâmetros, e a reaproveita [@msl-genericos-tempo-execucao]. Hejlsberg dá o mesmo desenho, com a compilação sob demanda (*just-in-time*, JIT) substituindo o parâmetro de tipo, e acrescenta o custo que ele quer evitar: empacotar valores (*boxing*, visto no capítulo 3) para compartilhar o código seria, em suas palavras, um jeito caro de compartilhar [@artima-2004-generics].
+
+#### Antes da 2.0: o desenho para o CLR
+
+Em 2001, antes do C# 2.0, Andrew Kennedy e Don Syme, da Microsoft Research, publicaram, pela editora ACM Press (da *Association for Computing Machinery*), o artigo "Design and Implementation of Generics for the .NET Common Language Runtime". O resumo diz que o CLR tinha um sistema de tipos compartilhado, uma linguagem intermediária e um ambiente de execução dinâmico, e que os autores o estendem com suporte direto ao polimorfismo paramétrico. Descrevem o desenho com exemplos numa versão estendida do C#, explicam a implementação com um protótipo de extensão do ambiente de execução e listam entre as características do desenho a instanciação sobre tipos de valor, os tipos exatos em tempo de execução, a especialização por JIT e o compartilhamento de código por representação [@kennedy-syme-2001]. O que se cita aqui é o resumo. As fontes lidas não dizem que esse artigo originou o recurso do C# 2.0, e o livro não afirma isso.
+
+O que mudou no CLR por causa dos genéricos fica para o volume 2 da saga, *A História do .NET*, previsto e ainda não publicado. Aqui interessa a linguagem.
+
+### Iteradores
+
+A página da Learn define o método iterador como o que produz uma sequência de valores, um de cada vez. O corpo usa `yield return` para entregar cada elemento e `yield break` para encerrar a sequência antes do fim do método, e quem chama consome o resultado com `foreach` ou o combina com consultas LINQ (*Language-Integrated Query*, consulta integrada à linguagem) [@msl-iteradores]. A página de histórico diz que os iteradores melhoraram muito a legibilidade da linguagem e a capacidade de raciocinar sobre o código [@msl-historia-csharp].
+
+A propriedade que o programa mostra é a execução adiada. A Learn diz que chamar um método iterador não executa o corpo na hora e que cada nova enumeração executa o iterador de novo [@msl-iteradores]. Na saída do programa, a linha "chamado, ainda sem executar" aparece antes da linha "o corpo começou", que só surge quando o `foreach` começa a percorrer a sequência.
+
+### Tipos de valor anuláveis
+
+Um tipo de valor não pode ser `null`. O C# 2.0 resolveu isso com `T?`: segundo a Learn, um tipo de valor anulável representa todos os valores do tipo de valor subjacente mais o valor `null`, e é uma instância do *struct* genérico `System.Nullable<T>`, de modo que `int?` e `Nullable<int>` são intercambiáveis [@msl-anulaveis]. Os dois recursos da versão se encontram aqui: o tipo anulável é construído sobre um tipo genérico.
+
+A mesma página descreve o que se faz com ele: testar com `HasValue`, obter o valor com `Value`, que lança `InvalidOperationException` quando não há valor, e usar o operador `??` ou `GetValueOrDefault` para escolher um valor padrão. Os operadores comuns passam a ser *operadores elevados* (*lifted operators*): devolvem `null` se um ou os dois operandos forem `null` [@msl-anulaveis]. No programa, `idade + outra`, com `idade` nulo, não tem valor, e `outra + outra` vale 14. Sobre o empacotamento, a página diz que, havendo valor, o `boxing` empacota o valor do tipo subjacente, e, não havendo, o resultado é a referência nula [@msl-anulaveis].
+
+### Métodos anônimos
+
+Antes de existirem as expressões lambda, o C# 2.0 deixou escrever um bloco de código no lugar onde um delegado é esperado. A Learn descreve o operador `delegate` como o que cria um método anônimo, que se converte para um tipo de delegado [@msl-operador-delegate]. O programa o usa duas vezes: para ordenar uma lista por tamanho do texto e para contar os nomes mais curtos que um limite, variável do método que o bloco anônimo usa.
+
+A página atual da Learn dá a lição de hoje: a omissão da lista de parâmetros é o único recurso dos métodos anônimos que as lambdas não têm, e, nos demais casos, a recomendação é usar lambda [@msl-operador-delegate]. As lambdas entraram no C# 3.0, tema do capítulo 6 [@msl-historia-csharp]. O compilador confirma a ordem: no modo de linguagem do C# 2, o código com lambda é recusado com o erro `CS8023`, que manda usar a versão 3 ou posterior.
+
+### Classes parciais
+
+A Learn diz que a palavra `partial` deixa dividir a definição de uma classe, de um *struct*, de uma interface ou de um membro em dois ou mais arquivos, e que o compilador junta as partes. Os usos que ela cita são vários programadores trabalharem na mesma classe ao mesmo tempo e acrescentar código a classes geradas automaticamente; todas as partes precisam estar disponíveis em tempo de compilação [@msl-classes-parciais]. No programa, a classe `Conta` tem uma parte com o saldo e o depósito e outra com a descrição, cada uma em seu arquivo.
+
+### O que veio depois
+
+A @tbl-depois reúne as novidades posteriores que a página de histórico de versões lista em torno de cada recurso. A relação é de tema: as fontes lidas não dizem que uma novidade derivou da outra, salvo onde o texto abaixo indica.
+
+| Recurso do C# 2.0 | Novidade posterior | Versão |
+| --- | --- | --- |
+| Genéricos | Covariância e contravariância genéricas; matemática genérica | 4.0; 11 |
+| Iteradores | Consultas LINQ sobre sequências; fluxos assíncronos; `ref` e código inseguro em iteradores | 3.0; 8.0; 13 |
+| Tipos de valor anuláveis | Tipos de referência anuláveis | 8.0 |
+| Métodos anônimos | Expressões lambda; funções anônimas `static` | 3.0; 9 |
+| Classes parciais | Métodos parciais; propriedades e indexadores parciais; eventos e construtores parciais | 3.0; 13; 14 |
+
+: Novidades posteriores ligadas aos recursos do C# 2.0 {#tbl-depois}
+
+Os fatos da tabela vêm da página de histórico [@msl-historia-csharp]. Duas observações. Primeiro, a "matemática genérica" do C# 11 é descrita ali como o que permite escrever algoritmos numéricos uma vez para todos os tipos numéricos, com a ajuda de membros estáticos em interfaces. Essa matemática depende de operadores, e Hejlsberg descreveu em 2004 que operadores, por serem membros estáticos, não podem constar de interfaces. As fontes lidas não ligam uma coisa à outra; a ligação é leitura deste livro. Segundo, os tipos de referência anuláveis do C# 8.0 funcionam de outro modo: a Learn diz que, ao contrário dos tipos de valor anuláveis, eles não criam uma estrutura nova em tempo de execução [@msl-anulaveis].
+
+### O programa do capítulo
+
+O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. Está escrito só com a sintaxe do C# 2.0: sem `var`, sem lambdas, sem interpolação de texto. O teste automatizado compila os três arquivos no modo de linguagem do C# 2 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+namespace RecursosDoCSharp2
+{
+    class Par<T> where T : IComparable<T>
+    {
+        private T primeiro;
+        private T segundo;
+
+        public Par(T primeiro, T segundo)
+        {
+            this.primeiro = primeiro;
+            this.segundo = segundo;
+        }
+
+        public T Maior()
+        {
+            return primeiro.CompareTo(segundo) >= 0 ? primeiro : segundo;
+        }
+    }
+
+    static class Sequencias
+    {
+        public static T Maior<T>(T a, T b) where T : IComparable<T>
+        {
+            return a.CompareTo(b) >= 0 ? a : b;
+        }
+
+        public static IEnumerable<int> Quadrados(int quantidade)
+        {
+            Console.WriteLine("Iterador: o corpo começou");
+            for (int i = 1; i <= quantidade; i++)
+            {
+                if (i > 5)
+                {
+                    yield break;
+                }
+                yield return i * i;
+            }
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Par<int> numeros = new Par<int>(3, 9);
+            Par<string> palavras = new Par<string>("ameixa", "banana");
+            Console.WriteLine("Genérico: " + numeros.Maior() + " e " + palavras.Maior());
+            Console.WriteLine("Método genérico: " + Sequencias.Maior(20, 15));
+
+            Console.WriteLine("Mesmo tipo em tempo de execução: " +
+                (new List<int>().GetType() == new List<string>().GetType()));
+            Console.WriteLine("Argumento de tipo: " + typeof(List<int>).GetGenericArguments()[0]);
+
+            IEnumerable<int> quadrados = Sequencias.Quadrados(8);
+            Console.WriteLine("Iterador: chamado, ainda sem executar");
+            foreach (int valor in quadrados)
+            {
+                Console.WriteLine("Iterador: " + valor);
+            }
+
+            int? idade = null;
+            int? outra = 7;
+            Console.WriteLine("Anulável: HasValue = " + idade.HasValue + ", valor ou padrão = " + (idade ?? -1));
+            Console.WriteLine("Operador elevado: " + (idade + outra).HasValue + ", " + (outra + outra));
+
+            List<string> nomes = new List<string>();
+            nomes.Add("Maria");
+            nomes.Add("Ana");
+            nomes.Add("Roberto");
+            int limite = 4;
+            Comparison<string> porTamanho = delegate (string a, string b)
+            {
+                return a.Length.CompareTo(b.Length);
+            };
+            nomes.Sort(porTamanho);
+            int curtos = nomes.FindAll(delegate (string nome) { return nome.Length < limite; }).Count;
+            Console.WriteLine("Método anônimo: " + string.Join(", ", nomes.ToArray()) + "; curtos: " + curtos);
+
+            Conta conta = new Conta(100m);
+            conta.Depositar(50m);
+            Console.WriteLine("Classe parcial: " + conta.Descrever());
+        }
+    }
+}
+```
+
+Arquivo `Conta.cs`:
+
+```csharp
+namespace RecursosDoCSharp2
+{
+    partial class Conta
+    {
+        private decimal saldo;
+
+        public Conta(decimal saldoInicial)
+        {
+            saldo = saldoInicial;
+        }
+
+        public void Depositar(decimal valor)
+        {
+            saldo += valor;
+        }
+    }
+}
+```
+
+Arquivo `Conta.Descricao.cs`:
+
+```csharp
+namespace RecursosDoCSharp2
+{
+    partial class Conta
+    {
+        public string Descrever()
+        {
+            return "conta com saldo " + saldo;
+        }
+    }
+}
+```
+
+A saída tem quinze linhas:
+
+```text
+Genérico: 9 e banana
+Método genérico: 20
+Mesmo tipo em tempo de execução: False
+Argumento de tipo: System.Int32
+Iterador: chamado, ainda sem executar
+Iterador: o corpo começou
+Iterador: 1
+Iterador: 4
+Iterador: 9
+Iterador: 16
+Iterador: 25
+Anulável: HasValue = False, valor ou padrão = -1
+Operador elevado: False, 14
+Método anônimo: Ana, Maria, Roberto; curtos: 1
+Classe parcial: conta com saldo 150
+```
+
+### Linha do tempo do capítulo
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| 2001 | Kennedy e Syme publicam o desenho de genéricos para o CLR | [@kennedy-syme-2001] |
+| 26 jan. 2004 | Hejlsberg compara os genéricos de C#, Java e C++ em entrevista | [@artima-2004-generics] |
+| nov. 2005 | C# 2.0, com o Visual Studio 2005 | [@msl-historia-csharp] |
+| nov. 2007 | C# 3.0: lambdas, LINQ e métodos parciais | [@msl-historia-csharp] |
+| set. 2019 | C# 8.0: tipos de referência anuláveis e fluxos assíncronos | [@msl-historia-csharp] |
+| nov. 2022 | C# 11: matemática genérica | [@msl-historia-csharp] |
+| nov. 2025 | C# 14: eventos e construtores parciais | [@msl-historia-csharp] |
+
+: Marcos do C# 2.0 e do que veio depois {#tbl-linha-csharp2}
+
+## Exemplos
+
+### Exemplo 1: ligar a saída do programa à execução adiada
+
+Execute o programa. Diga o que a ordem das linhas "chamado, ainda sem executar" e "o corpo começou" mostra sobre o método iterador.
+
+Resposta: mostra que a chamada ao método não executa o corpo; ele só começa quando o `foreach` pede o primeiro valor [@msl-iteradores].
+
+### Exemplo 2: por que `List<int>` do C# e `List<Integer>` do Java?
+
+Explique, com as fontes do capítulo, por que o Java usa `Integer` onde o C# usa `int` como argumento de tipo.
+
+Resposta: no Java, um tipo primitivo não pode ser argumento de tipo, e o programador usa o tipo-invólucro, com conversão automática feita pelo compilador [@oracle-tutorial-restricoes]. No C#, `int` é argumento de tipo válido, e o ambiente de execução cria uma versão especializada para cada tipo de valor, sem as conversões [@msl-genericos-tempo-execucao].
+
+### Exemplo 3: separar fato de interpretação
+
+Considere a frase "O C# 11 resolveu o limite dos operadores nos genéricos". Separe o que as fontes do capítulo sustentam do que elas não sustentam, e reescreva a frase de modo que só contenha o que as fontes dizem.
+
+Resposta: em 2004, Hejlsberg explicou que operadores são membros estáticos e não podem constar de interfaces [@artima-2004-generics], e a página de histórico diz que o C# 11 trouxe a matemática genérica, para escrever algoritmos numéricos uma vez para todos os tipos numéricos [@msl-historia-csharp]. As fontes não ligam as duas coisas. A frase reescrita: o C# 11 trouxe a matemática genérica, e o limite que Hejlsberg descreveu em 2004 era o dos operadores nas interfaces, mas as fontes lidas não dizem que um recurso respondeu ao outro.
+
+## Resumo
+
+- O C# 2.0, de novembro de 2005, com o Visual Studio 2005, trouxe genéricos, tipos parciais, métodos anônimos, tipos de valor anuláveis, iteradores, e covariância e contravariância [@msl-historia-csharp].
+- Os genéricos do C# são instanciados em tempo de execução, preservam o tipo e têm versão especializada por tipo de valor; os do Java usam apagamento de tipo, e os *templates* do C++ são instanciados antes de o programa rodar [@artima-2004-generics; @msl-genericos-tempo-execucao; @oracle-tutorial-erasure].
+- Uma restrição, escrita com `where`, diz o que o argumento de tipo precisa oferecer; sem ela, só se chamam os métodos de `Object` [@artima-2004-generics].
+- Um iterador, com `yield return`, só executa quando a sequência é percorrida [@msl-iteradores].
+- `T?` é uma instância do *struct* genérico `Nullable<T>`, e os operadores elevados devolvem `null` se um operando for `null` [@msl-anulaveis].
+- As lambdas, do C# 3.0, passaram a ser a forma recomendada de escrever o que o método anônimo escrevia, e `partial` ganhou novos usos em versões posteriores [@msl-operador-delegate; @msl-classes-parciais; @msl-historia-csharp].
+
+## Exercícios
+
+1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem quinze linhas. Anote a versão do SDK.
+2. Quais são os seis recursos principais do C# 2.0, segundo a página de histórico de versões?
+3. O que muda, na implementação, entre os genéricos do C# e os do Java ao instanciar `List<int>`?
+4. Cite três diferenças entre os genéricos do C# e os *templates* do C++ que a Learn aponta.
+5. O que acontece com o programa se você tirar `where T : IComparable<T>` de `Par<T>`? Execute e anote o código do erro.
+6. O que ocorre quando você chama um método iterador e não percorre o resultado?
+7. Quanto vale `idade + outra` quando `idade` é `null` e `outra` é 7? Qual é o valor de `HasValue` do resultado?
+8. Reescreva o método anônimo de ordenação do programa como expressão lambda. Em que versão do C# isso passou a ser possível?
+9. Para que serve `partial`, segundo a Learn? Dê dois usos.
+10. Quantos meses se passaram entre a entrevista de Hejlsberg de 26 de janeiro de 2004 e o lançamento do C# 2.0, em novembro de 2005?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as quinze linhas da saída mostrada.
+2. Genéricos, tipos parciais, métodos anônimos, tipos de valor anuláveis, iteradores, e covariância e contravariância [@msl-historia-csharp].
+3. No C#, o ambiente de execução guarda a instanciação e cria uma versão especializada para o tipo de valor `int`; no Java, o apagamento de tipo troca o parâmetro de tipo por `Object` e o tipo primitivo nem é permitido como argumento [@msl-genericos-tempo-execucao; @oracle-tutorial-erasure; @oracle-tutorial-restricoes].
+4. Por exemplo: o C# não aceita parâmetros que não sejam tipos, não tem especialização explícita nem parcial, e exige que o código funcione para qualquer tipo que cumpra as restrições, em vez de falhar só na instanciação [@msl-genericos-cpp].
+5. O compilador recusa a chamada a `CompareTo` com o erro `CS1061`, porque, sem restrição, o tipo `T` só tem os membros de `Object` [@artima-2004-generics]. O código do erro foi conferido por teste automatizado.
+6. Nada do corpo é executado: o corpo só roda quando alguém percorre a sequência, e cada nova enumeração o executa de novo [@msl-iteradores].
+7. O resultado não tem valor: `HasValue` é `false`, porque o operador elevado devolve `null` quando um operando é `null` [@msl-anulaveis].
+8. `porTamanho = (a, b) => a.Length.CompareTo(b.Length);` Isso passou a ser possível no C# 3.0 [@msl-historia-csharp; @msl-operador-delegate].
+9. Para dividir a definição de uma classe em mais de um arquivo; por exemplo, para vários programadores trabalharem na mesma classe, e para acrescentar código a classes geradas automaticamente [@msl-classes-parciais].
+10. Cerca de 22 meses, de janeiro de 2004 a novembro de 2005 [@artima-2004-generics; @msl-historia-csharp].
