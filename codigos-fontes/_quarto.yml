@@ -21,6 +21,7 @@ book:
     - capitulos/03-projeto-cool.qmd
     - capitulos/04-csharp-1.qmd
     - capitulos/05-csharp-2.qmd
+    - capitulos/06-csharp-3.qmd
     - referencias.qmd
 
 bibliography: referencias.bib
