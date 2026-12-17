@@ -17,6 +17,11 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | versão da plataforma | O número do .NET ao qual o programa se destina (por exemplo, `net10.0`). Distinta da versão da linguagem e da do SDK | versão do framework (sem dizer qual) |
 | *SDK* (*software development kit*, kit de desenvolvimento de software) | Conjunto de ferramentas instalado na máquina, com o compilador e o comando `dotnet`. Sigla SDK depois da primeira ocorrência; "versão do SDK" é o número dessa ferramenta (por exemplo, 10.0.202) | versão do compilador (como número do que se instala) |
 | versão pontual | Versão intermediária da linguagem, como o C# 7.1, 7.2 e 7.3, lançadas entre duas versões principais | patch, minor (em inglês) |
+| C++ | A linguagem derivada do C com classes inspiradas no Simula. Grafia `C++`; em nome de arquivo, `cpp` | CPP, C plus plus |
+| Java | A linguagem e o ambiente de execução da Sun, anunciados em 1995. Grafia `Java` | JAVA |
+| Visual J++ | A ferramenta de desenvolvimento Java da Microsoft, da qual Hejlsberg foi arquiteto. Grafia `Visual J++` | VJ++, J++ (sozinho) |
+| Turbo Pascal | Ambiente integrado de desenvolvimento da Borland, de que Hejlsberg foi o autor original. Data de lançamento a verificar | Turbo-Pascal |
+| Delphi | Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Data de lançamento a verificar | Delphi Pascal (como nome do Delphi) |
 | *generics* (genéricos) | Parâmetros de tipo em classes, métodos e interfaces (`List<T>`). No texto, "genéricos" depois da primeira ocorrência | templates (só ao comparar com C++) |
 | *LINQ* (*Language Integrated Query*, consulta integrada à linguagem) | Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência | Linq, linq |
 | expressão lambda | Função anônima escrita com `=>`. Plural: expressões lambda | lambdas (só em conversa informal) |
