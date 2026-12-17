@@ -19,6 +19,7 @@ book:
     - capitulos/01-introducao.qmd
     - capitulos/02-mundo-antes.qmd
     - capitulos/03-projeto-cool.qmd
+    - capitulos/04-csharp-1.qmd
     - referencias.qmd
 
 bibliography: referencias.bib

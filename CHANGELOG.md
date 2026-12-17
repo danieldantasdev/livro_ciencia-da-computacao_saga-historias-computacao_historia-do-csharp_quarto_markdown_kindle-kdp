@@ -11,6 +11,13 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Capítulo 3 (O projeto COOL): a equipe original de design, o codinome COOL e a escolha do nome C#, e quatro decisões iniciais de design (sistema de tipos unificado, propriedades, eventos e delegados), com linha do tempo, exercícios e gabarito (#7).
 - Exemplo de código do capítulo 3 em `codigos-fontes/codigo/cap03-decisoes-iniciais/` e o teste dele em `testes/unitarios/ExemplosDoLivro.Testes/`.
 - Sete fontes lidas no `referencias.bib` (quatro entrevistas, o comunicado de 2000, a introdução da especificação e um post de Gunnerson) e quatro termos no glossário.
+- Capítulo 4 (C# 1.0, o anúncio de 2000 e a padronização): os recursos do C# 1.0, três decisões de design frente a Java e C++, o caminho do anúncio ao lançamento do Visual Studio .NET e a padronização na Ecma e na ISO, com linha do tempo, exercícios e gabarito (#8).
+- Exemplo de código do capítulo 4 em `codigos-fontes/codigo/cap04-recursos-do-csharp-1/` e os testes dele, que incluem a compilação no modo C# 1 (`ISO-1`).
+- Sete fontes lidas no `referencias.bib` (a página do ECMA-334, a do comitê TC49, a especificação, o comunicado de 2002 e três entrevistas) e quatro termos no glossário.
+
+### Alterado
+
+- Capítulo 1: a data do C# 1.0 deixa de ser "a verificar" e passa a citar o comunicado de 13 de fevereiro de 2002.
 
 ## [0.2.0] · Parte I - 2026-12-17
 
