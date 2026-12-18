@@ -93,3 +93,5 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | *thread* (linha de execução) | Sequência de execução de um programa; no texto, a primeira ocorrência traz as duas formas, e depois se usa *thread* | |
 | correção de código | Sugestão que corrige o problema que um analisador ou o compilador aponta; costuma vir no mesmo projeto do analisador. *Code fix* em itálico só ao citar o termo da fonte | *code fix* fora de itálico |
 | *incremental generator* (gerador incremental) | Forma do *source generator* que divide a geração em etapas pequenas e reaproveita resultados; no estado de 18 de dezembro de 2026, o documento do Roslyn diz que substitui a primeira forma | gerador de código incremental |
+| *.NET Foundation* (fundação .NET) | Organização independente anunciada em 3 de abril de 2014 para estimular o desenvolvimento aberto das tecnologias de código aberto do .NET, segundo a postagem de Somasegar. *.NET Foundation* em itálico, com a tradução, na primeira ocorrência | .NET Fundação |
+

@@ -8,6 +8,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 17 (Pessoas e comunidade): as regras do livro para falar de pessoas (fonte pública, cargo na data da página, sem informação pessoal), os papéis que as fontes dão a Hejlsberg, Torgersen, Dollard, Wagner, Toub, Gooding e Carter, os blogs e artigos como fonte do porquê dos recursos, o Mono, a .NET Foundation, o repositório do padrão, os eventos e o que as fontes dizem e não dizem da influência da comunidade no design.
+- Quatro fontes novas no `referencias.bib` (postagem de 2014 sobre a .NET Foundation, mensagem de 2003 sobre o início do Mono, repositório do padrão e site da .NET Conf) e um termo no glossário (.NET Foundation).
 - Capítulo 16 (Ferramentas): a evolução das ferramentas de C# com o Roslyn, os analisadores e as correções de código, os geradores de código-fonte (a primeira prévia e o gerador incremental) e a comparação entre o Visual Studio, o Visual Studio Code com o C# Dev Kit e o Rider, sem tomar partido, com o SDK e a CLI do .NET remetidos ao volume 2.
 - Dois exemplos de código do capítulo 16 em `codigos-fontes/codigo/cap16-analisador/` (analisador e correção de código rodados por uma compilação) e `codigos-fontes/codigo/cap16-gerador/` (gerador incremental rodado por um `GeneratorDriver`) e os testes deles, que incluem a compilação no modo C# 14.
 - Catorze fontes novas no `referencias.bib` (páginas da Microsoft Learn, três postagens de blog da Microsoft, uma da JetBrains e dois documentos do GitHub) e dois termos no glossário (correção de código e gerador incremental).
