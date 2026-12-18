@@ -42,8 +42,6 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | v0.5.0 · Parte IV | Parte IV, Roslyn e a abertura: capítulos 9 a 11 escritos e revisados pelo autor. | 18/06/2027 |
 | v0.6.0 · Parte V | Parte V, C# moderno: capítulos 12 a 15 escritos e revisados pelo autor. | 30/07/2027 |
 | v0.7.0 · Parte VI | Parte VI, Ao redor da linguagem (capítulos 16 a 19), e os apêndices A a D, que saíram nesta versão. | 31/08/2027 |
-| v0.8.0 · Revisão geral | Reservada para manter a numeração do volume 2; fechada, sem tarefas. A revisão geral entra na v1.2.0. | 05/09/2027 |
-| v0.9.0 · Apêndices | Reservada para manter a numeração do volume 2; fechada, sem tarefas, porque os apêndices saíram na v0.7.0. | 10/09/2027 |
 | v1.0.0 · Testes | Testes dos exemplos de código e dos scripts de conferência; fechada, sem tag. | 15/09/2027 |
 | v1.1.0 · Diagramas | Diagramas do projeto em `documentacoes/diagramas/`. | 20/09/2027 |
 | v1.2.0 · Publicação KDP | Revisão técnica e de português do livro inteiro, capa, metadados e publicação na Amazon KDP. | 30/09/2027 |
