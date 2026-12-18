@@ -8,7 +8,7 @@ Reunir as famílias de fontes em que o livro se apoia, só com o que foi consult
 
 ### Regras de uso das fontes
 
-1. **Só entra o que foi consultado.** A seção "Referências" tem 190 entradas, e cada uma é citada em pelo menos um capítulo. O que não pôde ser consultado aparece no texto como lacuna, dita em uma frase.
+1. **Só entra o que foi consultado.** A seção "Referências" tem 197 entradas, e cada uma é citada em pelo menos um capítulo. O que não pôde ser consultado aparece no texto como lacuna, dita em uma frase.
 2. **Cada fonte tem data de acesso.** As páginas da internet mudam, e a data de acesso diz quando o livro as consultou: de 17 a 18 de dezembro de 2026.
 3. **Fonte primária primeiro.** Documentação, anúncios, propostas de design e repositórios oficiais pesam mais do que reportagens e análises de terceiros, que aparecem identificadas como tais.
 4. **Opinião é atribuída.** O que é interpretação de quem escreveu a fonte aparece no texto como fala dessa pessoa, e o que é leitura do livro começa por "A leitura do livro é que".
@@ -16,12 +16,12 @@ Reunir as famílias de fontes em que o livro se apoia, só com o que foi consult
 
 ### As famílias de fontes
 
-A lista de referências tem 187 páginas da internet, 2 artigos e 1 trabalho de congresso. Os blogs de arquivo hospedados no mesmo site, como as postagens de Lippert, entram na família de blogs. O @tbl-apx-d1 reparte as 190 entradas por família.
+A lista de referências tem 194 páginas da internet, 2 artigos e 1 trabalho de congresso. Os blogs de arquivo hospedados no mesmo site, como as postagens de Lippert, entram na família de blogs. O @tbl-apx-d1 reparte as 197 entradas por família.
 
 | Família | Para que serve no livro | Entradas |
 | --- | --- | --- |
 | Documentação oficial (Microsoft Learn, chaves `msl-`) | Documentação de cada recurso e de cada versão da linguagem, páginas de novidades e histórico de versões | 78 |
-| Repositórios do GitHub e notas de design | O processo de design aberto, as notas das reuniões de design, os repositórios do compilador e do padrão | 20 |
+| Repositórios do GitHub e notas de design | O processo de design aberto, as notas das reuniões de design, os repositórios do compilador e do padrão | 27 |
 | Entrevistas e artigos de Hejlsberg e da equipe original | O projeto COOL, as decisões de 2003 e 2004 e o LINQ | 11 |
 | Postagens de blog da equipe da linguagem e do .NET | Datas e razões de lançamentos e de decisões, versão a versão | 38 |
 | Artigos e entrevistas de terceiros | Relatos e explicações de quem não é a equipe da linguagem, sempre identificados como tais | 6 |
@@ -47,10 +47,10 @@ O @tbl-apx-d2 mostra, por capítulo, quantas entradas diferentes ele cita e quai
 | 9 | 18 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | 10 | 12 | Repositórios do GitHub e notas de design; Microsoft Learn |
 | 11 | 12 | Microsoft Learn; Repositórios do GitHub e notas de design |
-| 12 | 9 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
-| 13 | 6 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
-| 14 | 10 | Postagens de blog da equipe da linguagem e do .NET; Repositórios do GitHub e notas de design |
-| 15 | 12 | Repositórios do GitHub e notas de design; Microsoft Learn |
+| 12 | 11 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
+| 13 | 9 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
+| 14 | 13 | Postagens de blog da equipe da linguagem e do .NET; Repositórios do GitHub e notas de design |
+| 15 | 13 | Repositórios do GitHub e notas de design; Microsoft Learn |
 | 16 | 16 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | 17 | 22 | Postagens de blog da equipe da linguagem e do .NET; Artigos e entrevistas de terceiros |
 | 18 | 26 | Documentação das outras linguagens; Microsoft Learn |
@@ -64,7 +64,7 @@ Para reutilizar uma data ou um número do livro, siga o caminho inverso: encontr
 
 ### Lacunas declaradas
 
-Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz isso ao leitor, com a marca "a verificar", e não o afirma. No estado de 18 de dezembro de 2026, os capítulos 2 e 5 a 15 trazem 23 marcas desse tipo, e os capítulos 1, 3, 4 e 16 a 19 não trazem nenhuma. Nos capítulos 3 e 4, a conferência trocou as marcas por texto: o que as fontes confirmaram entrou com a chave de citação, e o que não pôde ser confirmado ficou dito ao leitor como lacuna. O @tbl-apx-d3 diz o que cada capítulo deixa por conferir. Quem tiver acesso a uma fonte primária para algum desses pontos pode usá-la no lugar da marca.
+Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz isso ao leitor, com a marca "a verificar", e não o afirma. No estado de 18 de dezembro de 2026, os capítulos 2 e 5 a 11 trazem 18 marcas desse tipo, e os capítulos 1, 3, 4 e 12 a 19 não trazem nenhuma. Nos capítulos 3, 4 e 12 a 15, a conferência trocou as marcas por texto: o que as fontes confirmaram entrou com a chave de citação, e o que não pôde ser confirmado ficou dito ao leitor como lacuna. O @tbl-apx-d3 diz o que cada capítulo deixa por conferir. Quem tiver acesso a uma fonte primária para algum desses pontos pode usá-la no lugar da marca.
 
 | Capítulo | Marcas | O que fica por conferir |
 | --- | --- | --- |
@@ -78,15 +78,15 @@ Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz is
 | 9 | 3 | a linguagem do compilador anterior ao Roslyn, a licença na data da abertura e as notas do C# 6.0 |
 | 10 | 1 | as palestras de Torgersen e o blog do .NET sobre o processo de design |
 | 11 | 2 | as notas de versão do C# 7.1 ao 7.3 e a versão do .NET em que o `Span<T>` surgiu |
-| 12 | 2 | as notas de versão do C# 8.0 e as notas do LDM sobre a decisão de usar aviso |
-| 13 | 1 | as notas de versão e as propostas do C# 9 e do C# 10 |
-| 14 | 1 | as notas de versão e as propostas do C# 11 e do C# 12 |
-| 15 | 1 | as notas de versão do C# 13, 14 e 15 |
+| 12 | 0 | as notas do LDM que decidiram por aviso e as propostas de cada recurso do C# 8.0, ditas no texto como não lidas |
+| 13 | 0 | as notas do LDM e as propostas dos recursos do C# 9 e do C# 10 além dos citados, ditas no texto como não lidas |
+| 14 | 0 | as propostas dos recursos do C# 11 e do C# 12 além dos citados, ditas no texto como não lidas |
+| 15 | 0 | as notas de versão congeladas na data de cada lançamento, ditas no texto como não lidas |
 
 : O que fica por conferir {#tbl-apx-d3}
 
 ## Resumo
 
-- Só entram fontes conferidas, cada uma com data de acesso; são 190 entradas, de 17 e 18 de dezembro de 2026.
+- Só entram fontes conferidas, cada uma com data de acesso; são 197 entradas, de 17 e 18 de dezembro de 2026.
 - A lista formatada fica nas "Referências"; este apêndice descreve as famílias de fontes e o caminho para conferi-las.
 - O que não pôde ser confirmado é dito como lacuna no próprio capítulo, com a marca "a verificar", e não é afirmado.

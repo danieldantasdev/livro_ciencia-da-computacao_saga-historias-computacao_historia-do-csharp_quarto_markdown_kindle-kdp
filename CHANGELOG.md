@@ -17,6 +17,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Os capítulos 12 a 15 deixam de ter marcas "a verificar": o histórico de versões do `csharplang`, as propostas de registros, estruturas de registro, literais brutos, membros estáticos abstratos e expressões de coleção e as notas do LDM de 14 de maio de 2018 e de 13 de janeiro de 2021 passam a sustentar o texto, e o que não foi lido fica dito como lacuna. O apêndice D passa a 18 marcas e 197 fontes (tarefa #95).
 - Os capítulos 3 e 4 deixam de ter marcas "a verificar": o comunicado da Microsoft de 11 de julho de 2000 sustenta o que a PDC distribuiu, o prefácio da 4ª edição do ECMA-334 sustenta o vínculo dessa edição com o ISO/IEC 23270:2006, e as lacunas que nenhuma fonte fechou (a função de cada integrante da equipe nos primeiros anos, as datas do COOL e as influências de C, C++ e Java) ficam ditas no texto. O apêndice D passa a 23 marcas e 190 fontes (tarefa #92).
 - Doze siglas que apareciam sem expansão na primeira ocorrência dos capítulos 1, 2, 3, 5, 7, 8 e 19 e do apêndice B ganharam a expansão (JDK, ANSI, ISO, ISO/IEC, ACM, PDC, CLR, EAP, APM, TAP, SDK e API), e o capítulo 2 passou a nomear a conferência HOPL-II depois da ACM (tarefa #79).
 - Sete parágrafos dos capítulos 2, 4, 6, 7 e 8 com mais de três chaves de citação foram divididos em dois, sem mudar o que dizem (tarefa #80).

@@ -22,7 +22,7 @@ As postagens do blog do .NET dão o contexto. Para o C# 13, a de 9 de julho de 2
 
 As propostas em andamento vêm do documento de estado de recursos do Roslyn, o compilador do capítulo 9 [@roslyn-estado-recursos]. Esse documento se descreve como vivo, e por isso a data importa. As propostas em si ficam no repositório `csharplang`, em arquivos próprios.
 
-[a verificar: as notas de versão do C# 13, 14 e 15, em documento da época]
+O arquivo de histórico de versões do repositório `csharplang` associa o C# 13 ao .NET 9, o C# 14 ao .NET 10 e o C# 15 ao .NET 11 [@csharplang-versoes]. O capítulo não leu notas de versão congeladas na data de cada lançamento: as páginas da Learn e esse arquivo são documentos vivos, lidos em 18 de dezembro de 2026.
 
 ### Como este capítulo se atualiza
 

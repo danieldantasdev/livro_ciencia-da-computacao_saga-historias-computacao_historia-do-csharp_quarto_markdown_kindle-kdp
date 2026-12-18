@@ -24,7 +24,7 @@ A matemática genérica tem ainda a postagem de Tanner Gooding, de 10 de agosto 
 
 As discussões de projeto vêm de três notas das reuniões de design da linguagem (*Language Design Meeting*, LDM), publicadas no repositório `csharplang`: as de 4 de maio de 2020 [@ldm-2020-05-04], 22 de fevereiro de 2023 [@ldm-2023-02-22] e 25 de setembro de 2023 [@ldm-2023-09-25]. As notas não indicam um autor individual, e o capítulo usa só as partes sobre construtores primários e expressões de coleção.
 
-[a verificar: as notas de versão do C# 11 e do C# 12 e as propostas do repositório `csharplang`, em documento da época]
+As propostas do repositório `csharplang` descrevem os literais de texto brutos e os membros estáticos abstratos em interfaces, no C# 11, e as expressões de coleção, no C# 12 [@csharplang-proposta-literal-bruto; @csharplang-proposta-estaticos-abstratos; @csharplang-proposta-expressoes-colecao]. São documentos vivos, lidos em 18 de dezembro de 2026, sem data própria. As propostas dos demais recursos do C# 11 e do C# 12, o capítulo não leu.
 
 ### Literais de texto brutos
 

@@ -20,7 +20,7 @@ A postagem de 2018 avisa que os fluxos assíncronos, os índices e os intervalos
 
 Antes do lançamento, em novembro de 2018, Mads Torgersen escreveu que o plano era lançar o C# 8.0 junto com o .NET Core 3.0 e que as novidades começariam a funcionar nas versões prévias do Visual Studio 2019 [@torgersen-2018-construindo-csharp-8].
 
-[a verificar: as notas de versão do C# 8.0 e as propostas do `csharplang`, em documento da época]
+O arquivo de histórico de versões do repositório `csharplang` associa o C# 8.0 ao .NET Core 3.0 e ao Visual Studio 2019 versão 16.3, e lista os recursos principais que a Learn cita, mas sem data de calendário: a de setembro de 2019 vem só da Learn [@csharplang-versoes]. As propostas de cada recurso ficam em arquivos próprios desse repositório, e o capítulo não leu todas.
 
 ### O problema do `null`
 
@@ -126,7 +126,7 @@ Em novembro de 2018, a postagem sobre o C# 8.0 repete a decisão com outras pala
 
 A leitura do livro é que essa é uma troca consciente de rigor por adoção. O erro dá mais garantia, mas um recurso que quebra a compilação do código existente teria sido, em escala, ativado por poucos. O aviso permite começar por um arquivo e avançar. A postagem de 2017 sustenta o raciocínio ao dizer que, com avisos em excesso, muita gente os desligaria; a comparação com a alternativa do erro é interpretação deste livro.
 
-[a verificar: as notas do LDM (*Language Design Meeting*, reunião de design da linguagem) sobre a decisão de usar aviso, no repositório `csharplang`]
+As notas da reunião de design da linguagem (*Language Design Meeting*, LDM) de 14 de maio de 2018 não tratam dessa escolha, mas registram o mesmo princípio: ao discutir a exaustividade do `switch`, dizem que a falta de um caso nulo só pode gerar aviso, porque a equipe não quer que os tipos de referência anuláveis tenham efeitos semânticos nem produzam erros [@ldm-2018-05-14]. O capítulo não localizou a reunião em que se decidiu por aviso.
 
 ### Falsos negativos, falsos positivos e o operador `!`
 
