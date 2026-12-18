@@ -6,8 +6,11 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.6.0] · Parte V - 2026-12-18
+
 ### Adicionado
 
+- Testes: o `livro.yml` roda os testes unitários, de integração e de arquitetura em cada PR, pelo `modelo-testes-livro.yml` do repositório central (SDK do .NET 10); os `testar.sh` dos scripts de conferência deixam o job `termos` e passam a rodar nos unitários.
 - Duas checagens novas no CI, com testes: `conferir-aspas.sh`, que acusa a segunda citação literal do capítulo e a tradução entre aspas, e `conferir-fontes.sh`, que acusa a mesma URL em duas chaves do `referencias.bib`.
 - Quatro regras de texto no `PADROES.md`, da retrospectiva da v0.5.0: o exercício não pergunta código de erro, `LangVersion` nem resultado de teste; o exemplo "compila no modo de linguagem do C# X" em vez de "só usa recursos do C# X"; o tempo relativo traz a data da leitura; cada objetivo corresponde a uma seção ou a um exemplo.
 - Capítulo 15 (C# 13, 14 e 15): os recursos de cada versão conforme as notas oficiais em dezembro de 2026, os tipos de extensão que viraram membros de extensão, as uniões e as hierarquias fechadas do C# 15, as propostas em andamento no Roslyn sem tratá-las como promessa e a convenção para atualizar o capítulo, com linha do tempo, três exemplos e dez exercícios com gabarito.
