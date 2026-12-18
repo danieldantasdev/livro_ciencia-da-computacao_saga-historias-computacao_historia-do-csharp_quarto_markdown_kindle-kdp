@@ -3,6 +3,7 @@
 # Uso: conferir-termos.sh [glossário] [pasta-dos-capítulos] [capítulos-com-aviso] [termos-ignorados]
 # Achado em capítulo falha (status 1), salvo capítulo da lista "com aviso", que só avisa.
 # Termo de "Evitar" com condição entre parênteses fica de fora, e o revisor confere.
+# O termo estrangeiro em itálico (*termo*) é a forma permitida na primeira ocorrência, e por isso o texto entre asteriscos não é conferido.
 # A lista de ignorados guarda o termo que também é palavra comum do português; um por linha.
 
 glossario=${1:-documentacoes/glossario.md}
@@ -41,7 +42,7 @@ for arquivo in "$pasta"/*.qmd; do
   nome=$(basename "$arquivo")
   nivel=erro
   if [ -f "$avisos" ] && grep -qxF "$nome" "$avisos"; then nivel=aviso; fi
-  # Texto corrido: sem blocos de código, sem código em linha e sem chaves de citação.
+  # Texto corrido: sem blocos de código, sem código em linha, sem chaves de citação e sem itálico (o negrito fica, só sem os asteriscos; o `*` de abertura do itálico não pode ser seguido de espaço, para não apagar item de lista nem multiplicação).
   achados=$(LC_ALL=C awk -v nome="$nome" -v nivel="$nivel" '
     function letra(c) { return c ~ /[A-Za-z0-9_\200-\377]/ }
     function achou(texto, termo,   resto, pos, antes, depois, deslocamento) {
@@ -58,7 +59,7 @@ for arquivo in "$pasta"/*.qmd; do
     /^```/ { bloco = !bloco; next }
     bloco { next }
     {
-      l = $0; gsub(/`[^`]*`/, "", l); gsub(/\[@[^]]*\]/, "", l)
+      l = $0; gsub(/`[^`]*`/, "", l); gsub(/\[@[^]]*\]/, "", l); gsub(/\*\*/, "", l); gsub(/\*[^* ]([^*]*[^* ])?\*/, "", l)
       for (i = 1; i <= n; i++)
         if (achou(l, termos[i]))
           print nome ":" FNR ": termo a evitar \"" termos[i] "\" [" nivel "]"

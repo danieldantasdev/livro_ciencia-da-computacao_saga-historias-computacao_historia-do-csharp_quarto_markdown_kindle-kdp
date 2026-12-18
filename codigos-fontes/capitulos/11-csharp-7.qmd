@@ -73,7 +73,7 @@ Em dezembro de 2026, a Learn lista muitos outros padrões, entre eles os relacio
 
 ### `ref` locais e `ref` de retorno
 
-O C# já passava argumentos por referência com `ref`, e o C# 7.0 permite também devolver por referência e guardar por referência em variáveis locais [@torgersen-2017-csharp7]. A Learn define: um retorno por referência faz o chamador receber uma referência a uma variável, e a alteração que ele fizer aparece na variável devolvida [@msl-retorno-ref]. Uma variável de referência é um apelido (*alias*) do referente [@msl-declaracoes].
+O C# já passava argumentos por referência com `ref`, e o C# 7.0 permite também devolver por referência e guardar por referência em variáveis locais [@torgersen-2017-csharp7]. A Learn define: um retorno por referência faz o chamador receber uma referência a uma variável, e a alteração que ele fizer aparece na variável devolvida [@msl-retorno-ref]. Uma variável de referência é um apelido (*alias*) do referente [@msl-var].
 
 Torgersen dá o motivo: passar adiante marcadores de posição (*placeholders*) dentro de estruturas de dados grandes. O exemplo é um jogo que guarda os dados em um grande vetor de estruturas alocado de antemão, para evitar pausas da coleta de lixo, e que devolve a referência direta a uma estrutura para o chamador ler e alterar [@torgersen-2017-csharp7].
 

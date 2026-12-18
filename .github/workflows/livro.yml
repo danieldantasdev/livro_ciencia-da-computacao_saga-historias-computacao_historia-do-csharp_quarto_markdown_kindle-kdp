@@ -21,5 +21,13 @@ jobs:
       - uses: actions/checkout@v7
       - name: Testar o script de termos
         run: sh testes/unitarios/conferir-termos/testar.sh
+      - name: Testar o script de aspas
+        run: sh testes/unitarios/conferir-aspas/testar.sh
+      - name: Testar o script de fontes
+        run: sh testes/unitarios/conferir-fontes/testar.sh
       - name: Conferir os termos que o glossário manda evitar
         run: sh codigos-fontes/scripts/conferir-termos.sh
+      - name: Conferir as aspas em prosa
+        run: sh codigos-fontes/scripts/conferir-aspas.sh
+      - name: Conferir as URLs repetidas no referencias.bib
+        run: sh codigos-fontes/scripts/conferir-fontes.sh

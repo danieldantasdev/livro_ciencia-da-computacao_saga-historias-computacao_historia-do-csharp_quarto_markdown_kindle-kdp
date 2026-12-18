@@ -32,7 +32,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | *nullable reference types* (tipos de referência anuláveis) | Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas | tipos nuláveis, nulabilidade |
 | *async streams* (fluxos assíncronos) | Sequências produzidas e consumidas de forma assíncrona, com `IAsyncEnumerable<T>`, `await foreach` e `yield return` em método `async`, do C# 8. Chamar de "fluxos assíncronos" no texto corrido | fluxos async, streams assíncronos |
 | método de interface padrão | Membro de interface com corpo, do C# 8, que permite acrescentar membros a uma interface publicada. Plural: métodos de interface padrão | default interface method, DIM |
-| índice e intervalo | Os tipos `Index` e `Range` e os operadores `^` e `..`, do C# 8. No texto corrido, "índices e intervalos" | ranges (solto), slices |
+| índice e intervalo | Os tipos `Index` e `Range` e os operadores `^` e `..`, do C# 8. No texto corrido, "índices e intervalos" | ranges, slices |
 | Ecma (*Ecma International*) | Organização de padrões que mantém o ECMA-334 (C#) e o ECMA-335 (CLI), pelo comitê TC49 (antes TC39). Grafia `Ecma` para a organização, `ECMA-334` só no número do padrão | ECMA (para a organização) |
 | *Fast-Track* (via rápida) | Processo pelo qual a ISO/IEC JTC 1 adota um padrão já aprovado pela Ecma. Capítulo 4 | via expressa |
 | exceção verificada (*checked exception*) | Exceção que o compilador obriga a declarar e tratar, como em Java. O C# não as tem. Capítulo 4 | exceção checada |
@@ -41,23 +41,23 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | delegado (*delegate*) | Tipo que representa uma referência a um método com uma assinatura. Base dos eventos no C#. Grafia `delegado`, com *delegate* em itálico na primeira ocorrência | ponteiro de função (só como comparação) |
 | evento (*event*) | Membro que permite a uma classe avisar assinantes por meio de um delegado. Grafia `evento` | event |
 | *boxing* e *unboxing* (empacotamento e desempacotamento) | Conversão de um tipo de valor para `object`, que o coloca no *heap*, e a conversão de volta. Capítulo 3 | encaixotamento |
-| tipo anulável | Tipo de valor que aceita `null` (`int?`), do C# 2.0. Distinto dos tipos de referência anuláveis | nullable (sozinho) |
+| tipo anulável | Tipo de valor que aceita `null` (`int?`), do C# 2.0. Distinto dos tipos de referência anuláveis | nullable |
 | *record* (registro) | Tipo com igualdade por valor e sintaxe curta, do C# 9. "registro" no texto, `record` em código | struct de dados (como sinônimo) |
 | *pattern matching* (correspondência de padrões) | Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido | casamento de padrões |
 | *top-level statements* (instruções de nível superior) | Programa sem classe `Main` explícita, do C# 9. "instruções de nível superior" no texto | comandos de topo |
-| diretiva `global using` | Diretiva `using` que vale para o projeto inteiro, do C# 10. "diretiva `global using`" no texto | using global, usings globais (solto) |
-| *namespace* de escopo de arquivo | Declaração `namespace X;` sem chaves, que vale para o arquivo inteiro, do C# 10. Em itálico na primeira ocorrência | namespace de arquivo (solto) |
-| literal de texto bruto | Literal delimitado por três ou mais aspas duplas, sem escapes, do C# 11. Em itálico (*raw string literal*) na primeira ocorrência | raw string (solto), literal de string bruto |
+| diretiva `global using` | Diretiva `using` que vale para o projeto inteiro, do C# 10. "diretiva `global using`" no texto | using global, usings globais |
+| *namespace* de escopo de arquivo | Declaração `namespace X;` sem chaves, que vale para o arquivo inteiro, do C# 10. Em itálico na primeira ocorrência | namespace de arquivo |
+| literal de texto bruto | Literal delimitado por três ou mais aspas duplas, sem escapes, do C# 11. Em itálico (*raw string literal*) na primeira ocorrência | raw string, literal de string bruto |
 | membro estático abstrato | Membro `static abstract` de uma interface, chamado por um parâmetro de tipo, do C# 11 | membro virtual estático (como termo geral) |
-| matemática genérica | Algoritmos numéricos escritos uma vez para vários tipos, com as interfaces de `System.Numerics`. Em itálico (*generic math*) na primeira ocorrência | generic math (solto) |
-| construtor primário | Parâmetros do construtor declarados na própria declaração do tipo, do C# 12 (nos registros desde o C# 9) | primary constructor (solto) |
-| expressão de coleção | Sintaxe com colchetes que cria coleções, com o elemento de espalhamento `..`, do C# 12 | collection expression (solto) |
-| `params` de coleções | O `params` aceitando qualquer tipo reconhecido como coleção, do C# 13. Em itálico (*params collections*) na primeira ocorrência | params collections (solto) |
-| membro de extensão | Membro declarado num bloco `extension`, do C# 14, que inclui propriedades e membros estáticos. "método de extensão" continua valendo para o método estático | extension member (solto) |
-| união | Tipo declarado com `union`, de valor de um entre vários tipos de caso, do C# 15. Em itálico (*union type*) na primeira ocorrência | union type (solto), discriminated union (solto) |
-| hierarquia fechada | Classe com o modificador `closed`, que só se deriva no *assembly* que a declara, do C# 15 | closed hierarchy (solto) |
+| matemática genérica | Algoritmos numéricos escritos uma vez para vários tipos, com as interfaces de `System.Numerics`. Em itálico (*generic math*) na primeira ocorrência | generic math |
+| construtor primário | Parâmetros do construtor declarados na própria declaração do tipo, do C# 12 (nos registros desde o C# 9) | primary constructor |
+| expressão de coleção | Sintaxe com colchetes que cria coleções, com o elemento de espalhamento `..`, do C# 12 | collection expression |
+| `params` de coleções | O `params` aceitando qualquer tipo reconhecido como coleção, do C# 13. Em itálico (*params collections*) na primeira ocorrência | params collections |
+| membro de extensão | Membro declarado num bloco `extension`, do C# 14, que inclui propriedades e membros estáticos. "método de extensão" continua valendo para o método estático | extension member |
+| união | Tipo declarado com `union`, de valor de um entre vários tipos de caso, do C# 15. Em itálico (*union type*) na primeira ocorrência | union type, discriminated union |
+| hierarquia fechada | Classe com o modificador `closed`, que só se deriva no *assembly* que a declara, do C# 15 | closed hierarchy |
 | tupla | Agrupamento leve de valores, do C# 7. Plural: tuplas | tuple |
-| `Span<T>` | Tipo que representa uma região contígua de memória e precisa ficar na pilha; os tipos `ref struct`, do C# 7.2, permitem tipos assim. Sempre em código | span (solto) |
+| `Span<T>` | Tipo que representa uma região contígua de memória e precisa ficar na pilha; os tipos `ref struct`, do C# 7.2, permitem tipos assim. Sempre em código | span |
 | analisador | Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta | analyzer (sem tradução) |
 | *source generator* (gerador de código-fonte) | Componente que gera código durante a compilação, sobre o Roslyn | gerador de código (sem "-fonte") |
 | árvore sintática | Representação em árvore do texto do código, produzida pela fase de análise do compilador; no Roslyn guarda todo o texto e não muda depois de criada. *Syntax tree* só ao citar o tipo `SyntaxTree` | árvore de sintaxe, AST |
