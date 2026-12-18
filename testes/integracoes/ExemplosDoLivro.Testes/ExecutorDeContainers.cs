@@ -24,5 +24,5 @@ public static class ExecutorDeContainers
     }
 
     public static ResultadoDoDotnet Executar(string pasta, string imagem, string comando) =>
-        Docker("run", "--rm", "-v", pasta + ":/w", "-w", "/w", imagem, "sh", "-c", comando);
+        Docker("run", "--quiet", "--rm", "-v", pasta + ":/w", "-w", "/w", imagem, "sh", "-c", comando);
 }
