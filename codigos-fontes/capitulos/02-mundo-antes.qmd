@@ -106,11 +106,11 @@ Os termos, na versão da Microsoft, são estes. O contrato de licença é encerr
 
 O comunicado não menciona o Visual J++, e é por isso que ele aparece aqui pelo lado de Hejlsberg: ele foi o arquiteto desse produto, e o produto era a ferramenta de desenvolvimento Java da Microsoft [@msl-hejlsberg-perfil]. Os detalhes jurídicos da disputa (o que a Sun alegou, o que as decisões judiciais determinaram sobre as extensões da Microsoft à linguagem, e como o acordo tratou o Visual J++ e o futuro .NET) são fatos que dependem de fonte primária, como as decisões do tribunal, e que o livro não afirma enquanto não os ler. [a verificar: decisões judiciais do caso Sun contra Microsoft e o que o acordo de 2001 diz sobre o Visual J++, em texto integral]
 
-O que o comunicado permite dizer com segurança é o seguinte, e é suficiente para o argumento do capítulo. Em janeiro de 2001, o C# já existia: a página da Microsoft sobre Hejlsberg fala em um lançamento inicial da linguagem em 2000 [@msl-hejlsberg-perfil], data que difere do janeiro de 2002 da página de histórico de versões, e o capítulo 4 trata dessa diferença. A disputa com a Sun foi, portanto, contemporânea do surgimento do C#. A relação de causa entre as duas coisas é uma hipótese frequente, mas não é um fato documentado nas fontes lidas, e o capítulo 3 a tratará com as falas dos envolvidos.
+O que o comunicado permite dizer com segurança é o seguinte, e é suficiente para o argumento do capítulo. Em janeiro de 2001, o C# já existia: a página da Microsoft sobre Hejlsberg fala em um lançamento inicial da linguagem em 2000 [@msl-hejlsberg-perfil], data que difere do janeiro de 2002 da página de histórico de versões, e o capítulo 4 trata dessa diferença. A disputa com a Sun foi, portanto, contemporânea do surgimento do C#. A relação de causa entre as duas coisas é uma hipótese frequente, mas não é um fato documentado nas fontes do capítulo, e o capítulo 3 a tratará com as falas dos envolvidos.
 
 ### O que cada linguagem resolvia e o que deixava em aberto
 
-Podemos agora resumir, em uma tabela, o que as fontes lidas dizem que cada linguagem se propunha a fazer.
+Podemos agora resumir, em uma tabela, o que as fontes do capítulo dizem que cada linguagem se propunha a fazer.
 
 | Linguagem | Origem | O que se propunha a resolver | Fonte |
 | --- | --- | --- | --- |
@@ -169,14 +169,14 @@ Resposta: o C# do exemplo dispensa o `#include`, a função `main` e o `return 0
 
 Considere a frase "O processo da Sun levou a Microsoft a criar o C#". Separe a parte que as fontes do capítulo sustentam (a disputa existiu e foi encerrada em 2001; a Microsoft, em uma página de perfil, fala em lançamento inicial do C# em 2000, e a página de histórico de versões dá janeiro de 2002) da parte que elas não sustentam (que uma coisa tenha causado a outra). Reescreva a frase de modo que só contenha o que as fontes dizem.
 
-Resposta: a Sun processou a Microsoft em outubro de 1997 por causa da licença do Java, e o acordo de 23 de janeiro de 2001 encerrou a disputa; a Microsoft fala em lançamento inicial do C# em 2000. As fontes lidas não dizem que uma coisa causou a outra [@ms-2001-acordo-sun; @msl-hejlsberg-perfil].
+Resposta: a Sun processou a Microsoft em outubro de 1997 por causa da licença do Java, e o acordo de 23 de janeiro de 2001 encerrou a disputa; a Microsoft fala em lançamento inicial do C# em 2000. As fontes do capítulo não dizem que uma coisa causou a outra [@ms-2001-acordo-sun; @msl-hejlsberg-perfil].
 
 - O C foi criado no Bell Labs entre 1969 e 1973, a partir do BCPL e do B, para implementar o Unix; foi descrito por Kernighan e Ritchie em 1978 e padronizado pelo comitê ANSI X3J11 até o fim de 1989.
 - O C++ nasceu como "C with Classes", a partir de 1979, com classes inspiradas no Simula sobre o C; o nome C++, sugerido por Rick Mascitti, entrou em um texto de Stroustrup em dezembro de 1983.
 - O Java nasceu em 1991 de um projeto fechado da Sun, foi anunciado em 23 de maio de 1995 e teve a versão 1.0 em 23 de janeiro de 1996.
 - Anders Hejlsberg foi autor do Turbo Pascal e arquiteto-chefe do Delphi na Borland, entrou na Microsoft em 1996 e foi arquiteto do Visual J++ antes de projetar o C#.
 - A Microsoft e a Sun assinaram um contrato de licença do Java em março de 1996; a Sun processou a Microsoft em outubro de 1997, e o acordo de 23 de janeiro de 2001 encerrou as ações.
-- O capítulo não afirma, por falta de fonte lida, que a disputa com a Sun tenha causado o C#, nem os detalhes jurídicos do caso, nem as datas do Turbo Pascal e do Delphi.
+- O capítulo não afirma, por falta de fonte, que a disputa com a Sun tenha causado o C#, nem os detalhes jurídicos do caso, nem as datas do Turbo Pascal e do Delphi.
 
 ## Exercícios
 
@@ -198,6 +198,6 @@ Resposta: a Sun processou a Microsoft em outubro de 1997 por causa da licença d
 4. Rick Mascitti sugeriu o nome, que entrou na versão final de um texto de Stroustrup em dezembro de 1983 [@stroustrup-1993-cpp].
 5. De 23 de maio de 1995 a 23 de janeiro de 2001, são 5 anos e 8 meses [@sun-1995-java; @ms-2001-acordo-sun].
 6. Três dos termos: o contrato de licença é encerrado; a Microsoft pode distribuir por sete anos os produtos que contenham tecnologia da Sun; a Microsoft paga 20 milhões de dólares; a Microsoft não usa a marca "Java Compatible"; o acordo confirma a liberdade da Microsoft de desenvolver tecnologia concorrente [@ms-2001-acordo-sun].
-7. Porque nenhuma das fontes lidas diz isso; elas mostram que as duas coisas foram contemporâneas, não que uma causou a outra. Atribuir a causa seria interpretação, e o livro só a apresenta como interpretação, com a fonte de quem a defende.
+7. Porque nenhuma das fontes do capítulo diz isso; elas mostram que as duas coisas foram contemporâneas, não que uma causou a outra. Atribuir a causa seria interpretação, e o livro só a apresenta como interpretação, com a fonte de quem a defende.
 8. Que o C# 1.0 se parecia muito com o Java e que, na época, isso significava cumprir os objetivos iniciais de projeto [@msl-historia-csharp].
 9. A resposta depende da sua solução. O ponto é notar que o laço, as chaves e o ponto e vírgula são os mesmos do C e do C#.

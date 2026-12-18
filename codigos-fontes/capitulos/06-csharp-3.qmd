@@ -6,7 +6,7 @@ Ao terminar este capítulo, você será capaz de:
 
 - Reconstruir como a inferência de tipo, os tipos anônimos, os métodos de extensão, as expressões lambda e as árvores de expressão sustentam o LINQ (*Language-Integrated Query*, consulta integrada à linguagem)
 - Explicar a sintaxe de consulta e a sintaxe de método do LINQ, com um exemplo executável
-- Situar o LINQ frente às consultas em SQL e à programação funcional, dizendo o que as fontes lidas afirmam e o que não afirmam
+- Situar o LINQ frente às consultas em SQL (*Structured Query Language*, linguagem de consulta estruturada) e à programação funcional, dizendo o que as fontes do capítulo afirmam e o que não afirmam
 
 ## Conteúdo
 
@@ -18,7 +18,7 @@ Para a página, o recurso decisivo da versão foi a expressão de consulta, tamb
 
 ### O anúncio de 2005
 
-O LINQ apareceu dois anos antes do C# 3.0. O comunicado de imprensa da Microsoft de 13 de setembro de 2005, em Los Angeles, durante a *Professional Developers Conference* (conferência de desenvolvedores profissionais, PDC), descreve o projeto assim: "LINQ comprises a set of language extensions to C# and Visual Basic" [@ms-2005-pdc-anuncio]. O comunicado diz que o projeto oferece consultas integradas a objetos, bancos de dados e XML (*Extensible Markup Language*, linguagem de marcação extensível), e que o desenvolvedor passa a escrever as consultas na própria linguagem, sem recorrer a outras, como SQL (*Structured Query Language*, linguagem de consulta estruturada) ou XQuery, a linguagem de consulta para XML [@ms-2005-pdc-anuncio].
+O LINQ apareceu dois anos antes do C# 3.0. O comunicado de imprensa da Microsoft de 13 de setembro de 2005, em Los Angeles, durante a *Professional Developers Conference* (conferência de desenvolvedores profissionais, PDC), descreve o projeto assim: "LINQ comprises a set of language extensions to C# and Visual Basic" [@ms-2005-pdc-anuncio]. O comunicado diz que o projeto oferece consultas integradas a objetos, bancos de dados e XML (*Extensible Markup Language*, linguagem de marcação extensível), e que o desenvolvedor passa a escrever as consultas na própria linguagem, sem recorrer a outras, como SQL ou XQuery, a linguagem de consulta para XML [@ms-2005-pdc-anuncio].
 
 Uma postagem de blog da época registra que, na terça-feira, 13 de setembro de 2005, Anders Hejlsberg fez a primeira demonstração pública do LINQ, na palestra de abertura de Jim Allchin [@blog-2005-linq-demo]. Outra postagem, assinada apenas como Scott, diz que a Microsoft liberou visões prévias do LINQ para o C# e para o Visual Basic, compatíveis só com o Visual Studio 2005 Beta 2, e que o trabalho em curso incluía o C# 3.0, enquanto a equipe ainda entregava o Visual Studio 2005, com o C# 2.0 [@blog-2005-linq-preview]. [a verificar: a versão de setembro de 2005 do artigo "The LINQ Project", de Box e Hejlsberg, e a especificação preliminar do C# 3.0, em documentos de época]
 
@@ -58,13 +58,15 @@ Uma mesma expressão lambda pode virar dois objetos diferentes. A Learn mostra q
 
 ### O LINQ frente ao SQL e à programação funcional
 
-**Frente ao SQL.** A Learn diz que, antes do LINQ, as consultas a dados eram escritas como texto simples, sem conferência de tipos em tempo de compilação, e que era preciso aprender uma linguagem de consulta por tipo de fonte (bancos de dados SQL, XML, serviços); com o LINQ, a consulta é uma construção da linguagem, como as classes e os métodos [@msl-linq-introducao]. A página de histórico chama as expressões de consulta de consultas declarativas no estilo do SQL sobre coleções [@msl-historia-csharp]. O comunicado de 2005 diz que o desenvolvedor escreve a consulta na própria linguagem, sem usar outras, como o SQL [@ms-2005-pdc-anuncio]. No artigo de 2007, o LINQ to SQL traduz a árvore de expressão para uma expressão SQL [@box-hejlsberg-2007-linq]. O livro lê disso que o LINQ não elimina o SQL, mas as fontes não afirmam isso.
+**Frente ao SQL.** A Learn diz que, antes do LINQ, as consultas a dados eram escritas como texto simples, sem conferência de tipos em tempo de compilação, e que era preciso aprender uma linguagem de consulta por tipo de fonte (bancos de dados SQL, XML, serviços); com o LINQ, a consulta é uma construção da linguagem, como as classes e os métodos [@msl-linq-introducao]. A página de histórico chama as expressões de consulta de consultas declarativas no estilo do SQL sobre coleções [@msl-historia-csharp].
 
-**Frente à programação funcional.** A Learn descreve o LINQ como uma API (*application programming interface*, interface de programação) de funções de ordem superior, com a forma declarativa da consulta [@msl-linq-visao-geral], e a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp]. As fontes lidas não dizem se o desenho do LINQ foi influenciado pelas linguagens funcionais ou pelas linguagens de consulta, e este livro não afirma isso. [a verificar: depoimento de época de Hejlsberg ou da equipe de design sobre as influências do LINQ]
+O comunicado de 2005 diz que o desenvolvedor escreve a consulta na própria linguagem, sem usar outras, como o SQL [@ms-2005-pdc-anuncio]. No artigo de 2007, o LINQ to SQL traduz a árvore de expressão para uma expressão SQL [@box-hejlsberg-2007-linq]. O livro lê disso que o LINQ não elimina o SQL, mas as fontes não afirmam isso.
+
+**Frente à programação funcional.** A Learn descreve o LINQ como uma API (*application programming interface*, interface de programação) de funções de ordem superior, com a forma declarativa da consulta [@msl-linq-visao-geral], e a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp]. As fontes do capítulo não dizem se o desenho do LINQ foi influenciado pelas linguagens funcionais ou pelas linguagens de consulta, e este livro não afirma isso. [a verificar: depoimento de época de Hejlsberg ou da equipe de design sobre as influências do LINQ]
 
 ### O que veio depois
 
-A @tbl-depois-csharp3 reúne as novidades posteriores que a página de histórico lista em torno de alguns recursos do C# 3.0. A relação é de tema: as fontes lidas não dizem que uma novidade derivou da outra.
+A @tbl-depois-csharp3 reúne as novidades posteriores que a página de histórico lista em torno de alguns recursos do C# 3.0. A relação é de tema: as fontes do capítulo não dizem que uma novidade derivou da outra.
 
 | Recurso do C# 3.0 | Novidade posterior | Versão |
 | --- | --- | --- |
@@ -76,7 +78,9 @@ A @tbl-depois-csharp3 reúne as novidades posteriores que a página de históric
 
 : Novidades posteriores ligadas aos recursos do C# 3.0 {#tbl-depois-csharp3}
 
-Os fatos vêm da página de histórico, e os blocos `extension` da página sobre os métodos de extensão [@msl-historia-csharp; @msl-metodos-extensao]. A página sobre os recursos que sustentam o LINQ também diz que, a partir do C# 7, tuplas criam tipos sem nome [@msl-recursos-linq]. A página sobre tipos anônimos sugere tuplas para código novo, salvo quando se precisa de árvores de expressão [@msl-tipos-anonimos].
+Os fatos vêm da página de histórico, e os blocos `extension` da página sobre os métodos de extensão [@msl-historia-csharp; @msl-metodos-extensao].
+
+A página sobre os recursos que sustentam o LINQ também diz que, a partir do C# 7, tuplas criam tipos sem nome [@msl-recursos-linq]. A página sobre tipos anônimos sugere tuplas para código novo, salvo quando se precisa de árvores de expressão [@msl-tipos-anonimos].
 
 ### O programa do capítulo
 
@@ -220,7 +224,7 @@ Resposta: a variável `caros` guarda a consulta, e não o resultado; ela foi ava
 
 Considere a frase "O LINQ foi inspirado na programação funcional". Separe o que as fontes do capítulo sustentam do que elas não sustentam e reescreva a frase de modo que só contenha o que as fontes dizem.
 
-Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp], e a Learn descreve o LINQ como uma API de funções de ordem superior [@msl-linq-visao-geral]. As fontes não dizem que a programação funcional inspirou o desenho do LINQ. A frase reescrita: a Learn descreve o LINQ como uma API de funções de ordem superior e o C# 3.0 como o início de uma linguagem híbrida, mas as fontes lidas não dizem que o desenho do LINQ tenha sido inspirado pelas linguagens funcionais.
+Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp], e a Learn descreve o LINQ como uma API de funções de ordem superior [@msl-linq-visao-geral]. As fontes não dizem que a programação funcional inspirou o desenho do LINQ. A frase reescrita: a Learn descreve o LINQ como uma API de funções de ordem superior e o C# 3.0 como o início de uma linguagem híbrida, mas as fontes do capítulo não dizem que o desenho do LINQ tenha sido inspirado pelas linguagens funcionais.
 
 ## Resumo
 
@@ -229,7 +233,7 @@ Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma lingu
 - O LINQ se apoia em recursos de uso geral: inferência de tipo, inicializadores, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 - A expressão de consulta é traduzida de forma mecânica em chamadas de métodos, e as duas sintaxes descrevem a mesma consulta [@box-hejlsberg-2007-linq; @msl-consulta-basico].
 - A consulta só é avaliada quando se percorre o resultado; a mesma expressão lambda pode virar delegado, em LINQ sobre objetos, ou árvore de expressão, em LINQ sobre bancos de dados [@box-hejlsberg-2007-linq; @msl-lambdas].
-- As fontes lidas não dizem que o LINQ tenha sido inspirado pela programação funcional ou pelo SQL; a ligação feita pelo livro é de tema.
+- As fontes do capítulo não dizem que o LINQ tenha sido inspirado pela programação funcional ou pelo SQL; a ligação feita pelo livro é de tema.
 
 ## Exercícios
 

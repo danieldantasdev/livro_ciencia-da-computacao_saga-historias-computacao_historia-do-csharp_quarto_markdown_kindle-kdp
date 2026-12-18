@@ -50,7 +50,7 @@ No C#, o ambiente de execução (*Common Language Runtime*, CLR) guarda o tipo g
 
 #### Antes da 2.0: o desenho para o CLR
 
-Em 2001, antes do C# 2.0, Andrew Kennedy e Don Syme, da Microsoft Research, publicaram, pela editora ACM Press (da *Association for Computing Machinery*), o artigo "Design and Implementation of Generics for the .NET Common Language Runtime". O resumo diz que o CLR tinha um sistema de tipos compartilhado, uma linguagem intermediária e um ambiente de execução dinâmico, e que os autores o estendem com suporte direto ao polimorfismo paramétrico. Descrevem o desenho com exemplos numa versão estendida do C#, explicam a implementação com um protótipo de extensão do ambiente de execução e listam entre as características do desenho a instanciação sobre tipos de valor, os tipos exatos em tempo de execução, a especialização por JIT e o compartilhamento de código por representação [@kennedy-syme-2001]. O que se cita aqui é o resumo. As fontes lidas não dizem que esse artigo originou o recurso do C# 2.0, e o livro não afirma isso.
+Em 2001, antes do C# 2.0, Andrew Kennedy e Don Syme, da Microsoft Research, publicaram, pela editora ACM Press (da *Association for Computing Machinery*), o artigo "Design and Implementation of Generics for the .NET Common Language Runtime". O resumo diz que o CLR tinha um sistema de tipos compartilhado, uma linguagem intermediária e um ambiente de execução dinâmico, e que os autores o estendem com suporte direto ao polimorfismo paramétrico. Descrevem o desenho com exemplos numa versão estendida do C#, explicam a implementação com um protótipo de extensão do ambiente de execução e listam entre as características do desenho a instanciação sobre tipos de valor, os tipos exatos em tempo de execução, a especialização por JIT e o compartilhamento de código por representação [@kennedy-syme-2001]. O que se cita aqui é o resumo. As fontes do capítulo não dizem que esse artigo originou o recurso do C# 2.0, e o livro não afirma isso.
 
 O que mudou no CLR por causa dos genéricos fica para o volume 2 da saga, *A História do .NET*, previsto e ainda não publicado. Aqui interessa a linguagem.
 
@@ -78,7 +78,7 @@ A Learn diz que a palavra `partial` deixa dividir a definição de uma classe, d
 
 ### O que veio depois
 
-A @tbl-depois reúne as novidades posteriores que a página de histórico de versões lista em torno de cada recurso. A relação é de tema: as fontes lidas não dizem que uma novidade derivou da outra, salvo onde o texto abaixo indica.
+A @tbl-depois reúne as novidades posteriores que a página de histórico de versões lista em torno de cada recurso. A relação é de tema: as fontes do capítulo não dizem que uma novidade derivou da outra, salvo onde o texto abaixo indica.
 
 | Recurso do C# 2.0 | Novidade posterior | Versão |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ A @tbl-depois reúne as novidades posteriores que a página de histórico de ver
 
 : Novidades posteriores ligadas aos recursos do C# 2.0 {#tbl-depois}
 
-Os fatos da tabela vêm da página de histórico [@msl-historia-csharp]. Duas observações. Primeiro, a "matemática genérica" do C# 11 é descrita ali como o que permite escrever algoritmos numéricos uma vez para todos os tipos numéricos, com a ajuda de membros estáticos em interfaces. Essa matemática depende de operadores, e Hejlsberg descreveu em 2004 que operadores, por serem membros estáticos, não podem constar de interfaces. As fontes lidas não ligam uma coisa à outra; a ligação é leitura deste livro. Segundo, os tipos de referência anuláveis do C# 8.0 funcionam de outro modo: a Learn diz que, ao contrário dos tipos de valor anuláveis, eles não criam uma estrutura nova em tempo de execução [@msl-anulaveis].
+Os fatos da tabela vêm da página de histórico [@msl-historia-csharp]. Duas observações. Primeiro, a "matemática genérica" do C# 11 é descrita ali como o que permite escrever algoritmos numéricos uma vez para todos os tipos numéricos, com a ajuda de membros estáticos em interfaces. Essa matemática depende de operadores, e Hejlsberg descreveu em 2004 que operadores, por serem membros estáticos, não podem constar de interfaces. As fontes do capítulo não ligam uma coisa à outra; a ligação é leitura deste livro. Segundo, os tipos de referência anuláveis do C# 8.0 funcionam de outro modo: a Learn diz que, ao contrário dos tipos de valor anuláveis, eles não criam uma estrutura nova em tempo de execução [@msl-anulaveis].
 
 ### O programa do capítulo
 
@@ -277,7 +277,7 @@ Resposta: no Java, um tipo primitivo não pode ser argumento de tipo, e o progra
 
 Considere a frase "O C# 11 resolveu o limite dos operadores nos genéricos". Separe o que as fontes do capítulo sustentam do que elas não sustentam, e reescreva a frase de modo que só contenha o que as fontes dizem.
 
-Resposta: em 2004, Hejlsberg explicou que operadores são membros estáticos e não podem constar de interfaces [@artima-2004-generics], e a página de histórico diz que o C# 11 trouxe a matemática genérica, para escrever algoritmos numéricos uma vez para todos os tipos numéricos [@msl-historia-csharp]. As fontes não ligam as duas coisas. A frase reescrita: o C# 11 trouxe a matemática genérica, e o limite que Hejlsberg descreveu em 2004 era o dos operadores nas interfaces, mas as fontes lidas não dizem que um recurso respondeu ao outro.
+Resposta: em 2004, Hejlsberg explicou que operadores são membros estáticos e não podem constar de interfaces [@artima-2004-generics], e a página de histórico diz que o C# 11 trouxe a matemática genérica, para escrever algoritmos numéricos uma vez para todos os tipos numéricos [@msl-historia-csharp]. As fontes não ligam as duas coisas. A frase reescrita: o C# 11 trouxe a matemática genérica, e o limite que Hejlsberg descreveu em 2004 era o dos operadores nas interfaces, mas as fontes do capítulo não dizem que um recurso respondeu ao outro.
 
 ## Resumo
 
@@ -305,7 +305,7 @@ Resposta: em 2004, Hejlsberg explicou que operadores são membros estáticos e n
 
 1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as quinze linhas da saída mostrada.
 2. Genéricos, tipos parciais, métodos anônimos, tipos de valor anuláveis, iteradores, e covariância e contravariância [@msl-historia-csharp].
-3. No C#, o ambiente de execução guarda a instanciação e cria uma versão especializada para o tipo de valor `int`; no Java, o apagamento de tipo troca o parâmetro de tipo por `Object` e o tipo primitivo nem é permitido como argumento [@msl-genericos-tempo-execucao; @oracle-tutorial-erasure; @oracle-tutorial-restricoes].
+3. No C#, o ambiente de execução guarda a instanciação e cria uma versão especializada para o tipo de valor `int` [@msl-genericos-tempo-execucao]; no Java, o apagamento de tipo troca o parâmetro de tipo por `Object` [@oracle-tutorial-erasure] e o tipo primitivo nem é permitido como argumento [@oracle-tutorial-restricoes].
 4. Por exemplo: o C# não aceita parâmetros que não sejam tipos, não tem especialização explícita nem parcial, e exige que o código funcione para qualquer tipo que cumpra as restrições, em vez de falhar só na instanciação [@msl-genericos-cpp].
 5. O compilador recusa a chamada a `CompareTo` com o erro `CS1061`, porque, sem restrição, o tipo `T` só tem os membros de `Object` [@artima-2004-generics]. O código do erro foi conferido por teste automatizado.
 6. Nada do corpo é executado: o corpo só roda quando alguém percorre a sequência, e cada nova enumeração o executa de novo [@msl-iteradores].

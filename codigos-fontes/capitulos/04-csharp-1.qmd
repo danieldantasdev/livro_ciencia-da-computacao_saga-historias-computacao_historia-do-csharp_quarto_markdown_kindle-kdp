@@ -7,7 +7,7 @@ Ao terminar este capítulo, você será capaz de:
 - Listar os recursos que a documentação atribui ao C# 1.0 e dizer o que a versão ainda não tinha
 - Explicar três decisões de design que Hejlsberg contrasta com Java e C++ nas entrevistas de 2003
 - Contar o caminho do anúncio de 2000 até o lançamento do Visual Studio .NET, e como as duas datas do C# 1.0 se conciliam
-- Explicar a padronização na Ecma (ECMA-334) e na ISO/IEC (23270), quem a conduz e quais edições existem
+- Explicar a padronização na Ecma (ECMA-334) e na ISO/IEC (23270; *International Organization for Standardization* e *International Electrotechnical Commission*, Organização Internacional de Normalização e Comissão Eletrotécnica Internacional), quem a conduz e quais edições existem
 
 ## Conteúdo
 

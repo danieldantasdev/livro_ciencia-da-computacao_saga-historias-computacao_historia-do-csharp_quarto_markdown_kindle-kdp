@@ -6,6 +6,14 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- Seis regras de texto no `PADROES.md` da retrospectiva da v0.4.0: frase com várias chaves, fonte lida em parte, texto sobre modo de linguagem, parágrafo com uma ideia e até três chaves, exercício e texto sem relato de processo, e siglas dos Objetivos como primeira ocorrência (#43).
+
+### Alterado
+
+- Capítulos 2, 3, 5 e 6: "fontes lidas" vira "fontes do capítulo"; capítulos 3, 4 e 6: siglas COOL, ISO/IEC e SQL expandidas nos Objetivos; capítulo 5: chaves da comparação com o Java ao lado de cada parte; capítulo 6: dois parágrafos divididos (#43).
+
 ## [0.4.0] · Parte III - 2026-12-17
 
 ### Adicionado

@@ -20,6 +20,7 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | Todo exemplo de código do livro, em `codigos-fontes/codigo/`, tem teste em `testes/unitarios/ExemplosDoLivro.Testes/`, em xUnit; o teste copia o exemplo para uma pasta temporária, roda o `dotnet` de verdade e confere cada linha de saída que o capítulo mostra | `dotnet test testes/unitarios/ExemplosDoLivro.Testes` passa, e cada pasta de `codigos-fontes/codigo/` aparece em um teste |
 | Quando o capítulo afirma que uma versão da linguagem recusa um recurso, o teste confere o código de erro do compilador (por exemplo, `CS9058` com `LangVersion` 11.0) | Ler o teste do capítulo ao lado da frase |
 | Quando o capítulo diz que um exemplo cabe em uma versão da linguagem (por exemplo, "só C# 1.0"), o teste compila o exemplo com essa `LangVersion`; se o exemplo usa sintaxe mais nova, o texto diz isso | Procurar no capítulo "cabe no C#", "só recursos do" e conferir o teste |
+| O texto sobre um modo de linguagem que recusa recursos diz só o erro que o compilador aponta no teste (código e mensagem); não generaliza para os demais recursos da versão nova, e a afirmação mais ampla vira outro teste | Ler a frase ao lado do teste e conferir que cada recurso citado tem o seu código de erro conferido |
 | O bloco de código que o capítulo mostra é igual ao arquivo executado em `codigos-fontes/codigo/`, salvo os comentários, que podem ficar de fora | Comparar o bloco com o `Program.cs` do exemplo, linha a linha, sem os comentários |
 | Exemplo em outra linguagem (C, C++), sem projeto .NET, só entra no capítulo depois de compilado e executado à mão, com as versões do compilador no texto; o que não puder ser executado fica de fora, e o exercício pede ao leitor | Conferir as versões do compilador no texto |
 
@@ -29,6 +30,8 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | --- | --- |
 | Toda afirmação sobre o que aconteceu (data, número, nome, causa) tem fonte lida e citada com `[@chave]`, e a chave existe em `referencias.bib`; fonte que não foi lida não entra no `.bib` | Toda chave citada existe no `.bib`; revisão do diff do `.bib` |
 | A citação cobre só o que a fonte diz: fala de um entrevistador não vai para o entrevistado, e o que a fonte permite concluir mas não afirma é escrito como interpretação; datas de um documento diferentes das de outro aparecem como a data de cada fonte, sem unir as duas | Para cada `[@chave]`, ler o trecho da fonte que sustenta a frase |
+| Frase com duas ou mais chaves `[@chave]` separa o que cada uma sustenta: cada chave fica junto da parte que ela cobre, e a frase não junta o que uma fonte diz com o que a outra diz | Para cada frase com mais de uma chave, ler cada fonte contra a sua parte |
+| Fonte lida só em parte (trecho da busca, página incompleta, artigo longo com trecho não lido) só sustenta o que está na parte lida; o resto vira `[a verificar]` no capítulo, e o `note` do `.bib` diz o que a fonte é, sem relato da leitura | Para cada fato do capítulo, achar o trecho lido que o sustenta |
 | Fonte lida por subagente volta com o trecho que apoia cada fato, o autor e a data tirados da página; fato sem trecho de apoio não entra no capítulo | Pedir o trecho na leitura e conferir o campo `note` do `.bib` |
 | O campo `note` do `.bib` descreve a fonte (tipo, idioma, o que a página não traz), não como ela foi lida | Ler os `note` e procurar relato de processo |
 | Fonte sem autor na página, identificada só pelo endereço (blog), leva a ressalva na primeira menção do autor, antes de qualquer outra frase que use o nome, e no `note` do `.bib` | Procurar no texto o nome do autor sem a ressalva |
@@ -44,7 +47,8 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | Os objetivos prometem só o que o capítulo entrega | Ler cada objetivo e achar a seção que o cumpre |
 | Todo exemplo resolvido traz a resposta, e todo exercício traz gabarito; resposta que é um fato cita a fonte, e resposta aberta ("Resposta livre") não precisa | Contar os `### Exemplo` e as linhas `Resposta:` de cada capítulo |
 | Número no enunciado (quantos termos, quantas linhas) e linhas de saída conferem com o gabarito, a tabela e o código | Reler cada exercício contra o gabarito e a saída do teste |
-| Os exercícios cobram o conteúdo do capítulo; nenhum pergunta como o autor pesquisou ou conferiu | Pergunta de revisão: algum exercício trata do método de pesquisa? |
+| Os exercícios cobram o conteúdo do capítulo; nenhum pergunta como o autor pesquisou ou conferiu, nem o resultado do teste automatizado; o texto não traz relato de processo como "fonte lida" ou "fontes lidas" (a expressão certa é "fontes do capítulo") | Pergunta de revisão: algum exercício trata do método de pesquisa? `grep -niE "fontes? lidas?" codigos-fontes/capitulos` volta vazio |
+| Parágrafo tem uma ideia principal e até três chaves `[@chave]`; com mais de uma ideia ou mais de três chaves, divide-se | Ler os parágrafos com mais de cinco linhas ou mais de três chaves |
 | Remissão a outro capítulo confere com `documentacoes/sumario.md` | Comparar cada "capítulo N" do texto com o sumário |
 | Sobre o outro volume da saga só há remissão ("fica para o volume 2"), nunca afirmação do que ele contém; enquanto ele não for publicado, a primeira menção de cada capítulo diz "previsto e ainda não publicado", e as seguintes podem dizer só "volume 2" | `grep -rn "volume 2"` nos capítulos, apêndices e prefácio |
 
@@ -52,7 +56,7 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 
 | Regra | Como conferir |
 | --- | --- |
-| Sigla e termo em inglês vêm com a expansão ou a tradução na primeira ocorrência em texto corrido de cada capítulo (SDK, CLR, XML, DLL, API, LINQ, PDC, MSDN, JNI), sem exceção por capítulo anterior; a expansão fica no texto, e só o termo que o livro define entra no glossário; termo em inglês vai em itálico | Primeira ocorrência de cada sigla fora de tabela, título e bloco de código, por arquivo |
+| Sigla e termo em inglês vêm com a expansão ou a tradução na primeira ocorrência em texto corrido de cada capítulo (SDK, CLR, XML, DLL, API, LINQ, PDC, MSDN, JNI), sem exceção por capítulo anterior; a expansão fica no texto, e só o termo que o livro define entra no glossário; termo em inglês vai em itálico | Primeira ocorrência de cada sigla fora de tabela, título e bloco de código, por arquivo; os Objetivos contam como primeira ocorrência, e o título de capítulo ou de seção é isento |
 | "Ecma" para a organização; "ECMA" só nos números dos padrões (o ECMA-334, no masculino) e no título de documento citado | `grep -rnP "\bECMA\b(?!-)" codigos-fontes/capitulos` só acha título de documento |
 | Os termos seguem o [glossário](documentacoes/glossario.md); termo novo entra primeiro no glossário | Comparar com o glossário |
 | Português do Brasil, norma culta, sem anglicismo desnecessário | Leitura do capítulo |
