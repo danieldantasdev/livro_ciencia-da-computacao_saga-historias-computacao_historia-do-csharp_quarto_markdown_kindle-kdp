@@ -44,6 +44,8 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | tipo anulável | Tipo de valor que aceita `null` (`int?`), do C# 2.0. Distinto dos tipos de referência anuláveis | nullable |
 | *record* (registro) | Tipo com igualdade por valor e sintaxe curta, do C# 9. "registro" no texto, `record` em código | struct de dados (como sinônimo) |
 | *pattern matching* (correspondência de padrões) | Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido | casamento de padrões |
+| expressão `switch` | Expressão com `switch` e braços `=>` que devolve um valor, do C# 8. "expressão `switch`" no texto | switch expression |
+| instrução `switch` | Instrução com `switch` e cláusulas `case`, desde o C# 1.0. "instrução `switch`" no texto | comando switch, declaração switch |
 | *top-level statements* (instruções de nível superior) | Programa sem classe `Main` explícita, do C# 9. "instruções de nível superior" no texto | comandos de topo |
 | diretiva `global using` | Diretiva `using` que vale para o projeto inteiro, do C# 10. "diretiva `global using`" no texto | using global, usings globais |
 | *namespace* de escopo de arquivo | Declaração `namespace X;` sem chaves, que vale para o arquivo inteiro, do C# 10. Em itálico na primeira ocorrência | namespace de arquivo |

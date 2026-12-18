@@ -4,6 +4,7 @@
 # Achado em capítulo falha (status 1), salvo capítulo da lista "com aviso", que só avisa.
 # Termo de "Evitar" com condição entre parênteses fica de fora, e o revisor confere.
 # O termo estrangeiro em itálico (*termo*) é a forma permitida na primeira ocorrência, e por isso o texto entre asteriscos não é conferido.
+# Só lê a pasta dos capítulos (apêndices e prefácio ficam fora) e não vê a forma errada que o glossário não lista.
 # A lista de ignorados guarda o termo que também é palavra comum do português; um por linha.
 
 glossario=${1:-documentacoes/glossario.md}

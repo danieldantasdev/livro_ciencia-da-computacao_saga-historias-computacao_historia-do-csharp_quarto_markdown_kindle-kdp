@@ -138,6 +138,9 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 **inferência de tipo**
 :   O compilador deduz o tipo de uma variável local declarada com `var` a partir da expressão de inicialização
 
+**instrução `switch`**
+:   Instrução com `switch` e cláusulas `case`, desde o C# 1.0. "instrução `switch`" no texto
+
 **ISO/IEC 23270**
 :   Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270`
 
@@ -212,6 +215,9 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 
 **`params` de coleções**
 :   O `params` aceitando qualquer tipo reconhecido como coleção, do C# 13. Em itálico (*params collections*) na primeira ocorrência
+
+**expressão `switch`**
+:   Expressão com `switch` e braços `=>` que devolve um valor, do C# 8. "expressão `switch`" no texto
 
 **_pattern matching_ (correspondência de padrões)**
 :   Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido

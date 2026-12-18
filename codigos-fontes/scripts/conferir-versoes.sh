@@ -12,6 +12,7 @@
 # costumam vir em código em linha). Achado em capítulo falha (status 1), salvo o da lista "com aviso", que só avisa.
 # "Atual" depois de um substantivo de código ("a compilação atual", "o valor atual") não é tempo e fica de fora.
 # Só lê a pasta dos capítulos; apêndices e prefácio não são varridos (passe a pasta como primeiro argumento para conferi-los).
+# A data da frase tem de ser a da leitura, o que o script não confere.
 # Limites: a frase que atravessa duas linhas é vista em partes, e a data de outra frase não vale para a palavra.
 
 pasta=${1:-codigos-fontes/capitulos}
