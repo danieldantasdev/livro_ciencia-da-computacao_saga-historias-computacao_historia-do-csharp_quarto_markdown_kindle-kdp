@@ -1,0 +1,63 @@
+#!/bin/sh
+# Testa codigos-fontes/scripts/conferir-glossario.sh com glossários e apêndices de exemplo.
+# Uso, a partir da raiz do repositório: sh testes/unitarios/conferir-glossario/testar.sh
+
+script=codigos-fontes/scripts/conferir-glossario.sh
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+falhas=0
+
+verificar() { # descrição, status esperado, status obtido
+  if [ "$2" = "$3" ]; then echo "ok: $1"; else echo "FALHOU: $1 (esperado $2, obtido $3)"; falhas=$((falhas + 1)); fi
+}
+contem() { # descrição, saída, trecho
+  case "$2" in *"$3"*) echo "ok: $1" ;; *) echo "FALHOU: $1"; falhas=$((falhas + 1)) ;; esac
+}
+
+printf '%s\n' '# Glossário' '' '| Termo | O que é | Evitar |' '| --- | --- | --- |' \
+  '| C# | A linguagem. Grafia sempre `C#` | C Sharp |' \
+  '| *COOL* (linguagem orientada a objetos tipo C) | Nome de projeto. Grafia `COOL` na primeira ocorrência | Cool |' \
+  '| expressão `switch` | Expressão com braços | switch expression |' >"$tmp/glossario.md"
+
+# Mesmos termos, com negrito, itálico e crase diferentes, e a contagem certa, passam.
+printf '%s\n' '# Apêndice C' '## Conteúdo' '' '**C#**' ':   A linguagem do livro' '' \
+  '**_COOL_ (linguagem orientada a objetos tipo C)**' ':   Nome do projeto' '' \
+  '**expressão `switch`**' ':   Expressão que devolve um valor' '' '## Resumo' '' '- São 3 termos, na grafia que o livro adotou.' >"$tmp/ok.qmd"
+sh "$script" "$tmp/glossario.md" "$tmp/ok.qmd" >/dev/null; status=$?
+verificar "os mesmos termos e a contagem certa passam" 0 "$status"
+
+# Termo que falta no apêndice é achado.
+printf '%s\n' '# Apêndice C' '**C#**' ':   A linguagem' '' '**_COOL_ (linguagem orientada a objetos tipo C)**' ':   Nome' '' '- São 2 termos.' >"$tmp/falta.qmd"
+saida=$(sh "$script" "$tmp/glossario.md" "$tmp/falta.qmd"); status=$?
+verificar "termo que falta no apêndice falha" 1 "$status"
+contem "aponta o termo que falta" "$saida" 'falta no apêndice C: expressão switch'
+
+# Termo a mais no apêndice é achado.
+printf '%s\n' '# Apêndice C' '**C#**' ':   A' '' '**_COOL_ (linguagem orientada a objetos tipo C)**' ':   N' '' '**expressão `switch`**' ':   E' '' '**novo termo**' ':   X' '' '- São 4 termos.' >"$tmp/sobra.qmd"
+saida=$(sh "$script" "$tmp/glossario.md" "$tmp/sobra.qmd"); status=$?
+verificar "termo a mais no apêndice falha" 1 "$status"
+contem "aponta o termo a mais" "$saida" 'não está no glossário: novo termo'
+
+# Contagem errada no resumo é achado.
+sed 's/São 3 termos/São 5 termos/' "$tmp/ok.qmd" >"$tmp/conta.qmd"
+saida=$(sh "$script" "$tmp/glossario.md" "$tmp/conta.qmd"); status=$?
+verificar "contagem errada no resumo falha" 1 "$status"
+contem "aponta a contagem" "$saida" 'diz 5 termos, e há 3 verbetes'
+
+# Resumo sem a linha "São N termos" é achado.
+grep -v "São 3 termos" "$tmp/ok.qmd" >"$tmp/semlinha.qmd"
+saida=$(sh "$script" "$tmp/glossario.md" "$tmp/semlinha.qmd"); status=$?
+verificar "resumo sem a linha de contagem falha" 1 "$status"
+contem "aponta o resumo sem contagem" "$saida" 'não traz a linha'
+
+# Arquivo ausente sai com 2.
+sh "$script" "$tmp/glossario.md" "$tmp/nao-existe.qmd" >/dev/null 2>&1; status=$?
+verificar "apêndice ausente sai com 2" 2 "$status"
+
+# Termo que começa por "Termo" não é tomado por cabeçalho.
+printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' '| Termo técnico | X | Y |' >"$tmp/g2.md"
+printf '%s\n' '**Termo técnico**' ':   X' '' '- São 1 termos.' >"$tmp/a2.qmd"
+sh "$script" "$tmp/g2.md" "$tmp/a2.qmd" >/dev/null; status=$?
+verificar "termo que começa por Termo passa" 0 "$status"
+
+[ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }
