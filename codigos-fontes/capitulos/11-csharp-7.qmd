@@ -27,7 +27,7 @@ O C# 7.1 foi a primeira versão pontual (*point release*) da linguagem, segundo 
 
 : Versões 7.x do C# e algumas novidades {#tbl-versoes-7}
 
-Fonte da tabela: [@msl-historia-csharp]. A coluna de novidades é uma seleção do livro, e a página lista mais itens em cada versão. [a verificar: as notas de versão e as propostas do `csharplang` do C# 7.1 ao 7.3, em documento da época]
+Fonte da tabela: [@msl-historia-csharp]. A coluna de novidades é uma seleção do livro, e a página lista mais itens em cada versão. O arquivo de histórico de versões do `csharplang` associa o C# 7.1 ao Visual Studio 2017 versão 15.3, o 7.2 à 15.5 e o 7.3 à 15.7, e lista os recursos de cada uma, sem datas de calendário [@csharplang-versoes]. O capítulo não leu as propostas de cada recurso nem as notas de versão da época.
 
 ### Variáveis `out` declaradas na chamada
 
@@ -223,7 +223,7 @@ A página de histórico lista, no C# 7.2, o `ref struct`: um tipo de estrutura q
 
 Segundo a Learn, o .NET tem tipos interligados que representam uma região contígua e tipada de memória, pensados para algoritmos que evitam copiar memória ou alocar no *heap* (área de memória gerenciada) além do necessário. Criar um trecho de memória (`Span<T>`) não duplica o *buffer* (área de memória): só se atualizam a referência e os deslocamentos, que formam a visão da memória [@msl-memoria-spans].
 
-O `Span<T>` pode ser apoiado por um vetor, por uma área de memória alocada com `stackalloc` ou por um ponteiro para memória não gerenciada. Como precisa ficar na pilha, tem restrições: um campo de classe não pode ser do tipo `Span<T>`, e um `Span<T>` não pode ser usado em operações assíncronas [@msl-memoria-spans]. O `ReadOnlySpan<T>` é a versão imutável, e o `Memory<T>` é o tipo que pode ficar no *heap*, sem as restrições do `Span<T>` [@msl-memoria-spans]. [a verificar: a versão do .NET em que o `Span<T>` surgiu, em documento da época]
+O `Span<T>` pode ser apoiado por um vetor, por uma área de memória alocada com `stackalloc` ou por um ponteiro para memória não gerenciada. Como precisa ficar na pilha, tem restrições: um campo de classe não pode ser do tipo `Span<T>`, e um `Span<T>` não pode ser usado em operações assíncronas [@msl-memoria-spans]. O `ReadOnlySpan<T>` é a versão imutável, e o `Memory<T>` é o tipo que pode ficar no *heap*, sem as restrições do `Span<T>` [@msl-memoria-spans]. A postagem de Rich Lander de 30 de maio de 2018, que anunciou o .NET Core 2.1, diz que a versão acrescentou o `Span<T>`, um tipo primitivo novo que opera sobre dados sem alocações [@lander-2018-dotnet-core-2-1]. O capítulo não leu fonte que diga em que versões de outras implementações do .NET ele chegou.
 
 O programa abaixo mostra um recorte de vetor, um `Span<int>` sobre `stackalloc` e um `ReadOnlySpan<char>` sobre um texto. Ele compila no modo de linguagem do C# 7.2 e roda no `net10.0`.
 

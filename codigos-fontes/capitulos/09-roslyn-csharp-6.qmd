@@ -16,7 +16,9 @@ A página de histórico de versões da Microsoft Learn dá o C# 6.0 como lançad
 
 Segundo a documentação do SDK (*software development kit*, kit de desenvolvimento de software) do Roslyn, os compiladores constroem um modelo detalhado do código, e o SDK dá acesso a esse modelo. A missão das APIs do Roslyn, nessa página, é abrir a caixa-preta, e com isso o compilador vira uma plataforma, com APIs para tarefas ligadas ao código [@msl-roslyn-sdk].
 
-Uma postagem de blog de arquivo sobre a visão prévia do Roslyn (a página não traz data; ver a próxima seção) usa a mesma imagem de caixa-preta: os compiladores gerenciados eram, historicamente, "opaque boxes" [@somasegar-roslyn-ctp]. Outra postagem da época apresenta o Roslyn como um conjunto de APIs de análise de código que a equipe passava a expor aos desenvolvedores [@lippert-roslyn-preview]. [a verificar: em que linguagem era escrito o compilador anterior ao Roslyn e como o Visual Studio o consultava, em documento da época]
+Uma postagem de blog de arquivo sobre a visão prévia do Roslyn (a página não traz data; ver a próxima seção) usa a mesma imagem de caixa-preta: os compiladores gerenciados eram, historicamente, "opaque boxes" [@somasegar-roslyn-ctp]. Outra postagem da época apresenta o Roslyn como um conjunto de APIs de análise de código que a equipe passava a expor aos desenvolvedores [@lippert-roslyn-preview].
+
+Segundo a postagem de Somasegar, os compiladores de então eram implementados em C++ nativo [@somasegar-roslyn-ctp]. A de Lippert diz que a infraestrutura existente, em C++ não gerenciado, não atenderia às necessidades da equipe [@lippert-roslyn-preview]. Nenhuma fonte do capítulo diz como o Visual Studio consultava o compilador anterior.
 
 ### A visão prévia de 2011
 
@@ -32,7 +34,7 @@ Em 3 de abril de 2014, segundo a retrospectiva do primeiro ano de código aberto
 
 Uma postagem de Cesar De la Torre traz a data de 2 de abril de 2014, mas o texto fala em 3 de abril, o segundo dia da //BUILD 2014. Ela dá o código em `roslyn.codeplex.com` e inclui uma seção sobre a *.NET Foundation* (fundação .NET) [@delatorre-2014-roslyn]. No blog do .NET, a postagem "The Next Generation of .NET", de 3 de abril de 2014, diz que o Roslyn fornece compiladores abertos do C# e do Visual Basic e que se podem criar ferramentas de análise de código com as mesmas APIs que a Microsoft usa no Visual Studio [@dotnet-2014-proxima-geracao].
 
-Em dezembro de 2026, o repositório está em `github.com/dotnet/roslyn`. A página dele mostra a licença de código aberto MIT e diz que todo o trabalho nos compiladores acontece direto no GitHub [@github-roslyn]. As páginas de 2014 do capítulo não citam a licença. [a verificar: a licença do Roslyn na data da abertura do código, em página de 2014]
+Em dezembro de 2026, o repositório está em `github.com/dotnet/roslyn`. A página dele mostra a licença de código aberto MIT e diz que todo o trabalho nos compiladores acontece direto no GitHub [@github-roslyn]. As páginas de 2014 do capítulo não citam a licença. Uma notícia do InfoQ de 3 de abril de 2014 diz que a Microsoft liberou o Roslyn sob a licença Apache [@martin-2014-roslyn-oss]. Em dezembro de 2026, a página do repositório mostra a licença MIT; o capítulo não leu fonte que diga se a licença mudou depois de 2014, nem o arquivo de licença daquela data.
 
 ### As fases do compilador
 
@@ -294,7 +296,7 @@ O programa compila no modo de linguagem do C# 6.0: o teste automatizado compila 
 
 ### O C# 6.0 e o Roslyn
 
-A página de histórico diz que a versão 6.0 saiu com o Roslyn [@msl-historia-csharp]. A postagem de Torgersen apresenta os recursos e não trata do Roslyn [@csharpfaq-csharp6]. Nenhuma fonte do capítulo diz que o Roslyn tenha tornado o C# 6.0 possível ou que os recursos tenham dependido dele. A leitura do livro é que as duas coisas chegaram juntas, e a ligação entre elas é de data. [a verificar: notas da versão do C# 6.0 e palestras da equipe do compilador sobre o design dos recursos, em documento da época]
+A página de histórico diz que a versão 6.0 saiu com o Roslyn [@msl-historia-csharp]. A postagem de Torgersen apresenta os recursos e não trata do Roslyn [@csharpfaq-csharp6]. Nenhuma fonte do capítulo diz que o Roslyn tenha tornado o C# 6.0 possível ou que os recursos tenham dependido dele. A leitura do livro é que as duas coisas chegaram juntas, e a ligação entre elas é de data. Um artigo de maio de 2014 da revista *Microsoft Developer Network Magazine* (MSDN Magazine), sobre uma prévia do C# 6.0 de março daquele ano, diz que os recursos específicos da linguagem estavam implementados inteiramente no compilador, sem depender de uma versão nova do .NET Framework [@michaelis-2014-csharp6-preview]. O capítulo não leu as notas de versão do C# 6.0 da época nem as palestras da equipe do compilador.
 
 O volume 2 (previsto e ainda não publicado) fica fora deste livro; o Roslyn é tratado neste capítulo.
 
