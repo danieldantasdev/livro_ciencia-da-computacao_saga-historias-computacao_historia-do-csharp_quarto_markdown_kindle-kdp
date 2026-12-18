@@ -8,6 +8,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 9 (Roslyn e C# 6): a visão prévia de 2011, a abertura do código em 2014, as fases do compilador e a API de sintaxe e de semântica, e os recursos do C# 6.0, com linha do tempo, três exemplos e dez exercícios com gabarito.
+- Dois exemplos de código do capítulo 9 em `codigos-fontes/codigo/cap09-csharp-6/` e `codigos-fontes/codigo/cap09-roslyn-analisador/` e os testes deles, que incluem a compilação no modo C# 6 e a recusa dos recursos no modo C# 5 (`CS8026`).
+- Quinze fontes no `referencias.bib` (documentação do SDK do Roslyn, páginas do C# 6, postagens de 2011, 2014 e 2015 e o repositório dotnet/roslyn) e dois termos no glossário (árvore sintática e modelo semântico).
 - Regras de figura iguais às do volume 2: o ADR002 (estilo dos diagramas) e o ADR001 (identidade visual da saga) em `documentacoes/registros-de-decisao-de-arquitetura/`, uma seção "Figuras" no `PADROES.md` com as quatro regras, o `gerar-figura.sh` e o `README.md` de `codigos-fontes/figuras/`, a fonte Inter em `codigos-fontes/capa/fontes/` e a centralização das figuras no `epub.css` (#46).
 - Checagem dos termos que a coluna "Evitar" do glossário manda não usar: o script `codigos-fontes/scripts/conferir-termos.sh`, o teste dele em `testes/unitarios/conferir-termos/` e um job `termos` no workflow `livro`, que falha o PR se um capítulo usar um desses termos (#44).
 - Seis regras de texto no `PADROES.md` da retrospectiva da v0.4.0: frase com várias chaves, fonte lida em parte, texto sobre modo de linguagem, parágrafo com uma ideia e até três chaves, exercício e texto sem relato de processo, e siglas dos Objetivos como primeira ocorrência (#43).
