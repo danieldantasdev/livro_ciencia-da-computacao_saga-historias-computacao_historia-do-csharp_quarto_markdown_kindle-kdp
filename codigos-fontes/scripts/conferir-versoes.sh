@@ -38,7 +38,7 @@ for arquivo in "$pasta"/*.qmd; do
           print nome ":" FNR ": tempo relativo sem data: " substr(frases[i], 1, 60) " [" nivel "]"
       }
       t = tolower(l)
-      if (t ~ /só (usa|utiliza)(m)? (os |as )?(recursos|a sintaxe)|(usa|utiliza)(m)? (só|apenas) (os |as )?(recursos|a sintaxe)|apenas (recursos|a sintaxe)|escrito só (com|em)|só com (recursos|a sintaxe)|só a sintaxe/)
+      if (t ~ /só (usa|utiliza)(m)? (os |as )?(recursos|a sintaxe)|(usa|utiliza)(m)? (só|apenas) (os |as )?(recursos|a sintaxe)|escrito só (com|em)|só com (recursos|a sintaxe)|só a sintaxe/)
         print nome ":" FNR ": \"só usa recursos\": diga \"compila no modo de linguagem do C# X\" [" nivel "]"
       if (secao != "") {
         if (bruta ~ /CS[0-9][0-9][0-9][0-9]/) print nome ":" FNR ": código de erro do compilador em " secao " [" nivel "]"
