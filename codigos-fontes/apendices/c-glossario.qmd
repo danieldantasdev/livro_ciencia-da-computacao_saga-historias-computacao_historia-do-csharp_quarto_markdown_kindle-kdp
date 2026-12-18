@@ -2,7 +2,7 @@
 
 ## Objetivos
 
-Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfabética; o texto de cada verbete diz o que o termo é e qual grafia o livro usa. O apêndice reproduz o glossário de trabalho do livro, e por isso alguns verbetes trazem também a regra de grafia que o texto segue.
+Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfabética; o texto de cada verbete diz o que o termo é e qual grafia o livro usa.
 
 ## Conteúdo
 
@@ -10,7 +10,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Marca no texto para data, versão ou fato que ainda não foi conferido em fonte. O apêndice D lista as marcas que restam, por capítulo
 
 **analisador**
-:   Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta
+:   Componente que examina o código em busca de problemas, sobre o Roslyn. Em inglês, *analyzer*
 
 **apagamento de tipo (_type erasure_)**
 :   Técnica do Java em que o compilador tira os parâmetros de tipo e usa `Object` no bytecode; o C# não faz isso
@@ -28,16 +28,16 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Estrutura de dados em que cada nó é uma expressão, montada pelo compilador a partir de uma expressão lambda atribuída a `Expression<...>`
 
 **árvore sintática**
-:   Representação em árvore do texto do código, produzida pela fase de análise do compilador; no Roslyn guarda todo o texto e não muda depois de criada. *Syntax tree* só ao citar o tipo `SyntaxTree`
+:   Representação em árvore do texto do código, produzida pela fase de análise do compilador; no Roslyn guarda todo o texto e não muda depois de criada. Em inglês, *syntax tree*; o tipo é `SyntaxTree`
 
 **_async streams_ (fluxos assíncronos)**
-:   Sequências produzidas e consumidas de forma assíncrona, com `IAsyncEnumerable<T>`, `await foreach` e `yield return` em método `async`, do C# 8. Chamar de "fluxos assíncronos" no texto corrido
+:   Sequências produzidas e consumidas de forma assíncrona, com `IAsyncEnumerable<T>`, `await foreach` e `yield return` em método `async`, do C# 8
 
 **`async void`**
 :   Método assíncrono que devolve `void`, usado só em tratadores de evento, porque o chamador não o aguarda nem pega a exceção dele
 
 **_async/await_ (assíncrono/aguardar)**
-:   Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código; "programação assíncrona" no texto corrido
+:   Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código
 
 **_boxing_ e _unboxing_ (empacotamento e desempacotamento)**
 :   Conversão de um tipo de valor para `object`, que o coloca no *heap*, e a conversão de volta. Capítulo 3
@@ -49,7 +49,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   A linguagem derivada do C com classes inspiradas no Simula. Grafia `C++`; em nome de arquivo, `cpp`
 
 **_champion_ (patrocinador)**
-:   Membro da LDT que decide patrocinar uma ideia e levá-la a um LDM. *Champion* em itálico, com a tradução, na primeira ocorrência
+:   Membro da LDT que decide patrocinar uma ideia e levá-la a um LDM
 
 **classe parcial**
 :   Classe declarada com `partial`, cuja definição se divide em dois ou mais arquivos e se junta na compilação
@@ -58,7 +58,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Ambiente de execução do .NET. Este livro não detalha o CLR, que fica para o volume 2 (previsto e ainda não publicado)
 
 **COM**
-:   Sigla de *Component Object Model* (modelo de objetos de componentes), tecnologia de componentes do Windows; sigla COM depois da primeira ocorrência
+:   Sigla de *Component Object Model* (modelo de objetos de componentes), tecnologia de componentes do Windows
 
 **construtor primário**
 :   Parâmetros do construtor declarados na própria declaração do tipo, do C# 12 (nos registros desde o C# 9)
@@ -67,10 +67,10 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Objeto (`SynchronizationContext`) que decide em que linha de execução o código continua depois de um `await`
 
 **_COOL_ (linguagem orientada a objetos tipo C)**
-:   Nome de projeto da linguagem antes de se chamar C#. Grafia `COOL`, em itálico na primeira ocorrência, com a tradução. Segundo Hejlsberg (entrevista de 2009), expande-se *C-style Object Oriented Language*; a data do nome não foi confirmada nas fontes do livro
+:   Nome de projeto da linguagem antes de se chamar C#. Grafia `COOL`. Segundo Hejlsberg (entrevista de 2009), expande-se *C-style Object Oriented Language*; a data do nome não foi confirmada nas fontes do livro
 
 **correção de código**
-:   Sugestão que corrige o problema que um analisador ou o compilador aponta; costuma vir no mesmo projeto do analisador. *Code fix* em itálico só ao citar o termo da fonte
+:   Sugestão que corrige o problema que um analisador ou o compilador aponta; costuma vir no mesmo projeto do analisador. Em inglês, *code fix*
 
 **corrotina (_coroutine_)**
 :   Mecanismo do Kotlin para computações que se suspendem e retomam, usado para programação assíncrona e geradores. Capítulo 18
@@ -82,16 +82,16 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   O repositório dotnet/csharplang, onde ficam propostas e notas do LDM. Sempre em código
 
 **delegado (_delegate_)**
-:   Tipo que representa uma referência a um método com uma assinatura. Base dos eventos no C#. Grafia `delegado`, com *delegate* em itálico na primeira ocorrência
+:   Tipo que representa uma referência a um método com uma assinatura. Base dos eventos no C#. Grafia `delegado`, do inglês *delegate*
 
 **Delphi**
 :   Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Sem data de lançamento confirmada nas fontes do livro
 
 **diretiva `global using`**
-:   Diretiva `using` que vale para o projeto inteiro, do C# 10. "diretiva `global using`" no texto
+:   Diretiva `using` que vale para o projeto inteiro, do C# 10
 
 **DLR**
-:   Sigla de *Dynamic Language Runtime* (ambiente de execução de linguagens dinâmicas); só em remissão ao volume 2
+:   Sigla de *Dynamic Language Runtime* (ambiente de execução de linguagens dinâmicas); fica para o volume 2 (previsto e ainda não publicado)
 
 **`dynamic`**
 :   Tipo estático do C# 4.0 cujas operações não são conferidas pelo compilador e se resolvem na execução
@@ -124,7 +124,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Processo pelo qual a ISO/IEC JTC 1 adota um padrão já aprovado pela Ecma. Capítulo 4
 
 **_generics_ (genéricos)**
-:   Parâmetros de tipo em classes, métodos e interfaces (`List<T>`). No texto, "genéricos" depois da primeira ocorrência
+:   Parâmetros de tipo em classes, métodos e interfaces (`List<T>`)
 
 **hierarquia fechada**
 :   Classe com o modificador `closed`, que só se deriva no *assembly* que a declara, do C# 15
@@ -133,13 +133,13 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Forma do *source generator* que divide a geração em etapas pequenas e reaproveita resultados; no estado de 18 de dezembro de 2026, o documento do Roslyn diz que substitui a primeira forma
 
 **índice e intervalo**
-:   Os tipos `Index` e `Range` e os operadores `^` e `..`, do C# 8. No texto corrido, "índices e intervalos"
+:   Os tipos `Index` e `Range` e os operadores `^` e `..`, do C# 8
 
 **inferência de tipo**
 :   O compilador deduz o tipo de uma variável local declarada com `var` a partir da expressão de inicialização
 
 **instrução `switch`**
-:   Instrução com `switch` e cláusulas `case`, desde o C# 1.0. "instrução `switch`" no texto
+:   Instrução com `switch` e cláusulas `case`, desde o C# 1.0
 
 **ISO/IEC 23270**
 :   Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270`
@@ -154,22 +154,22 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Propriedade do arquivo de projeto que fixa a versão da linguagem aceita pelo compilador (por exemplo, `<LangVersion>11.0</LangVersion>`). Sempre em código
 
 **_LDM_ (_Language Design Meeting_, reunião de design da linguagem)**
-:   Reunião da equipe de design do C#; as notas ficam públicas no `csharplang`. Sigla LDM depois da primeira ocorrência
+:   Reunião da equipe de design do C#; as notas ficam públicas no `csharplang`
 
 **_LDT_ (_Language Design Team_, equipe de design da linguagem)**
-:   Equipe que desenha o C#, no `csharplang`. Sigla LDT depois da primeira ocorrência
+:   Equipe que desenha o C#, no `csharplang`
 
 **_LINQ_ (_Language-Integrated Query_, consulta integrada à linguagem)**
-:   Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência
+:   Conjunto de recursos para consultar coleções na própria linguagem
 
 **literal de texto bruto**
-:   Literal delimitado por três ou mais aspas duplas, sem escapes, do C# 11. Em itálico (*raw string literal*) na primeira ocorrência
+:   Literal delimitado por três ou mais aspas duplas, sem escapes, do C# 11. Em inglês, *raw string literal*
 
 **máquina de estados**
 :   Estrutura que o compilador gera para o método assíncrono, com o estado de cada `await` e os locais do método
 
 **matemática genérica**
-:   Algoritmos numéricos escritos uma vez para vários tipos, com as interfaces de `System.Numerics`. Em itálico (*generic math*) na primeira ocorrência
+:   Algoritmos numéricos escritos uma vez para vários tipos, com as interfaces de `System.Numerics`. Em inglês, *generic math*
 
 **membro de extensão**
 :   Membro declarado num bloco `extension`, do C# 14, que inclui propriedades e membros estáticos. "método de extensão" continua valendo para o método estático
@@ -193,34 +193,34 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Método que uma classe derivada pode sobrescrever. No C# exige `virtual` na base e `override` na derivada. Capítulo 4
 
 **modelo semântico**
-:   O que o Roslyn responde sobre o significado do código (símbolos e tipos), a partir de uma compilação com as referências. `SemanticModel` só ao citar o tipo
+:   O que o Roslyn responde sobre o significado do código (símbolos e tipos), a partir de uma compilação com as referências. `SemanticModel` é o tipo
 
 **monomorfização (_monomorphization_)**
 :   Técnica do Rust em que o compilador troca o código genérico por código específico, com os tipos concretos usados no programa. Capítulo 18
 
 **_namespace_ de escopo de arquivo**
-:   Declaração `namespace X;` sem chaves, que vale para o arquivo inteiro, do C# 10. Em itálico na primeira ocorrência
+:   Declaração `namespace X;` sem chaves, que vale para o arquivo inteiro, do C# 10
 
 **.NET**
-:   A plataforma, assunto do volume 2. Aqui só entra em remissão para o volume 2. Grafia `.NET`; `.NET Framework` e `.NET` (moderno) são nomes distintos e sempre se escreve qual
+:   A plataforma, assunto do volume 2. Fica para o volume 2 (previsto e ainda não publicado). Grafia `.NET`; `.NET Framework` e `.NET` (moderno) são nomes distintos e sempre se escreve qual
 
 **_.NET Foundation_ (fundação .NET)**
-:   Organização independente anunciada em 3 de abril de 2014 para estimular o desenvolvimento aberto das tecnologias de código aberto do .NET, segundo a postagem de Somasegar. *.NET Foundation* em itálico, com a tradução, na primeira ocorrência
+:   Organização independente anunciada em 3 de abril de 2014 para estimular o desenvolvimento aberto das tecnologias de código aberto do .NET, segundo a postagem de Somasegar
 
 **_nullable reference types_ (tipos de referência anuláveis)**
-:   Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas
+:   Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Sigla em inglês: NRT
 
 **parâmetro de tipo**
 :   O nome que um tipo ou método genérico recebe no lugar de um tipo (o `T` de `List<T>`); o tipo escolhido no uso é o argumento de tipo
 
 **`params` de coleções**
-:   O `params` aceitando qualquer tipo reconhecido como coleção, do C# 13. Em itálico (*params collections*) na primeira ocorrência
+:   O `params` aceitando qualquer tipo reconhecido como coleção, do C# 13. Em inglês, *params collections*
 
 **expressão `switch`**
-:   Expressão com `switch` e braços `=>` que devolve um valor, do C# 8. "expressão `switch`" no texto
+:   Expressão com `switch` e braços `=>` que devolve um valor, do C# 8
 
 **_pattern matching_ (correspondência de padrões)**
-:   Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido
+:   Recurso para testar a forma de um valor (`is`, `switch`)
 
 **proposta**
 :   Documento que descreve uma mudança possível na linguagem, no `csharplang`. A proposta não é promessa
@@ -229,7 +229,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Membro de uma classe que se usa como campo e se executa como método (`get` e `set`). Decisão de design do C# 1.0, capítulo 3. Grafia `propriedade`, não "property"
 
 **_record_ (registro)**
-:   Tipo com igualdade por valor e sintaxe curta, do C# 9. "registro" no texto, `record` em código
+:   Tipo com igualdade por valor e sintaxe curta, do C# 9. Em código, `record`
 
 **restrição (_constraint_)**
 :   Condição que o C# exige de um argumento de tipo, escrita com `where` (por exemplo, `where T : IComparable<T>`)
@@ -238,7 +238,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   O compilador do C# (e do Visual Basic) escrito em C#, aberto como plataforma de serviços de compilador. Detalhado no capítulo 9
 
 **_SDK_ (_software development kit_, kit de desenvolvimento de software)**
-:   Conjunto de ferramentas instalado na máquina, com o compilador e o comando `dotnet`. Sigla SDK depois da primeira ocorrência; "versão do SDK" é o número dessa ferramenta (por exemplo, 10.0.202)
+:   Conjunto de ferramentas instalado na máquina, com o compilador e o comando `dotnet`. A "versão do SDK" é o número dessa ferramenta (por exemplo, 10.0.202)
 
 **sintaxe de consulta e sintaxe de método**
 :   As duas formas de escrever uma consulta LINQ: com `from ... select` ou com chamadas encadeadas (`Where`, `Select`)
@@ -250,7 +250,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Tipo que representa uma região contígua de memória e precisa ficar na pilha; os tipos `ref struct`, do C# 7.2, permitem tipos assim. Sempre em código
 
 **_thread_ (linha de execução)**
-:   Sequência de execução de um programa; no texto, a primeira ocorrência traz as duas formas, e depois se usa *thread*
+:   Sequência de execução de um programa
 
 **tipo anônimo**
 :   Tipo sem nome escrito no código, criado pelo compilador a partir de `new { ... }`, com propriedades somente de leitura
@@ -262,7 +262,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Tipo `T?` sobre um tipo de valor (`int?`), instância do *struct* genérico `System.Nullable<T>`. Não confundir com tipo de referência anulável (C# 8.0)
 
 **_top-level statements_ (instruções de nível superior)**
-:   Programa sem classe `Main` explícita, do C# 9. "instruções de nível superior" no texto
+:   Programa sem classe `Main` explícita, do C# 9
 
 **traço (_trait_)**
 :   Conjunto de comportamentos que um tipo do Rust implementa. Capítulo 18
@@ -274,7 +274,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Ambiente integrado de desenvolvimento da Borland, de que Hejlsberg foi o autor original. Sem data de lançamento confirmada nas fontes do livro
 
 **união**
-:   Tipo declarado com `union`, de valor de um entre vários tipos de caso, do C# 15. Em itálico (*union type*) na primeira ocorrência
+:   Tipo declarado com `union`, de valor de um entre vários tipos de caso, do C# 15. Em inglês, *union type*
 
 **união discriminada (TypeScript)**
 :   União de tipos do TypeScript em que todos os membros têm uma propriedade comum de tipo literal, o que permite estreitar o tipo. Não é a *union* do C# 15. Capítulo 18
@@ -296,5 +296,5 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 
 ## Resumo
 
-- São 94 termos, na grafia que o livro adotou.
+- São 96 termos, na grafia que o livro adotou.
 - O livro usa cada termo com a grafia indicada no verbete.

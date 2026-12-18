@@ -8,12 +8,14 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Script `conferir-glossario.sh`, que o CI roda em cada PR, e o teste dele: acusa termo que está só no glossário de trabalho ou só no apêndice C e a contagem errada de termos no resumo do apêndice (tarefa #83).
 - Regra no `PADROES.md`: o intervalo de versões não é a data de um recurso (tarefa #84).
 - Regra no `PADROES.md`: o título de seção só afirma o que a fonte sustenta.
 - Regra no `PADROES.md`: os apêndices A a D dispensam exemplos e exercícios, e o glossário do apêndice C não carrega instrução editorial; a introdução das regras remete à seção "Estrutura do capítulo".
 
 ### Alterado
 
+- O apêndice C passa a trazer só a definição e a grafia para quem lê, sem a instrução de quem escreve ("depois da primeira ocorrência", "só em remissão"), e o resumo dele conta 96 termos (tarefa #83).
 - O sumário passa a pedir, no apêndice B, a versão da linguagem, a data e a plataforma, e não a versão do compilador, e diz que os apêndices não têm exemplos nem exercícios.
 
 ## [0.7.0] · Parte VI e apêndices - 2026-12-18

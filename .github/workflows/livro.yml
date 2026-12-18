@@ -36,5 +36,7 @@ jobs:
         run: sh codigos-fontes/scripts/conferir-aspas.sh
       - name: Conferir tempo relativo, "só usa recursos" e código de erro em exercício
         run: sh codigos-fontes/scripts/conferir-versoes.sh
+      - name: Conferir que o apêndice C traz os termos do glossário
+        run: sh codigos-fontes/scripts/conferir-glossario.sh
       - name: Conferir as URLs repetidas no referencias.bib
         run: sh codigos-fontes/scripts/conferir-fontes.sh
