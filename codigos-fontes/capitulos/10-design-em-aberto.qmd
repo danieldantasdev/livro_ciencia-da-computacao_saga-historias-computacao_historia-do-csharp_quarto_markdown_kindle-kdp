@@ -29,7 +29,9 @@ As notas servem a três fins: registrar as decisões para que se aja sobre elas,
 
 O mesmo documento descreve o estilo: as notas são a voz coletiva do LDM e cobrem a discussão, as opções e o raciocínio, e não só as decisões. Elas nunca dizem quem falou o quê, porque, nas palavras do documento, "the notes are not minutes" (as notas não são atas) [@csharplang-notas-leiame].
 
-O ciclo das notas começa, em geral, com anotações brutas, marcadas como tal e limpas depois; quando ficam prontas, uma discussão é aberta para a comunidade comentar as decisões [@csharplang-notas-leiame]. As notas ficam em pastas por ano [@csharplang-leiame]. Este capítulo se apoia só em documentos do repositório. [a verificar: o que as palestras de Mads Torgersen e o blog do .NET dizem sobre o processo de design, em fonte primária]
+O ciclo das notas começa, em geral, com anotações brutas, marcadas como tal e limpas depois; quando ficam prontas, uma discussão é aberta para a comunidade comentar as decisões [@csharplang-notas-leiame]. As notas ficam em pastas por ano [@csharplang-leiame].
+
+Uma nota de Mads Torgersen de janeiro de 2015, publicada no repositório do Roslyn, diz que as notas de design são documentos de um momento no tempo e que serão publicadas como *issues* no GitHub, onde por um período se pode comentá-las, e que as reações alimentam as reuniões seguintes [@torgersen-2015-notas-design-2015-01-21]. A mesma nota, sobre o time de design do C# 7 naquele começo de 2015, diz que Anders Hejlsberg, como arquiteto-chefe da linguagem, tinha a palavra final, e que Torgersen montava a pauta, conduzia as reuniões e escrevia as notas [@torgersen-2015-notas-design-2015-01-21]. Este capítulo se apoia em documentos de repositórios do GitHub; o capítulo não leu as palestras de Torgersen sobre o processo nem o blog do .NET.
 
 ### O ciclo de uma proposta
 
