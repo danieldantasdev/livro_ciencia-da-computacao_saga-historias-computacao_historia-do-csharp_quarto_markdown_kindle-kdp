@@ -34,7 +34,7 @@ O programa do capítulo traz essa forma de continuação, a anterior ao `await`:
 
 ### O anúncio do Async CTP
 
-A primeira aparição pública do recurso foi uma visão prévia. Uma postagem do blog de perguntas frequentes do C# diz que a Microsoft anunciou o *Visual Studio Async CTP* (*Community Technology Preview*, visão prévia da comunidade) e que uma versão futura da linguagem traria duas palavras-chave novas [@csharpfaq-async]. A postagem não traz autor nem data; os comentários mais antigos são de 28 de outubro de 2010. [a verificar: a data do anúncio do Async CTP e o evento em que foi feito, em página que a traga]
+A primeira aparição pública do recurso foi uma visão prévia. Uma postagem do blog de perguntas frequentes do C# diz que a Microsoft anunciou o *Visual Studio Async CTP* (*Community Technology Preview*, visão prévia da comunidade) e que uma versão futura da linguagem traria duas palavras-chave novas [@csharpfaq-async]. A postagem não traz autor nem data; os comentários mais antigos são de 28 de outubro de 2010. Uma postagem de Stephen Toub, com a data de 27 de outubro de 2010 exibida na página, diz que, na conferência de desenvolvedores profissionais (*Professional Developers Conference*, PDC) daquela manhã, Anders Hejlsberg tinha acabado de anunciar o Async CTP [@toub-2010-async-ctp].
 
 A postagem de Bruce D. Kyle, da Microsoft, diz que o anúncio saiu em uma postagem de S. Somasegar, vice-presidente sênior da divisão de desenvolvedores, e que o CTP se instala sobre a versão final do Visual Studio 2010 [@kyle-async-ctp]. A página da postagem de Somasegar não traz o autor; a atribuição vem da postagem de Kyle [@somasegar-async]. Nela, os comentários mais antigos também são de 28 de outubro de 2010. O que as páginas dizem do problema:
 
@@ -64,11 +64,13 @@ O artigo de Toub explica o que o compilador faz: ele reescreve o método `async`
 
 O estado -1 indica execução, ou antes da primeira chamada; zero ou mais indica suspensão no `await` de índice correspondente; e -2, que a operação terminou [@toub-2023-async]. Os valores locais do método viram campos da máquina, e os esperadores (*awaiters*) também [@toub-2023-async].
 
-A divisão de trabalho, para o autor, é esta: o compilador reescreve o fluxo de controle comum, e as bibliotecas fornecem uma representação universal para qualquer operação assíncrona [@toub-2023-async]. [a verificar: o trecho central do artigo de Toub, sobre o contexto de sincronização e o `ConfigureAwait`] [a verificar: artigos de época de Lucian Wischik e Mads Torgersen sobre o design do `async`]
+A divisão de trabalho, para o autor, é esta: o compilador reescreve o fluxo de controle comum, e as bibliotecas fornecem uma representação universal para qualquer operação assíncrona [@toub-2023-async].
+
+Na seção sobre o `SynchronizationContext` e o `ConfigureAwait`, Toub explica que o `await`, por padrão, consulta o `SynchronizationContext` em uso e também o `TaskScheduler`, e que o `ConfigureAwait(false)` faz o `await` deixar de consultar o `SynchronizationContext` e o `TaskScheduler` [@toub-2023-async]. Em outubro de 2011, Torgersen descreveu na *MSDN Magazine* (*Microsoft Developer Network*) o recurso como uma forma de escrever código sequencial descontínuo, e disse que os métodos assíncronos não agendam *threads* novas, e sim multiplexam as que já existem [@torgersen-2011-pause-play-await]. Os artigos de época de Lucian Wischik sobre o design, o capítulo não leu.
 
 ### Erros comuns de uso
 
-**O `async void`.** No artigo da *MSDN Magazine* (*Microsoft Developer Network*) de março de 2013, Stephen Cleary diz que o `async void` existe para tornar possíveis os tratadores de evento assíncronos. Os problemas que ele aponta: o método não dá ao chamador um jeito simples de saber que terminou; a exceção é lançada direto no `SynchronizationContext` e o `catch` do chamador não a pega; e o método é difícil de testar. A diretriz é preferir `async Task` ao `async void`, com a exceção dos tratadores de evento [@cleary-2013-boas-praticas]. A Learn diz o mesmo: o chamador de um método `async` que devolve `void` não pega as exceções dele, e por isso se devolve `Task` [@msl-tipos-retorno-async].
+**O `async void`.** No artigo da *MSDN Magazine* de março de 2013, Stephen Cleary diz que o `async void` existe para tornar possíveis os tratadores de evento assíncronos. Os problemas que ele aponta: o método não dá ao chamador um jeito simples de saber que terminou; a exceção é lançada direto no `SynchronizationContext` e o `catch` do chamador não a pega; e o método é difícil de testar. A diretriz é preferir `async Task` ao `async void`, com a exceção dos tratadores de evento [@cleary-2013-boas-praticas]. A Learn diz o mesmo: o chamador de um método `async` que devolve `void` não pega as exceções dele, e por isso se devolve `Task` [@msl-tipos-retorno-async].
 
 **O bloqueio de contexto.** O mesmo artigo diz que, em geral, é má ideia bloquear código assíncrono com `Task.Wait` ou `Task.Result`. O exemplo dele é um método que faz `await Task.Delay` e um chamador que espera a tarefa: o código trava (*deadlock*) em uma interface gráfica (GUI, *graphical user interface*) ou no ASP.NET, e funciona em um programa de console. A explicação é que o contexto de sincronização nesses ambientes deixa rodar um trecho de código por vez; o `await` tenta retomar nesse contexto, que está ocupado pela linha de execução que espera, e cada lado espera o outro.
 
@@ -159,7 +161,7 @@ A @tbl-linha-csharp5 reúne os marcos do capítulo. As datas das postagens de 20
 | Data | Marco | Fonte |
 | --- | --- | --- |
 | abr. 2010 | C# 4.0, com o Visual Studio 2010 | [@msl-historia-csharp] |
-| out. 2010 | Primeiros comentários nas postagens do Async CTP | [@csharpfaq-async; @somasegar-async] |
+| 27 out. 2010 | Toub escreve que Hejlsberg anunciou o Async CTP na PDC; primeiros comentários nas postagens do CTP em 28 out. | [@toub-2010-async-ctp; @csharpfaq-async; @somasegar-async] |
 | ago. 2012 | C# 5.0, com o Visual Studio 2012 | [@msl-historia-csharp] |
 | mar. 2013 | Cleary publica o artigo de boas práticas na MSDN Magazine | [@cleary-2013-boas-praticas] |
 | mar. 2023 | Toub publica o artigo sobre como o `async` e o `await` funcionam | [@toub-2023-async] |
