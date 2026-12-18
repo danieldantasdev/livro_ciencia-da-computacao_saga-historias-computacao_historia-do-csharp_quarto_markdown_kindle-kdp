@@ -46,4 +46,26 @@ verificar "termo da lista de ignorados passa" 0 "$status"
 sh "$script" "$tmp/nao-existe.md" "$tmp/cap" >/dev/null 2>&1; status=$?
 verificar "glossário ausente dá status 2" 2 "$status"
 
+# Termo estrangeiro em itálico é a forma permitida; o mesmo termo solto é achado.
+cat >"$tmp/glossario-italico.md" <<'GLO'
+| Termo | O que é | Evitar |
+| --- | --- | --- |
+| união | Tipo de valor de um entre vários tipos | union type, discriminated union |
+GLO
+mkdir "$tmp/cap-italico"
+printf '%s\n' '# Capítulo' 'A união (*union type*) vem em itálico.' 'Aqui o union type aparece solto.' >"$tmp/cap-italico/01.qmd"
+saida=$(sh "$script" "$tmp/glossario-italico.md" "$tmp/cap-italico" "$tmp/vazio.txt" "$tmp/vazio.txt"); status=$?
+verificar "termo solto falha mesmo com o termo em itálico em outra linha" 1 "$status"
+contem "aponta só a linha do termo solto" "$saida" '01.qmd:3: termo a evitar "union type" [erro]'
+case "$saida" in *01.qmd:2:*) echo "FALHOU: ignora o termo em itálico"; falhas=$((falhas + 1)) ;; *) echo "ok: ignora o termo em itálico" ;; esac
+
+# Negrito não apaga o termo, e asterisco de lista ou de multiplicação não abre itálico.
+mkdir "$tmp/cap-negrito"
+printf '%s\n' '# Capítulo' '**union type**' '* item union type *x*' '2 * 3 * 4 union type' >"$tmp/cap-negrito/01.qmd"
+saida=$(sh "$script" "$tmp/glossario-italico.md" "$tmp/cap-negrito" "$tmp/vazio.txt" "$tmp/vazio.txt"); status=$?
+verificar "termo em negrito, em item de lista ou perto de multiplicação falha" 1 "$status"
+contem "aponta o negrito" "$saida" '01.qmd:2: termo a evitar "union type"'
+contem "aponta o item de lista" "$saida" '01.qmd:3: termo a evitar "union type"'
+contem "aponta a multiplicação" "$saida" '01.qmd:4: termo a evitar "union type"'
+
 [ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }

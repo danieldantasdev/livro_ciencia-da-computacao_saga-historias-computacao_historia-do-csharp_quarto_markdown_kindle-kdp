@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Duas checagens novas no CI, com testes: `conferir-aspas.sh`, que acusa a segunda citação literal do capítulo e a tradução entre aspas, e `conferir-fontes.sh`, que acusa a mesma URL em duas chaves do `referencias.bib`.
 - Quatro regras de texto no `PADROES.md`, da retrospectiva da v0.5.0: o exercício não pergunta código de erro, `LangVersion` nem resultado de teste; o exemplo "compila no modo de linguagem do C# X" em vez de "só usa recursos do C# X"; o tempo relativo traz a data da leitura; cada objetivo corresponde a uma seção ou a um exemplo.
 - Capítulo 15 (C# 13, 14 e 15): os recursos de cada versão conforme as notas oficiais em dezembro de 2026, os tipos de extensão que viraram membros de extensão, as uniões e as hierarquias fechadas do C# 15, as propostas em andamento no Roslyn sem tratá-las como promessa e a convenção para atualizar o capítulo, com linha do tempo, três exemplos e dez exercícios com gabarito.
 - Dois exemplos de código do capítulo 15 em `codigos-fontes/codigo/cap15-csharp-13/` e `codigos-fontes/codigo/cap15-csharp-14/` e os testes deles, que incluem a compilação nos modos C# 13 e C# 14 e a recusa nos modos anteriores.
@@ -25,6 +26,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- O `conferir-termos.sh` passa a conferir os termos do glossário que levavam "(solto)" ou "(sozinho)" na coluna "Evitar" e ignora o texto em itálico; as demais condições entre parênteses (como "como sinônimo" e o "J++ (sozinho)") continuam com o revisor; a fonte repetida `msl-declaracoes` virou a chave `msl-var`.
 - Capítulos 1 a 11 ajustados às regras novas: exercícios e gabaritos sem código de erro nem resultado de teste, data ao lado de "hoje" e "atual" e "compila no modo de linguagem do C# X" no lugar de "só usa recursos".
 
 ## [0.5.0] · Parte IV - 2026-12-17
