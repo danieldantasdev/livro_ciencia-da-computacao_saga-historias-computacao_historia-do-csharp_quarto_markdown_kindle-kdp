@@ -6,8 +6,13 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.5.0] · Parte IV - 2026-12-17
+
 ### Adicionado
 
+- Capítulo 11 (C# 7.x): variáveis `out` na chamada, tuplas e desconstrução, funções locais, a forma inicial da correspondência de padrões, `ref` locais e de retorno, `ref struct` e `Span<T>`, com a série de versões 7.0 a 7.3, linha do tempo, três exemplos e dez exercícios com gabarito.
+- Dois exemplos de código do capítulo 11 em `codigos-fontes/codigo/cap11-csharp-7/` e `codigos-fontes/codigo/cap11-span/` e os testes deles, que incluem a compilação nos modos C# 7.0 e C# 7.2 e a recusa nos modos anteriores.
+- Nove fontes no `referencias.bib` (as duas postagens de Mads Torgersen sobre o C# 7.0 e sete páginas da Microsoft Learn).
 - Capítulo 10 (o design em aberto): o LDM e as notas públicas, o ciclo de uma proposta no `csharplang`, o caminho do `nameof` da ideia de 2013 à evolução até o C# 14 e o papel da comunidade e os limites dele, com linha do tempo, três exemplos e dez exercícios com gabarito.
 - Exemplo de código do capítulo 10 em `codigos-fontes/codigo/cap10-nameof/` e os testes dele, que incluem a recusa do `nameof(List<>)` no modo C# 13 (`CS9260`).
 - Nove fontes novas no `referencias.bib` (README e processo do `csharplang` e notas do LDM de 2013 e 2014) e dois termos no glossário.

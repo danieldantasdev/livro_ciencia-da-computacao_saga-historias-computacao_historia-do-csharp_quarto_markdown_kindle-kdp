@@ -43,7 +43,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | *pattern matching* (correspondência de padrões) | Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido | casamento de padrões |
 | *top-level statements* (instruções de nível superior) | Programa sem classe `Main` explícita, do C# 9. "instruções de nível superior" no texto | comandos de topo |
 | tupla | Agrupamento leve de valores, do C# 7. Plural: tuplas | tuple |
-| `Span<T>` | Tipo que representa uma região contígua de memória, do C# 7.2. Sempre em código | span (solto) |
+| `Span<T>` | Tipo que representa uma região contígua de memória e precisa ficar na pilha; os tipos `ref struct`, do C# 7.2, permitem tipos assim. Sempre em código | span (solto) |
 | analisador | Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta | analyzer (sem tradução) |
 | *source generator* (gerador de código-fonte) | Componente que gera código durante a compilação, sobre o Roslyn | gerador de código (sem "-fonte") |
 | árvore sintática | Representação em árvore do texto do código, produzida pela fase de análise do compilador; no Roslyn guarda todo o texto e não muda depois de criada. *Syntax tree* só ao citar o tipo `SyntaxTree` | árvore de sintaxe, AST |
