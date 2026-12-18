@@ -6,8 +6,11 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.7.0] · Parte VI e apêndices - 2026-12-18
+
 ### Adicionado
 
+- Dois termos no glossário, "expressão `switch`" e "instrução `switch`", com as formas a evitar, e a regra do `PADROES.md` de que a documentação de uma checagem diz o que ela não pega, com os limites dos scripts de conferência registrados no `CLAUDE.md`.
 - Script `conferir-versoes.sh`, que o CI roda em cada PR, e o teste dele: acusa tempo relativo sem data, "só usa recursos do C# X" e código de erro, `LangVersion` ou "teste automatizado" em exercício e gabarito.
 - Apêndices A a D em `codigos-fontes/apendices/`: a linha do tempo reúne os marcos das tabelas dos capítulos, com capítulo e fonte (A); os recursos de cada versão do C#, de 1.0 a 15, com data, plataforma e fonte (B); o glossário consolida os termos de `documentacoes/glossario.md` (C); e as fontes agrupam por família as entradas do `referencias.bib`, com as marcas "a verificar" que restam por capítulo (D).
 - Capítulo 19 (Lições de design e o futuro): seis lições de design, cada uma ligada a um episódio já contado e a uma fonte (contrato publicado, recurso geral, design aberto, premissa que envelhece, correção do `null` por adesão e abertura das ferramentas), os desafios abertos da compatibilidade e da complexidade crescente, o fechamento sem previsões e a linha do tempo dos episódios
@@ -45,6 +48,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- O capítulo 6 passa a dizer só o que o teste confirma sobre o modo do C# 2 (propriedades automáticas e métodos de extensão).
+- Os capítulos 11 e 15 usam "instrução `switch`" e "expressão `switch`", e o apêndice C traz os dois termos.
+- O capítulo 13 deixa de ligar a data da postagem de 10 de novembro de 2020 ao lançamento do C# 9, que a página de histórico dá em novembro de 2020.
+- Os cabeçalhos dos scripts de conferência e os parágrafos deles no `CLAUDE.md` passam a trazer os mesmos limites, nos quatro scripts.
 - Os capítulos 2 e 8 trocam três palavras de tempo relativo sem data ("atuais" e "hoje") por "então existentes" e "em dezembro de 2026", para passar no `conferir-versoes.sh`.
 - Os testes dos exemplos de código passam de `testes/unitarios/` para `testes/integracoes/`, e o `ExecutorDeExemplos.cs` passa a seguir o do volume 2: copia as subpastas do exemplo, desliga o servidor e o reúso de nós do MSBuild, para o teste não ficar pendurado, e roda o `dotnet` com a cultura `pt_BR` e as mensagens do compilador em inglês.
 - O `conferir-termos.sh` passa a conferir os termos do glossário que levavam "(solto)" ou "(sozinho)" na coluna "Evitar" e ignora o texto em itálico; as demais condições entre parênteses (como "como sinônimo" e o "J++ (sozinho)") continuam com o revisor; a fonte repetida `msl-declaracoes` virou a chave `msl-var`.

@@ -4,11 +4,11 @@ O planejamento vivo fica no GitHub Project do repositório (visualizações Tabe
 
 ## Agora
 
-- v0.7.0 · Parte VI e apêndices (ago/2027): capítulos 16 a 19 e apêndices A a D.
+- v1.0.0 · Revisão e publicação KDP (set/2027).
 
 ## Próximo
 
-- v1.0.0 · Revisão e publicação KDP (set/2027).
+- Depois da publicação: o volume 2 da saga, A História do .NET, em repositório próprio.
 
 O sumário e o cronograma detalhados estão em [documentacoes/sumario.md](documentacoes/sumario.md).
 
