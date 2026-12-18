@@ -1,0 +1,401 @@
+# C# frente a Java, Kotlin, TypeScript e Rust {#sec-comparacoes}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Comparar o C# com o Java, o Kotlin, o TypeScript e o Rust em quatro recursos (genéricos, anulabilidade, programação assíncrona e correspondência de padrões), a partir de um mesmo programa nas cinco linguagens
+- Dizer o que as fontes públicas afirmam sobre quem influenciou quem, com datas, e o que elas deixam sem dizer
+- Explicar por que o livro não compara desempenho sem medição reproduzível
+
+## Conteúdo
+
+### Como o capítulo compara
+
+O estado das páginas citadas neste capítulo é o de 18 de dezembro de 2026.
+
+Cinco regras valem para tudo o que ele compara. A primeira: o mesmo programa roda nas cinco linguagens e imprime as mesmas quatro linhas. A segunda: cada linguagem aparece com a versão indicada. A terceira: o que se diz de uma linguagem vem de uma página oficial dela (documentação, anúncio ou proposta de design). A quarta: semelhança entre duas linguagens não é influência, e o capítulo só afirma influência quando uma fonte a afirma. A quinta: o capítulo não compara desempenho.
+
+O @tbl-versoes mostra as versões usadas nos exemplos e como cada programa roda. As versões são as que o `Capitulo18Testes` executa. O C# roda com o SDK (*software development kit*, kit de desenvolvimento de software) do .NET. O Java, o Kotlin, o TypeScript e o Rust rodam em contêineres do Docker (ferramenta de contêineres) nos testes do livro, de modo que quem tem o Docker repete a execução sem instalar as quatro linguagens. Os comandos completos, com as opções de compilação, estão no `Capitulo18Testes` e no `Dockerfile` do exemplo em Kotlin; a coluna "Como roda" resume.
+
+| Linguagem | Versão usada | Como roda |
+| --- | --- | --- |
+| C# | Modo de linguagem do C# 14, no .NET 10 | `dotnet run` |
+| Java | Java 25 (distribuição Temurin) | `java Main.java` |
+| Kotlin | Kotlin 2.5.0, com a biblioteca kotlinx.coroutines 1.11.0 | `kotlinc` e `java` |
+| TypeScript | TypeScript 7.1.2, no ambiente de execução Node.js 26 | `tsc` e `node` |
+| Rust | Rust 1.100.1, com a biblioteca de execução assíncrona Tokio 1.54.2 | `cargo run` |
+
+: Versões e execução dos cinco programas {#tbl-versoes}
+
+### O mesmo programa nas cinco linguagens
+
+O programa faz quatro coisas, uma por recurso comparado. Escolhe o maior de dois valores, com um tipo genérico. Busca no dicionário uma chave que não existe e imprime um texto no lugar do valor ausente. Espera, de modo assíncrono, um número que chega depois de dez milissegundos. Calcula a área de duas formas, um quadrado e um retângulo. A saída é a mesma nas cinco linguagens:
+
+```text
+7
+sem valor
+42
+9 e 10
+```
+
+Arquivo `cap18-csharp/Program.cs` (compila no modo de linguagem do C# 14; o `Comparacao.csproj` fixa o `net10.0` e liga `Nullable`):
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace Comparacao
+{
+    public abstract record Forma;
+    public sealed record Quadrado(int Lado) : Forma;
+    public sealed record Retangulo(int Largura, int Altura) : Forma;
+
+    public static class Programa
+    {
+        public static T Maior<T>(T a, T b) where T : IComparable<T> =>
+            a.CompareTo(b) > 0 ? a : b;
+
+        public static int Area(Forma forma) => forma switch
+        {
+            Quadrado q => q.Lado * q.Lado,
+            Retangulo r => r.Largura * r.Altura,
+            _ => throw new ArgumentException("forma desconhecida"),
+        };
+
+        public static async Task<int> ObterAsync()
+        {
+            await Task.Delay(10);
+            return 42;
+        }
+
+        public static async Task Main()
+        {
+            Console.WriteLine(Maior(3, 7));
+
+            var nomes = new Dictionary<int, string> { [1] = "Ana" };
+            string? nome = nomes.GetValueOrDefault(2);
+            Console.WriteLine(nome ?? "sem valor");
+
+            Console.WriteLine(await ObterAsync());
+
+            Console.WriteLine(Area(new Quadrado(3)) + " e " + Area(new Retangulo(2, 5)));
+        }
+    }
+}
+```
+
+Arquivo `cap18-java/Main.java` (Java 25):
+
+```java
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+
+public class Main {
+    sealed interface Forma permits Quadrado, Retangulo {}
+    record Quadrado(int lado) implements Forma {}
+    record Retangulo(int largura, int altura) implements Forma {}
+
+    static <T extends Comparable<T>> T maior(T a, T b) {
+        return a.compareTo(b) > 0 ? a : b;
+    }
+
+    static int area(Forma forma) {
+        return switch (forma) {
+            case Quadrado q -> q.lado() * q.lado();
+            case Retangulo(int largura, int altura) -> largura * altura;
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(maior(3, 7));
+
+        Map<Integer, String> nomes = Map.of(1, "Ana");
+        Optional<String> nome = Optional.ofNullable(nomes.get(2));
+        System.out.println(nome.orElse("sem valor"));
+
+        CompletableFuture<Integer> futuro = CompletableFuture.supplyAsync(() -> 42);
+        System.out.println(futuro.join());
+
+        System.out.println(area(new Quadrado(3)) + " e " + area(new Retangulo(2, 5)));
+    }
+}
+```
+
+Arquivo `cap18-kotlin/Main.kt` (Kotlin 2.5.0):
+
+```kotlin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+
+sealed interface Forma
+data class Quadrado(val lado: Int) : Forma
+data class Retangulo(val largura: Int, val altura: Int) : Forma
+
+fun <T : Comparable<T>> maior(a: T, b: T): T = if (a > b) a else b
+
+fun area(forma: Forma): Int = when (forma) {
+    is Quadrado -> forma.lado * forma.lado
+    is Retangulo -> forma.largura * forma.altura
+}
+
+suspend fun obter(): Int {
+    delay(10)
+    return 42
+}
+
+fun main() = runBlocking {
+    println(maior(3, 7))
+
+    val nomes = mapOf(1 to "Ana")
+    val nome: String? = nomes[2]
+    println(nome ?: "sem valor")
+
+    println(obter())
+
+    println("${area(Quadrado(3))} e ${area(Retangulo(2, 5))}")
+}
+```
+
+Arquivo `cap18-typescript/principal.ts` (TypeScript 7.1.2, compilado com `--strict`):
+
+```typescript
+type Forma =
+  | { tipo: "quadrado"; lado: number }
+  | { tipo: "retangulo"; largura: number; altura: number };
+
+function maior<T extends number | string>(a: T, b: T): T {
+  return a > b ? a : b;
+}
+
+function area(forma: Forma): number {
+  switch (forma.tipo) {
+    case "quadrado":
+      return forma.lado * forma.lado;
+    case "retangulo":
+      return forma.largura * forma.altura;
+  }
+}
+
+async function obter(): Promise<number> {
+  await new Promise((resolver) => setTimeout(resolver, 10));
+  return 42;
+}
+
+async function principal(): Promise<void> {
+  console.log(maior(3, 7));
+
+  const nomes = new Map<number, string>([[1, "Ana"]]);
+  const nome: string | undefined = nomes.get(2);
+  console.log(nome ?? "sem valor");
+
+  console.log(await obter());
+
+  console.log(`${area({ tipo: "quadrado", lado: 3 })} e ${area({ tipo: "retangulo", largura: 2, altura: 5 })}`);
+}
+
+principal();
+```
+
+Arquivo `cap18-rust/src/main.rs` (Rust 1.100.1; o `Cargo.toml` fixa a edição 2024 e o Tokio 1.54.2):
+
+```rust
+use std::collections::HashMap;
+use std::time::Duration;
+
+enum Forma {
+    Quadrado(i32),
+    Retangulo(i32, i32),
+}
+
+fn maior<T: PartialOrd>(a: T, b: T) -> T {
+    if a > b { a } else { b }
+}
+
+fn area(forma: &Forma) -> i32 {
+    match forma {
+        Forma::Quadrado(lado) => lado * lado,
+        Forma::Retangulo(largura, altura) => largura * altura,
+    }
+}
+
+async fn obter() -> i32 {
+    tokio::time::sleep(Duration::from_millis(10)).await;
+    42
+}
+
+#[tokio::main]
+async fn main() {
+    println!("{}", maior(3, 7));
+
+    let nomes: HashMap<i32, &str> = HashMap::from([(1, "Ana")]);
+    println!("{}", nomes.get(&2).copied().unwrap_or("sem valor"));
+
+    println!("{}", obter().await);
+
+    println!("{} e {}", area(&Forma::Quadrado(3)), area(&Forma::Retangulo(2, 5)));
+}
+```
+
+Os cinco programas estão na pasta `codigos-fontes/codigo`, em `cap18-csharp`, `cap18-java`, `cap18-kotlin`, `cap18-typescript` e `cap18-rust`, e os testes deles estão em `Capitulo18Testes`.
+
+### Genéricos
+
+O C# ganhou os genéricos no C# 2.0, de novembro de 2005 [@msl-historia-csharp]. O capítulo @sec-csharp-2 conta como o tipo genérico continua existindo em tempo de execução [@msl-genericos-tempo-execucao]. Conta também como o Java fez diferente, com o apagamento de tipo (*type erasure*) [@oracle-tutorial-erasure].
+
+O anúncio do Kotlin 1.0 o apresenta como uma linguagem para a máquina virtual Java (*Java Virtual Machine*, JVM) e para o Android [@kotlin-2016-versao-1-0].
+
+Sobre os genéricos, a documentação do Kotlin diz que as verificações de tipos genéricos são feitas em tempo de compilação e que, em tempo de execução, as instâncias de tipos genéricos não guardam informação sobre os argumentos de tipo, o que a página chama de apagamento [@kotlin-genericos].
+
+O Rust segue outro caminho. O livro oficial diz que o compilador faz a monomorfização (*monomorphization*) do código genérico em tempo de compilação, isto é, troca o código genérico por código específico, com os tipos concretos que o programa usa [@rust-livro-genericos].
+
+Nos programas, a função `maior` mostra a diferença de forma. O C# escreve `where T : IComparable<T>`, o Java escreve `T extends Comparable<T>`, o Kotlin escreve `T : Comparable<T>` e o Rust escreve `T: PartialOrd`. O TypeScript limita o tipo a `number | string`, uma união de tipos do TypeScript (que não é a `union` do C# 15), porque o operador `>` é aplicado ao valor. A leitura do livro é que as cinco linguagens resolvem o mesmo problema, pedir ao tipo que saiba se comparar, com cinco mecanismos diferentes: três interfaces, um traço (*trait*, conjunto de comportamentos que um tipo implementa) do Rust e uma união de tipos.
+
+### Anulabilidade
+
+No C#, o recurso são os tipos de referência anuláveis, do C# 8.0, de setembro de 2019 [@msl-historia-csharp]. O capítulo @sec-csharp-8 conta o recurso. No programa, `string? nome` diz ao compilador que o valor pode faltar, e o operador `??` escolhe o texto de reserva.
+
+O Java trata a ausência por uma classe da biblioteca. A documentação do Java 25 descreve `Optional` como um objeto contêiner que pode ou não conter um valor não nulo, e marca a classe como presente desde a versão 1.8 [@java-optional]. No programa, `Optional.ofNullable(nomes.get(2))` envolve o resultado da busca, e `orElse` dá o texto de reserva.
+
+O Kotlin põe a ausência no sistema de tipos. A documentação diz que a linguagem suporta a anulabilidade de forma explícita no sistema de tipos e que, para variáveis declaradas como não nulas, o compilador impede que elas recebam `null` [@kotlin-nulidade]. No programa, `String?` marca o tipo anulável e `?:` escolhe o texto de reserva.
+
+O TypeScript chegou à anulabilidade explícita na versão 2.0. A postagem de 22 de setembro de 2016 diz que o tipo passa a ser escrito como a união `number | null`, que se lê número ou nulo, e que, por ser uma mudança que quebra programas existentes, o recurso vem em um modo à parte, o `--strictNullChecks`, que ela recomenda ligar daí em diante [@typescript-2016-versao-2-0]. No programa, `string | undefined` é o tipo do resultado de `nomes.get(2)`, e `??` escolhe o texto de reserva.
+
+O Rust não tem `null`. O livro oficial diz que a linguagem não tem valores nulos e traz, no lugar, o tipo enumerado (*enum*) `Option<T>`, com as variantes `None` e `Some(T)` [@rust-livro-enum]. No programa, `nomes.get(&2)` devolve um `Option`, e `unwrap_or` dá o texto de reserva.
+
+A leitura do livro é que as cinco linguagens chegam ao mesmo resultado impresso por caminhos distintos: uma marca no tipo de referência (C# e Kotlin), uma classe da biblioteca (Java), uma união com `undefined` (TypeScript) e um enum (Rust). As fontes dizem em que momento cada uma adotou o seu caminho; elas não dizem que uma tenha copiado a outra.
+
+### Programação assíncrona
+
+O `async` e o `await` entraram no C# 5.0, de agosto de 2012 [@msl-historia-csharp]; o capítulo @sec-csharp-5 conta como eles funcionam. No programa, `ObterAsync` espera dez milissegundos com `await Task.Delay(10)` e devolve 42.
+
+O TypeScript trouxe o `async` e o `await` na versão 1.7. A postagem de 30 de novembro de 2015 diz que a versão os habilita por padrão para alvos ECMAScript 6 (o padrão do JavaScript) [@typescript-2015-versao-1-7]. As notas de versão dizem que as funções assíncronas valem para motores com suporte nativo a geradores do ECMAScript 6, como o Node a partir da versão 4 [@typescript-notas-1-7]. No programa, a função `obter` devolve uma `Promise<number>` e o `await` a espera.
+
+O Kotlin usa corrotinas (*coroutines*). A proposta pública de design diz que o conceito de corrotina também é conhecido como, ou cobre em parte, geradores com `yield` e `async`/`await` [@kotlin-keep-corrotinas]. No programa, `suspend fun obter()` marca a função que pode ser suspensa, e `delay` e `runBlocking` vêm da biblioteca kotlinx.coroutines, que o exemplo traz como dependência, e não da linguagem.
+
+O Rust ganhou a sintaxe `async`/`await` estável na versão 1.39.0. A postagem de 7 de novembro de 2019 diz que a sintaxe chega ao Rust estável na quinta-feira, 7 de novembro, como parte dessa versão [@rust-2019-async-await]. No programa, `async fn obter()` é aguardada com `.await` dentro de `main`, e o executor que a roda vem da biblioteca Tokio, pela anotação `#[tokio::main]`.
+
+O Java, no programa, não usa sintaxe nova: usa a classe `CompletableFuture`, da biblioteca, presente desde a versão 1.8 segundo a documentação [@java-completablefuture]. `supplyAsync` inicia a tarefa e `join` espera o resultado.
+
+A leitura do livro é que, no estado de 18 de dezembro de 2026, o C#, o TypeScript, o Kotlin e o Rust têm palavras-chave para a espera assíncrona (no Kotlin, `suspend`), e que o Java do exemplo usa a classe `CompletableFuture`, da biblioteca. As datas ordenam as adoções: o C# em 2012, o TypeScript em 2015 e o Rust em 2019, como as fontes as dão.
+
+### Correspondência de padrões
+
+A correspondência de padrões (*pattern matching*) chegou ao C# 7.0, de março de 2017 [@msl-historia-csharp], e os registros vieram no C# 9, de novembro de 2020 [@msl-historia-csharp]. Os capítulos @sec-csharp-7 e @sec-csharp-9-10 contam as duas coisas. No programa, a expressão `switch` testa o tipo da forma e lê o `Quadrado` ou o `Retangulo`; ela termina com um braço `_`, que lança uma exceção.
+
+O Java chegou ao mesmo ponto em etapas, e cada etapa tem uma proposta pública de melhoria do kit de desenvolvimento do Java (*JDK Enhancement Proposal*, JEP). Os registros (*records*) foram entregues no Java 16 [@jep-395-registros], e as classes e interfaces seladas, no Java 17 [@jep-409-seladas].
+
+Os padrões de registro e a correspondência de padrões no `switch` foram entregues no Java 21 [@jep-440-padroes-de-registro; @jep-441-padroes-no-switch]. A proposta das seladas diz que elas restringem quais classes ou interfaces podem estendê-las ou implementá-las, e que dão a base para a análise de exaustividade dos padrões [@jep-409-seladas]. No programa, `Forma` declara `permits Quadrado, Retangulo`, e o `switch` não tem braço final.
+
+No Kotlin, a documentação diz que, ao combinar classes e interfaces seladas com a expressão `when`, o programa cobre o comportamento de todas as subclasses possíveis e garante que nenhuma nova subclasse apareça [@kotlin-classes-seladas]. No programa, `Forma` é `sealed interface` e o `when` também não tem braço final.
+
+O TypeScript faz o mesmo com uniões discriminadas. O manual diz que, quando todos os tipos de uma união têm uma propriedade comum de tipo literal, o TypeScript a trata como união discriminada e consegue estreitar os membros, e que o tipo `never` serve para a verificação de exaustividade em um `switch` [@typescript-estreitamento]. No programa, `Forma` é uma união com o campo `tipo`, e o `switch` cobre os dois casos.
+
+No Rust, os braços de um `match` precisam cobrir todas as possibilidades, e uma versão que deixa um caso de fora não compila, segundo o livro oficial [@rust-livro-match]. No programa, `Forma` é um `enum` com duas variantes e o `match` as cobre.
+
+O programa em C# é o único dos cinco que termina com o braço `_`. A leitura do livro é que o braço existe porque `Forma` é um `record` abstrato que qualquer tipo pode estender, e por isso o `switch` não conhece todos os casos. O capítulo @sec-csharp-13-14-15 mostra que, no C# 15, uma classe `closed` torna o `switch` exaustivo sem `default` [@msl-csharp-15]. O programa roda em C# 14, o modo de linguagem que o `Comparacao.csproj` usa, e por isso mantém o braço.
+
+### Quem influenciou quem
+
+O que as fontes citadas dizem de influência cabe em poucas frases. O capítulo separa o que elas afirmam do que ele interpreta.
+
+A proposta de design das corrotinas do Kotlin, escrita por Andrey Breslav e Roman Elizarov, cita o C# em mais de um ponto: como a linguagem em que o `async`/`await` trata o caso das computações assíncronas e como a linguagem em que o `yield` trata as sequências calculadas sob demanda [@kotlin-keep-corrotinas]. A proposta usa o C# como exemplo do que já existia; ela não diz que o desenho do Kotlin deriva do C#.
+
+A documentação dos genéricos do Kotlin também cita o C#. Ao explicar as palavras `in` e `out`, que marcam a variância, diz que elas parecem autoexplicativas porque já foram usadas com sucesso no C# por bastante tempo [@kotlin-genericos]. O capítulo @sec-csharp-4 conta a variância no C# 4.0.
+
+A proposta do Rust para a sintaxe `async`/`await`, a RFC (*Request for Comments*, pedido de comentários) 2394, de 30 de março de 2018, é mais explícita. Na seção de arte prévia, diz que há muito precedente em outras linguagens para a sintaxe de `async`/`await`, e que os exemplos notáveis são o C#, o JavaScript e o Python [@rust-rfc-2394]. Em outro ponto, diz que o Rust se diferencia do C# ao mostrar o tipo interno de retorno, e não o tipo externo, e dá as razões [@rust-rfc-2394].
+
+O anúncio da sintaxe estável, de 7 de novembro de 2019, diz algo parecido para quem lê: o leitor pode conhecer o `async`/`await` do JavaScript ou do C#, e a versão do Rust é semelhante, com algumas diferenças-chave, entre elas o modelo de consulta (*poll*) dos futuros do Rust [@rust-2019-async-await]. Estas são as afirmações mais diretas do capítulo: o Rust cita o C# como precedente e diz onde se afasta dele.
+
+Do lado do TypeScript e do Java, o texto das páginas do capítulo não cita o C#. Isso vale para as postagens do TypeScript 1.0, 1.7 e 2.0, para as notas de versão e o manual do TypeScript e para as quatro propostas do kit de desenvolvimento do Java (*JDK*). A ausência da menção não prova ausência de influência; prova só que as fontes do capítulo não a afirmam. Quanto ao caminho inverso, do Java para o C#, ele está nos capítulos @sec-mundo-antes e @sec-projeto-cool, com as fontes de cada afirmação.
+
+A leitura do livro é que, nas fontes consultadas, as referências escritas ao C# são as do Kotlin e as do Rust, e dizem respeito à assincronia e à variância. Para anulabilidade e padrões, as fontes mostram datas de adoção, não relações de causa.
+
+### Por que o livro não compara desempenho
+
+Os cinco programas esperam dez milissegundos e imprimem quatro linhas. Isso não mede nada, e o capítulo não usa o programa para dizer qual linguagem é mais rápida.
+
+Uma comparação de desempenho, para valer no livro, teria de trazer o código da medição, a versão de cada linguagem, a máquina, o número de repetições e o resultado de cada rodada, de modo que outra pessoa repetisse a conta. O livro não tem essa medição. Por isso registra o que as fontes afirmam como afirmação do projeto, e não como resultado.
+
+O anúncio do Rust 1.0, de 15 de maio de 2015, diz que a linguagem busca facilitar a construção de sistemas confiáveis e eficientes, e que oferece controle de baixo nível sobre o desempenho sem exigir coletor de lixo nem ambiente de execução [@rust-2015-versao-1-0]. A postagem de 2019 diz que as ideias-chave dos futuros de custo zero (*zero-cost futures*) foram propostas em 2016 [@rust-2019-async-await]. Essas são declarações do projeto Rust sobre o próprio projeto, e o capítulo não as confirma nem as contesta.
+
+### Linha do tempo do capítulo
+
+O @tbl-linha-comparacoes reúne as datas e as versões que o capítulo usou.
+
+| Quando | O que as fontes dizem | Fonte |
+| --- | --- | --- |
+| nov. 2005 | C# 2.0 traz genéricos | [@msl-historia-csharp] |
+| ago. 2012 | C# 5.0 traz `async` e `await` | [@msl-historia-csharp] |
+| 2 abr. 2014 | Anúncio do TypeScript 1.0 | [@typescript-2014-versao-1-0] |
+| 15 mai. 2015 | Anúncio do Rust 1.0 | [@rust-2015-versao-1-0] |
+| 30 nov. 2015 | TypeScript 1.7 habilita `async` e `await` para alvos ECMAScript 6 | [@typescript-2015-versao-1-7] |
+| fev. 2016 | Kotlin 1.0 | [@kotlin-2016-versao-1-0] |
+| 22 set. 2016 | TypeScript 2.0 traz tipos não anuláveis, com `--strictNullChecks` | [@typescript-2016-versao-2-0] |
+| mar. 2017 | C# 7.0 traz correspondência de padrões | [@msl-historia-csharp] |
+| 30 mar. 2018 | A RFC 2394 do Rust cita o C# como precedente | [@rust-rfc-2394] |
+| set. 2019 | C# 8.0 traz tipos de referência anuláveis | [@msl-historia-csharp] |
+| 7 nov. 2019 | Rust 1.39.0 traz `async` e `await` estáveis | [@rust-2019-async-await] |
+| nov. 2020 | C# 9 traz registros | [@msl-historia-csharp] |
+| Java 16 e 17 (sem data na fonte) | Registros e classes seladas | [@jep-395-registros; @jep-409-seladas] |
+| Java 21 (sem data na fonte) | Padrões de registro e de `switch` | [@jep-440-padroes-de-registro; @jep-441-padroes-no-switch] |
+
+: Marcos das comparações entre linguagens {#tbl-linha-comparacoes}
+
+## Exemplos
+
+### Exemplo 1: por que o `switch` de Java não tem braço final
+
+No programa em Java, por que o `switch` sobre `Forma` não precisa de um braço final, como o programa em C# tem?
+
+Resposta: porque a interface `Forma` é selada e declara `permits Quadrado, Retangulo`, o que restringe quem pode implementá-la; segundo a proposta das classes seladas, isso dá a base para a análise de exaustividade dos padrões [@jep-409-seladas]. Os dois casos do `switch` cobrem tudo o que `Forma` permite.
+
+### Exemplo 2: o que o Kotlin traz de fora
+
+No programa em Kotlin, de onde vêm `delay` e `runBlocking`?
+
+Resposta: da biblioteca kotlinx.coroutines, que o exemplo traz como dependência na versão 1.11.0; a linguagem dá a palavra-chave `suspend`, e a biblioteca dá a espera e o executor. A proposta de design chama as corrotinas de um conceito que cobre em parte o `async`/`await` [@kotlin-keep-corrotinas].
+
+### Exemplo 3: o que a RFC 2394 afirma sobre o C#
+
+O que a RFC 2394 do Rust permite afirmar sobre a relação do Rust com o C#?
+
+Resposta: que a proposta cita o C# entre os precedentes da sintaxe de `async`/`await` e que o Rust se afasta do C# ao mostrar o tipo interno de retorno [@rust-rfc-2394]. A RFC não diz que o C# tenha decidido nada no Rust.
+
+## Resumo
+
+- O capítulo compara o C# 14, o Java 25, o Kotlin 2.5.0, o TypeScript 7.1.2 e o Rust 1.100.1 com um mesmo programa, que imprime as mesmas quatro linhas nas cinco linguagens.
+- Nos genéricos, o C# mantém o tipo em tempo de execução, o Java e o Kotlin apagam o tipo, e o Rust faz a monomorfização em tempo de compilação [@msl-genericos-tempo-execucao; @oracle-tutorial-erasure; @rust-livro-genericos].
+- Na anulabilidade, o Kotlin e o C# marcam o tipo, o Java usa `Optional`, o TypeScript 2.0 trouxe tipos não anuláveis em 22 de setembro de 2016 e o Rust usa o enum `Option<T>` [@kotlin-nulidade; @java-optional; @rust-livro-enum].
+- Na programação assíncrona, o C# 5.0 é de 2012, o TypeScript 1.7 é de 2015 e o Rust 1.39.0 é de 2019; o Kotlin usa corrotinas e o Java do exemplo usa `CompletableFuture` [@msl-historia-csharp; @typescript-2015-versao-1-7; @rust-2019-async-await].
+- Na correspondência de padrões, o Java a recebeu em etapas, do Java 16 ao Java 21, e o Kotlin, o TypeScript e o Rust cobrem os casos sem braço final [@jep-395-registros; @jep-409-seladas; @jep-441-padroes-no-switch].
+- Sobre influência, a RFC 2394 do Rust cita o C# como precedente, a proposta das corrotinas do Kotlin o cita como exemplo e a documentação dos genéricos do Kotlin diz que `in` e `out` já foram usados no C# [@rust-rfc-2394; @kotlin-keep-corrotinas; @kotlin-genericos].
+- O livro não compara desempenho, porque não tem medição reproduzível; as declarações dos projetos ficam registradas como declarações.
+
+## Exercícios
+
+1. Que quatro recursos o capítulo compara, e que quatro linhas os programas imprimem?
+2. Em que versão e em que mês o C# trouxe os genéricos? E o `async` e o `await`?
+3. O que a documentação do Kotlin diz de um tipo genérico em tempo de execução?
+4. O que o Rust usa no lugar de `null`, segundo o livro oficial?
+5. Em que data a postagem do TypeScript 2.0 foi publicada, e por que os tipos não anuláveis vieram por um modo à parte?
+6. Para que alvos o TypeScript 1.7 habilitou o `async` e o `await`, e em que data saiu a postagem?
+7. Em que versão do Rust o `async` e o `await` ficaram estáveis, e de que data é a postagem?
+8. Em que versão do Java entraram os registros, as classes seladas e a correspondência de padrões no `switch`?
+9. O que a RFC 2394 do Rust diz do C#?
+10. Por que o capítulo não diz qual das cinco linguagens é a mais rápida?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. Genéricos, anulabilidade, programação assíncrona e correspondência de padrões; as linhas são `7`, `sem valor`, `42` e `9 e 10`.
+2. Os genéricos vieram no C# 2.0, em novembro de 2005; o `async` e o `await`, no C# 5.0, em agosto de 2012 [@msl-historia-csharp].
+3. Que as verificações são feitas em tempo de compilação e que, em tempo de execução, as instâncias não guardam os argumentos de tipo, o que a página chama de apagamento [@kotlin-genericos].
+4. O enum `Option<T>`, com as variantes `None` e `Some(T)`, porque a linguagem não tem valores nulos [@rust-livro-enum].
+5. Em 22 de setembro de 2016; porque a mudança quebra programas existentes, e por isso vem pelo modo `--strictNullChecks` [@typescript-2016-versao-2-0].
+6. Para alvos ECMAScript 6, em postagem de 30 de novembro de 2015 [@typescript-2015-versao-1-7].
+7. Na 1.39.0, e a postagem é de 7 de novembro de 2019 [@rust-2019-async-await].
+8. Os registros no Java 16, as classes seladas no Java 17 e a correspondência de padrões no `switch` e os padrões de registro no Java 21 [@jep-395-registros; @jep-409-seladas; @jep-440-padroes-de-registro; @jep-441-padroes-no-switch].
+9. Que o C# está entre os precedentes da sintaxe de `async`/`await` e que o Rust se afasta dele ao mostrar o tipo interno de retorno [@rust-rfc-2394].
+10. Porque o livro não tem medição reproduzível e registra as declarações dos projetos como declarações, não como resultado.

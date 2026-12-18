@@ -94,4 +94,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | correção de código | Sugestão que corrige o problema que um analisador ou o compilador aponta; costuma vir no mesmo projeto do analisador. *Code fix* em itálico só ao citar o termo da fonte | *code fix* fora de itálico |
 | *incremental generator* (gerador incremental) | Forma do *source generator* que divide a geração em etapas pequenas e reaproveita resultados; no estado de 18 de dezembro de 2026, o documento do Roslyn diz que substitui a primeira forma | gerador de código incremental |
 | *.NET Foundation* (fundação .NET) | Organização independente anunciada em 3 de abril de 2014 para estimular o desenvolvimento aberto das tecnologias de código aberto do .NET, segundo a postagem de Somasegar. *.NET Foundation* em itálico, com a tradução, na primeira ocorrência | .NET Fundação |
-
+| monomorfização (*monomorphization*) | Técnica do Rust em que o compilador troca o código genérico por código específico, com os tipos concretos usados no programa. Capítulo 18 | monomorphization (sem tradução) |
+| corrotina (*coroutine*) | Mecanismo do Kotlin para computações que se suspendem e retomam, usado para programação assíncrona e geradores. Capítulo 18 | coroutine (sem tradução) |
+| união discriminada (TypeScript) | União de tipos do TypeScript em que todos os membros têm uma propriedade comum de tipo literal, o que permite estreitar o tipo. Não é a *union* do C# 15. Capítulo 18 | discriminated union |
+| traço (*trait*) | Conjunto de comportamentos que um tipo do Rust implementa. Capítulo 18 | trait (sem tradução) |
