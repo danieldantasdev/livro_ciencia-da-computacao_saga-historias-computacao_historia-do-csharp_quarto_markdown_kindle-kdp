@@ -62,7 +62,7 @@ Este é o volume 1 da saga Histórias da Computação e conta a história da lin
 
 - **A linguagem.** De onde ela veio, que decisões de design a moldaram e o que cada versão acrescentou.
 - **O compilador.** Em especial o Roslyn, o compilador do C# escrito em C#, tratado em detalhe no capítulo 9.
-- **O processo de design.** Como as mudanças são propostas, discutidas e decididas, hoje de forma pública, no repositório `csharplang`.
+- **O processo de design.** Como as mudanças são propostas, discutidas e decididas de forma pública, em dezembro de 2026, no repositório `csharplang`.
 - **As pessoas.** Quem desenhou, implementou e discutiu a linguagem, sempre com fonte pública.
 
 O livro é escrito para quem programa, ou quer entender como se programa, e se interessa pelo porquê das coisas serem como são. Não é preciso conhecer C# para acompanhar a narrativa, mas quem já o conhece reconhecerá recursos do dia a dia e descobrirá de onde cada um veio. Os trechos de código são curtos, executados de verdade e servem para ilustrar uma ideia, não para ensinar a programar.
@@ -134,13 +134,13 @@ A terceira: as "versões pontuais" começaram no C# 7.1, em agosto de 2017, e é
 
 A quarta: até o C# 7.3, a linguagem acompanhava o Visual Studio; a partir do C# 8.0, a documentação passa a ligar cada versão à plataforma .NET, e o recorte de um C# novo por ano, em novembro, se estabelece [@msl-historia-csharp]. A tabela de padrões (@tbl-padrao) mostra a consequência prática: quem mira o .NET Framework fica, por padrão, no C# 7.3.
 
-A quinta: a última linha é recente. A página "What's new in C#" descreve o C# 15 como a versão padrão para projetos que miram o `net11.0` no SDK do .NET 11, e marca um de seus recursos, a segurança de memória, como prévia (em inglês, *preview*) que exige `<LangVersion>preview</LangVersion>` [@msl-novidades-csharp]. O capítulo 15 do livro parte desse estado e cobre o C# 13, o 14 e o 15.
+A quinta: a última linha é de novembro de 2026. A página "What's new in C#" descreve o C# 15 como a versão padrão para projetos que miram o `net11.0` no SDK do .NET 11, e marca um de seus recursos, a segurança de memória, como prévia (em inglês, *preview*) que exige `<LangVersion>preview</LangVersion>` [@msl-novidades-csharp]. O capítulo 15 do livro parte desse estado e cobre o C# 13, o 14 e o 15.
 
 ### Padrões e especificação
 
-Uma peculiaridade do C# é ser, desde cedo, uma linguagem padronizada. Segundo a documentação oficial, a especificação da linguagem C# passou por padronização na Ecma International, e a primeira edição do padrão foi publicada em dezembro de 2001; as revisões seguintes foram desenvolvidas por um grupo de trabalho dedicado à linguagem e adotadas depois pela ISO/IEC por um processo acelerado (*Fast-Track*, trilha rápida) [@msl-padroes-ecma]. A mesma página lista o padrão atual da Ecma, o ECMA-334 (sétima edição, dezembro de 2023), e a versão ISO/IEC 23270:2018 [@msl-padroes-ecma]. O capítulo 4 conta essa padronização; por ora, basta saber que existe uma especificação formal, com edições próprias.
+Uma peculiaridade do C# é ser, desde cedo, uma linguagem padronizada. Segundo a documentação oficial, a especificação da linguagem C# passou por padronização na Ecma International, e a primeira edição do padrão foi publicada em dezembro de 2001; as revisões seguintes foram desenvolvidas por um grupo de trabalho dedicado à linguagem e adotadas depois pela ISO/IEC por um processo acelerado (*Fast-Track*, trilha rápida) [@msl-padroes-ecma]. Em dezembro de 2026, a mesma página lista como padrão da Ecma o ECMA-334 (sétima edição, dezembro de 2023), e a versão ISO/IEC 23270:2018 [@msl-padroes-ecma]. O capítulo 4 conta essa padronização; por ora, basta saber que existe uma especificação formal, com edições próprias.
 
-### Onde a história é escrita hoje
+### Onde a história é escrita (dezembro de 2026)
 
 Quem quiser acompanhar a linguagem enquanto ela muda tem dois lugares públicos. As notas de cada versão e o estado dos recursos em andamento ficam na documentação e no repositório do compilador, e o histórico de qual recurso entrou em qual versão fica no arquivo `Language-Version-History.md` do repositório `csharplang` [@msl-historia-csharp; @csharplang-versoes]. As propostas e as notas das reuniões de design (LDM, *Language Design Meeting*) também ficam ali. O capítulo 10 mostra como esse processo funciona. Neste capítulo, importa apenas a regra de leitura: uma proposta não é uma promessa, e este livro nunca trata como entregue o que ainda está em discussão.
 
@@ -154,7 +154,7 @@ O livro tem seis partes, mais os apêndices.
 | II. Nascimento | O projeto *COOL* (linguagem orientada a objetos tipo C), o C# 1.0 e a padronização (1998–2002) | 3 e 4 |
 | III. A linguagem amadurece | C# 2.0 a 5.0 (2005–2012) | 5 a 8 |
 | IV. Roslyn e a abertura | Roslyn, o design em aberto e o C# 7 (2014–2017) | 9 a 11 |
-| V. C# moderno | C# 8 em diante (2019 até hoje) | 12 a 15 |
+| V. C# moderno | C# 8 em diante (2019 a dezembro de 2026) | 12 a 15 |
 | VI. Ao redor da linguagem | Ferramentas, pessoas, comparações e lições | 16 a 19 |
 
 : As seis partes do livro {#tbl-partes}
@@ -218,8 +218,8 @@ Volte ao programa da abertura e experimente três valores de `LangVersion`, um d
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da sua máquina. Com o SDK 10, a saída deve começar com `Plataforma: .NET 10.` seguido do número da versão corrente do runtime. No exemplo do texto, o resultado foi `.NET 10.0.6`.
-2. As expressões de coleção, como `List<string> versoes = ["C# 1.0", "C# 2.0"];`. O erro é o `CS9058`, que pede o C# 12 ou mais novo.
+1. A resposta depende da sua máquina. Com o SDK 10, a saída deve começar com `Plataforma: .NET 10.` seguido do número da versão corrente do runtime. Compare com a saída mostrada no capítulo.
+2. As expressões de coleção, como `List<string> versoes = ["C# 1.0", "C# 2.0"];`. O compilador pede o C# 12 ou mais novo.
 3. C# 7.3 para o .NET Framework (todas as versões) e C# 12 para o .NET 8 [@msl-versionamento].
 4. A versão da linguagem define a sintaxe que o compilador aceita; a da plataforma diz em que ambiente de execução e com que bibliotecas o programa roda.
 5. O C# 2.0 saiu em novembro de 2005 e o C# 5.0 em agosto de 2012; são 6 anos completos (6 anos e 9 meses) [@msl-historia-csharp].

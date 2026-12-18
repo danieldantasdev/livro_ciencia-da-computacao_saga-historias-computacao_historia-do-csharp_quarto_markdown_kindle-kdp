@@ -171,7 +171,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Explicar `ref` locais, `ref` de retorno e `Span<T>` e o ganho de desempenho que buscavam.
 - Fontes a pesquisar: Notas de versão do C# 7.0 a 7.3, propostas em dotnet/csharplang, artigos sobre `Span<T>`.
 
-## Parte V. C# moderno (2019–hoje)
+## Parte V. C# moderno (2019 a dezembro de 2026)
 
 ### Capítulo 12. C# 8: tipos de referência anuláveis e async streams
 

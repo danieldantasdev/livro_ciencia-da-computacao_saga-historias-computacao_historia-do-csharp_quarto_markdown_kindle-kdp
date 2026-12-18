@@ -19,7 +19,7 @@ Hejlsberg enumera a equipe original de design do C#: Scott Wiltamuth, Peter Gold
 
 A especificação oficial da linguagem traz uma lista mais curta, com outra finalidade: ela nomeia como inventores principais da linguagem Anders Hejlsberg, Scott Wiltamuth e Peter Golde [@msl-especificacao-introducao]. As duas listas não se contradizem. Uma descreve o grupo que se reunia para projetar; a outra, quem a especificação reconhece como inventor.
 
-Eric Gunnerson, o quarto nome da equipe original, descrevia a si mesmo em um post de blog, hospedado hoje no arquivo da Microsoft Learn, como *program manager* (gerente de programa) da equipe do Visual C#, responsável pelo sistema de projetos do C# e pelas iniciativas com a comunidade, e como autor de *A Programmer's Introduction to C#* [@msl-gunnerson-introducoes]. A página não traz a data do post, e a cronologia do seu trabalho nos primeiros anos do projeto não consta nela. [a verificar: o papel de Gunnerson, Wiltamuth, Golde e Sollich nos primeiros anos, em fontes de época que sejam possíveis de ler]
+Eric Gunnerson, o quarto nome da equipe original, descrevia a si mesmo em um post de blog, hospedado, em dezembro de 2026, no arquivo da Microsoft Learn, como *program manager* (gerente de programa) da equipe do Visual C#, responsável pelo sistema de projetos do C# e pelas iniciativas com a comunidade, e como autor de *A Programmer's Introduction to C#* [@msl-gunnerson-introducoes]. A página não traz a data do post, e a cronologia do seu trabalho nos primeiros anos do projeto não consta nela. [a verificar: o papel de Gunnerson, Wiltamuth, Golde e Sollich nos primeiros anos, em fontes de época que sejam possíveis de ler]
 
 ### Como a equipe trabalhava
 
@@ -56,7 +56,7 @@ A introdução da especificação lista as metas da linguagem. A paráfrase, em 
 - apoio à internacionalização;
 - adequação a sistemas hospedados e embarcados [@msl-especificacao-introducao].
 
-Essa lista descreve a linguagem como ela foi especificada, e não, necessariamente, o que a equipe escreveu no primeiro dia. Como o capítulo 2 mostrou, a Microsoft diz hoje que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]; as metas acima são o que a própria especificação declara.
+Essa lista descreve a linguagem como ela foi especificada, e não, necessariamente, o que a equipe escreveu no primeiro dia. Como o capítulo 2 mostrou, a Microsoft diz, em dezembro de 2026, que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]; as metas acima são o que a própria especificação declara.
 
 ### Quatro decisões de design
 
@@ -68,7 +68,7 @@ Hejlsberg explica, nas entrevistas da Artima, o raciocínio por trás de várias
 
 **Delegados.** Ainda na parte III, Hejlsberg contrasta o Java, em que os eventos exigem interfaces de ouvintes e adaptadores, com o C#, em que basta que as assinaturas sejam compatíveis [@artima-2003-delegados]. Ele afirma que a chamada por um delegado pode ser mais eficiente que o despacho por interface, porque a busca do método virtual é feita uma só vez, na criação do delegado, e que o envio a vários destinos (*multicast*) é um assunto ortogonal [@artima-2003-delegados]. Para ele, os delegados acrescentam um tipo de expressividade que classes e interfaces não oferecem [@artima-2003-delegados].
 
-O programa abaixo mostra as quatro decisões em poucas linhas. Os quatro recursos já existiam no C# 1.0, mas a sintaxe do programa usa recursos mais recentes (instruções de nível superior e interpolação de texto), por isso ele exige um *SDK* (kit de desenvolvimento de software) atual. Foi executado com o SDK 10.0.202 (C# 14, alvo `net10.0`). O projeto completo está em `codigos-fontes/codigo/cap03-decisoes-iniciais/`.
+O programa abaixo mostra as quatro decisões em poucas linhas. Os quatro recursos já existiam no C# 1.0, mas a sintaxe do programa usa recursos posteriores ao C# 1.0 (instruções de nível superior e interpolação de texto), por isso ele exige um *SDK* (kit de desenvolvimento de software) com suporte a esses recursos. Foi executado com o SDK 10.0.202 (C# 14, alvo `net10.0`). O projeto completo está em `codigos-fontes/codigo/cap03-decisoes-iniciais/`.
 
 ```csharp
 int idade = 42;
@@ -192,7 +192,7 @@ Resposta: nas entrevistas de 2003, Hejlsberg compara decisões do C# com as do J
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as quatro linhas da saída mostrada no capítulo.
+1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
 2. Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e Anders Hejlsberg [@artima-2003-processo].
 3. Anders Hejlsberg, Scott Wiltamuth e Peter Golde [@msl-especificacao-introducao].
 4. *C-style Object Oriented Language*; a equipe gostava do nome, mas os advogados de marca registrada não aprovaram [@redgate-2009-hejlsberg].

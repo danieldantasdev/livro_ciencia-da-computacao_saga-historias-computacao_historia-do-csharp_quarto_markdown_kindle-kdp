@@ -69,7 +69,7 @@ Duas construções existentes ganharam padrões: a expressão `is`, que passa a 
 
 A postagem lista o que muda no `switch`: a ordem das cláusulas passa a importar, porque vale a primeira que casar; a cláusula `default` é sempre avaliada por último; e a cláusula `null` no fim não é inalcançável, porque o padrão de tipo não casa com `null` [@torgersen-2017-csharp7].
 
-Hoje a Learn lista muitos outros padrões, entre eles os relacionais, os de propriedade, os de lista e os combinadores `and`, `or` e `not`, e diz que a correspondência vale na expressão `is`, no `switch` e na expressão `switch` [@msl-padroes]. A página não diz em que versão cada padrão surgiu, e o livro os trata nos capítulos das versões seguintes. A página de histórico lista, no C# 7.1, a correspondência de padrões em parâmetros de tipo genéricos [@msl-historia-csharp].
+Em dezembro de 2026, a Learn lista muitos outros padrões, entre eles os relacionais, os de propriedade, os de lista e os combinadores `and`, `or` e `not`, e diz que a correspondência vale na expressão `is`, no `switch` e na expressão `switch` [@msl-padroes]. A página não diz em que versão cada padrão surgiu, e o livro os trata nos capítulos das versões seguintes. A página de histórico lista, no C# 7.1, a correspondência de padrões em parâmetros de tipo genéricos [@msl-historia-csharp].
 
 ### `ref` locais e `ref` de retorno
 
@@ -81,7 +81,7 @@ Para ser seguro, só se devolvem referências *safe to return* (seguras para dev
 
 ### O programa das tuplas, dos padrões e dos `ref`
 
-O programa abaixo reúne as variáveis `out` na chamada, as tuplas, a desconstrução de tupla e de tipo próprio, uma função local, a correspondência de padrões no `switch` e um `ref` de retorno. Ele só usa recursos do C# 7.0 e roda no `net10.0`.
+O programa abaixo reúne as variáveis `out` na chamada, as tuplas, a desconstrução de tupla e de tipo próprio, uma função local, a correspondência de padrões no `switch` e um `ref` de retorno. Ele compila no modo de linguagem do C# 7.0 e roda no `net10.0`.
 
 Arquivo `Program.cs`:
 
@@ -215,7 +215,7 @@ Fatorial de 5: 120
 Depois do ref: 1 15 -39 0 9
 ```
 
-O programa só usa recursos do C# 7.0 e compila no modo de linguagem dessa versão. No modo do C# 6, o compilador o recusa com o erro `CS8059`, e entre as mensagens está a de que as tuplas não estão disponíveis no C# 6.
+O programa compila no modo de linguagem do C# 7.0. No modo do C# 6, o compilador o recusa com o erro `CS8059`, e entre as mensagens está a de que as tuplas não estão disponíveis no C# 6.
 
 ### `ref struct` e `Span<T>`
 
@@ -225,7 +225,7 @@ Segundo a Learn, o .NET tem tipos interligados que representam uma região cont�
 
 O `Span<T>` pode ser apoiado por um vetor, por uma área de memória alocada com `stackalloc` ou por um ponteiro para memória não gerenciada. Como precisa ficar na pilha, tem restrições: um campo de classe não pode ser do tipo `Span<T>`, e um `Span<T>` não pode ser usado em operações assíncronas [@msl-memoria-spans]. O `ReadOnlySpan<T>` é a versão imutável, e o `Memory<T>` é o tipo que pode ficar no *heap*, sem as restrições do `Span<T>` [@msl-memoria-spans]. [a verificar: a versão do .NET em que o `Span<T>` surgiu, em documento da época]
 
-O programa abaixo mostra um recorte de vetor, um `Span<int>` sobre `stackalloc` e um `ReadOnlySpan<char>` sobre um texto. Ele só usa recursos do C# 7.2 e roda no `net10.0`.
+O programa abaixo mostra um recorte de vetor, um `Span<int>` sobre `stackalloc` e um `ReadOnlySpan<char>` sobre um texto. Ele compila no modo de linguagem do C# 7.2 e roda no `net10.0`.
 
 Arquivo `Program.cs`:
 

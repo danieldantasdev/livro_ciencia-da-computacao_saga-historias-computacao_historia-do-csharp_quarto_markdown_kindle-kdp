@@ -32,7 +32,7 @@ Em 3 de abril de 2014, segundo a retrospectiva do primeiro ano de código aberto
 
 Uma postagem de Cesar De la Torre traz a data de 2 de abril de 2014, mas o texto fala em 3 de abril, o segundo dia da //BUILD 2014. Ela dá o código em `roslyn.codeplex.com` e inclui uma seção sobre a *.NET Foundation* (fundação .NET) [@delatorre-2014-roslyn]. No blog do .NET, a postagem "The Next Generation of .NET", de 3 de abril de 2014, diz que o Roslyn fornece compiladores abertos do C# e do Visual Basic e que se podem criar ferramentas de análise de código com as mesmas APIs que a Microsoft usa no Visual Studio [@dotnet-2014-proxima-geracao].
 
-Hoje o repositório está em `github.com/dotnet/roslyn`. A página dele mostra a licença de código aberto MIT e diz que todo o trabalho nos compiladores acontece direto no GitHub [@github-roslyn]. As páginas de 2014 do capítulo não citam a licença. [a verificar: a licença do Roslyn na data da abertura do código, em página de 2014]
+Em dezembro de 2026, o repositório está em `github.com/dotnet/roslyn`. A página dele mostra a licença de código aberto MIT e diz que todo o trabalho nos compiladores acontece direto no GitHub [@github-roslyn]. As páginas de 2014 do capítulo não citam a licença. [a verificar: a licença do Roslyn na data da abertura do código, em página de 2014]
 
 ### As fases do compilador
 
@@ -290,7 +290,7 @@ Filtro aceitou: fatal: disco cheio
 Filtro recusou: falha comum
 ```
 
-O programa só usa recursos do C# 6.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `6`) e confere que o modo do C# 5 o recusa. O erro é o `CS8026`, e, entre as mensagens, o compilador cita `using static`, `auto property initializer` e `readonly automatically implemented properties`.
+O programa compila no modo de linguagem do C# 6.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `6`) e confere que o modo do C# 5 o recusa. O erro é o `CS8026`, e, entre as mensagens, o compilador cita `using static`, `auto property initializer` e `readonly automatically implemented properties`.
 
 ### O C# 6.0 e o Roslyn
 
@@ -351,12 +351,12 @@ Resposta: a página de histórico diz que o C# 6.0 saiu em julho de 2015 e que o
 6. Quando o código do Roslyn foi aberto, e onde foi publicado primeiro e depois?
 7. Cite duas limitações da visão prévia do Roslyn de 2011.
 8. Que aviso o verificador do capítulo emite, e por que o método `AoClicar` não recebe aviso?
-9. Que erro o compilador aponta ao compilar o programa dos recursos do C# 6.0 no modo C# 5, e que recursos ele cita?
+9. Que recursos do programa dos recursos do C# 6.0 o compilador recusa no modo do C# 5?
 10. Cite cinco recursos do C# 6.0 que a página de histórico lista.
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202, com seis linhas no verificador e oito no programa dos recursos do C# 6.
+1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra para o verificador e para o programa dos recursos do C# 6.
 2. Abrir a caixa-preta dos compiladores; com o Roslyn, o compilador vira uma plataforma, com APIs para tarefas ligadas ao código [@msl-roslyn-sdk].
 3. Análise, com a árvore sintática; declaração, com a tabela de símbolos; ligação, com o resultado da análise semântica; e emissão, com a API que produz IL [@msl-roslyn-modelo].
 4. São de fidelidade total, pois escrever a árvore em texto reproduz o texto original, e imutáveis [@msl-roslyn-sintaxe].
@@ -364,5 +364,5 @@ Resposta: a página de histórico diz que o C# 6.0 saiu em julho de 2015 e que o
 6. Em 3 de abril de 2014; primeiro no CodePlex e depois no GitHub [@green-2015-roslyn-ano-aberto].
 7. Por exemplo: o CTP aceitava só um subconjunto de cada linguagem [@somasegar-roslyn-ctp]; a análise semântica estava longe de pronta, e a versão era de qualidade anterior à beta [@lippert-roslyn-preview].
 8. O aviso é "Exemplo.Dispara é async void e não parece tratador de evento"; o `AoClicar` tem dois parâmetros, `object` e um tipo terminado em `EventArgs`, e por isso a heurística o trata como tratador de evento.
-9. O `CS8026`, citando `using static`, `auto property initializer` e `readonly automatically implemented properties`.
+9. O `using static`, o inicializador de propriedade automática e a propriedade automática somente leitura.
 10. Por exemplo: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão e interpolação de cadeias [@msl-historia-csharp].

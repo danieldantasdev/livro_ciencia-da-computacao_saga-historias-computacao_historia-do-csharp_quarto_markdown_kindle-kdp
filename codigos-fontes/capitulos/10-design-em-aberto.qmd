@@ -7,7 +7,7 @@ Ao terminar este capítulo, você será capaz de:
 - Explicar como funciona o LDM (*Language Design Meeting*, reunião de design da linguagem) e o ciclo de uma proposta no repositório dotnet/csharplang
 - Mostrar o caminho de uma proposta real, a do operador `nameof`, da ideia ao lançamento e à evolução depois dele, pelas notas públicas do LDM
 - Discutir o papel da comunidade e os limites dele
-- Conferir, com um programa executável, o que o `nameof` aceita hoje
+- Conferir, com um programa executável, o que o `nameof` aceita no C# 14
 
 ## Conteúdo
 
@@ -105,7 +105,7 @@ A comunidade também pode contribuir com código, mas só em parte. O marco `Any
 
 A leitura do livro é que o caso do `nameof` mostra o outro limite, o da própria LDT. O documento da v5 diz que algumas pessoas queriam algo mais próximo do `infoof`, escolher uma sobrecarga única ou usar `nameof(List<>.Length)`, e que o LDM rejeitou esses pedidos, reconhecendo as razões, por não valerem a dor. O texto acrescenta que a LDT não busca consenso unânime, nem entre os seus membros nem na comunidade [@ldm-2014-10-15].
 
-### Um exemplo: o que o `nameof` faz hoje
+### Um exemplo: o que o `nameof` faz no C# 14
 
 O programa abaixo reúne duas decisões das notas de 2014, o nome de um membro dado pelo tipo e por uma instância e o nome de um grupo de métodos com sobrecarga, e uma do C# 14, o nome de um tipo genérico sem argumentos. O C# 14 aceita, assim, algo parecido com o que o LDM recusou em 2014 com `nameof(List<>.Length)`; as fontes do capítulo não dizem se uma decisão causou a outra. O programa usa C# 14 e o `net10.0`.
 
@@ -186,7 +186,7 @@ Resposta: as notas dizem que as funções locais não teriam cenários suficient
 
 O programa do capítulo mostra que `nameof(Ponto.Mover)` devolve `Mover`. Ele prova que a LDT aprovou essa decisão em 2014?
 
-Resposta: não. O programa só mostra o comportamento do compilador de hoje. A decisão de manter o desenho com ambiguidades está nas notas de 21 de maio de 2014 [@ldm-2014-05-21].
+Resposta: não. O programa só mostra o comportamento do compilador usado no exemplo. A decisão de manter o desenho com ambiguidades está nas notas de 21 de maio de 2014 [@ldm-2014-05-21].
 
 ## Resumo
 
@@ -219,5 +219,5 @@ Resposta: não. O programa só mostra o comportamento do compilador de hoje. A d
 6. São recursos aprovados e abertos à contribuição da comunidade; o documento pede que se pergunte antes de começar, porque a equipe do compilador tem recursos limitados [@csharplang-processo].
 7. Porque limitar o recurso prejudicaria cenários reais, e a ambiguidade era o ponto dele, já que só o nome importa [@ldm-2014-05-21].
 8. O `nameof` ao C# 6, as funções locais ao C# 7.0 e os construtores primários ao C# 12 [@csharplang-versoes].
-9. No C# 14 [@csharplang-versoes]. No modo do C# 13, a compilação é recusada com o erro `CS9260`.
+9. No C# 14 [@csharplang-versoes]. No modo do C# 13, a compilação é recusada.
 10. Por exemplo: só se envia uma *issue* ou *pull request* com a proposta por convite de um patrocinador, e a proposta que só torna opcionalmente ilegal uma sintaxe é rejeitada [@csharplang-leiame].

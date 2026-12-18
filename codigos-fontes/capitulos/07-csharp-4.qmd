@@ -66,7 +66,7 @@ A página sobre variância registra que, a partir do C# 9, os tipos de retorno c
 
 ### O programa do capítulo
 
-O programa reúne os recursos do capítulo. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. Está escrito só com recursos do C# 4.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `4`) e confere que o modo do C# 3 o recusa, com o erro `CS8024`, que o compilador aponta para o argumento opcional.
+O programa reúne os recursos do capítulo. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 4.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `4`) e confere que o modo do C# 3 o recusa, com o erro `CS8024`, que o compilador aponta para o argumento opcional.
 
 Arquivo `Program.cs`:
 
@@ -207,10 +207,10 @@ Resposta: as fontes dizem que o `dynamic` é um tipo estático cujos objetos con
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as nove linhas da saída mostrada.
+1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
 2. Ligação dinâmica, argumentos nomeados e opcionais, covariância e contravariância genéricas e tipos de interoperabilidade embutidos [@msl-historia-csharp].
 3. Em abril de 2010, com o Visual Studio 2010 [@msl-historia-csharp].
-4. No C# 4.0, abril de 2010; o modo de linguagem do C# 3 recusa o programa de exemplo, com o erro `CS8024`, que o compilador aponta para o argumento opcional [@msl-historia-csharp].
+4. No C# 4.0, abril de 2010; o modo de linguagem do C# 3 recusa o programa de exemplo por causa do argumento opcional [@msl-historia-csharp].
 5. Por exemplo: os parâmetros opcionais ficam no fim da lista; o valor padrão tem de ser uma constante, `new` de um tipo de valor ou `default`; não há lacunas com vírgulas na chamada [@msl-argumentos-nomeados].
 6. O compilador não confere a chamada e o código compila; o erro aparece só na execução [@msl-tipo-dynamic].
 7. `out` marca o parâmetro covariante e `in` o contravariante [@csharpfaq-variancia; @msl-variancia-genericos].

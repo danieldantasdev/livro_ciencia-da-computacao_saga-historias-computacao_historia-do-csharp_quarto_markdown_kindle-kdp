@@ -16,7 +16,7 @@ A página de histórico de versões da Microsoft Learn dá o C# 2.0 como lançad
 
 Este capítulo trata de cinco recursos: genéricos, iteradores, tipos anuláveis, métodos anônimos e classes parciais. A covariância e a contravariância, que a Learn lista no C# 2.0, são um assunto de genéricos e ficam como menção; na tabela do final do capítulo, a variância genérica de interfaces e delegados aparece como novidade do C# 4.0 [@msl-historia-csharp]. [a verificar: a data do anúncio do C# 2.0 e a da primeira especificação preliminar, em documento de época]
 
-A mesma página resume a mudança com uma frase: o C# começou como uma linguagem orientada a objetos de uso geral (a página escreve *generic*, no sentido de comum, e não de genérico), e a versão 2.0 mudou isso depressa, porque os genéricos deixaram tipos e métodos operarem sobre um tipo qualquer sem perder a segurança de tipos [@msl-historia-csharp]. O resto do capítulo mostra o que isso quer dizer, recurso por recurso. Os exemplos de código foram escritos só com a sintaxe do C# 2.0, de modo que o programa compila também no modo de linguagem dessa versão; a seção sobre o programa explica como isso foi conferido.
+A mesma página resume a mudança com uma frase: o C# começou como uma linguagem orientada a objetos de uso geral (a página escreve *generic*, no sentido de comum, e não de genérico), e a versão 2.0 mudou isso depressa, porque os genéricos deixaram tipos e métodos operarem sobre um tipo qualquer sem perder a segurança de tipos [@msl-historia-csharp]. O resto do capítulo mostra o que isso quer dizer, recurso por recurso. Os exemplos de código compilam no modo de linguagem do C# 2.0; a seção sobre o programa explica como isso foi conferido.
 
 ### Genéricos
 
@@ -70,7 +70,7 @@ A mesma página descreve o que se faz com ele: testar com `HasValue`, obter o va
 
 Antes de existirem as expressões lambda, o C# 2.0 deixou escrever um bloco de código no lugar onde um delegado é esperado. A Learn descreve o operador `delegate` como o que cria um método anônimo, que se converte para um tipo de delegado [@msl-operador-delegate]. O programa o usa duas vezes: para ordenar uma lista por tamanho do texto e para contar os nomes mais curtos que um limite, variável do método que o bloco anônimo usa.
 
-A página atual da Learn dá a lição de hoje: a omissão da lista de parâmetros é o único recurso dos métodos anônimos que as expressões lambda não têm, e, nos demais casos, a recomendação é usar expressão lambda [@msl-operador-delegate]. As expressões lambda entraram no C# 3.0, tema do capítulo 6 [@msl-historia-csharp]. O compilador confirma a ordem: no modo de linguagem do C# 2, o código com lambda é recusado com o erro `CS8023`, que manda usar a versão 3 ou posterior.
+Em dezembro de 2026, a Learn diz que a omissão da lista de parâmetros é o único recurso dos métodos anônimos que as expressões lambda não têm, e, nos demais casos, a recomendação é usar expressão lambda [@msl-operador-delegate]. As expressões lambda entraram no C# 3.0, tema do capítulo 6 [@msl-historia-csharp]. O compilador confirma a ordem: no modo de linguagem do C# 2, o código com lambda é recusado com o erro `CS8023`, que manda usar a versão 3 ou posterior.
 
 ### Classes parciais
 
@@ -94,7 +94,7 @@ Os fatos da tabela vêm da página de histórico [@msl-historia-csharp]. Duas ob
 
 ### O programa do capítulo
 
-O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. Está escrito só com a sintaxe do C# 2.0: sem `var`, sem expressões lambda, sem interpolação de texto. O teste automatizado compila os três arquivos no modo de linguagem do C# 2 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
+O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 2.0, sem `var`, sem expressões lambda e sem interpolação de texto. O teste automatizado compila os três arquivos no modo de linguagem do C# 2 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
 
 Arquivo `Program.cs`:
 
@@ -294,7 +294,7 @@ Resposta: em 2004, Hejlsberg explicou que operadores são membros estáticos e n
 2. Quais são os seis recursos principais do C# 2.0, segundo a página de histórico de versões?
 3. O que muda, na implementação, entre os genéricos do C# e os do Java ao instanciar `List<int>`?
 4. Cite três diferenças entre os genéricos do C# e os *templates* do C++ que a Learn aponta.
-5. O que acontece com o programa se você tirar `where T : IComparable<T>` de `Par<T>`? Execute e anote o código do erro.
+5. O que acontece com o programa se você tirar `where T : IComparable<T>` de `Par<T>`? Execute e descreva o erro.
 6. O que ocorre quando você chama um método iterador e não percorre o resultado?
 7. Quanto vale `idade + outra` quando `idade` é `null` e `outra` é 7? Qual é o valor de `HasValue` do resultado?
 8. Reescreva o método anônimo de ordenação do programa como expressão lambda. Em que versão do C# isso passou a ser possível?
@@ -303,11 +303,11 @@ Resposta: em 2004, Hejlsberg explicou que operadores são membros estáticos e n
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as quinze linhas da saída mostrada.
+1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
 2. Genéricos, tipos parciais, métodos anônimos, tipos de valor anuláveis, iteradores, e covariância e contravariância [@msl-historia-csharp].
 3. No C#, o ambiente de execução guarda a instanciação e cria uma versão especializada para o tipo de valor `int` [@msl-genericos-tempo-execucao]; no Java, o apagamento de tipo troca o parâmetro de tipo por `Object` [@oracle-tutorial-erasure] e o tipo primitivo nem é permitido como argumento [@oracle-tutorial-restricoes].
 4. Por exemplo: o C# não aceita parâmetros que não sejam tipos, não tem especialização explícita nem parcial, e exige que o código funcione para qualquer tipo que cumpra as restrições, em vez de falhar só na instanciação [@msl-genericos-cpp].
-5. O compilador recusa a chamada a `CompareTo` com o erro `CS1061`, porque, sem restrição, o tipo `T` só tem os membros de `Object` [@artima-2004-generics]. O código do erro foi conferido por teste automatizado.
+5. O compilador recusa a chamada a `CompareTo`, porque, sem restrição, o tipo `T` só tem os membros de `Object` [@artima-2004-generics].
 6. Nada do corpo é executado: o corpo só roda quando alguém percorre a sequência, e cada nova enumeração o executa de novo [@msl-iteradores].
 7. O resultado não tem valor: `HasValue` é `false`, porque o operador elevado devolve `null` quando um operando é `null` [@msl-anulaveis].
 8. `porTamanho = (a, b) => a.Length.CompareTo(b.Length);` Isso passou a ser possível no C# 3.0 [@msl-historia-csharp; @msl-operador-delegate].

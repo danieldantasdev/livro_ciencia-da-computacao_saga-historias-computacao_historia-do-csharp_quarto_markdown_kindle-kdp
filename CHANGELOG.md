@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Quatro regras de texto no `PADROES.md`, da retrospectiva da v0.5.0: o exercício não pergunta código de erro, `LangVersion` nem resultado de teste; o exemplo "compila no modo de linguagem do C# X" em vez de "só usa recursos do C# X"; o tempo relativo traz a data da leitura; cada objetivo corresponde a uma seção ou a um exemplo.
 - Capítulo 15 (C# 13, 14 e 15): os recursos de cada versão conforme as notas oficiais em dezembro de 2026, os tipos de extensão que viraram membros de extensão, as uniões e as hierarquias fechadas do C# 15, as propostas em andamento no Roslyn sem tratá-las como promessa e a convenção para atualizar o capítulo, com linha do tempo, três exemplos e dez exercícios com gabarito.
 - Dois exemplos de código do capítulo 15 em `codigos-fontes/codigo/cap15-csharp-13/` e `codigos-fontes/codigo/cap15-csharp-14/` e os testes deles, que incluem a compilação nos modos C# 13 e C# 14 e a recusa nos modos anteriores.
 - Nove fontes novas no `referencias.bib` (três postagens do blog do .NET, três páginas da Microsoft Learn, o documento de estado de recursos do Roslyn e duas propostas do `csharplang`) e quatro termos no glossário.
@@ -21,6 +22,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Capítulo 12 (C# 8): os tipos de referência anuláveis, com o problema do `null`, a decisão de aplicar por avisos e não por erros e a adoção em código existente, os fluxos assíncronos, os índices e intervalos e os membros de interface padrão, com linha do tempo, três exemplos e dez exercícios com gabarito.
 - Três exemplos de código do capítulo 12 em `codigos-fontes/codigo/cap12-anulaveis/`, `codigos-fontes/codigo/cap12-async-streams/` e `codigos-fontes/codigo/cap12-indices-interfaces/` e os testes deles, que incluem a compilação no modo C# 8 e a recusa no modo C# 7.3.
 - Oito fontes novas no `referencias.bib` (duas postagens de Mads Torgersen sobre o C# 8 e seis páginas da Microsoft Learn) e três termos no glossário.
+
+### Alterado
+
+- Capítulos 1 a 11 ajustados às regras novas: exercícios e gabaritos sem código de erro nem resultado de teste, data ao lado de "hoje" e "atual" e "compila no modo de linguagem do C# X" no lugar de "só usa recursos".
 
 ## [0.5.0] · Parte IV - 2026-12-17
 
