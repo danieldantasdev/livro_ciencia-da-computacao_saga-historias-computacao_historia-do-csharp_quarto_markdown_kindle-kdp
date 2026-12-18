@@ -7,36 +7,26 @@
 - **Última conferência:** 2026-12-18
 
 ```mermaid
----
-config:
-  c4:
-    c4ShapeMargin: 100
-    diagramMarginX: 40
-    wrap: true
----
-C4Container
-    title Da fonte ao livro
+flowchart TD
+    subgraph fonte["codigos-fontes"]
+        exemplos["<b>Exemplos de código</b><br/>codigo/<br/>32 pastas: 28 projetos .NET e 4 em outras linguagens (capítulo 18); o EPUB não as inclui"]
+        figuras["<b>Figuras</b><br/>figuras/<br/>Em dezembro de 2026, só o gerar-figura.sh e o README"]
+        texto["<b>Texto</b><br/>capitulos/ e apendices/, em .qmd<br/>19 capítulos, 4 apêndices e o prefácio"]
+        refs["<b>Referências</b><br/>referencias.bib<br/>213 entradas, citadas com [@chave]"]
+        estilo["<b>Estilo do EPUB</b><br/>templates/epub.css<br/>Figuras centralizadas e tabelas com borda"]
+        quarto["<b>Quarto</b><br/>_quarto.yml<br/>Ordem dos capítulos e os formatos EPUB e PDF"]
+        conferencia["<b>Conferência do texto</b><br/>scripts/, em sh<br/>Termos, aspas, fontes, versões, citações, siglas e glossário (a pasta traz também o renderizar-diagramas.sh, de apoio)"]
+        livro["<b>Livro gerado</b><br/>_book/<br/>O EPUB e o PDF"]
+    end
 
-    Container_Boundary(fonte, "codigos-fontes") {
-        Container(exemplos, "Exemplos de código", "codigo/", "32 pastas: 28 projetos .NET e 4 em outras linguagens (capítulo 18); o texto as cita, e o EPUB não as inclui")
-        Container(texto, "Texto", "capitulos/ e apendices/, em .qmd", "19 capítulos, 4 apêndices e o prefácio")
-        Container(figuras, "Figuras", "figuras/", "Em dezembro de 2026, só o script gerar-figura.sh e o README; quando houver figura, o SVG será a fonte e o PNG, o que o texto usa")
-        Container(refs, "Referências", "referencias.bib", "213 entradas, citadas no texto com [@chave]")
-        Container(quarto, "Quarto", "_quarto.yml", "Ordem dos capítulos e os formatos EPUB e PDF")
-        Container(estilo, "Estilo do EPUB", "templates/epub.css", "Figuras centralizadas e tabelas com borda; só vale para o EPUB")
-        Container(conferencia, "Conferência do texto", "scripts/, em sh", "Termos, aspas, fontes, versões, citações, siglas e glossário; rodam no CI e não entram no livro")
-        Container(livro, "Livro gerado", "_book/", "O EPUB e o PDF, que o Quarto gera direto")
-    }
-
-    Rel_R(exemplos, texto, "Citados no texto")
-    Rel_L(figuras, texto, "Entrarão pelo PNG")
-    Rel_D(texto, quarto, "Lê na ordem do _quarto.yml")
-    Rel_R(refs, quarto, "Bibliografia")
-    Rel_D(quarto, livro, "Gera o EPUB e o PDF")
-    Rel_L(estilo, quarto, "Usado no formato EPUB")
-    Rel_U(conferencia, refs, "Confere o texto e o .bib")
-
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
+    exemplos -.->|"citados no texto"| texto
+    figuras -.->|"entrarão pelo PNG"| texto
+    conferencia -.->|"confere o texto e o .bib"| texto
+    conferencia -.-> refs
+    texto -->|"lido na ordem do _quarto.yml"| quarto
+    refs -->|"bibliografia"| quarto
+    estilo -->|"usado no formato EPUB"| quarto
+    quarto -->|"gera o EPUB e o PDF"| livro
 ```
 
-**Legenda:** padrão do C4 nível 2: cada caixa é uma pasta ou um arquivo de `codigos-fontes/`. Toda seta é horizontal ou vertical, porque o Mermaid curva as diagonais. Por isso a conferência do texto aparece ligada só às referências, embora leia também os capítulos, e as figuras ainda não têm arquivo nenhum (a seta mostra como o texto passará a usá-las). O `epub.css` é chamado pelo `_quarto.yml` no formato EPUB. Em dezembro de 2026, a pasta `capa/` guarda só a fonte Inter e a licença; o modelo da capa ainda não está no repositório, e por isso não tem caixa. Este livro não tem passo de ajuste do EPUB depois da geração. Fica de fora quem testa os exemplos (`testes/integracoes/`, em `conteineres/testes.md`) e quem roda a geração no CI (em `sequencias/publicar-depois-do-merge.md`).
+**Legenda:** cada caixa é uma pasta ou um arquivo de `codigos-fontes/`, com o caminho na segunda linha. A seta cheia é o que o Quarto lê para gerar o livro. A tracejada é o que não entra no livro: os exemplos, que o texto cita e o EPUB não inclui; as figuras, que só terão arquivo quando houver a primeira; e a conferência do texto, que roda no CI e não faz parte do livro. Em dezembro de 2026, a pasta `capa/` guarda só a fonte Inter e a licença; o modelo da capa ainda não está no repositório, e por isso não tem caixa. Este livro não tem passo de ajuste do EPUB depois da geração. Fica de fora quem testa os exemplos (`testes/integracoes/`, em `conteineres/testes.md`) e quem roda a geração no CI (em `sequencias/publicar-depois-do-merge.md`).
