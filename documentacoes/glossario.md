@@ -11,6 +11,8 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | Roslyn | O compilador do C# (e do Visual Basic) escrito em C#, aberto como plataforma de serviços de compilador. Detalhado no capítulo 9 | compilador novo, compilador nativo |
 | *LDM* (*Language Design Meeting*, reunião de design da linguagem) | Reunião da equipe de design do C#; as notas ficam públicas no `csharplang`. Sigla LDM depois da primeira ocorrência | reunião de design (sem a sigla) |
 | `csharplang` | O repositório dotnet/csharplang, onde ficam propostas e notas do LDM. Sempre em código | repo do C# |
+| *LDT* (*Language Design Team*, equipe de design da linguagem) | Equipe que desenha o C#, no `csharplang`. Sigla LDT depois da primeira ocorrência | time de design (sem a sigla) |
+| *champion* (patrocinador) | Membro da LDT que decide patrocinar uma ideia e levá-la a um LDM. *Champion* em itálico, com a tradução, na primeira ocorrência | campeão |
 | proposta | Documento que descreve uma mudança possível na linguagem, no `csharplang`. A proposta não é promessa | feature request, RFC (como sinônimo) |
 | versão da linguagem | O número do C# (por exemplo, 8.0), distinto do número do compilador e do da plataforma. Sempre dizer qual versão se quer dizer | versão do C# sem dizer da linguagem |
 | `LangVersion` | Propriedade do arquivo de projeto que fixa a versão da linguagem aceita pelo compilador (por exemplo, `<LangVersion>11.0</LangVersion>`). Sempre em código | versão do compilador (como sinônimo) |
