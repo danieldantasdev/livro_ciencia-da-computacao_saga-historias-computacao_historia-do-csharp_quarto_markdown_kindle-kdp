@@ -39,6 +39,7 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | Citação literal só na língua original, com `[@chave]`, no máximo uma por capítulo e com até 15 palavras; tradução, paráfrase e resposta de exercício vão sem aspas, e o termo estrangeiro vai em itálico. Aspas continuam permitidas em frase discutida no enunciado de exemplo ou exercício, em título de obra ou de página, em marca e em termo mencionado (como "escolas") | Procurar aspas retas fora de blocos de código e classificar cada uma; só citação literal conta para o limite |
 | Quando nenhuma fonte documenta um fato, o texto diz isso ao leitor em uma frase; o corpo do livro não traz marca de processo ("subagente", "prompt", "retornou erro", "foi bloqueada") | `grep -rniE "subagente\|prompt\|retornou erro\|bloquead\|403" codigos-fontes/capitulos` volta vazio |
 | A marca `[a verificar: ...]` diz só o que falta conferir e em que tipo de fonte; o relato da busca vai no PR. O resumo do capítulo não traz item de pendência além da frase fixa sobre as marcas | `grep -rn "a verificar" codigos-fontes/capitulos` e ler cada marca |
+| No capítulo 15 e em qualquer capítulo sobre versões da linguagem, o mês de lançamento de uma versão se cita só à página de histórico de versões da Learn, nunca à página de novidades da versão; toda afirmação sobre o estado de uma versão traz a data do estado; quando duas páginas se contradizem, o texto mostra o que cada uma diz e diz que há contradição | Procurar `[@msl-csharp-` ao lado de "lançado em" e as frases sobre estado sem data |
 
 ### Figuras
 

@@ -52,6 +52,10 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | matemática genérica | Algoritmos numéricos escritos uma vez para vários tipos, com as interfaces de `System.Numerics`. Em itálico (*generic math*) na primeira ocorrência | generic math (solto) |
 | construtor primário | Parâmetros do construtor declarados na própria declaração do tipo, do C# 12 (nos registros desde o C# 9) | primary constructor (solto) |
 | expressão de coleção | Sintaxe com colchetes que cria coleções, com o elemento de espalhamento `..`, do C# 12 | collection expression (solto) |
+| `params` de coleções | O `params` aceitando qualquer tipo reconhecido como coleção, do C# 13. Em itálico (*params collections*) na primeira ocorrência | params collections (solto) |
+| membro de extensão | Membro declarado num bloco `extension`, do C# 14, que inclui propriedades e membros estáticos. "método de extensão" continua valendo para o método estático | extension member (solto) |
+| união | Tipo declarado com `union`, de valor de um entre vários tipos de caso, do C# 15. Em itálico (*union type*) na primeira ocorrência | union type (solto), discriminated union (solto) |
+| hierarquia fechada | Classe com o modificador `closed`, que só se deriva no *assembly* que a declara, do C# 15 | closed hierarchy (solto) |
 | tupla | Agrupamento leve de valores, do C# 7. Plural: tuplas | tuple |
 | `Span<T>` | Tipo que representa uma região contígua de memória e precisa ficar na pilha; os tipos `ref struct`, do C# 7.2, permitem tipos assim. Sempre em código | span (solto) |
 | analisador | Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta | analyzer (sem tradução) |

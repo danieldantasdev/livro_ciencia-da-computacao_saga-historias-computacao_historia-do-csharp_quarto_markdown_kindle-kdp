@@ -8,6 +8,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 15 (C# 13, 14 e 15): os recursos de cada versão conforme as notas oficiais em dezembro de 2026, os tipos de extensão que viraram membros de extensão, as uniões e as hierarquias fechadas do C# 15, as propostas em andamento no Roslyn sem tratá-las como promessa e a convenção para atualizar o capítulo, com linha do tempo, três exemplos e dez exercícios com gabarito.
+- Dois exemplos de código do capítulo 15 em `codigos-fontes/codigo/cap15-csharp-13/` e `codigos-fontes/codigo/cap15-csharp-14/` e os testes deles, que incluem a compilação nos modos C# 13 e C# 14 e a recusa nos modos anteriores.
+- Nove fontes novas no `referencias.bib` (três postagens do blog do .NET, três páginas da Microsoft Learn, o documento de estado de recursos do Roslyn e duas propostas do `csharplang`) e quatro termos no glossário.
+- Regra no `PADROES.md`: o mês de lançamento de uma versão da linguagem se cita só à página de histórico, e o estado de uma versão vai sempre com a data.
 - Capítulo 14 (C# 11 e 12): os literais de texto brutos e os literais de texto UTF-8, os membros estáticos abstratos em interfaces, a matemática genérica e quando usá-la, os construtores primários, as expressões de coleção e as discussões do LDM que levaram a elas, com linha do tempo, três exemplos e dez exercícios com gabarito.
 - Três exemplos de código do capítulo 14 em `codigos-fontes/codigo/cap14-textos-brutos/`, `codigos-fontes/codigo/cap14-matematica-generica/` e `codigos-fontes/codigo/cap14-construtores-colecoes/` e os testes deles, que incluem a compilação nos modos C# 11 e C# 12 e a recusa nos modos anteriores.
 - Nove fontes novas no `referencias.bib` (quatro postagens do blog do .NET sobre o C# 11 e o C# 12, uma sobre a prévia da matemática genérica, uma página da Microsoft Learn e três notas do LDM) e cinco termos no glossário.

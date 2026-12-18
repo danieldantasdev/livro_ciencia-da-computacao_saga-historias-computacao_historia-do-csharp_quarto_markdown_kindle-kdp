@@ -30,6 +30,7 @@ book:
     - capitulos/12-csharp-8.qmd
     - capitulos/13-csharp-9-10.qmd
     - capitulos/14-csharp-11-12.qmd
+    - capitulos/15-csharp-13-14-15.qmd
     - referencias.qmd
 
 bibliography: referencias.bib

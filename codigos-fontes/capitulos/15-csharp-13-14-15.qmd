@@ -1,0 +1,295 @@
+# C# 13, 14 e 15: o presente e o que está em discussão {#sec-csharp-13-14-15}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Registrar os recursos do C# 13, do C# 14 e do C# 15 conforme as notas de versão oficiais em dezembro de 2026
+- Mapear as propostas em discussão no `csharplang` e no Roslyn sem tratá-las como promessa
+- Estabelecer a convenção para atualizar o capítulo a cada nova versão da linguagem
+
+## Conteúdo
+
+### O estado do C# em 18 de dezembro de 2026
+
+Este é o capítulo do livro mais sujeito a mudança, porque descreve uma linguagem que continua em desenvolvimento. Tudo o que ele diz sobre o estado das versões vale para 18 de dezembro de 2026.
+
+A página de histórico de versões da Microsoft Learn dá o C# 13 como lançado em novembro de 2024, o C# 14 em novembro de 2025 e o C# 15 em novembro de 2026 [@msl-historia-csharp]. Com o C# 11 e o C# 12 do capítulo 14, as cinco versões mais recentes foram lançadas todas em novembro, de 2022 a 2026 [@msl-historia-csharp].
+
+As listas de recursos vêm das páginas da Learn sobre as novidades de cada versão: a do C# 13 [@msl-csharp-13], a do C# 14 [@msl-csharp-14] e a do C# 15 [@msl-csharp-15]. Elas estão em inglês, e o que o capítulo diz delas vale para o estado de 18 de dezembro de 2026.
+
+As postagens do blog do .NET dão o contexto. Para o C# 13, a de 9 de julho de 2024, de Kathleen Dollard [@dollard-2024-csharp-13-previa]. Para o C# 14, a de 17 de novembro de 2025, de Bill Wagner [@wagner-2025-csharp-14]. Para as uniões do C# 15, a de 2 de abril de 2026, também de Wagner [@wagner-2026-unioes-csharp-15].
+
+As propostas em andamento vêm do documento de estado de recursos do Roslyn, o compilador do capítulo 9 [@roslyn-estado-recursos]. Esse documento se descreve como vivo, e por isso a data importa. As propostas em si ficam no repositório `csharplang`, em arquivos próprios.
+
+[a verificar: as notas de versão do C# 13, 14 e 15, em documento da época]
+
+### Como este capítulo se atualiza
+
+A convenção para atualizar o capítulo a cada nova versão tem seis regras.
+
+1. Toda afirmação sobre o estado de uma versão traz a data do estado, que neste capítulo é 18 de dezembro de 2026.
+2. A página de histórico de versões da Learn define o mês de lançamento, e a página de novidades de cada versão define a lista de recursos. O mês de lançamento nunca se cita à página de novidades.
+3. Cada versão nova ganha uma seção própria, na ordem: lista de recursos, postagem do blog do .NET e exemplo executável, quando o livro tiver como rodá-lo.
+4. Todo exemplo traz um teste que o compila no modo de linguagem da versão e, quando o texto disser que a versão anterior o recusa, um teste que confirma a recusa.
+5. O que estava na seção de propostas e foi lançado sai dela e entra na seção da versão. O que sair da lista de trabalho sem ser lançado é registrado como saído, e não apagado.
+6. Quando duas páginas se contradizem, o texto mostra o que cada uma diz, com a data do estado, e diz que há contradição.
+
+A regra 6 não é hipotética. No estado de 18 de dezembro de 2026, a página de novidades do C# 14 diz que o C# 14 é a versão mais recente do C# [@msl-csharp-14], e a página de histórico dá o C# 15 como lançado em novembro de 2026 [@msl-historia-csharp]. As duas páginas se contradizem, e o capítulo segue a de histórico para o mês de lançamento.
+
+### C# 13
+
+No estado de 18 de dezembro de 2026, a página de novidades dá o C# 13 como suportado no .NET 9 [@msl-csharp-13]. Ela lista dez recursos, entre eles as coleções em `params` (*params collections*), o novo tipo `lock`, a sequência de escape `\e` e a prioridade de resolução de sobrecarga, e mais o `field` como recurso em prévia a partir do Visual Studio 17.12 [@msl-csharp-13].
+
+A postagem de julho de 2024 mostra o C# 13 ainda em formação, nas prévias do .NET 9 [@dollard-2024-csharp-13-previa]. Ela agrupa os recursos em temas como `params`, o objeto `lock` e as propriedades parciais [@dollard-2024-csharp-13-previa].
+
+A primeira novidade é a extensão do `params`. Antes, o modificador valia para vetores. No C# 13, vale para qualquer tipo reconhecido como coleção, como `Span<T>`, `ReadOnlySpan<T>` e tipos que implementam `IEnumerable<T>` e têm um método `Add` [@msl-csharp-13]. Valem também as interfaces `IEnumerable<T>`, `IReadOnlyCollection<T>`, `IReadOnlyList<T>`, `ICollection<T>` e `IList<T>`, e, quando se usa uma interface, o compilador cria o armazenamento dos argumentos [@msl-csharp-13].
+
+A postagem de julho de 2024 descreve a mudança como estender o `params` a qualquer tipo que se possa construir com uma expressão de coleção [@dollard-2024-csharp-13-previa]. É a ligação com o capítulo 14.
+
+A segunda novidade é o tipo `System.Threading.Lock`, que o .NET 9 trouxe para a sincronização de *threads* (linhas de execução). Quando o alvo de um `lock` é um objeto desse tipo, o compilador usa o método `EnterScope()` em vez da interface de programação de aplicações (*application programming interface*, API) tradicional baseada em `Monitor`, e nenhum outro código precisa mudar [@msl-csharp-13].
+
+A terceira é a sequência de escape `\e`, que representa o caractere ESCAPE, o Unicode U+001B. Antes se usava `\u001b` ou `\x1b`, e a Learn desaconselha o `\x1b` porque os caracteres seguintes, se forem dígitos hexadecimais, passam a fazer parte da sequência [@msl-csharp-13].
+
+Os demais recursos, como `ref` e `unsafe` em iteradores e métodos assíncronos e os tipos `ref struct` que implementam interfaces, interessam a quem escreve os próprios `ref struct`. A Learn diz que os outros desenvolvedores os veem de forma indireta, quando `Span<T>` e `ReadOnlySpan<T>` ganham funções [@msl-csharp-13].
+
+### O programa do C# 13
+
+O programa abaixo declara dois métodos com `params`, um sobre `ReadOnlySpan<int>` e outro sobre `IEnumerable<string>`, e os chama. Ele está na pasta `codigos-fontes/codigo/cap15-csharp-13/`.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+namespace ParametrosColecoes
+{
+    class Program
+    {
+        static int Somar(params ReadOnlySpan<int> valores)
+        {
+            var total = 0;
+            foreach (var valor in valores)
+            {
+                total += valor;
+            }
+
+            return total;
+        }
+
+        static string Juntar(params IEnumerable<string> partes)
+        {
+            return string.Join(", ", partes);
+        }
+
+        static void Main()
+        {
+            Console.WriteLine(Somar(1, 2, 3));
+            Console.WriteLine(Somar());
+            Console.WriteLine(Juntar("a", "b"));
+        }
+    }
+}
+```
+
+A saída tem três linhas:
+
+```text
+6
+0
+a, b
+```
+
+A chamada sem argumentos, `Somar()`, devolve zero. O programa compila no modo de linguagem do C# 13. No modo do C# 12, o compilador o recusa, e entre os erros está o `CS9202`, com a mensagem de que as coleções em `params` não estão disponíveis no C# 12.0.
+
+### Dos tipos de extensão aos membros de extensão
+
+Uma nota das reuniões de design da linguagem (*Language Design Meeting*, LDM) de 22 de fevereiro de 2023 registra o protótipo das extensões, que antes se chamavam *roles and extensions* (papéis e extensões) e, antes disso, *shapes* (formas). A nota também registra que o grupo de trabalho escolheu a palavra `extension` com um modificador, `explicit` ou `implicit` [@ldm-2023-02-22].
+
+A postagem de julho de 2024 conta o que veio depois. Os tipos de extensão (*extension types*) tinham sido mostrados no evento Build, e o time visava ter partes-chave deles no C# 13, mas o design e a implementação precisariam de mais tempo. A postagem pedia para procurá-los nas primeiras prévias do C# 14 [@dollard-2024-csharp-13-previa].
+
+O C# 14 trouxe os membros de extensão, e a Learn os descreve como uma sintaxe nova que permite declarar propriedades de extensão além de métodos, e membros que estendem o tipo em vez de uma instância dele [@msl-csharp-14]. A postagem de lançamento os chama de recurso principal do C# 14 [@wagner-2025-csharp-14].
+
+A leitura do livro é que a nota de 2023, a postagem de 2024 e a página do C# 14 descrevem fases de uma mesma linha de design, que mudou de nome pelo caminho. Nenhuma das fontes citadas diz numa só frase que os tipos de extensão de 2024 e os membros de extensão de 2025 são o mesmo recurso. A ligação é leitura do livro, não fato registrado, e junta três nomes: *roles and extensions* (papéis e extensões) na nota de 2023, *extension types* (tipos de extensão) na postagem de 2024 e membros de extensão na página do C# 14.
+
+O `field` aparece em prévia na página do C# 13 [@msl-csharp-13] e como recurso na do C# 14 [@msl-csharp-14].
+
+### C# 14
+
+A página de histórico dá o C# 14 como lançado em novembro de 2025 [@msl-historia-csharp]. A página de novidades o dá como suportado no .NET 10 [@msl-csharp-14]. A página lista nove recursos: os membros de extensão, a atribuição condicional nula, o `nameof` com tipos genéricos não vinculados, mais conversões implícitas para `Span<T>` e `ReadOnlySpan<T>`, modificadores em parâmetros simples de expressões lambda, as propriedades com `field`, os eventos e construtores parciais, os operadores de atribuição composta definidos pelo usuário e novas diretivas de pré-processador para aplicativos baseados em arquivo (*file-based apps*) [@msl-csharp-14].
+
+A postagem de 17 de novembro de 2025 diz que o C# 14 é lançado com o .NET 10 e que os membros de extensão são o destaque [@wagner-2025-csharp-14].
+
+Os membros de extensão se declaram num bloco `extension`. Os membros do primeiro bloco do exemplo da Learn se chamam como membros de instância, por exemplo `sequence.IsEmpty`, e os de um bloco só com o tipo do receptor se chamam como membros estáticos do tipo, por exemplo `IEnumerable<int>.Identity` [@msl-csharp-14]. A postagem diz que a sintaxe nova é totalmente compatível com os métodos de extensão existentes [@wagner-2025-csharp-14].
+
+O `field` é uma palavra contextual que o compilador troca por um campo de apoio que ele mesmo cria, e por isso o corpo de um acessor pode usá-lo sem que o campo seja declarado [@msl-csharp-14]. A Learn avisa de uma possível quebra: se o tipo já tem um símbolo chamado `field`, o código pode ser lido de outra forma, e `@field` ou `this.field` desfazem a ambiguidade [@msl-csharp-14].
+
+A atribuição condicional nula permite usar `?.` e `?[]` no lado esquerdo de uma atribuição ou de uma atribuição composta, e o lado direito só é avaliado quando o lado esquerdo não é nulo. O incremento e o decremento, `++` e `--`, não são permitidos [@msl-csharp-14].
+
+As conversões implícitas para `Span<T>` e `ReadOnlySpan<T>` dão a esses tipos, que o capítulo 11 apresentou, suporte de primeira classe na linguagem, com conversões entre `ReadOnlySpan<T>`, `Span<T>` e `T[]` [@msl-csharp-14].
+
+### O programa do C# 14
+
+O programa abaixo usa três recursos do C# 14: uma propriedade com `field`, uma atribuição condicional nula e uma propriedade de extensão num bloco `extension`. Ele está na pasta `codigos-fontes/codigo/cap15-csharp-14/`.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace ExtensoesEPropriedades
+{
+    class Mensagem
+    {
+        public string Texto
+        {
+            get;
+            set => field = value?.Trim() ?? "";
+        }
+    }
+
+    class Caixa
+    {
+        public string Nome { get; set; }
+    }
+
+    static class Extensoes
+    {
+        extension(IEnumerable<int> numeros)
+        {
+            public bool EstaVazia => !numeros.Any();
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            var mensagem = new Mensagem();
+            mensagem.Texto = "  oi  ";
+            Console.WriteLine("[" + mensagem.Texto + "]");
+
+            Caixa caixa = null;
+            caixa?.Nome = "x";
+            Console.WriteLine(caixa == null);
+
+            Console.WriteLine(new int[0].EstaVazia);
+        }
+    }
+}
+```
+
+A saída tem três linhas:
+
+```text
+[oi]
+True
+True
+```
+
+O `field` aparece no `set` da propriedade `Texto`, e o `get` continua automático. Como `caixa` é nula, a atribuição `caixa?.Nome = "x"` não faz nada e o programa segue. A propriedade `EstaVazia` se usa no vetor como se fosse dele. O programa compila no modo de linguagem do C# 14. No modo do C# 13, o compilador o recusa no bloco `extension`, com o erro de sintaxe `CS1513`. O livro não confere o erro do `field` nem o da atribuição condicional nula.
+
+### C# 15
+
+A página de histórico dá o C# 15 como lançado em novembro de 2026 [@msl-historia-csharp]. A página de novidades lista sete recursos: os argumentos de expressões de coleção, as uniões (*union types*), as hierarquias fechadas, os indexadores de extensão, o `break` e o `continue` com rótulo, os membros estáticos de interface não virtuais em ambientes de execução (*runtimes*) mais antigos e a segurança de memória, esta como recurso em prévia [@msl-csharp-15].
+
+O C# 15 é a versão de linguagem padrão dos projetos que miram o `net11.0` no kit de desenvolvimento de software (*software development kit*, SDK) do .NET 11, e só a segurança de memória pede `<LangVersion>preview</LangVersion>` [@msl-csharp-15]. O capítulo não traz exemplo executável do C# 15, porque os exemplos do livro rodam no `net10.0`, com o SDK do .NET 10.
+
+As uniões são o destaque. A palavra `union` declara que um valor é de um entre vários tipos de caso (*case types*), os tipos que a união reúne, com conversões implícitas de cada tipo de caso para a união e com a garantia de que as expressões `switch` sobre ela sejam exaustivas [@msl-csharp-15]. A Learn mostra `public union Pet(Cat, Dog, Bird)`, em que cada tipo de caso é um registro de classe [@msl-csharp-15].
+
+A postagem de abril de 2026 explica o problema que as uniões resolvem. Antes do C# 15, um método que devolvia um de vários tipos usava `object`, que não restringe nada, ou interfaces e classes base, que não podem ser fechadas, porque qualquer um pode implementá-las ou derivar delas [@wagner-2026-unioes-csharp-15]. Uma união declara um conjunto fechado de tipos de caso, e esses tipos não precisam ter relação entre si [@wagner-2026-unioes-csharp-15].
+
+Em abril de 2026, as uniões estavam em prévia desde o .NET 11 Preview 2 e exigiam `<LangVersion>preview</LangVersion>` [@wagner-2026-unioes-csharp-15]. Em dezembro de 2026, a página de novidades do C# 15 lista as uniões entre os recursos da versão e diz que só a segurança de memória pede `<LangVersion>preview</LangVersion>` [@msl-csharp-15]. A leitura do livro é que as uniões passaram de recurso em prévia a recurso padrão no intervalo entre as duas fontes.
+
+As hierarquias fechadas completam a ideia. O modificador `closed` numa classe só deixa derivar dela dentro do *assembly* (unidade compilada) que a declara, o que fixa em tempo de compilação o conjunto de descendentes diretos, e uma expressão `switch` que trata todos eles é exaustiva sem `default` [@msl-csharp-15]. A classe fechada é implicitamente abstrata, e a derivação não é transitiva [@msl-csharp-15].
+
+Os argumentos de expressões de coleção usam um elemento `with(...)` no começo da expressão para passar argumentos ao construtor ou ao método de fábrica da coleção, como a capacidade de uma lista ou o comparador de um conjunto [@msl-csharp-15]. Os indexadores de extensão permitem declarar indexadores num bloco `extension` [@msl-csharp-15]. O `break` com rótulo sai do laço ou do `switch` nomeado, e o `continue` com rótulo passa à próxima iteração do laço nomeado [@msl-csharp-15].
+
+### Propostas em discussão
+
+O documento de estado de recursos do Roslyn diz refletir o trabalho em andamento do time do compilador, não ser uma lista exaustiva, e que a versão-alvo de um recurso não é garantia [@roslyn-estado-recursos]. Por isso, nada nesta seção é promessa.
+
+No estado de 18 de dezembro de 2026, o conjunto de trabalho do C# tem dez linhas de trabalho, e nove delas estão marcadas como em andamento; a décima, *Runtime Async Streams*, tem outro estado [@roslyn-estado-recursos]. São as expressões de dicionário (*dictionary expressions*), o `await` condicional nulo (*null-conditional await*), a comparação relacional encadeada (*chained relational comparison*) e o acesso a membro estático com tipo alvo (*target-typed static member access*) [@roslyn-estado-recursos].
+
+Os outros cinco são a ordem de modificadores mais livre (*relax modifier ordering*), a atribuição composta em inicializadores (*compound assignment in initializers*), os membros de extensão em receptores sem tipo (*extension members on typeless receivers*), as constantes de extensão (*extension constants*) e a inferência de parâmetro de tipo a partir de restrições (*type parameter inference from constraints*) [@roslyn-estado-recursos].
+
+As expressões de dicionário têm uma história que o capítulo 14 já tocou. Em novembro de 2023, a postagem de lançamento do C# 12 dizia que o time considerava estender as expressões de coleção a dicionários [@dollard-2023-csharp-12]. A proposta no `csharplang` se descreve como uma continuação das expressões de coleção do C# 12, com uma sintaxe curta para criar dicionários [@csharplang-expressoes-dicionario]. A leitura do livro é que a ideia, três anos depois, aparece como trabalho em andamento no Roslyn.
+
+A postagem de abril de 2026 sobre as uniões citava também as enumerações fechadas (*closed enums*), uma proposta que impediria criar valores além dos membros declarados, e dizia que as propostas relacionadas, as hierarquias fechadas e as enumerações fechadas, estavam ativas, mas ainda sem versão definida [@wagner-2026-unioes-csharp-15]. A página de novidades do C# 15 lista as hierarquias fechadas e não lista as enumerações fechadas [@msl-csharp-15]. A leitura do livro é que as hierarquias fechadas receberam versão entre a postagem de abril e a página de novembro.
+
+A proposta das uniões, no `csharplang`, define os tipos de união como estruturas e classes marcadas com o atributo `[Union]`, e os tipos de caso como os tipos que o conteúdo da união pode ter [@csharplang-unioes].
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-csharp13-15 reúne os marcos do capítulo.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| 9 jul. 2024 | Postagem do C# 13 em prévia, com a atualização sobre os tipos de extensão | [@dollard-2024-csharp-13-previa] |
+| nov. 2024 | C# 13 | [@msl-historia-csharp] |
+| 17 nov. 2025 | Postagem de lançamento do C# 14 | [@wagner-2025-csharp-14] |
+| nov. 2025 | C# 14 | [@msl-historia-csharp] |
+| 2 abr. 2026 | Postagem sobre as uniões em prévia | [@wagner-2026-unioes-csharp-15] |
+| nov. 2026 | C# 15 | [@msl-historia-csharp] |
+| 18 dez. 2026 | Estado do trabalho em andamento no Roslyn | [@roslyn-estado-recursos] |
+
+: Marcos do C# 13, 14 e 15 {#tbl-linha-csharp13-15}
+
+## Exemplos
+
+### Exemplo 1: o que `Somar()` devolve
+
+No programa do C# 13, o que a chamada `Somar()` devolve e por quê?
+
+Resposta: devolve zero, porque o `params` permite passar zero ou mais valores [@dollard-2024-csharp-13-previa]. Sem valores, o `ReadOnlySpan<int>` fica vazio e o `foreach` não soma nada.
+
+### Exemplo 2: a atribuição que não acontece
+
+No programa do C# 14, `caixa` é nula e a linha seguinte imprime `True`. Por que `caixa?.Nome = "x"` não falha?
+
+Resposta: porque, com o `?.` no lado esquerdo, o lado direito só é avaliado quando `caixa` não é nula [@msl-csharp-14]. Com `caixa` nula, a atribuição é pulada e o programa segue.
+
+### Exemplo 3: o que o `closed` poupa
+
+Numa hierarquia com uma classe `closed`, por que a expressão `switch` que trata todos os descendentes diretos não precisa de `default`?
+
+Resposta: porque a classe só pode ser derivada no *assembly* que a declara, e o compilador conhece todos os descendentes diretos [@msl-csharp-15].
+
+## Resumo
+
+- O C# 13, o C# 14 e o C# 15 foram lançados em novembro de 2024, 2025 e 2026 [@msl-historia-csharp].
+- No C# 13, o `params` passou a aceitar qualquer tipo reconhecido como coleção [@msl-csharp-13].
+- A postagem de julho de 2024 adiou os tipos de extensão para as prévias do C# 14 [@dollard-2024-csharp-13-previa].
+- O C# 14 trouxe os membros de extensão, o `field` e a atribuição condicional nula [@msl-csharp-14].
+- O C# 15 trouxe as uniões e as hierarquias fechadas [@msl-csharp-15].
+- As propostas em andamento no Roslyn não são promessa de versão [@roslyn-estado-recursos].
+- A convenção do capítulo é datar cada afirmação e, quando duas páginas se contradizem, mostrar o que cada uma diz [@msl-csharp-14].
+
+## Exercícios
+
+1. Em que mês e ano a página de histórico dá o lançamento do C# 13, do C# 14 e do C# 15?
+2. Que tipos o `params` aceita no C# 13, além de vetores?
+3. O que o compilador faz com um `lock` cujo alvo é um objeto `System.Threading.Lock`?
+4. Que caractere a sequência `\e` representa e por que a Learn desaconselha o `\x1b`?
+5. O que a postagem de julho de 2024 disse sobre os tipos de extensão e o C# 13?
+6. Para que serve a palavra `field` no C# 14 e como desfazer a ambiguidade com um símbolo de mesmo nome?
+7. O que o C# 14 permite no lado esquerdo de uma atribuição e que operadores continuam proibidos?
+8. O que uma união declara no C# 15 e o que o compilador garante sobre as expressões `switch`?
+9. O que o modificador `closed` faz numa classe?
+10. Por que o capítulo diz que as propostas em andamento do Roslyn não são promessa?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. Novembro de 2024, novembro de 2025 e novembro de 2026 [@msl-historia-csharp].
+2. `Span<T>`, `ReadOnlySpan<T>`, tipos que implementam `IEnumerable<T>` e têm um método `Add`, e as interfaces `IEnumerable<T>`, `IReadOnlyCollection<T>`, `IReadOnlyList<T>`, `ICollection<T>` e `IList<T>` [@msl-csharp-13].
+3. Usa o método `EnterScope()` em vez da API tradicional baseada em `Monitor` [@msl-csharp-13].
+4. O caractere ESCAPE, Unicode U+001B; o `\x1b` é desaconselhado porque dígitos hexadecimais seguintes passam a fazer parte da sequência [@msl-csharp-13].
+5. Que os tipos de extensão tinham sido mostrados no Build e que o time visava ter partes-chave deles no C# 13, mas o trabalho precisaria de mais tempo; a postagem mandava procurá-los nas primeiras prévias do C# 14 [@dollard-2024-csharp-13-previa].
+6. Serve para escrever o corpo de um acessor sem declarar o campo de apoio, que o compilador cria; `@field` ou `this.field` desfazem a ambiguidade [@msl-csharp-14].
+7. O `?.` e o `?[]`, e também as atribuições compostas; o incremento e o decremento, `++` e `--`, continuam proibidos [@msl-csharp-14].
+8. Que um valor é de um entre vários tipos de caso; o compilador garante que as expressões `switch` sobre a união sejam exaustivas [@msl-csharp-15].
+9. Só deixa derivar da classe dentro do *assembly* que a declara, o que fixa o conjunto de descendentes diretos [@msl-csharp-15].
+10. Porque o documento do Roslyn diz que a versão-alvo de um recurso não é garantia [@roslyn-estado-recursos].
