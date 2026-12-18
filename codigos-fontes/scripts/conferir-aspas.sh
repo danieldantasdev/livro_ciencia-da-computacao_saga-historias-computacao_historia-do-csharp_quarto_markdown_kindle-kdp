@@ -9,6 +9,7 @@
 #    como *termo* ("tradução"); é achado sempre, porque a tradução vai sem aspas.
 # Só conta prosa: fora de bloco de código, de código em linha, de tabela, de título e das seções
 # Exemplos, Exercícios e Gabarito, onde a regra permite aspas em frase discutida.
+# Só lê a pasta dos capítulos; apêndices e prefácio ficam fora.
 # Limites: a citação que atravessa duas linhas não é vista, e tradução entre aspas sem itálico antes dela não é acusada.
 # Achado em capítulo falha (status 1), salvo o da lista "com aviso", que só avisa.
 

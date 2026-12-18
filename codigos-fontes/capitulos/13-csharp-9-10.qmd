@@ -18,7 +18,7 @@ Entre as novidades do C# 9, a página lista os registros, os *setters* (acessore
 
 [a verificar: as notas de versão do C# 9 e do C# 10, as propostas do repositório `csharplang` e as notas do LDM (*Language Design Meeting*, reunião de design da linguagem) desses recursos, em documento da época]
 
-Há duas postagens de Mads Torgersen sobre o C# 9. A de 20 de maio de 2020 descrevia o que o time pensava para a versão, e a própria página, lida em 17 de dezembro de 2026, avisa que está desatualizada [@torgersen-2020-csharp-9-previa]. A de 10 de novembro de 2020, quando o C# 9.0 foi lançado, é uma versão atualizada da primeira [@torgersen-2020-csharp-9]. Ela diz ter sido escrita para refletir o que de fato foi entregue. A postagem do C# 10, de 8 de novembro de 2021, foi assinada por Kathleen Dollard [@dollard-2021-csharp-10].
+Há duas postagens de Mads Torgersen sobre o C# 9. A de 20 de maio de 2020 descrevia o que o time pensava para a versão, e a própria página, lida em 17 de dezembro de 2026, avisa que está desatualizada [@torgersen-2020-csharp-9-previa]. A de 10 de novembro de 2020 é uma versão atualizada da primeira [@torgersen-2020-csharp-9]. Ela diz ter sido escrita para refletir o que de fato foi entregue. A postagem do C# 10, de 8 de novembro de 2021, foi assinada por Kathleen Dollard [@dollard-2021-csharp-10].
 
 ### Propriedades somente de inicialização
 

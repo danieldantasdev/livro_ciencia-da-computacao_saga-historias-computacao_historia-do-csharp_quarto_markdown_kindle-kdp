@@ -25,6 +25,7 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | O texto sobre um modo de linguagem que recusa recursos diz só o erro que o compilador aponta no teste (código e mensagem); não generaliza para os demais recursos da versão nova, e a afirmação mais ampla vira outro teste | Ler a frase ao lado do teste e conferir que cada recurso citado tem o seu código de erro conferido |
 | O bloco de código que o capítulo mostra é igual ao arquivo executado em `codigos-fontes/codigo/`, salvo os comentários, que podem ficar de fora | Comparar o bloco com o `Program.cs` do exemplo, linha a linha, sem os comentários |
 | Exemplo em outra linguagem (C, C++), sem projeto .NET, só entra no capítulo depois de compilado e executado à mão, com as versões do compilador no texto; o que não puder ser executado fica de fora, e o exercício pede ao leitor | Conferir as versões do compilador no texto |
+| A documentação de uma checagem (no `CLAUDE.md` e no `PADROES.md`) diz o que ela não pega: as pastas que ela não lê, as formas que ela não vê e o que ela não confere (por exemplo, que a data é a da leitura) | Em cada script de `codigos-fontes/scripts/`, comparar o cabeçalho com o parágrafo dele no `CLAUDE.md`: as pastas que não lê, as formas que não vê e o que não confere constam nos dois |
 
 ### Fontes e afirmações
 

@@ -65,11 +65,11 @@ Como o capítulo 10 mostrou, as notas do LDM (*Language Design Meeting*, reuniã
 
 Segundo Torgersen, o C# 7.0 introduz o conceito de padrões, elementos de sintaxe que testam se um valor tem certa forma e extraem informação dele. Os exemplos da versão são três: o padrão de constante, o padrão de tipo, na forma `T x`, e o padrão `var` [@torgersen-2017-csharp7].
 
-Duas construções existentes ganharam padrões: a expressão `is`, que passa a aceitar um padrão à direita, e as cláusulas `case` do `switch`, que passam a casar com padrões e a aceitar uma condição adicional [@torgersen-2017-csharp7].
+Duas construções existentes ganharam padrões: a expressão `is`, que passa a aceitar um padrão à direita, e as cláusulas `case` da instrução `switch`, que passam a casar com padrões e a aceitar uma condição adicional [@torgersen-2017-csharp7].
 
-A postagem lista o que muda no `switch`: a ordem das cláusulas passa a importar, porque vale a primeira que casar; a cláusula `default` é sempre avaliada por último; e a cláusula `null` no fim não é inalcançável, porque o padrão de tipo não casa com `null` [@torgersen-2017-csharp7].
+A postagem lista o que muda na instrução `switch`: a ordem das cláusulas passa a importar, porque vale a primeira que casar; a cláusula `default` é sempre avaliada por último; e a cláusula `null` no fim não é inalcançável, porque o padrão de tipo não casa com `null` [@torgersen-2017-csharp7].
 
-Em dezembro de 2026, a Learn lista muitos outros padrões, entre eles os relacionais, os de propriedade, os de lista e os combinadores `and`, `or` e `not`, e diz que a correspondência vale na expressão `is`, no `switch` e na expressão `switch` [@msl-padroes]. A página não diz em que versão cada padrão surgiu, e o livro os trata nos capítulos das versões seguintes. A página de histórico lista, no C# 7.1, a correspondência de padrões em parâmetros de tipo genéricos [@msl-historia-csharp].
+Em dezembro de 2026, a Learn lista muitos outros padrões, entre eles os relacionais, os de propriedade, os de lista e os combinadores `and`, `or` e `not`, e diz que a correspondência vale na expressão `is`, na instrução `switch` e na expressão `switch` [@msl-padroes]. A página não diz em que versão cada padrão surgiu, e o livro os trata nos capítulos das versões seguintes. A página de histórico lista, no C# 7.1, a correspondência de padrões em parâmetros de tipo genéricos [@msl-historia-csharp].
 
 ### `ref` locais e `ref` de retorno
 
@@ -81,7 +81,7 @@ Para ser seguro, só se devolvem referências *safe to return* (seguras para dev
 
 ### O programa das tuplas, dos padrões e dos `ref`
 
-O programa abaixo reúne as variáveis `out` na chamada, as tuplas, a desconstrução de tupla e de tipo próprio, uma função local, a correspondência de padrões no `switch` e um `ref` de retorno. Ele compila no modo de linguagem do C# 7.0 e roda no `net10.0`.
+O programa abaixo reúne as variáveis `out` na chamada, as tuplas, a desconstrução de tupla e de tipo próprio, uma função local, a correspondência de padrões na instrução `switch` e um `ref` de retorno. Ele compila no modo de linguagem do C# 7.0 e roda no `net10.0`.
 
 Arquivo `Program.cs`:
 
@@ -313,7 +313,7 @@ A @tbl-linha-csharp7 reúne os marcos do capítulo.
 
 ## Exemplos
 
-### Exemplo 1: ler a saída do `switch` com padrões
+### Exemplo 1: ler a saída da instrução `switch` com padrões
 
 No programa do capítulo, `Descrever(-3)` devolve "inteiro negativo" e `Descrever(8)` devolve "inteiro 8". O que aconteceria se as duas cláusulas `case int` trocassem de lugar?
 
@@ -360,7 +360,7 @@ Resposta: o método `Dobrar` alterou os elementos do `Span<int>` `meio`, e os me
 4. Por exemplo: os parâmetros `out`, que são desajeitados, e o `System.Tuple<...>`, que é verboso e exige alocação [@torgersen-2017-csharp7].
 5. Com uma família de tipos genéricos chamada `ValueTuple<...>`; se o *framework* não os traz, instala-se o pacote `System.ValueTuple` pelo NuGet [@torgersen-2017-csharp7].
 6. Para permitir várias sobrecargas com números diferentes de valores [@torgersen-2017-csharp7].
-7. O padrão de tipo (`T x`) e o padrão `var`, na expressão `is` e nas cláusulas `case` do `switch` [@torgersen-2017-csharp7].
+7. O padrão de tipo (`T x`) e o padrão `var`, na expressão `is` e nas cláusulas `case` da instrução `switch` [@torgersen-2017-csharp7].
 8. O auxiliar fica dentro do método que confere os argumentos e não fica disponível por engano para outros membros, e os argumentos ficam no escopo, sem precisarem ser repassados [@torgersen-2017-csharp7].
 9. Um campo de classe não pode ser do tipo `Span<T>`; o `Memory<T>` pode ficar no *heap* e não tem essa restrição [@msl-memoria-spans].
 10. O `ref struct` [@msl-historia-csharp].

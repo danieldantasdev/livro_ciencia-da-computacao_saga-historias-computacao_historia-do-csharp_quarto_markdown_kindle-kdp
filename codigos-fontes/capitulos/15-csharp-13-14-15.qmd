@@ -206,7 +206,7 @@ Em abril de 2026, as uniões estavam em prévia desde o .NET 11 Preview 2 e exig
 
 As hierarquias fechadas completam a ideia. O modificador `closed` numa classe só deixa derivar dela dentro do *assembly* (unidade compilada) que a declara, o que fixa em tempo de compilação o conjunto de descendentes diretos, e uma expressão `switch` que trata todos eles é exaustiva sem `default` [@msl-csharp-15]. A classe fechada é implicitamente abstrata, e a derivação não é transitiva [@msl-csharp-15].
 
-Os argumentos de expressões de coleção usam um elemento `with(...)` no começo da expressão para passar argumentos ao construtor ou ao método de fábrica da coleção, como a capacidade de uma lista ou o comparador de um conjunto [@msl-csharp-15]. Os indexadores de extensão permitem declarar indexadores num bloco `extension` [@msl-csharp-15]. O `break` com rótulo sai do laço ou do `switch` nomeado, e o `continue` com rótulo passa à próxima iteração do laço nomeado [@msl-csharp-15].
+Os argumentos de expressões de coleção usam um elemento `with(...)` no começo da expressão para passar argumentos ao construtor ou ao método de fábrica da coleção, como a capacidade de uma lista ou o comparador de um conjunto [@msl-csharp-15]. Os indexadores de extensão permitem declarar indexadores num bloco `extension` [@msl-csharp-15]. O `break` com rótulo sai do laço ou da instrução `switch` nomeada, e o `continue` com rótulo passa à próxima iteração do laço nomeado [@msl-csharp-15].
 
 ### Propostas em discussão
 

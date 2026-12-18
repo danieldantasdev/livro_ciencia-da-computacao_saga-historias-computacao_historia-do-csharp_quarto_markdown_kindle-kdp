@@ -84,7 +84,7 @@ A página sobre os recursos que sustentam o LINQ também diz que, a partir do C#
 
 ### O programa do capítulo
 
-O programa abaixo reúne as peças. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 3.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `3`) e confere que o modo do C# 2 o recusa, com o erro `CS8023`, que o compilador aponta para as propriedades automáticas e os métodos de extensão (os demais recursos do C# 3.0 que o programa usa também não existem no C# 2).
+O programa abaixo reúne as peças. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 3.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `3`) e confere que o modo do C# 2 o recusa, com o erro `CS8023`, que o compilador aponta para as propriedades automáticas e os métodos de extensão. O teste confere só esses dois recursos; os outros do C# 3.0 que o programa usa não passam por ele.
 
 Arquivo `Program.cs`:
 
@@ -253,7 +253,7 @@ Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma lingu
 1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
 2. Propriedades automáticas, tipos anônimos, expressões de consulta, expressões lambda, árvores de expressão, métodos de extensão, variáveis locais de tipo implícito, métodos parciais e inicializadores de objeto e de coleção [@msl-historia-csharp].
 3. Em 13 de setembro de 2005, no PDC, em Los Angeles; a primeira demonstração pública foi de Anders Hejlsberg, na palestra de abertura de Jim Allchin [@ms-2005-pdc-anuncio; @blog-2005-linq-demo].
-4. O compilador aponta as propriedades automáticas e os métodos de extensão; os demais recursos do C# 3.0 que o programa usa também não existem no C# 2.
+4. O compilador aponta as propriedades automáticas e os métodos de extensão.
 5. `Enumerable.Select` recebe um delegado `Func`; `Queryable.Select` recebe uma árvore de expressão, `Expression<Func<...>>` [@msl-lambdas].
 6. Que o compilador converte cada cláusula em chamadas de métodos com nomes específicos, como `Where`, `OrderBy` e `Select`, e que toda consulta tem uma forma equivalente na notação de ponto [@box-hejlsberg-2007-linq].
 7. Porque a variável guarda a consulta e a reavalia a cada percurso, enquanto `ToList` guarda um resultado já avaliado [@box-hejlsberg-2007-linq; @msl-consulta-basico].
