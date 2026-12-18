@@ -6,6 +6,12 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- Capítulo 12 (C# 8): os tipos de referência anuláveis, com o problema do `null`, a decisão de aplicar por avisos e não por erros e a adoção em código existente, os fluxos assíncronos, os índices e intervalos e os membros de interface padrão, com linha do tempo, três exemplos e dez exercícios com gabarito.
+- Três exemplos de código do capítulo 12 em `codigos-fontes/codigo/cap12-anulaveis/`, `codigos-fontes/codigo/cap12-async-streams/` e `codigos-fontes/codigo/cap12-indices-interfaces/` e os testes deles, que incluem a compilação no modo C# 8 e a recusa no modo C# 7.3.
+- Oito fontes novas no `referencias.bib` (duas postagens de Mads Torgersen sobre o C# 8 e seis páginas da Microsoft Learn) e três termos no glossário.
+
 ## [0.5.0] · Parte IV - 2026-12-17
 
 ### Adicionado
