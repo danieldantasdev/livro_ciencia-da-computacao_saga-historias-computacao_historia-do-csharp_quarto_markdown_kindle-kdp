@@ -8,6 +8,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 18 (C# frente a Java, Kotlin, TypeScript e Rust): um mesmo programa nas cinco linguagens, com versão indicada, para comparar genéricos, anulabilidade, programação assíncrona e correspondência de padrões, o que as fontes dizem de influência entre as linguagens (a RFC 2394 do Rust, a proposta das corrotinas e a documentação dos genéricos do Kotlin citam o C#), a razão de o livro não comparar desempenho e a linha do tempo dos marcos de cada linguagem
+- Exemplos do capítulo 18 em `codigos-fontes/codigo/cap18-*` e testes em `Capitulo18Testes`, com o C# rodando pelo SDK do .NET e o Java, o Kotlin, o TypeScript e o Rust rodando em contêineres do Docker (`ExecutorDeContainers`)
+- Vinte e duas fontes novas no `referencias.bib` (Java, Kotlin, TypeScript e Rust) e os termos "monomorfização", "corrotina", "união discriminada" e "traço" no glossário
 - Capítulo 17 (Pessoas e comunidade): as regras do livro para falar de pessoas (fonte pública, cargo na data da página, sem informação pessoal), os papéis que as fontes dão a Hejlsberg, Torgersen, Dollard, Wagner, Toub, Gooding e Carter, os blogs e artigos como fonte do porquê dos recursos, o Mono, a .NET Foundation, o repositório do padrão, os eventos e o que as fontes dizem e não dizem da influência da comunidade no design.
 - Quatro fontes novas no `referencias.bib` (postagem de 2014 sobre a .NET Foundation, mensagem de 2003 sobre o início do Mono, repositório do padrão e site da .NET Conf) e um termo no glossário (.NET Foundation).
 - Capítulo 16 (Ferramentas): a evolução das ferramentas de C# com o Roslyn, os analisadores e as correções de código, os geradores de código-fonte (a primeira prévia e o gerador incremental) e a comparação entre o Visual Studio, o Visual Studio Code com o C# Dev Kit e o Rider, sem tomar partido, com o SDK e a CLI do .NET remetidos ao volume 2.
