@@ -20,7 +20,7 @@ As listas de recursos vêm das páginas da Learn sobre as novidades de cada vers
 
 As postagens do blog do .NET dão o contexto. Para o C# 13, a de 9 de julho de 2024, de Kathleen Dollard [@dollard-2024-csharp-13-previa]. Para o C# 14, a de 17 de novembro de 2025, de Bill Wagner [@wagner-2025-csharp-14]. Para as uniões do C# 15, a de 2 de abril de 2026, também de Wagner [@wagner-2026-unioes-csharp-15].
 
-As propostas em andamento vêm do documento de estado de recursos do Roslyn, o compilador do capítulo 9 [@roslyn-estado-recursos]. Esse documento se descreve como vivo, e por isso a data importa. As propostas em si ficam no repositório `csharplang`, em arquivos próprios.
+As propostas em andamento vêm do documento de estado de recursos do Roslyn, o compilador do capítulo 9 [@roslyn-estado-recursos]. Esse documento se descreve como vivo, e por isso a data importa: foi lido em 18 de dezembro de 2026. As propostas em si ficam no repositório `csharplang`, em arquivos próprios, sem data própria.
 
 O arquivo de histórico de versões do repositório `csharplang` associa o C# 13 ao .NET 9, o C# 14 ao .NET 10 e o C# 15 ao .NET 11 [@csharplang-versoes]. O capítulo não leu notas de versão congeladas na data de cada lançamento: as páginas da Learn e esse arquivo são documentos vivos, lidos em 18 de dezembro de 2026.
 
