@@ -17,6 +17,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Os capítulos 3 e 4 deixam de ter marcas "a verificar": o comunicado da Microsoft de 11 de julho de 2000 sustenta o que a PDC distribuiu, o prefácio da 4ª edição do ECMA-334 sustenta o vínculo dessa edição com o ISO/IEC 23270:2006, e as lacunas que nenhuma fonte fechou (a função de cada integrante da equipe nos primeiros anos, as datas do COOL e as influências de C, C++ e Java) ficam ditas no texto. O apêndice D passa a 23 marcas e 190 fontes (tarefa #92).
 - Doze siglas que apareciam sem expansão na primeira ocorrência dos capítulos 1, 2, 3, 5, 7, 8 e 19 e do apêndice B ganharam a expansão (JDK, ANSI, ISO, ISO/IEC, ACM, PDC, CLR, EAP, APM, TAP, SDK e API), e o capítulo 2 passou a nomear a conferência HOPL-II depois da ACM (tarefa #79).
 - Sete parágrafos dos capítulos 2, 4, 6, 7 e 8 com mais de três chaves de citação foram divididos em dois, sem mudar o que dizem (tarefa #80).
 - O `conferir-fontes.sh` passa a acusar também a entrada do `referencias.bib` sem autor, editor ou organização e a entrada `@online` sem data de acesso, e o teste dele cobre os dois casos (tarefa #81).
