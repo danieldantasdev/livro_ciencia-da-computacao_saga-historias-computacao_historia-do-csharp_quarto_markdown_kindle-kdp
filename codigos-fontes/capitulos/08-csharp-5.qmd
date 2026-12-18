@@ -48,15 +48,21 @@ A mesma postagem diz também que a versão final viria na versão seguinte do Vi
 
 ### `async` e `await`
 
-A Learn descreve o `await` como uma forma de iniciar uma operação sem bloquear a *thread* (linha de execução): o operador suspende o método `async` até a operação terminar, sem bloquear a linha de execução que o chamou [@msl-programacao-assincrona; @msl-operador-await]. O `async` não força o método a rodar em outra linha de execução [@msl-tap]. O tipo do `await` é o resultado da tarefa: `TResult` para `Task<TResult>` e nenhum valor para `Task` [@msl-operador-await].
+A Learn descreve o `await` como uma forma de iniciar uma operação sem bloquear a *thread* (linha de execução): o operador suspende o método `async` até a operação terminar, sem bloquear a linha de execução que o chamou [@msl-programacao-assincrona; @msl-operador-await]. O `async` não força o método a rodar em outra linha de execução [@msl-tap].
 
-Os tipos de retorno de um método `async` são `Task`, `Task<TResult>` e `void` (este para tratadores de evento); a página lista ainda outros tipos, entre eles o `ValueTask<TResult>` e o `IAsyncEnumerable<T>`; os fluxos assíncronos (`await foreach`) são tema do capítulo 12 [@msl-tipos-retorno-async]. Uma exceção lançada em um método `async Task` fica guardada na tarefa devolvida e é relançada quando a tarefa é aguardada [@msl-tipos-retorno-async; @msl-operador-await]. A biblioteca de tarefas (TPL, *Task Parallel Library*), que a Learn apresenta como o modelo novo a partir do .NET Framework 4 [@msl-apm], é só citada aqui; o detalhe fica para o volume 2 (previsto e ainda não publicado).
+O tipo do `await` é o resultado da tarefa: `TResult` para `Task<TResult>` e nenhum valor para `Task` [@msl-operador-await].
+
+Os tipos de retorno de um método `async` são `Task`, `Task<TResult>` e `void` (este para tratadores de evento); a página lista ainda outros tipos, entre eles o `ValueTask<TResult>` e o `IAsyncEnumerable<T>`; os fluxos assíncronos (`await foreach`) são tema do capítulo 12 [@msl-tipos-retorno-async].
+
+Uma exceção lançada em um método `async Task` fica guardada na tarefa devolvida e é relançada quando a tarefa é aguardada [@msl-tipos-retorno-async; @msl-operador-await]. A biblioteca de tarefas (TPL, *Task Parallel Library*), que a Learn apresenta como o modelo novo a partir do .NET Framework 4 [@msl-apm], é só citada aqui; o detalhe fica para o volume 2 (previsto e ainda não publicado).
 
 O programa do capítulo mostra o comportamento em três momentos: o método `DobrarAsync` imprime "antes do await", devolve o controle ao chamador (que vê a tarefa ainda incompleta) e só imprime "depois do await" quando o `TaskCompletionSource`, que entrega o resultado, o recebe; e o método que lança uma exceção entrega ao chamador uma tarefa com falha, e é o `await` que a relança.
 
 ### A máquina de estados
 
-O artigo de Toub explica o que o compilador faz: ele reescreve o método `async` em um método baseado em uma máquina de estados. Na compilação de lançamento, a máquina é uma `struct`, e, se o método termina de forma síncrona, ela nunca sai da pilha; na de depuração, o compilador a gera como classe [@toub-2023-async]. O método gerado cria um `AsyncTaskMethodBuilder` (construtor de métodos assíncronos), que por padrão se associa à `Task`, põe o estado em -1 e chama `Start`, que se resume a chamar o método `MoveNext` da máquina [@toub-2023-async]. O estado -1 indica execução, ou antes da primeira chamada; zero ou mais indica suspensão no `await` de índice correspondente; e -2, que a operação terminou [@toub-2023-async]. Os valores locais do método viram campos da máquina, e os esperadores (*awaiters*) também [@toub-2023-async].
+O artigo de Toub explica o que o compilador faz: ele reescreve o método `async` em um método baseado em uma máquina de estados. Na compilação de lançamento, a máquina é uma `struct`, e, se o método termina de forma síncrona, ela nunca sai da pilha; na de depuração, o compilador a gera como classe [@toub-2023-async]. O método gerado cria um `AsyncTaskMethodBuilder` (construtor de métodos assíncronos), que por padrão se associa à `Task`, põe o estado em -1 e chama `Start`, que se resume a chamar o método `MoveNext` da máquina [@toub-2023-async].
+
+O estado -1 indica execução, ou antes da primeira chamada; zero ou mais indica suspensão no `await` de índice correspondente; e -2, que a operação terminou [@toub-2023-async]. Os valores locais do método viram campos da máquina, e os esperadores (*awaiters*) também [@toub-2023-async].
 
 A divisão de trabalho, para o autor, é esta: o compilador reescreve o fluxo de controle comum, e as bibliotecas fornecem uma representação universal para qualquer operação assíncrona [@toub-2023-async]. [a verificar: o trecho central do artigo de Toub, sobre o contexto de sincronização e o `ConfigureAwait`] [a verificar: artigos de época de Lucian Wischik e Mads Torgersen sobre o design do `async`]
 

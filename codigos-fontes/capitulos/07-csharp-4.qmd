@@ -30,7 +30,9 @@ A página registra as regras: os parâmetros opcionais ficam no fim da lista, o 
 
 ### O tipo `dynamic`
 
-A Learn descreve o `dynamic` como um tipo estático cujos objetos "bypasses static type checking" (contornam a verificação estática de tipos) [@msl-tipo-dynamic]. Na maioria dos casos ele se comporta como `object`, mas o compilador não confere as operações: assume que qualquer operação é possível e deixa a resolução, inclusive a das sobrecargas, para a execução [@msl-tipo-dynamic; @msl-tipos-referencia]. O resultado da maioria das operações com `dynamic` também é `dynamic`, e qualquer valor converte implicitamente para `dynamic` [@msl-tipo-dynamic]. Em tempo de execução, o tipo `dynamic` não existe: vira `object` [@msl-tipos-referencia].
+A Learn descreve o `dynamic` como um tipo estático cujos objetos "bypasses static type checking" (contornam a verificação estática de tipos) [@msl-tipo-dynamic]. Na maioria dos casos ele se comporta como `object`, mas o compilador não confere as operações: assume que qualquer operação é possível e deixa a resolução, inclusive a das sobrecargas, para a execução [@msl-tipo-dynamic; @msl-tipos-referencia].
+
+O resultado da maioria das operações com `dynamic` também é `dynamic`, e qualquer valor converte implicitamente para `dynamic` [@msl-tipo-dynamic]. Em tempo de execução, o tipo `dynamic` não existe: vira `object` [@msl-tipos-referencia].
 
 O custo é descrito sem rodeios: se o código não é válido, os erros aparecem só na execução, e a página mostra uma chamada a um método inexistente que compila sem erro [@msl-tipo-dynamic]. No programa, a variável `valor` guarda primeiro um inteiro (a soma dá 42), depois um texto (`ToUpper` dá `TEXTO`), e a chamada de `Inexistente` compila e falha em tempo de execução com uma exceção `RuntimeBinderException`.
 
