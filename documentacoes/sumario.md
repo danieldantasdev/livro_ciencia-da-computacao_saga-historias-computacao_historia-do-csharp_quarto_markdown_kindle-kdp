@@ -261,6 +261,8 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 
 ## Apêndices (~30 páginas, 16/08/2027 a 31/08/2027)
 
+Os apêndices A a D são de referência e fogem da estrutura dos capítulos: têm objetivos, conteúdo e resumo, sem exemplos nem exercícios.
+
 - Apêndice A. Linha do tempo
 - Apêndice B. Recursos por versão
 - Apêndice C. Glossário
@@ -268,7 +270,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 
 Objetivos:
 - Montar a linha do tempo da linguagem (apêndice A) a partir dos capítulos.
-- Montar a tabela de recursos por versão do C#, com a versão do compilador e a data (apêndice B).
+- Montar a tabela de recursos por versão do C#, com a versão da linguagem, a data, a plataforma e a fonte (apêndice B).
 - Consolidar o glossário do livro (apêndice C) a partir de `documentacoes/glossario.md`.
 - Consolidar as fontes e o `referencias.bib` (apêndice D).
 

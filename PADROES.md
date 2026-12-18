@@ -11,7 +11,7 @@ As regras que este repositório segue. O agente lê este arquivo antes de mudar 
 
 ## Regras
 
-Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de-texto` confere o diff contra elas.
+Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de-texto` confere o diff contra elas. A estrutura do capítulo (objetivos, conteúdo, exemplos, resumo e exercícios) vale para os capítulos; a dos apêndices A a D está na seção "Estrutura do capítulo".
 
 ### Código e testes
 
@@ -44,6 +44,8 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | A marca `[a verificar: ...]` diz só o que falta conferir e em que tipo de fonte; o relato da busca vai no PR. O resumo do capítulo não traz item de pendência além da frase fixa sobre as marcas | `grep -rn "a verificar" codigos-fontes/capitulos` e ler cada marca |
 | Palavra de tempo relativo ("hoje", "atualmente", "atual", "recente", "até pouco tempo") traz a data da leitura ("em dezembro de 2026"), no corpo, nos títulos, nos objetivos, no resumo e na linha do tempo; data tirada de comentário de código ou de página vai marcada como tal no texto, no resumo e na linha do tempo | `sh codigos-fontes/scripts/conferir-versoes.sh` acusa a palavra sem ano na mesma frase; conferir à mão que a data é a da leitura ("agora" em instrução de exercício e "atual" de código, como "a compilação atual", ficam de fora) |
 | No capítulo 15 e em qualquer capítulo sobre versões da linguagem, o mês de lançamento de uma versão se cita só à página de histórico de versões da Learn, nunca à página de novidades da versão; toda afirmação sobre o estado de uma versão traz a data do estado; quando duas páginas se contradizem, o texto mostra o que cada uma diz e diz que há contradição | Procurar `[@msl-csharp-` ao lado de "lançado em" e as frases sobre estado sem data |
+| Um intervalo de versões (por exemplo, "C# 7.0 a 7.3") não é a data de um recurso: o texto data o recurso pela versão em que ele entrou, e o intervalo só descreve o grupo de versões | `grep -rnE -e "[0-9]+\.[0-9]+ a [0-9]+\.[0-9]+" -e "[0-9]+\.x" -e "C# [0-9]+ a [0-9]+" codigos-fontes/capitulos codigos-fontes/apendices` e ler cada ocorrência: título e tabela que descrevem o grupo de versões passam, e o intervalo usado como data de um recurso não |
+| O título de uma seção só afirma o que a fonte sustenta; o nexo causal entre dois fatos (um recurso por causa de outro) vai no corpo, como "A leitura do livro é que…", e não no título | Ler cada título de seção `###` contra a fonte citada no primeiro parágrafo dela |
 
 ### Figuras
 
@@ -64,6 +66,7 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | Os exercícios cobram o conteúdo do capítulo; nenhum pergunta como o autor pesquisou ou conferiu, nem o resultado do teste automatizado; o texto não traz relato de processo como "fonte lida" ou "fontes lidas" (a expressão certa é "fontes do capítulo") | Pergunta de revisão: algum exercício trata do método de pesquisa? `grep -niE "fontes? lidas?" codigos-fontes/capitulos` volta vazio |
 | Exercício não pergunta o código de erro do compilador nem o `LangVersion` que o livro usa nos testes, e o gabarito não traz resultado de teste do autor (versão do SDK, número de linhas medido, "foi conferido por teste automatizado"); exercício que manda rodar um exemplo tem como resposta só a saída que o capítulo mostra; pedir ao leitor que mude o `LangVersion` é permitido, perguntar qual versão o livro usa, não |  `sh codigos-fontes/scripts/conferir-versoes.sh` acusa código de erro, "teste automatizado" e `LangVersion` sem instrução ao leitor nas seções de exercícios e de gabarito |
 | Parágrafo tem uma ideia principal e até três chaves `[@chave]`; com mais de uma ideia ou mais de três chaves, divide-se | Ler os parágrafos com mais de cinco linhas ou mais de três chaves |
+| Os apêndices A a D dispensam exemplos e exercícios; o glossário do apêndice C traz só a definição e a grafia do termo para quem lê, sem instrução de quem escreve ("depois da primeira ocorrência", "só em remissão") | `grep -n "^## " codigos-fontes/apendices/*.qmd` mostra só Objetivos, Conteúdo e Resumo; `grep -nE -e "depois da primeira" -e "só em remissão" -e "No texto," codigos-fontes/apendices/c-glossario.qmd` volta vazio |
 | Remissão a outro capítulo confere com `documentacoes/sumario.md` | Comparar cada "capítulo N" do texto com o sumário |
 | Sobre o outro volume da saga só há remissão ("fica para o volume 2"), nunca afirmação do que ele contém; enquanto ele não for publicado, a primeira menção de cada capítulo diz "previsto e ainda não publicado", e as seguintes podem dizer só "volume 2" | `grep -rn "volume 2"` nos capítulos, apêndices e prefácio |
 

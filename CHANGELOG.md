@@ -6,6 +6,16 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- Regra no `PADROES.md`: o intervalo de versões não é a data de um recurso (tarefa #84).
+- Regra no `PADROES.md`: o título de seção só afirma o que a fonte sustenta.
+- Regra no `PADROES.md`: os apêndices A a D dispensam exemplos e exercícios, e o glossário do apêndice C não carrega instrução editorial; a introdução das regras remete à seção "Estrutura do capítulo".
+
+### Alterado
+
+- O sumário passa a pedir, no apêndice B, a versão da linguagem, a data e a plataforma, e não a versão do compilador, e diz que os apêndices não têm exemplos nem exercícios.
+
 ## [0.7.0] · Parte VI e apêndices - 2026-12-18
 
 ### Adicionado
