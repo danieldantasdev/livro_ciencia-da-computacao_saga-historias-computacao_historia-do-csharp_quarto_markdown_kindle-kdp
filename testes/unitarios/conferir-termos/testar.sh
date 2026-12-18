@@ -68,4 +68,38 @@ contem "aponta o negrito" "$saida" '01.qmd:2: termo a evitar "union type"'
 contem "aponta o item de lista" "$saida" '01.qmd:3: termo a evitar "union type"'
 contem "aponta a multiplicação" "$saida" '01.qmd:4: termo a evitar "union type"'
 
+# Sem argumento, o script lê os capítulos, os apêndices e o prefácio do repositório em que roda.
+raiz="$tmp/raiz"; mkdir -p "$raiz/codigos-fontes/capitulos" "$raiz/codigos-fontes/apendices" "$raiz/documentacoes" "$raiz/codigos-fontes/scripts"
+printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' '| C# | A linguagem | C Sharp |' >"$raiz/documentacoes/glossario.md"
+: >"$raiz/codigos-fontes/scripts/capitulos-com-aviso.txt"; : >"$raiz/codigos-fontes/scripts/termos-ignorados.txt"
+printf '%s\n' '# Limpo' >"$raiz/codigos-fontes/capitulos/01.qmd"
+printf '%s\n' '# Prefácio' >"$raiz/codigos-fontes/index.qmd"
+raizscript="$PWD/$script"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "sem argumento, capítulos e apêndices limpos passam" 0 "$status"
+printf '%s\n' '# Capítulo' 'Usa C Sharp aqui.' >"$raiz/codigos-fontes/apendices/a.qmd"
+saida=$(cd "$raiz" && sh "$raizscript" 2>&1); status=$?
+verificar "sem argumento, defeito no apêndice falha" 1 "$status"
+contem "aponta o apêndice" "$saida" 'a.qmd:2'
+rm "$raiz/codigos-fontes/apendices/a.qmd"
+printf '%s\n' '# Capítulo' 'Usa C Sharp aqui.' >"$raiz/codigos-fontes/index.qmd"
+saida=$(cd "$raiz" && sh "$raizscript" 2>&1); status=$?
+verificar "sem argumento, defeito no prefácio falha" 1 "$status"
+contem "aponta o prefácio" "$saida" 'index.qmd:2'
+printf '%s\n' '**C Sharp**' >"$raiz/codigos-fontes/apendices/c-glossario.qmd"
+printf '%s\n' '# Prefácio' >"$raiz/codigos-fontes/index.qmd"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "o apêndice C fica de fora" 0 "$status"
+mkdir "$tmp/apx"; printf '%s\n' '**C Sharp**' >"$tmp/apx/c-glossario.qmd"
+sh "$script" "$raiz/documentacoes/glossario.md" "$tmp/apx" >/dev/null 2>&1; status=$?
+verificar "o apêndice C fica de fora também por argumento" 2 "$status"
+
+# Pasta sem arquivo .qmd e apêndices ausentes sem argumento saem com 2, e não passam em silêncio.
+mkdir "$tmp/vazia"
+sh "$script" "$raiz/documentacoes/glossario.md" "$tmp/vazia" >/dev/null 2>&1; status=$?
+verificar "pasta sem arquivo sai com 2" 2 "$status"
+rm -r "$raiz/codigos-fontes/apendices"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "apêndices ausentes sem argumento saem com 2" 2 "$status"
+
 [ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }
