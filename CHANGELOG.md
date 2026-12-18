@@ -26,6 +26,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Os testes dos exemplos de código passam de `testes/unitarios/` para `testes/integracoes/`, e o `ExecutorDeExemplos.cs` passa a seguir o do volume 2: copia as subpastas do exemplo, desliga o servidor e o reúso de nós do MSBuild, para o teste não ficar pendurado, e roda o `dotnet` com a cultura `pt_BR` e as mensagens do compilador em inglês.
 - O `conferir-termos.sh` passa a conferir os termos do glossário que levavam "(solto)" ou "(sozinho)" na coluna "Evitar" e ignora o texto em itálico; as demais condições entre parênteses (como "como sinônimo" e o "J++ (sozinho)") continuam com o revisor; a fonte repetida `msl-declaracoes` virou a chave `msl-var`.
 - Capítulos 1 a 11 ajustados às regras novas: exercícios e gabaritos sem código de erro nem resultado de teste, data ao lado de "hoje" e "atual" e "compila no modo de linguagem do C# X" no lugar de "só usa recursos".
 

@@ -20,12 +20,26 @@ public static class ExecutorDeExemplos
     {
         var origem = Path.Combine(RaizDoRepositorio(), "codigos-fontes", "codigo", nomeDaPasta);
         var destino = Path.Combine(Path.GetTempPath(), "exemplos-do-livro", Guid.NewGuid().ToString("N"), nomeDaPasta);
+        CopiarPasta(origem, destino);
+        return destino;
+    }
+
+    private static void CopiarPasta(string origem, string destino)
+    {
         Directory.CreateDirectory(destino);
         foreach (var arquivo in Directory.GetFiles(origem))
         {
             File.Copy(arquivo, Path.Combine(destino, Path.GetFileName(arquivo)));
         }
-        return destino;
+        foreach (var subpasta in Directory.GetDirectories(origem))
+        {
+            var nome = Path.GetFileName(subpasta);
+            if (nome is "bin" or "obj")
+            {
+                continue;
+            }
+            CopiarPasta(subpasta, Path.Combine(destino, nome));
+        }
     }
 
     public static ResultadoDoDotnet Dotnet(string pasta, params string[] argumentos)
@@ -42,6 +56,14 @@ public static class ExecutorDeExemplos
         }
         info.Environment["DOTNET_NOLOGO"] = "1";
         info.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
+        info.Environment["MSBUILDDISABLENODEREUSE"] = "1";
+        info.Environment["DOTNET_CLI_USE_MSBUILD_SERVER"] = "0";
+        info.Environment["UseSharedCompilation"] = "false";
+        info.Environment["LANG"] = "pt_BR.UTF-8";
+        info.Environment["LC_ALL"] = "pt_BR.UTF-8";
+        info.Environment["DOTNET_CLI_UI_LANGUAGE"] = "en";
+        info.Environment["VSLANG"] = "1033";
+        info.Environment["PreferredUILang"] = "en-US";
 
         using var processo = Process.Start(info)!;
         var saida = processo.StandardOutput.ReadToEndAsync();
