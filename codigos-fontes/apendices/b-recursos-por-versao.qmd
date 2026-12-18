@@ -1,0 +1,68 @@
+# Apêndice B. Recursos por versão {.unnumbered #apx-recursos-por-versao}
+
+## Objetivos
+
+Reunir, em tabelas simples e legíveis em tela pequena, os recursos que o livro trata em cada versão do C#, com a data de lançamento, a plataforma que a acompanhou e a fonte. As tabelas resumem os capítulos 4 a 15; o detalhe e as ressalvas de cada linha estão neles.
+
+## Conteúdo
+
+### Como ler
+
+A coluna "Lançamento e plataforma" traz a data que a página de histórico de versões da Microsoft Learn dá a cada versão e o produto que a acompanhou [@msl-historia-csharp]. A data de cada linha é sempre a da página de histórico, e a coluna "Fonte" cita o que sustenta os recursos. A coluna "Recursos tratados" é uma seleção do livro, e as páginas de novidades listam mais itens em cada versão. O livro fala em versão da linguagem e em versão do SDK, e não em versão do compilador. A sigla SDK (*software development kit*, kit de desenvolvimento de software) é a do .NET.
+
+### C# 1.0 e 1.2 (capítulo 4)
+
+| Versão | Lançamento e plataforma | Recursos tratados | Fonte |
+| --- | --- | --- | --- |
+| 1.0 | jan. 2002, com o Visual Studio .NET 2002 | classes, *structs*, interfaces, eventos, propriedades, delegados, operadores e expressões, instruções e atributos; sem genéricos, LINQ nem recursos assíncronos integrados | [@msl-historia-csharp] |
+| 1.2 | abr. 2003, com o Visual Studio .NET 2003 | o `foreach` passa a chamar `Dispose` sobre enumeradores que implementam `IDisposable` | [@msl-historia-csharp] |
+: C# 1.0 e 1.2 {#tbl-apx-b1}
+
+### C# 2.0 a 6.0 (capítulos 5 a 9)
+
+| Versão | Lançamento e plataforma | Recursos tratados | Fonte |
+| --- | --- | --- | --- |
+| 2.0 | nov. 2005, com o Visual Studio 2005 | genéricos, classes parciais, métodos anônimos, tipos de valor anuláveis, iteradores, covariância e contravariância | [@msl-historia-csharp] |
+| 3.0 | nov. 2007, com o Visual Studio 2008 e o .NET Framework 3.5 | expressão de consulta (LINQ, *Language-Integrated Query*), expressões lambda, métodos de extensão e outros recursos de uso geral em que o LINQ se apoia | [@msl-historia-csharp] |
+| 4.0 | abr. 2010, com o Visual Studio 2010 | ligação dinâmica (`dynamic`), argumentos nomeados e opcionais, variância genérica e tipos de interoperabilidade embutidos | [@msl-historia-csharp] |
+| 5.0 | ago. 2012, com o Visual Studio 2012 | `async` e `await` | [@msl-historia-csharp] |
+| 6.0 | jul. 2015, com o Visual Studio 2015 e o Roslyn | interpolação de cadeias de caracteres, `?.`, `nameof` | [@msl-historia-csharp] |
+: C# 2.0 a 6.0 {#tbl-apx-b2}
+
+### C# 7.x (capítulo 11)
+
+| Versão | Lançamento e plataforma | Recursos tratados | Fonte |
+| --- | --- | --- | --- |
+| 7.0 | mar. 2017, com o Visual Studio 2017 | tuplas, correspondência de padrões, funções locais, `ref` locais | [@msl-historia-csharp] |
+| 7.1 | ago. 2017, primeira versão pontual | `Main` assíncrono, literal `default`, nomes de tuplas inferidos | [@msl-historia-csharp] |
+| 7.2 | nov. 2017, versão pontual | `readonly struct`, `in`, `ref readonly`, `ref struct` | [@msl-historia-csharp] |
+| 7.3 | maio 2018, versão pontual | desempenho de código seguro, `==` e `!=` em tuplas | [@msl-historia-csharp] |
+: C# 7.x {#tbl-apx-b3}
+
+### C# 8.0 a 10 (capítulos 12 e 13)
+
+| Versão | Lançamento e plataforma | Recursos tratados | Fonte |
+| --- | --- | --- | --- |
+| 8.0 | set. 2019, com o .NET Core 3.0 | tipos de referência anuláveis, fluxos assíncronos, índices e intervalos, métodos de interface padrão | [@msl-historia-csharp] |
+| 9 | nov. 2020, com o .NET 5 | acessor `init`, registros, instruções de nível superior | [@msl-historia-csharp] |
+| 10 | nov. 2021, com o .NET 6 | `global using`, *namespace* de escopo de arquivo | [@msl-historia-csharp] |
+: C# 8.0 a 10 {#tbl-apx-b4}
+
+### C# 11 a 15 (capítulos 14 e 15)
+
+A plataforma do C# 13 ao C# 15 e os recursos dessas versões são os da página de novidades de cada uma, no estado de 18 de dezembro de 2026; a data continua sendo a da página de histórico.
+
+| Versão | Lançamento e plataforma | Recursos tratados | Fonte |
+| --- | --- | --- | --- |
+| 11 | nov. 2022, com o .NET 7 | literais de texto brutos, membros estáticos abstratos em interfaces, matemática genérica, literais de texto UTF-8 (*Unicode Transformation Format*, de 8 bits), padrões de lista | [@msl-historia-csharp] |
+| 12 | nov. 2023, com o .NET 8 | construtores primários, expressões de coleção | [@msl-historia-csharp] |
+| 13 | nov. 2024, com o .NET 9 | coleções em `params`, o novo tipo `lock` | [@msl-historia-csharp; @msl-csharp-13] |
+| 14 | nov. 2025, com o .NET 10 | membros de extensão, atribuição condicional nula, propriedades com `field` | [@msl-historia-csharp; @msl-csharp-14] |
+| 15 | nov. 2026, com o .NET 11 | uniões, hierarquias fechadas, argumentos de expressões de coleção, indexadores de extensão | [@msl-historia-csharp; @msl-csharp-15] |
+: C# 11 a 15 {#tbl-apx-b5}
+
+## Resumo
+
+- O apêndice reúne, em cinco tabelas, as versões do C# de 1.0 a 15, com data, plataforma, recursos tratados e fonte.
+- Datas e recursos vêm dos capítulos e das fontes citadas; a página de histórico de versões é a fonte das datas.
+- Para o que cada versão traz além da seleção do livro, a fonte é a página de novidades da própria versão.

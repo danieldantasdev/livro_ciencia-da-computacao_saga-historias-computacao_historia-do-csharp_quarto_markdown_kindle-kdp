@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Apêndices A a D em `codigos-fontes/apendices/`: a linha do tempo reúne os marcos das tabelas dos capítulos, com capítulo e fonte (A); os recursos de cada versão do C#, de 1.0 a 15, com data, plataforma e fonte (B); o glossário consolida os termos de `documentacoes/glossario.md` (C); e as fontes agrupam por família as entradas do `referencias.bib`, com as marcas "a verificar" que restam por capítulo (D).
 - Capítulo 19 (Lições de design e o futuro): seis lições de design, cada uma ligada a um episódio já contado e a uma fonte (contrato publicado, recurso geral, design aberto, premissa que envelhece, correção do `null` por adesão e abertura das ferramentas), os desafios abertos da compatibilidade e da complexidade crescente, o fechamento sem previsões e a linha do tempo dos episódios
 - Exemplo do capítulo 19 em `codigos-fontes/codigo/cap19-compatibilidade` e testes em `Capitulo19Testes`, que mostram o aviso do compilador com a anulabilidade ligada e a ausência dele com ela desligada
 - Três fontes novas no `referencias.bib`: a página da estratégia do C#, a página de mudanças incompatíveis do Roslyn para o .NET 10 e a entrevista de 2016 com Mads Torgersen e Dustin Campbell
