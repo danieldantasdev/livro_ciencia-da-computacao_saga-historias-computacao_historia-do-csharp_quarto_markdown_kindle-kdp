@@ -104,6 +104,37 @@ saida=$(cd "$raiz" && sh "$raizscript" 2>&1); status=$?
 verificar "sem argumento, defeito no prefácio falha" 1 "$status"
 contem "aponta o prefácio" "$saida" 'index.qmd:2'
 
+# Sem argumento, também lê os diagramas: "ainda não" sem ano é achado, o bloco Mermaid fica de fora e "ainda não"
+# fora de diagrama (num capítulo) não é achado.
+mkdir -p "$raiz/documentacoes/diagramas/contexto"
+printf '%s\n' '# Capítulo' 'Texto sem problema.' >"$raiz/codigos-fontes/index.qmd"
+printf '%s\n' '# Contexto' 'Em dezembro de 2026, o livro ainda não foi enviado.' '```mermaid' 'flowchart TD' '  a["ainda não, hoje"] --> b' '```' >"$raiz/documentacoes/diagramas/contexto/a.md"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "diagrama com ano na frase e Mermaid com a palavra passa" 0 "$status"
+printf '%s\n' '# Contexto' 'O livro ainda não foi enviado.' 'A legenda diz hoje o contrário.' >"$raiz/documentacoes/diagramas/contexto/a.md"
+saida=$(cd "$raiz" && sh "$raizscript" 2>&1); status=$?
+verificar "diagrama com ainda não e hoje sem ano falha" 1 "$status"
+contem "aponta o ainda não no diagrama" "$saida" 'a.md:2: tempo relativo sem data'
+contem "aponta o hoje no diagrama" "$saida" 'a.md:3: tempo relativo sem data'
+printf '%s\n' '# Diagramas' 'O índice diz hoje o que vale.' >"$raiz/documentacoes/diagramas/README.md"
+saida=$(cd "$raiz" && sh "$raizscript" 2>&1); status=$?
+verificar "README do índice sem ano falha" 1 "$status"
+contem "aponta o README pelo caminho" "$saida" 'README.md:2: tempo relativo sem data'
+contem "aponta o diagrama pelo caminho dentro da pasta" "$saida" 'contexto/a.md:2: tempo relativo sem data'
+rm "$raiz/documentacoes/diagramas/README.md"
+echo "a.md" >"$raiz/codigos-fontes/scripts/capitulos-com-aviso.txt"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "diagrama com o nome na lista com aviso continua erro" 1 "$status"
+: >"$raiz/codigos-fontes/scripts/capitulos-com-aviso.txt"
+printf '%s\n' '# Contexto' '- **Última conferência:** 2026-12-18' >"$raiz/documentacoes/diagramas/contexto/a.md"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "a linha da última conferência não é achado" 0 "$status"
+rm "$raiz/documentacoes/diagramas/contexto/a.md"
+printf '%s\n' '# Capítulo' 'O capítulo ainda não leu a fonte.' >"$raiz/codigos-fontes/capitulos/01.qmd"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "ainda não em capítulo não é achado" 0 "$status"
+rm -r "$raiz/documentacoes"
+
 # Pasta sem arquivo .qmd e apêndices ausentes sem argumento saem com 2, e não passam em silêncio.
 mkdir "$tmp/vazia"
 sh "$script" "$tmp/vazia" >/dev/null 2>&1; status=$?
