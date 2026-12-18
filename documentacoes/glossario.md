@@ -47,6 +47,11 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | *top-level statements* (instruções de nível superior) | Programa sem classe `Main` explícita, do C# 9. "instruções de nível superior" no texto | comandos de topo |
 | diretiva `global using` | Diretiva `using` que vale para o projeto inteiro, do C# 10. "diretiva `global using`" no texto | using global, usings globais (solto) |
 | *namespace* de escopo de arquivo | Declaração `namespace X;` sem chaves, que vale para o arquivo inteiro, do C# 10. Em itálico na primeira ocorrência | namespace de arquivo (solto) |
+| literal de texto bruto | Literal delimitado por três ou mais aspas duplas, sem escapes, do C# 11. Em itálico (*raw string literal*) na primeira ocorrência | raw string (solto), literal de string bruto |
+| membro estático abstrato | Membro `static abstract` de uma interface, chamado por um parâmetro de tipo, do C# 11 | membro virtual estático (como termo geral) |
+| matemática genérica | Algoritmos numéricos escritos uma vez para vários tipos, com as interfaces de `System.Numerics`. Em itálico (*generic math*) na primeira ocorrência | generic math (solto) |
+| construtor primário | Parâmetros do construtor declarados na própria declaração do tipo, do C# 12 (nos registros desde o C# 9) | primary constructor (solto) |
+| expressão de coleção | Sintaxe com colchetes que cria coleções, com o elemento de espalhamento `..`, do C# 12 | collection expression (solto) |
 | tupla | Agrupamento leve de valores, do C# 7. Plural: tuplas | tuple |
 | `Span<T>` | Tipo que representa uma região contígua de memória e precisa ficar na pilha; os tipos `ref struct`, do C# 7.2, permitem tipos assim. Sempre em código | span (solto) |
 | analisador | Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta | analyzer (sem tradução) |
