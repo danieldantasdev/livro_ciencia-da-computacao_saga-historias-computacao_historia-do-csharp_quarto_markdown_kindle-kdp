@@ -24,7 +24,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | Delphi | Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Data de lançamento a verificar | Delphi Pascal (como nome do Delphi) |
 | *generics* (genéricos) | Parâmetros de tipo em classes, métodos e interfaces (`List<T>`). No texto, "genéricos" depois da primeira ocorrência | templates (só ao comparar com C++) |
 | *LINQ* (*Language-Integrated Query*, consulta integrada à linguagem) | Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência | Linq, linq |
-| expressão lambda | Função anônima escrita com `=>`. Plural: expressões lambda | lambdas (só em conversa informal) |
+| expressão lambda | Função anônima escrita com `=>`. Plural: expressões lambda | lambdas |
 | método de extensão | Método estático que se chama como se fosse da instância. Plural: métodos de extensão | extension method |
 | *async/await* (assíncrono/aguardar) | Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código; "programação assíncrona" no texto corrido | assincronismo, async-await |
 | *nullable reference types* (tipos de referência anuláveis) | Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas | tipos nuláveis, nulabilidade |

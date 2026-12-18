@@ -14,3 +14,12 @@ jobs:
     uses: danieldantasdev/claude-code-vertical_marketplace-skills-agents-hooks_personal-toolkit_github-actions_posix-sh-2024/.github/workflows/modelo-livro-quarto.yml@v2
     with:
       pasta: codigos-fontes
+
+  termos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Testar o script de termos
+        run: sh testes/unitarios/conferir-termos/testar.sh
+      - name: Conferir os termos que o glossário manda evitar
+        run: sh codigos-fontes/scripts/conferir-termos.sh
