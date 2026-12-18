@@ -81,6 +81,15 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | Português do Brasil, norma culta, sem anglicismo desnecessário | Leitura do capítulo |
 | Tabela de capítulo tem até quatro colunas (o `sumario.md` é exceção) | Contar as colunas da linha separadora (`\| --- \|`) |
 
+## Diagramas
+
+| Regra | Como conferir |
+| --- | --- |
+| O diagrama de arquitetura do projeto é Mermaid, em arquivo `.md` de `documentacoes/diagramas/<tipo>/`; as figuras do miolo do livro seguem o ADR002 e ficam fora desta regra | `ls documentacoes/diagramas`: só as pastas de tipo (`contexto`, `conteineres`, `processos`, `sequencias`, `estados`, `dados`, `linhas-do-tempo`) e o `README.md` |
+| Cada arquivo traz o título, a pergunta que o diagrama responde, o bloco Mermaid, a legenda e a linha "Última conferência: AAAA-MM-DD"; os rótulos seguem o glossário (os termos de diagrama estão no glossário do repositório central) e ficam em português | A regra 8 de arquitetura (`testes-de-livro/regra-08-diagramas.sh`, do repositório central) confere a linha da data e o índice; ler os rótulos contra o glossário |
+| Todo diagrama está no `README.md` de `documentacoes/diagramas/`, na tabela por assunto | A regra 8 de arquitetura |
+| Mudou a arquitetura ou o processo que um diagrama mostra: o mesmo PR atualiza o diagrama e a data | O item "Diagramas conferidos" do corpo do PR; o `revisor-de-codigo` lê o diff contra a lista de diagramas |
+
 ## Portas sem volta
 
 Mudanças que não se desfazem com um revert pedem revisão atenta e são marcadas no PR, com o rótulo `revisão: porta sem volta` e a seção "Porta sem volta". Os tipos estão na tabela da skill `github-planejar-qa`; aqui ficam só os exemplos deste repositório (preencher; por exemplo: migração de dados, publicação de uma versão ou de um livro).

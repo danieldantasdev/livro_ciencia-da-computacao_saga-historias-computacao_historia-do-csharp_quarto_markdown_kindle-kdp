@@ -6,8 +6,11 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [1.1.0] · Diagramas - 2026-12-18
+
 ### Adicionado
 
+- Diagramas de arquitetura do projeto: nove diagramas em Mermaid em `documentacoes/diagramas/` (contexto, contêineres, processos, sequências, estados e a linha do tempo dos dois livros), com índice e a data da última conferência de cada um, e a regra de diagramas no `PADROES.md` (tarefas #72 e #101). As figuras do miolo seguem como estavam.
 - O `conferir-siglas.sh` acusa, no CI, a sigla sem expansão na primeira ocorrência do arquivo, com a lista `siglas-dispensadas.txt` e teste unitário (tarefa #79).
 - O `conferir-citacoes.sh` acusa, no CI, o parágrafo com mais de três chaves de citação e a chave que não está no `referencias.bib`, com teste unitário (tarefa #80).
 - Script `conferir-glossario.sh`, que o CI roda em cada PR, e o teste dele: acusa termo que está só no glossário de trabalho ou só no apêndice C e a contagem errada de termos no resumo do apêndice (tarefa #83).

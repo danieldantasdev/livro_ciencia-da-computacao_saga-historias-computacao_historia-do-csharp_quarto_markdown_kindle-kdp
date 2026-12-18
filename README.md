@@ -35,6 +35,7 @@ Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
 | [MAINTAINERS.md](MAINTAINERS.md) | Quem mantém o projeto |
 | [ROADMAP.md](ROADMAP.md) | Direção do projeto |
 | [CHANGELOG.md](CHANGELOG.md) | Histórico de mudanças por versão |
+| [documentacoes/diagramas](documentacoes/diagramas/README.md) | Os diagramas de arquitetura do projeto, em Mermaid |
 | [documentacoes/registros-de-decisao-de-arquitetura](documentacoes/registros-de-decisao-de-arquitetura/README.md) | Registros de decisão de arquitetura |
 | [documentacoes/sumario.md](documentacoes/sumario.md) | Sumário, objetivos por capítulo, páginas e cronograma |
 | [documentacoes/fontes-a-pesquisar.md](documentacoes/fontes-a-pesquisar.md) | Onde procurar as fontes do livro |

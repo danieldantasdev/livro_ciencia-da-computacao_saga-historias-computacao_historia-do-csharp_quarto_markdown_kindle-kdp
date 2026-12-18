@@ -4,7 +4,6 @@ O planejamento vivo fica no GitHub Project do repositório (visualizações Tabe
 
 ## Agora
 
-- v1.1.0 · Diagramas (set/2027).
 - v1.2.0 · Publicação KDP (set/2027).
 
 ## Próximo
