@@ -42,3 +42,5 @@ jobs:
         run: sh codigos-fontes/scripts/conferir-fontes.sh
       - name: Conferir as chaves de citação
         run: sh codigos-fontes/scripts/conferir-citacoes.sh
+      - name: Conferir a expansão das siglas
+        run: sh codigos-fontes/scripts/conferir-siglas.sh

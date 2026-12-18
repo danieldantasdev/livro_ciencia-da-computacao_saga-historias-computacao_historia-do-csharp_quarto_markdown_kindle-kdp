@@ -8,7 +8,7 @@ Reunir, em tabelas simples e legíveis em tela pequena, os recursos que o livro 
 
 ### Como ler
 
-A coluna "Lançamento e plataforma" traz a data que a página de histórico de versões da Microsoft Learn dá a cada versão e o produto que a acompanhou [@msl-historia-csharp]. A data de cada linha é sempre a da página de histórico, e a coluna "Fonte" cita o que sustenta os recursos. A coluna "Recursos tratados" é uma seleção do livro, e as páginas de novidades listam mais itens em cada versão. O livro fala em versão da linguagem e em versão do SDK, e não em versão do compilador. A sigla SDK (*software development kit*, kit de desenvolvimento de software) é a do .NET.
+A coluna "Lançamento e plataforma" traz a data que a página de histórico de versões da Microsoft Learn dá a cada versão e o produto que a acompanhou [@msl-historia-csharp]. A data de cada linha é sempre a da página de histórico, e a coluna "Fonte" cita o que sustenta os recursos. A coluna "Recursos tratados" é uma seleção do livro, e as páginas de novidades listam mais itens em cada versão. O livro fala em versão da linguagem e em versão do *SDK* (*software development kit*, kit de desenvolvimento de software), e não em versão do compilador. A sigla SDK é a usada no .NET.
 
 ### C# 1.0 e 1.2 (capítulo 4)
 

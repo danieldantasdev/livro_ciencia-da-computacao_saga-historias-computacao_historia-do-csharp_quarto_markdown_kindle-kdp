@@ -26,9 +26,9 @@ Um código assíncrono começa uma operação e devolve o controle ao chamador s
 
 : Os três padrões assíncronos do .NET {#tbl-padroes-assincronos}
 
-Fonte da tabela: [@msl-padroes-assincronos]. Os nomes `ReadAsync`, `ReadCompleted`, `BeginRead` e `EndRead` são o exemplo da própria página, de uma operação de leitura. O EAP é descrito como um jeito prescrito de as classes apresentarem comportamento assíncrono [@msl-eap].
+Fonte da tabela: [@msl-padroes-assincronos]. Os nomes `ReadAsync`, `ReadCompleted`, `BeginRead` e `EndRead` são o exemplo da própria página, de uma operação de leitura. O EAP (*Event-based Asynchronous Pattern*, padrão assíncrono baseado em eventos) é descrito como um jeito prescrito de as classes apresentarem comportamento assíncrono [@msl-eap].
 
-No APM, o método `Begin` devolve o controle ao chamador na hora, com um objeto `IAsyncResult`, e o método `End` bloqueia até a operação terminar e é quem lança a exceção, se houve [@msl-apm]. Stephen Toub, em um artigo de 2023, situa os três padrões no tempo: o APM, no .NET Framework 1.0; o EAP, no 2.0, junto com o `SynchronizationContext`; e o tipo `Task`, no 4.0. Para ele, a `Task` carrega a continuação embutida, e por isso é muito mais útil do que o `IAsyncResult` [@toub-2023-async]. O mesmo artigo mostra um passo anterior ao `async`: um método com `yield return` de tarefas, que o autor descreve como o começo do `async` e `await` [@toub-2023-async]. É a mesma máquina de iteradores do capítulo 5, usada para outro fim.
+No APM (*Asynchronous Programming Model*, modelo de programação assíncrona), o método `Begin` devolve o controle ao chamador na hora, com um objeto `IAsyncResult`, e o método `End` bloqueia até a operação terminar e é quem lança a exceção, se houve [@msl-apm]. Stephen Toub, em um artigo de 2023, situa os três padrões no tempo: o APM, no .NET Framework 1.0; o EAP, no 2.0, junto com o `SynchronizationContext`; e o tipo `Task`, no 4.0. Para ele, a `Task` carrega a continuação embutida, e por isso é muito mais útil do que o `IAsyncResult` [@toub-2023-async]. O mesmo artigo mostra um passo anterior ao `async`: um método com `yield return` de tarefas, que o autor descreve como o começo do `async` e `await` [@toub-2023-async]. É a mesma máquina de iteradores do capítulo 5, usada para outro fim.
 
 O programa do capítulo traz essa forma de continuação, a anterior ao `await`: `Task.FromResult(valor).ContinueWith(...)` calcula o mesmo dobro que o método `async` mostrado adiante.
 
@@ -189,7 +189,7 @@ Resposta: uma postagem de 2010 diz que o F# já trazia o recurso no Visual Studi
 ## Resumo
 
 - O C# 5.0, de agosto de 2012, com o Visual Studio 2012, foi uma versão focada em `async` e `await` [@msl-historia-csharp].
-- Antes dele, o .NET tinha o APM, com `IAsyncResult`, o EAP, com eventos, e a `Task`; a Learn, em dezembro de 2026, recomenda o TAP, baseado em tarefas, para código novo [@msl-padroes-assincronos; @toub-2023-async].
+- Antes dele, o .NET tinha o APM, com `IAsyncResult`, o EAP, com eventos, e a `Task`; a Learn, em dezembro de 2026, recomenda o TAP (*Task-based Asynchronous Pattern*, padrão assíncrono baseado em tarefas) para código novo [@msl-padroes-assincronos; @toub-2023-async].
 - O recurso apareceu em 2010 em uma visão prévia, o Async CTP, que tinha limitações e rodava sobre o Visual Studio 2010 [@lucian-async-ctp-refresh; @kyle-async-ctp].
 - O compilador reescreve o método `async` em uma máquina de estados, e o `await` não bloqueia a linha de execução [@toub-2023-async; @msl-operador-await].
 - Os erros comuns são o `async void`, que o chamador não consegue observar, e o bloqueio com `Wait` ou `Result`, que pode travar em um contexto de sincronização [@cleary-2013-boas-praticas].
