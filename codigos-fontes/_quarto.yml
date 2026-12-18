@@ -31,6 +31,7 @@ book:
     - capitulos/13-csharp-9-10.qmd
     - capitulos/14-csharp-11-12.qmd
     - capitulos/15-csharp-13-14-15.qmd
+    - capitulos/16-ferramentas.qmd
     - referencias.qmd
 
 bibliography: referencias.bib

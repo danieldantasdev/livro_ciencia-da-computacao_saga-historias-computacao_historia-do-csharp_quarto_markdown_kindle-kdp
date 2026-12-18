@@ -6,6 +6,12 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- Capítulo 16 (Ferramentas): a evolução das ferramentas de C# com o Roslyn, os analisadores e as correções de código, os geradores de código-fonte (a primeira prévia e o gerador incremental) e a comparação entre o Visual Studio, o Visual Studio Code com o C# Dev Kit e o Rider, sem tomar partido, com o SDK e a CLI do .NET remetidos ao volume 2.
+- Dois exemplos de código do capítulo 16 em `codigos-fontes/codigo/cap16-analisador/` (analisador e correção de código rodados por uma compilação) e `codigos-fontes/codigo/cap16-gerador/` (gerador incremental rodado por um `GeneratorDriver`) e os testes deles, que incluem a compilação no modo C# 14.
+- Catorze fontes novas no `referencias.bib` (páginas da Microsoft Learn, três postagens de blog da Microsoft, uma da JetBrains e dois documentos do GitHub) e dois termos no glossário (correção de código e gerador incremental).
+
 ## [0.6.0] · Parte V - 2026-12-18
 
 ### Adicionado

@@ -91,3 +91,5 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | `async void` | Método assíncrono que devolve `void`, usado só em tratadores de evento, porque o chamador não o aguarda nem pega a exceção dele | |
 | APM, EAP e TAP | Os três padrões assíncronos do .NET: modelo com `IAsyncResult`, padrão baseado em eventos e padrão baseado em tarefas; o TAP é o recomendado | |
 | *thread* (linha de execução) | Sequência de execução de um programa; no texto, a primeira ocorrência traz as duas formas, e depois se usa *thread* | |
+| correção de código | Sugestão que corrige o problema que um analisador ou o compilador aponta; costuma vir no mesmo projeto do analisador. *Code fix* em itálico só ao citar o termo da fonte | *code fix* fora de itálico |
+| *incremental generator* (gerador incremental) | Forma do *source generator* que divide a geração em etapas pequenas e reaproveita resultados; no estado de 18 de dezembro de 2026, o documento do Roslyn diz que substitui a primeira forma | gerador de código incremental |
