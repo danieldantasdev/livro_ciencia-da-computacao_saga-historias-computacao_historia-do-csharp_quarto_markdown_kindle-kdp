@@ -8,6 +8,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 10 (o design em aberto): o LDM e as notas públicas, o ciclo de uma proposta no `csharplang`, o caminho do `nameof` da ideia de 2013 à evolução até o C# 14 e o papel da comunidade e os limites dele, com linha do tempo, três exemplos e dez exercícios com gabarito.
+- Exemplo de código do capítulo 10 em `codigos-fontes/codigo/cap10-nameof/` e os testes dele, que incluem a recusa do `nameof(List<>)` no modo C# 13 (`CS9260`).
+- Nove fontes novas no `referencias.bib` (README e processo do `csharplang` e notas do LDM de 2013 e 2014) e dois termos no glossário.
 - Capítulo 9 (Roslyn e C# 6): a visão prévia de 2011, a abertura do código em 2014, as fases do compilador e a API de sintaxe e de semântica, e os recursos do C# 6.0, com linha do tempo, três exemplos e dez exercícios com gabarito.
 - Dois exemplos de código do capítulo 9 em `codigos-fontes/codigo/cap09-csharp-6/` e `codigos-fontes/codigo/cap09-roslyn-analisador/` e os testes deles, que incluem a compilação no modo C# 6 e a recusa dos recursos no modo C# 5 (`CS8026`).
 - Quinze fontes no `referencias.bib` (documentação do SDK do Roslyn, páginas do C# 6, postagens de 2011, 2014 e 2015 e o repositório dotnet/roslyn) e dois termos no glossário (árvore sintática e modelo semântico).

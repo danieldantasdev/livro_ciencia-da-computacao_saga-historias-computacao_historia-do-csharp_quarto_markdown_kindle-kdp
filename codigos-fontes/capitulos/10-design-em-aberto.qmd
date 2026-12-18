@@ -1,0 +1,223 @@
+# O design em aberto: LDM, csharplang e propostas da comunidade {#sec-design-em-aberto}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Explicar como funciona o LDM (*Language Design Meeting*, reunião de design da linguagem) e o ciclo de uma proposta no repositório dotnet/csharplang
+- Mostrar o caminho de uma proposta real, a do operador `nameof`, da ideia ao lançamento e à evolução depois dele, pelas notas públicas do LDM
+- Discutir o papel da comunidade e os limites dele
+- Conferir, com um programa executável, o que o `nameof` aceita hoje
+
+## Conteúdo
+
+### Do compilador aberto ao design aberto
+
+O capítulo 9 contou a abertura do código do Roslyn. Este conta a abertura do desenho da linguagem. Segundo a página inicial do `dotnet/csharplang`, o repositório oficial do design do C#, é ali que os novos recursos são desenvolvidos, adotados e especificados [@csharplang-leiame].
+
+A mesma página diz que o C# é desenhado pela equipe de design da linguagem (LDT, *Language Design Team*), em estreita coordenação com o Roslyn, que implementa a linguagem. No repositório ficam as propostas de recursos, as notas das reuniões de design e um resumo do histórico de versões [@csharplang-leiame].
+
+Esse histórico lista, na versão C# 6, o item de compilador como serviço (Roslyn) ao lado dos recursos da linguagem [@csharplang-versoes].
+
+Até pouco tempo antes da leitura da página, em 17 de dezembro de 2026, os artefatos do design também ficavam no repositório do Roslyn, e a página pede um tempo para a mudança das propostas ativas [@csharplang-leiame]. As notas de 2013 e de 2014 entraram no `csharplang` em um *commit* (registro de alteração) de 9 de fevereiro de 2017 [@csharplang-commit-notas-2017].
+
+### O LDM e as suas notas
+
+O LDM é a reunião da LDT com convidados ocasionais. Segundo o repositório, é nele que se decide quais propostas trabalhar, como evoluí-las e se e quando as adotar [@csharplang-leiame]. O documento sobre as notas acrescenta que a reunião é criativa: é onde o trabalho de design acontece, e não só um órgão de decisão [@csharplang-notas-leiame].
+
+As notas servem a três fins: registrar as decisões para que se aja sobre elas, comunicar o raciocínio à comunidade para receber opiniões e registrar o porquê, para que se volte depois a ver por que se fez assim [@csharplang-notas-leiame].
+
+O mesmo documento descreve o estilo: as notas são a voz coletiva do LDM e cobrem a discussão, as opções e o raciocínio, e não só as decisões. Elas nunca dizem quem falou o quê, porque, nas palavras do documento, "the notes are not minutes" (as notas não são atas) [@csharplang-notas-leiame].
+
+O ciclo das notas começa, em geral, com anotações brutas, marcadas como tal e limpas depois; quando ficam prontas, uma discussão é aberta para a comunidade comentar as decisões [@csharplang-notas-leiame]. As notas ficam em pastas por ano [@csharplang-leiame]. Este capítulo se apoia só em documentos do repositório. [a verificar: o que as palestras de Mads Torgersen e o blog do .NET dizem sobre o processo de design, em fonte primária]
+
+### O ciclo de uma proposta
+
+O processo de design, descrito em um documento do repositório, leva uma ideia de uma semente solta até a especificação final de um recurso lançado [@csharplang-processo]. A @tbl-etapas-proposta resume as etapas.
+
+| Etapa | O que acontece | Como termina |
+| --- | --- | --- |
+| Proposta | Uma ideia vira uma discussão aberta | Um membro da LDT decide patrocinar |
+| Patrocinada | Há uma *issue* (item de acompanhamento) e um modelo de proposta preenchido | O LDM aprova ou rejeita |
+| Triada | O LDM aprovou e a atribuiu a um marco de desenvolvimento | Sai em uma versão do C# ou é rejeitada |
+| Implementada | Está no Roslyn e saiu em uma versão oficial | A especificação ECMA-334 a incorpora |
+| Especificada | Está na especificação ECMA-334 | Estado final |
+| Rejeitada | O LDM a rejeitou | Em geral, estado final |
+
+: Etapas de uma proposta no `csharplang` {#tbl-etapas-proposta}
+
+Fonte da tabela: [@csharplang-processo]. A etapa "Proposta" começa quando se abre uma discussão, e a de "Rejeitada" leva o marco `Likely Never` (provavelmente nunca).
+
+Na primeira etapa, o documento avisa que a ideia é bem-vinda, mas que não há garantia de adoção, e que a maioria dos recursos não passa dessa etapa. Para avançar, um membro da LDT precisa decidir ser o *champion* (patrocinador) da ideia, o que significa levá-la a um LDM futuro [@csharplang-processo].
+
+A etapa de triagem guarda a maior parte da vida de um recurso aprovado, segundo o documento: não é raro que um recurso aprovado em teoria passe anos no `Backlog` ou no `Working Set` antes de ser implementado [@csharplang-processo]. Os marcos de desenvolvimento são quatro, entre eles o `Working Set` (conjunto de trabalho), o `Backlog` (lista de pendências) e o `Any Time` (a qualquer momento), e a @tbl-marcos resume o que cada um quer dizer.
+
+| Marco | O que significa |
+| --- | --- |
+| `Working Set` | Recursos em trabalho ativo pela LDT ou pela equipe do compilador |
+| `Backlog` | Aprovados, mas sem trabalho ativo; não estão abertos à implementação pela comunidade |
+| `Needs More Work` | Aprovados, mas com questões de design ou impedimentos que travam o trabalho |
+| `Any Time` | Aprovados e abertos à contribuição da comunidade |
+
+: Marcos de desenvolvimento dos recursos triados {#tbl-marcos}
+
+Fonte da tabela: [@csharplang-processo].
+
+Quando um recurso é lançado, a proposta ganha uma especificação completa em uma pasta da versão, como `proposals/csharp-<versão>`; o documento ressalva que recursos mais antigos, do C# 7.x para trás, nem sempre seguiram essa regra e têm especificações incompletas ou inexistentes. O documento diz também que o comitê do ECMA-334, o padrão da linguagem C# da Ecma, estava vários anos atrás da implementação na data da leitura [@csharplang-processo].
+
+O processo também muda. O documento cita, entre as notas de 5 de outubro de 2026, a decisão de adotar, em caráter experimental, um processo de decisões simples por consentimento: a pergunta vai a um canal da equipe, espera ao menos 24 horas e se aprova com o apoio de dois terços dos membros do LDM e nenhuma objeção. Questões que exigem discussão de design continuam indo a um LDM completo [@csharplang-processo].
+
+### O caminho do `nameof`
+
+O `nameof` é um bom exemplo, porque as notas públicas cobrem desde a discussão de 2013 até as mudanças depois do lançamento, e o capítulo 9 já o usou em um programa. O operador devolve o nome de uma variável, tipo ou membro como constante de cadeia, avaliada na compilação [@msl-nameof].
+
+**A ideia, em 2013.** As notas de 7 de outubro de 2013 tratam o `nameof` como uma ideia que fora dispensada junto de um recurso maior e mais difícil, o `infoof`, operador que devolveria informação de reflexão sobre um elemento da linguagem. O `nameof` só devolveria o nome. As notas dizem que muita gente que pede o `infoof` quer, de fato, só o nome, por exemplo para o parâmetro de uma exceção de argumento nulo [@ldm-2013-10-07].
+
+A conclusão das notas é que a LDT gostou do operador e viu poucos problemas, embora não fosse a prioridade mais alta. O quadro de agenda do dia registra o resultado como sim (*yes*) [@ldm-2013-10-07].
+
+**O desenho das ambiguidades, em 2014.** Nas notas de 21 de maio de 2014, a LDT discutiu se devia limitar o `nameof` a casos sem ambiguidade, como um método com várias sobrecargas. A questão é que, no desenho vigente, `nameof(M)` funciona mesmo com sobrecargas, o que complica ferramentas como "ir para a definição" e renomeação. A conclusão foi manter o desenho: limitar o recurso prejudicaria cenários reais, e a ambiguidade era o ponto do recurso, já que só o nome importa. As notas dizem que se achariam respostas razoáveis para os desafios das ferramentas [@ldm-2014-05-21].
+
+Nas notas de 9 de julho de 2014, os detalhes foram fechados. O texto diz que o desenho geral fora decidido em 7 de outubro de 2013, mas que várias questões ficaram sem resposta. Entre as respostas: ambiguidades não são erro, e o resultado é o identificador dado, sem resolver apelidos [@ldm-2014-07-09].
+
+**As cinco versões da especificação.** O documento de outubro de 2014 chama-se "spec v5", e traz as versões v1 a v4 como links para discussões. Ele pergunta por que a LDT voltava tanto a esse recurso e responde com o ciclo do design: propor, especificar, implementar, experimentar e, se algo preocupar, recomeçar [@ldm-2014-10-15].
+
+O mesmo documento resume o que cada versão ensinou: as v1 e v2 tinham o problema de não permitir `nameof(this.p)`, a v3 não permitia `nameof(MyClass1.p)` e era difícil nomear grupos de métodos, e a v4 levantou a questão do nome devolvido para os tipos [@ldm-2014-10-15]. O arquivo tem a data de 15 de outubro de 2014 no nome e cita um LDM conjunto de C# e de Visual Basic em 22 de outubro de 2014; por isso o texto diz só *outubro de 2014*.
+
+**O lançamento e o depois.** O histórico de versões lista o `nameof` no C# 6, a versão do Visual Studio 2015 [@csharplang-versoes], lançada em julho de 2015 [@msl-historia-csharp]. O mesmo histórico mostra que o `nameof` continuou mudando nas versões seguintes: o C# 11 estendeu o escopo dele em atributos, o C# 12 relaxou restrições sobre membros de instância, e o C# 14 permitiu tipos genéricos sem argumentos, como `nameof(List<>)` [@csharplang-versoes].
+
+### Outros caminhos
+
+Nem toda ideia segue o caminho do `nameof`. Nas mesmas notas de 7 de outubro de 2013, as funções locais receberam o resultado de cenários insuficientes (*not enough scenarios*), e a conclusão foi não adicionar nem funções locais nem inferência de tipo para expressões lambda [@ldm-2013-10-07]. O histórico de versões lista as funções locais no C# 7.0 [@csharplang-versoes]. O capítulo 11 trata dessa versão.
+
+Há também o caminho do corte. Nas notas de 7 de maio de 2014, a LDT cortou os parâmetros de campo em construtores primários, porque, com o novo escopo de inicialização, a maior parte da motivação sumira [@ldm-2014-05-07]. O histórico de versões lista os construtores primários (*primary constructors*) no C# 12 [@csharplang-versoes]. A nota de 2014 e a entrada do C# 12 são documentos diferentes, e as fontes do capítulo não dizem se o desenho é o mesmo.
+
+### O papel da comunidade e os limites dele
+
+A comunidade participa pelas discussões do repositório: é nelas que se sugerem recursos, se comentam notas e propostas e se debate [@csharplang-leiame]. O repositório pede discussões curtas e no assunto, porque o comentário de número cinquenta provavelmente será lido por poucos [@csharplang-leiame].
+
+Os limites estão escritos. Para propostas novas, só se abre uma *issue* ou um *pull request* (pedido de integração) com a proposta se um patrocinador da LDT convidar [@csharplang-leiame]. A proposta que só torna opcionalmente ilegal uma sintaxe existente é rejeitada, para não aumentar a complexidade da linguagem, e o que apenas impede uma sintaxe pode ser feito com um analisador do Roslyn [@csharplang-leiame].
+
+Uma proposta ativa não é garantia de nada: pode ser adiada ou rejeitada em qualquer etapa [@csharplang-leiame].
+
+Em muitos casos, a equipe precisa de um protótipo para chegar ao desenho certo. Ele deve ser feito em uma bifurcação (*fork*) do Roslyn e atender a um mínimo: análise sintática que não trava enquanto se digita, testes de ponta a ponta e suporte mínimo em IDE (*integrated development environment*, ambiente de desenvolvimento integrado) [@csharplang-leiame].
+
+A comunidade também pode contribuir com código, mas só em parte. O marco `Any Time` está aberto a isso, e o documento pede que se pergunte antes, porque a equipe do compilador tem recursos limitados e precisa dedicar tempo significativo até aos recursos mais simples [@csharplang-processo]. Os recursos do `Backlog` não estão abertos [@csharplang-processo].
+
+A leitura do livro é que o caso do `nameof` mostra o outro limite, o da própria LDT. O documento da v5 diz que algumas pessoas queriam algo mais próximo do `infoof`, escolher uma sobrecarga única ou usar `nameof(List<>.Length)`, e que o LDM rejeitou esses pedidos, reconhecendo as razões, por não valerem a dor. O texto acrescenta que a LDT não busca consenso unânime, nem entre os seus membros nem na comunidade [@ldm-2014-10-15].
+
+### Um exemplo: o que o `nameof` faz hoje
+
+O programa abaixo reúne duas decisões das notas de 2014, o nome de um membro dado pelo tipo e por uma instância e o nome de um grupo de métodos com sobrecarga, e uma do C# 14, o nome de um tipo genérico sem argumentos. O C# 14 aceita, assim, algo parecido com o que o LDM recusou em 2014 com `nameof(List<>.Length)`; as fontes do capítulo não dizem se uma decisão causou a outra. O programa usa C# 14 e o `net10.0`.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+namespace EvolucaoDoNameof
+{
+    class Ponto
+    {
+        public int X { get; set; }
+
+        public void Mover() { }
+
+        public void Mover(int deslocamento) { }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Ponto ponto = new Ponto();
+            Console.WriteLine(nameof(Ponto.X));
+            Console.WriteLine(nameof(ponto.X));
+            Console.WriteLine(nameof(Ponto.Mover));
+            Console.WriteLine(nameof(List<>));
+        }
+    }
+}
+```
+
+A saída tem quatro linhas:
+
+```text
+X
+X
+Mover
+List
+```
+
+O programa compila no modo C# 14. No modo do C# 13, a compilação é recusada com o erro `CS9260`, e a mensagem diz que o recurso dos tipos genéricos sem argumentos no `nameof` não está disponível. Com `List<int>` no lugar de `List<>`, o programa inteiro compila no modo do C# 6.
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-design reúne o caminho do `nameof` e o marco do processo.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| 7 out. 2013 | O LDM diz sim à ideia do `nameof` | [@ldm-2013-10-07] |
+| 7 mai. 2014 | O LDM corta os parâmetros de campo | [@ldm-2014-05-07] |
+| 21 mai. 2014 | O LDM mantém o `nameof` com ambiguidades | [@ldm-2014-05-21] |
+| 9 jul. 2014 | Detalhes do `nameof` fechados | [@ldm-2014-07-09] |
+| out. 2014 | Versão 5 da especificação do `nameof` | [@ldm-2014-10-15] |
+| jul. 2015 | C# 6, com o `nameof` | [@msl-historia-csharp] |
+| 9 fev. 2017 | Notas de 2013 e de 2014 entram no `csharplang` | [@csharplang-commit-notas-2017] |
+| 5 out. 2026 | Notas que adotam as decisões simples por consentimento | [@csharplang-processo] |
+
+: Marcos do design aberto e do caminho do `nameof` {#tbl-linha-design}
+
+## Exemplos
+
+### Exemplo 1: em que etapa está uma ideia
+
+Um leitor abre uma discussão no `csharplang` sugerindo um recurso novo. Em que etapa está a ideia, e o que precisa acontecer para ela avançar?
+
+Resposta: está na etapa de proposta. Para avançar, um membro da LDT precisa decidir patrocinar (*champion*) a ideia, e a maioria das ideias não passa dessa etapa [@csharplang-processo].
+
+### Exemplo 2: ler o resultado de uma pauta
+
+A pauta de 7 de outubro de 2013 traz "Local functions <not enough scenarios>" e "nameof operator <yes>". O que cada resultado diz sobre o futuro dos recursos, e o que o histórico de versões mostra depois?
+
+Resposta: as notas dizem que as funções locais não teriam cenários suficientes naquele dia, e que o `nameof` recebeu um sim [@ldm-2013-10-07]. O histórico lista o `nameof` no C# 6 e as funções locais no C# 7.0, portanto um "não" de um dia não foi definitivo [@csharplang-versoes].
+
+### Exemplo 3: o que o programa não responde
+
+O programa do capítulo mostra que `nameof(Ponto.Mover)` devolve `Mover`. Ele prova que a LDT aprovou essa decisão em 2014?
+
+Resposta: não. O programa só mostra o comportamento do compilador de hoje. A decisão de manter o desenho com ambiguidades está nas notas de 21 de maio de 2014 [@ldm-2014-05-21].
+
+## Resumo
+
+- O `csharplang` é o repositório oficial do design do C#, onde os recursos são desenvolvidos, adotados e especificados [@csharplang-leiame].
+- O LDM é a reunião em que a LDT decide e desenha, e as notas públicas não dizem quem falou o quê [@csharplang-notas-leiame].
+- Uma ideia vira discussão, ganha um patrocinador, é triada, implementada e, por fim, especificada no ECMA-334, ou é rejeitada [@csharplang-processo].
+- O `nameof` teve ao menos cinco versões de especificação até outubro de 2014 [@ldm-2014-10-15] e continuou mudando depois do C# 6 [@csharplang-versoes].
+- A comunidade discute e pode contribuir, mas só envia *issue* ou *pull request* com uma proposta por convite de um patrocinador, e as propostas podem ser adiadas ou rejeitadas [@csharplang-leiame].
+
+## Exercícios
+
+1. Execute o programa do capítulo, se tiver o SDK (*Software Development Kit*, kit de desenvolvimento de software) do .NET, e confira que ele mostra quatro linhas. Anote a versão do SDK.
+2. Onde fica o repositório do design do C#, e que três coisas ele guarda?
+3. Cite os três fins das notas do LDM.
+4. O que o documento sobre as notas quer dizer com "as notas não são atas"?
+5. Cite as etapas de uma proposta, da ideia à especificação ECMA-334.
+6. O que significa o marco `Any Time`, e que cuidado o documento pede a quem quer implementar um recurso dele?
+7. Por que a LDT decidiu manter o `nameof` aceitando nomes ambíguos, como um método com sobrecargas?
+8. Que versões do C# o histórico de versões associa ao `nameof`, às funções locais e aos construtores primários?
+9. Em que versão do C# o `nameof(List<>)` passou a ser aceito, e o que acontece ao compilar o programa do capítulo no modo da versão anterior?
+10. Cite dois limites que o repositório impõe à participação da comunidade.
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. Resposta livre: depende da versão instalada. Com o SDK do .NET 10, as linhas são `X`, `X`, `Mover` e `List`.
+2. É o `dotnet/csharplang`. Ele guarda as propostas de recursos, as notas das reuniões de design e o resumo do histórico de versões [@csharplang-leiame].
+3. Registrar as decisões, comunicar o raciocínio à comunidade para receber opiniões e registrar o porquê [@csharplang-notas-leiame].
+4. Que as notas não dizem quem falou o quê e representam o pensamento compartilhado da sala [@csharplang-notas-leiame].
+5. Proposta, patrocinada, triada, implementada e especificada no ECMA-334; a rejeição pode acontecer no caminho [@csharplang-processo].
+6. São recursos aprovados e abertos à contribuição da comunidade; o documento pede que se pergunte antes de começar, porque a equipe do compilador tem recursos limitados [@csharplang-processo].
+7. Porque limitar o recurso prejudicaria cenários reais, e a ambiguidade era o ponto dele, já que só o nome importa [@ldm-2014-05-21].
+8. O `nameof` ao C# 6, as funções locais ao C# 7.0 e os construtores primários ao C# 12 [@csharplang-versoes].
+9. No C# 14 [@csharplang-versoes]. No modo do C# 13, a compilação é recusada com o erro `CS9260`.
+10. Por exemplo: só se envia uma *issue* ou *pull request* com a proposta por convite de um patrocinador, e a proposta que só torna opcionalmente ilegal uma sintaxe é rejeitada [@csharplang-leiame].
