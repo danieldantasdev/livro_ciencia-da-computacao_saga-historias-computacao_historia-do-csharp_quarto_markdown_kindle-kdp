@@ -17,7 +17,7 @@ A página de histórico de versões da Microsoft Learn atribui ao C# 1.0 a data 
 
 A versão seguinte da numeração é a 1.2, de abril de 2003, que acompanhou o Visual Studio .NET 2003. A página descreve a 1.2 como uma versão de pequenas melhorias e destaca uma: o código gerado por um `foreach` passou a chamar `Dispose` sobre o enumerador quando ele implementa `IDisposable` [@msl-historia-csharp]. Não existe C# 1.1, como o capítulo 1 já avisou.
 
-Os recursos dessa lista foram vistos, em parte, no capítulo 3: o tipo unificado, as propriedades, os eventos e os delegados. Falta mostrar o conjunto funcionando junto. O programa a seguir usa todos os itens da lista: um *struct* (`Ponto`) com operador, uma interface (`IForma`), um delegado e um evento, uma propriedade, um atributo lido por reflexão e instruções de controle. Ele foi escrito em um estilo que cabe no C# 1.0 e executado com o *SDK* (kit de desenvolvimento de software) 10.0.202 (C# 14, alvo `net10.0`); o projeto completo está em `codigos-fontes/codigo/cap04-recursos-do-csharp-1/`.
+Os recursos dessa lista foram vistos, em parte, no capítulo 3: o tipo unificado, as propriedades, os eventos e os delegados. Falta mostrar o conjunto funcionando junto. O programa a seguir usa todos os itens da lista: um *struct* (`Ponto`) com operador, uma interface (`IForma`), um delegado e um evento, uma propriedade, um atributo lido por reflexão e instruções de controle. Ele compila no modo de linguagem do C# 1.0 e foi executado com o *SDK* (kit de desenvolvimento de software) 10.0.202 (C# 14, alvo `net10.0`); o projeto completo está em `codigos-fontes/codigo/cap04-recursos-do-csharp-1/`.
 
 ```csharp
 using System;
@@ -159,7 +159,7 @@ Instruções: 1 é ímpar
 Instruções: 3 é ímpar
 ```
 
-O compilador atual ainda aceita o modo de linguagem que corresponde ao C# 1 (`LangVersion` igual a `ISO-1`), e o programa compila nesse modo. Para isso, foi preciso desligar no projeto de teste a geração de dois arquivos que o SDK moderno acrescenta e que usam recursos posteriores ao C# 1. Nesse mesmo modo, uma classe genérica é recusada com o erro `CS8022`, o que confirma, na prática, a frase da documentação sobre os genéricos. Os testes que fazem essas duas conferências estão em `testes/unitarios/ExemplosDoLivro.Testes/`.
+O compilador do SDK 10.0.202 ainda aceita o modo de linguagem que corresponde ao C# 1 (`LangVersion` igual a `ISO-1`), e o programa compila nesse modo. Para isso, foi preciso desligar no projeto de teste a geração de dois arquivos que o SDK moderno acrescenta e que usam recursos posteriores ao C# 1. Nesse mesmo modo, uma classe genérica é recusada com o erro `CS8022`, o que confirma, na prática, a frase da documentação sobre os genéricos. Os testes que fazem essas duas conferências estão em `testes/unitarios/ExemplosDoLivro.Testes/`.
 
 ### Três decisões frente a Java e C++
 
@@ -203,7 +203,7 @@ O caminho até a ISO é descrito na documentação da Microsoft: os padrões for
 
 A mesma página traz uma segunda lista, uma tabela de correspondência entre as versões da linguagem, que ela chama de V1 a V7, e o padrão da Ecma e o da ISO. Segundo essa tabela, a V1 corresponde ao ECMA-334:2003 e ao ISO/IEC 23270:2003; a V2, ao ECMA-334:2006 e ao ISO/IEC 23270:2006; a V5, ao ECMA-334:2017 e ao ISO/IEC 23270:2018; a V6, ao ECMA-334:2022, sem número ISO; e a V7, ao ECMA-334:2023 e ao ISO/IEC 20619:2023, que inclui por referência a edição mais recente do padrão da Ecma. A V3 e a V4 não têm padrão correspondente [@ecma-334-pagina]. Os rótulos de ano dessa tabela (2003, 2006) não coincidem, em parte, com a lista de edições da @tbl-edicoes, e a página não reconcilia as duas. O livro registra as duas como a fonte as dá. [a verificar: a correspondência exata entre as edições numeradas do ECMA-334, as versões V1 a V7 e os números ISO, na página da ISO sobre o ISO/IEC 23270 ou em outra fonte que reconcilie as listas]
 
-Um dado de 2026 completa o quadro. A página da Microsoft Learn sobre a especificação, atualizada em 25 de novembro de 2026, diz que o comitê da Ecma (TC49-TG2) está finalizando a versão 8 do padrão, e que o rascunho que a Microsoft publica é uma versão alfa inicial do C# 14, ainda não revista nem adotada pelo comitê. O trabalho do comitê acontece no repositório `dotnet/csharpstandard`, e a Microsoft contribui com propostas e notas das reuniões de design [@msl-especificacao-padrao]. A mesma página diz que a especificação ficou atrás da implementação atual [@msl-especificacao-padrao]. A consequência prática é a que o capítulo 1 deixou implícita: o padrão e a linguagem em uso são coisas diferentes, e o primeiro anda atrás da segunda.
+Um dado de 2026 completa o quadro. A página da Microsoft Learn sobre a especificação, atualizada em 25 de novembro de 2026, diz que o comitê da Ecma (TC49-TG2) está finalizando a versão 8 do padrão, e que o rascunho que a Microsoft publica é uma versão alfa inicial do C# 14, ainda não revista nem adotada pelo comitê. O trabalho do comitê acontece no repositório `dotnet/csharpstandard`, e a Microsoft contribui com propostas e notas das reuniões de design [@msl-especificacao-padrao]. A mesma página diz que a especificação ficou atrás da implementação, segundo a página em dezembro de 2026 [@msl-especificacao-padrao]. A consequência prática é a que o capítulo 1 deixou implícita: o padrão e a linguagem em uso são coisas diferentes, e o primeiro anda atrás da segunda.
 
 ### Linha do tempo do capítulo
 
@@ -264,7 +264,7 @@ Resposta: a primeira edição do ECMA-334, o padrão do C#, foi publicada pela E
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as sete linhas da saída mostrada.
+1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
 2. Classes, *structs*, interfaces, eventos, propriedades, delegados, operadores e expressões, instruções e atributos; não tinha genéricos, LINQ nem recursos assíncronos integrados [@msl-historia-csharp].
 3. A partir do C# 1.2, o código gerado por um `foreach` chama `Dispose` sobre o enumerador quando ele implementa `IDisposable` [@msl-historia-csharp].
 4. Desempenho, porque os programadores esquecem de marcar `final` e os métodos ficam virtuais sem necessidade; e versionamento, porque declarar um método virtual é prometer um contrato de saída [@artima-2003-virtual].

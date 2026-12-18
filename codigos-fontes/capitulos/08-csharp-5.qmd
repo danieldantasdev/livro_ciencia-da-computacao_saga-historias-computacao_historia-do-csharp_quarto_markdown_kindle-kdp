@@ -72,7 +72,7 @@ Em console, o contexto é o *thread pool* (conjunto de linhas de execução), e 
 
 ### O programa do capítulo
 
-O programa reúne os recursos do capítulo. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. Está escrito só com recursos do C# 5.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `5`) e confere que o modo do C# 4 o recusa, com o erro `CS8025` (*Feature 'async function' is not available in C# 4*), que o compilador aponta para a função assíncrona.
+O programa reúne os recursos do capítulo. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 5.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `5`) e confere que o modo do C# 4 o recusa, com o erro `CS8025` (*Feature 'async function' is not available in C# 4*), que o compilador aponta para a função assíncrona.
 
 Arquivo `Program.cs`:
 
@@ -183,7 +183,7 @@ Resposta: uma postagem de 2010 diz que o F# já trazia o recurso no Visual Studi
 ## Resumo
 
 - O C# 5.0, de agosto de 2012, com o Visual Studio 2012, foi uma versão focada em `async` e `await` [@msl-historia-csharp].
-- Antes dele, o .NET tinha o APM, com `IAsyncResult`, o EAP, com eventos, e a `Task`; a Learn hoje recomenda o TAP, baseado em tarefas, para código novo [@msl-padroes-assincronos; @toub-2023-async].
+- Antes dele, o .NET tinha o APM, com `IAsyncResult`, o EAP, com eventos, e a `Task`; a Learn, em dezembro de 2026, recomenda o TAP, baseado em tarefas, para código novo [@msl-padroes-assincronos; @toub-2023-async].
 - O recurso apareceu em 2010 em uma visão prévia, o Async CTP, que tinha limitações e rodava sobre o Visual Studio 2010 [@lucian-async-ctp-refresh; @kyle-async-ctp].
 - O compilador reescreve o método `async` em uma máquina de estados, e o `await` não bloqueia a linha de execução [@toub-2023-async; @msl-operador-await].
 - Os erros comuns são o `async void`, que o chamador não consegue observar, e o bloqueio com `Wait` ou `Result`, que pode travar em um contexto de sincronização [@cleary-2013-boas-praticas].
@@ -193,7 +193,7 @@ Resposta: uma postagem de 2010 diz que o F# já trazia o recurso no Visual Studi
 1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem sete linhas. Anote a versão do SDK.
 2. Quais são os três padrões assíncronos do .NET que a Learn reúne, e qual é o recomendado para código novo?
 3. Quando o C# 5.0 foi lançado, e com qual versão do Visual Studio?
-4. Que erro o compilador aponta quando se compila o programa do capítulo no modo de linguagem do C# 4, e a que se refere?
+4. Que recurso do programa o compilador recusa no modo de linguagem do C# 4?
 5. O que acontece com uma exceção lançada dentro de um método `async Task`?
 6. Cite dois motivos para evitar o `async void`.
 7. Por que o `Task.Wait` pode travar em uma interface gráfica e não em um programa de console?
@@ -203,10 +203,10 @@ Resposta: uma postagem de 2010 diz que o F# já trazia o recurso no Visual Studi
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202 e as sete linhas da saída mostrada.
+1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
 2. O APM, o EAP e o TAP; o TAP é o recomendado para código novo [@msl-padroes-assincronos].
 3. Em agosto de 2012, com o Visual Studio 2012 [@msl-historia-csharp].
-4. O `CS8025`, que o compilador aponta para a função assíncrona, segundo o teste automatizado do exemplo.
+4. A função assíncrona (`async`): o modo do C# 4 não a tem.
 5. Ela fica guardada na tarefa devolvida e é relançada quando a tarefa é aguardada [@msl-tipos-retorno-async].
 6. Por exemplo: o chamador não tem como saber que o método terminou; a exceção é lançada no contexto de sincronização e o `catch` do chamador não a pega; o método é difícil de testar [@cleary-2013-boas-praticas].
 7. Porque o contexto de sincronização da interface gráfica deixa rodar um trecho de código por vez: o `await` tenta retomar nele, que está ocupado pela linha de execução que espera. Em console o contexto é o *thread pool* e não há esse travamento [@cleary-2013-boas-praticas].
