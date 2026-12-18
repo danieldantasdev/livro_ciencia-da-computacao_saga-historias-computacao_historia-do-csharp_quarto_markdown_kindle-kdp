@@ -8,6 +8,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 13 (C# 9 e 10): as propriedades `init`, os registros com a expressão `with` e a igualdade por valor, a passagem de `data class` a `record`, as estruturas de registro, as instruções de nível superior, as diretivas `global using` e os *namespaces* de escopo de arquivo, com um programa antes e depois, linha do tempo, três exemplos e dez exercícios com gabarito.
+- Três exemplos de código do capítulo 13 em `codigos-fontes/codigo/cap13-registros/`, `codigos-fontes/codigo/cap13-nivel-superior/` e `codigos-fontes/codigo/cap13-antes/` e os testes deles, que incluem a compilação nos modos C# 9 e C# 10 e a recusa nos modos anteriores.
+- Cinco fontes novas no `referencias.bib` (três postagens do blog do .NET sobre o C# 9 e o C# 10 e duas páginas da Microsoft Learn) e dois termos no glossário.
 - Capítulo 12 (C# 8): os tipos de referência anuláveis, com o problema do `null`, a decisão de aplicar por avisos e não por erros e a adoção em código existente, os fluxos assíncronos, os índices e intervalos e os membros de interface padrão, com linha do tempo, três exemplos e dez exercícios com gabarito.
 - Três exemplos de código do capítulo 12 em `codigos-fontes/codigo/cap12-anulaveis/`, `codigos-fontes/codigo/cap12-async-streams/` e `codigos-fontes/codigo/cap12-indices-interfaces/` e os testes deles, que incluem a compilação no modo C# 8 e a recusa no modo C# 7.3.
 - Oito fontes novas no `referencias.bib` (duas postagens de Mads Torgersen sobre o C# 8 e seis páginas da Microsoft Learn) e três termos no glossário.

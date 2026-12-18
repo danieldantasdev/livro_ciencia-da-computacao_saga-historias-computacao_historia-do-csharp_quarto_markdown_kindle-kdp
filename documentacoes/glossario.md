@@ -45,6 +45,8 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | *record* (registro) | Tipo com igualdade por valor e sintaxe curta, do C# 9. "registro" no texto, `record` em código | struct de dados (como sinônimo) |
 | *pattern matching* (correspondência de padrões) | Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido | casamento de padrões |
 | *top-level statements* (instruções de nível superior) | Programa sem classe `Main` explícita, do C# 9. "instruções de nível superior" no texto | comandos de topo |
+| diretiva `global using` | Diretiva `using` que vale para o projeto inteiro, do C# 10. "diretiva `global using`" no texto | using global, usings globais (solto) |
+| *namespace* de escopo de arquivo | Declaração `namespace X;` sem chaves, que vale para o arquivo inteiro, do C# 10. Em itálico na primeira ocorrência | namespace de arquivo (solto) |
 | tupla | Agrupamento leve de valores, do C# 7. Plural: tuplas | tuple |
 | `Span<T>` | Tipo que representa uma região contígua de memória e precisa ficar na pilha; os tipos `ref struct`, do C# 7.2, permitem tipos assim. Sempre em código | span (solto) |
 | analisador | Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta | analyzer (sem tradução) |

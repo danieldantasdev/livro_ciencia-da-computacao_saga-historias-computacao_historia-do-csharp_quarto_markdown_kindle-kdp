@@ -1,0 +1,294 @@
+# C# 9 e 10: registros, instruções de nível superior e *global usings* {#sec-csharp-9-10}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Explicar os registros (*records*), o acessor `init`, as expressões `with` e a igualdade por valor
+- Descrever as instruções de nível superior (*top-level statements*), as diretivas `global using` e os *namespaces* de escopo de arquivo
+- Discutir a tendência de reduzir a cerimônia do código, com um exemplo antes e depois
+
+## Conteúdo
+
+### O C# 9 e o C# 10
+
+A página de histórico de versões da Microsoft Learn dá o C# 9 como lançado em novembro de 2020 e o C# 10 como lançado em novembro de 2021 [@msl-historia-csharp]. A página diz que o C# 9 continua três temas das versões anteriores: remover a cerimônia, separar os dados dos algoritmos e dar mais padrões em mais lugares [@msl-historia-csharp]. Sobre o C# 10, diz que continua o trabalho nos temas de remover a cerimônia, separar os dados dos algoritmos e melhorar o desempenho.
+
+Entre as novidades do C# 9, a página lista os registros, os *setters* (acessores de atribuição) somente de inicialização, as instruções de nível superior e melhorias na correspondência de padrões. Entre as do C# 10, lista as estruturas de registro, as diretivas `global using` e a declaração de *namespace* de escopo de arquivo [@msl-historia-csharp]. Este capítulo trata de seis desses itens, os registros, os *setters* somente de inicialização, as instruções de nível superior, as estruturas de registro, as diretivas `global using` e os *namespaces* de escopo de arquivo, e deixa a correspondência de padrões e os demais para a leitura da página.
+
+[a verificar: as notas de versão do C# 9 e do C# 10, as propostas do repositório `csharplang` e as notas do LDM (*Language Design Meeting*, reunião de design da linguagem) desses recursos, em documento da época]
+
+Há duas postagens de Mads Torgersen sobre o C# 9. A de 20 de maio de 2020 descrevia o que o time pensava para a versão, e a própria página, lida em 17 de dezembro de 2026, avisa que está desatualizada [@torgersen-2020-csharp-9-previa]. A de 10 de novembro de 2020, quando o C# 9.0 foi lançado, é uma versão atualizada da primeira [@torgersen-2020-csharp-9]. Ela diz ter sido escrita para refletir o que de fato foi entregue. A postagem do C# 10, de 8 de novembro de 2021, foi assinada por Kathleen Dollard [@dollard-2021-csharp-10].
+
+### Propriedades somente de inicialização
+
+Torgersen explica o ponto de partida. Os inicializadores de objeto permitem criar um objeto de forma flexível e legível, mas exigem propriedades mutáveis, porque funcionam chamando o construtor e depois atribuindo aos *setters* [@torgersen-2020-csharp-9].
+
+As propriedades somente de inicialização corrigem isso. Elas trazem um acessor `init`, variante do `set` que só pode ser chamada durante a inicialização do objeto. Depois dela, qualquer atribuição à propriedade é erro [@torgersen-2020-csharp-9].
+
+### Registros
+
+Segundo a postagem final, no centro da programação orientada a objetos clássica está a ideia de que um objeto tem identidade forte e guarda estado mutável que evolui no tempo. Às vezes se quer quase o oposto, e os padrões do C# atrapalhavam. Para quem quer o objeto inteiro imutável e com comportamento de valor, a postagem recomenda considerar declará-lo como `record` [@torgersen-2020-csharp-9].
+
+Um registro de classe continua sendo uma classe. A palavra `record` dá a ela comportamentos de valor, e os registros são definidos pelo conteúdo e não pela identidade, o que os aproxima das estruturas, embora continuem sendo tipos de referência [@torgersen-2020-csharp-9]. A Learn diz o mesmo: os registros podem ser mutáveis, mas são pensados principalmente para modelos de dados imutáveis [@msl-registros].
+
+Os registros trazem três recursos.
+
+- **Expressão `with`:** cria um novo objeto que é uma cópia do antigo com as diferenças que se indicam na sintaxe de inicializador. A postagem chama a técnica de mutação não destrutiva (*non-destructive mutation*) [@torgersen-2020-csharp-9]. A Learn avisa que o resultado é uma cópia rasa: numa propriedade de referência, só a referência é copiada [@msl-registros].
+- **Igualdade por valor:** dois registros podem ser iguais sem ser o mesmo objeto. A postagem mostra `ReferenceEquals` falso e `Equals` verdadeiro para dois objetos com o mesmo conteúdo, e diz que os registros implementam `IEquatable<T>` e sobrecarregam `==` e `!=` [@torgersen-2020-csharp-9].
+- **Sintaxe posicional:** `public record Person(string FirstName, string LastName);` declara as propriedades somente de inicialização, o construtor e o desconstrutor [@torgersen-2020-csharp-9].
+
+Os registros herdam de outros registros, e a expressão `with` e a igualdade por valor consideram o objeto inteiro em tempo de execução e não só o tipo com que ele é visto no código [@torgersen-2020-csharp-9].
+
+A postagem faz uma ressalva sobre a mutabilidade. Valor e mutabilidade combinam mal, porque mudar valores pode alterar o resultado de `GetHashCode` com o tempo, o que é ruim para um objeto guardado numa tabela de dispersão (*hash table*). A equipe não proíbe registros mutáveis, mas os desaconselha a quem não pensou nas consequências [@torgersen-2020-csharp-9].
+
+### O programa dos registros
+
+O programa abaixo declara um registro posicional, `Pessoa`, e uma classe `Contato` com propriedades `init`. Ele cria uma `Pessoa`, deriva outra com `with`, volta ao valor original e compara os dois objetos.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+
+namespace Registros
+{
+    record Pessoa(string Nome, string Sobrenome);
+
+    class Contato
+    {
+        public string Nome { get; init; }
+        public string Email { get; init; }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            var ana = new Pessoa("Ana", "Silva");
+            var outra = ana with { Sobrenome = "Souza" };
+            var igual = outra with { Sobrenome = "Silva" };
+
+            Console.WriteLine(ana);
+            Console.WriteLine(outra);
+            Console.WriteLine("Iguais por valor: " + (ana == igual));
+            Console.WriteLine("Mesmo objeto: " + ReferenceEquals(ana, igual));
+
+            var (nome, sobrenome) = ana;
+            Console.WriteLine(nome + " " + sobrenome);
+
+            var contato = new Contato { Nome = "Rui", Email = "rui@exemplo.com" };
+            Console.WriteLine(contato.Nome + " " + contato.Email);
+        }
+    }
+}
+```
+
+A saída tem seis linhas:
+
+```text
+Pessoa { Nome = Ana, Sobrenome = Silva }
+Pessoa { Nome = Ana, Sobrenome = Souza }
+Iguais por valor: True
+Mesmo objeto: False
+Ana Silva
+Rui rui@exemplo.com
+```
+
+O texto das duas primeiras linhas é o que o compilador gera para o registro: a Learn diz que, em tipos de registro, o compilador sintetiza um método `ToString` [@msl-registros]. O programa compila no modo de linguagem do C# 9. No modo do C# 8, o compilador o recusa, e entre os erros está o `CS8400`, com a mensagem de que os *setters* somente de inicialização não estão disponíveis no C# 8.0.
+
+### De `data class` a `record`
+
+A postagem de maio de 2020 mostra como o recurso estava no meio do caminho. O exemplo dela declara `public data class Person`, e o texto diz que a palavra `data` na declaração da classe a marca como registro [@torgersen-2020-csharp-9-previa]. Na postagem de novembro, o mesmo exemplo usa `public record Person` [@torgersen-2020-csharp-9]. A leitura do livro é que a palavra mudou entre o plano e o lançamento, como já aconteceu com os curingas do C# 7 no capítulo 11. A postagem de novembro não diz por que a palavra mudou, e este capítulo não afirma o motivo.
+
+### Estruturas de registro
+
+A partir do C# 10, os registros também podem ser declarados como `record struct`, parecidos com os registros de classe do C# 9 [@dollard-2021-csharp-10]. Segundo a mesma postagem, a estrutura de registro implementa `IEquatable<T>` e o operador `==` e, ao contrário do registro de classe, as propriedades criadas pela sintaxe posicional são de leitura e escrita [@dollard-2021-csharp-10]. O capítulo não traz exemplo executável desse recurso.
+
+### Instruções de nível superior
+
+A postagem de novembro de 2020 começa pela cerimônia: um programa simples exige muito código repetido, o que assusta quem começa e polui o código com níveis de indentação. No C# 9.0 se pode escrever o programa principal no nível superior do arquivo [@torgersen-2020-csharp-9].
+
+Qualquer instrução é permitida. O programa tem de vir depois dos `using` e antes das declarações de tipos e de *namespaces*, e só um arquivo do projeto pode ter instruções de nível superior. Pode-se devolver um código de status, aguardar tarefas e usar `args`, um parâmetro *magic* (mágico) [@torgersen-2020-csharp-9].
+
+A Learn de dezembro de 2026 chama o recurso de *top-level statements*, diz que os modelos de `dotnet new console` o usam por padrão e que programas com um método `Main` explícito não precisam ser convertidos, porque os dois estilos compilam para código equivalente [@msl-nivel-superior]. Ela explica que o compilador gera o método de entrada e que a assinatura dele depende de o código conter `await` e `return` [@msl-nivel-superior].
+
+### Diretivas `global using` e *namespaces* de escopo de arquivo
+
+A postagem do C# 10 explica a `global using`: se a palavra `global` aparece antes de uma diretiva `using`, ela vale para o projeto inteiro. Pode ficar em qualquer arquivo `.cs`, e o escopo é a compilação atual, em geral o projeto [@dollard-2021-csharp-10].
+
+Na mesma postagem, o *namespace* de escopo de arquivo permite escrever a declaração como instrução, terminada em ponto e vírgula e sem chaves. Só uma declaração desse tipo é permitida por arquivo, e ela vem antes dos tipos. O ganho, segundo a postagem, é simplificar o código e tirar um nível de aninhamento [@dollard-2021-csharp-10].
+
+### Antes e depois
+
+O programa abaixo mostra o antes: um programa com as `using` no topo, o *namespace* com chaves, a classe `Program` e o método `Main`. Ele usa a classe `Mensagens`, que também está no formato clássico, e roda no `net10.0`.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+namespace Antes
+{
+    class Program
+    {
+        static int Main()
+        {
+            var nomes = new List<string> { "Ana", "Rui" };
+
+            foreach (var nome in nomes)
+            {
+                Console.WriteLine(Nivel.Mensagens.Saudacao(nome));
+            }
+
+            return 0;
+        }
+    }
+}
+```
+
+Arquivo `Mensagens.cs`:
+
+```csharp
+using System;
+
+namespace Nivel
+{
+    static class Mensagens
+    {
+        public static string Saudacao(string nome)
+        {
+            return "Olá, " + nome;
+        }
+    }
+}
+```
+
+A saída tem duas linhas:
+
+```text
+Olá, Ana
+Olá, Rui
+```
+
+O programa compila nos modos de linguagem C# 8, C# 9 e C# 10.
+
+O depois faz o mesmo com os recursos do C# 9 e do C# 10. O `Program.cs` não tem `using`, classe nem `Main`, o `GlobalUsings.cs` concentra as diretivas e o `Mensagens.cs` usa o *namespace* de escopo de arquivo.
+
+Arquivo `GlobalUsings.cs`:
+
+```csharp
+global using System;
+global using System.Collections.Generic;
+```
+
+Arquivo `Mensagens.cs`:
+
+```csharp
+namespace Nivel;
+
+static class Mensagens
+{
+    public static string Saudacao(string nome)
+    {
+        return "Olá, " + nome;
+    }
+}
+```
+
+Arquivo `Program.cs`:
+
+```csharp
+var nomes = new List<string> { "Ana", "Rui" };
+
+foreach (var nome in nomes)
+{
+    Console.WriteLine(Nivel.Mensagens.Saudacao(nome));
+}
+
+return 0;
+```
+
+A saída tem duas linhas, iguais às do antes:
+
+```text
+Olá, Ana
+Olá, Rui
+```
+
+O programa compila no modo de linguagem do C# 10. No modo do C# 9, o compilador o recusa com o erro `CS8773`, e entre as mensagens está a de que a diretiva `global using` não está disponível no C# 9.0.
+
+A leitura do livro é que a tendência é essa: cada passo tira do programa uma parte que não diz o que ele faz. A página de histórico sustenta o sentido geral ao listar a remoção da cerimônia como tema do C# 9 e do C# 10 [@msl-historia-csharp].
+
+A medida da redução, neste exemplo: o antes tem 32 linhas em dois arquivos, 20 no `Program.cs` e 12 no `Mensagens.cs`; o depois tem 19 em três, 8 no `Program.cs`, 2 no `GlobalUsings.cs` e 9 no `Mensagens.cs`.
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-csharp9-10 reúne os marcos do capítulo.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| 20 mai. 2020 | Postagem sobre os planos do C# 9.0, ainda com `data class` | [@torgersen-2020-csharp-9-previa] |
+| 10 nov. 2020 | Postagem do lançamento do C# 9.0, já com `record` | [@torgersen-2020-csharp-9] |
+| nov. 2020 | C# 9 | [@msl-historia-csharp] |
+| 8 nov. 2021 | Postagem do lançamento do C# 10 | [@dollard-2021-csharp-10] |
+| nov. 2021 | C# 10 | [@msl-historia-csharp] |
+
+: Marcos do C# 9 e 10 {#tbl-linha-csharp9-10}
+
+## Exemplos
+
+### Exemplo 1: o que `with` copia
+
+No programa dos registros, `outra` vem de `ana with { Sobrenome = "Souza" }`. Que propriedades de `outra` mudam e que propriedades ficam iguais às de `ana`?
+
+Resposta: muda só o `Sobrenome`; o `Nome` é copiado do objeto original, porque a expressão `with` copia o estado inteiro e depois aplica as mudanças do inicializador [@torgersen-2020-csharp-9].
+
+### Exemplo 2: a igualdade por valor
+
+No mesmo programa, `ana` e `igual` são o mesmo objeto?
+
+Resposta: não. A comparação `ana == igual` dá verdadeiro e `ReferenceEquals(ana, igual)` dá falso, como mostra a saída do programa. A igualdade do registro é por valor e não por identidade [@torgersen-2020-csharp-9].
+
+### Exemplo 3: o que a `global using` poupa
+
+No depois, o `Program.cs` usa `List<string>` e `Console` sem nenhuma diretiva `using`. De onde vêm essas diretivas?
+
+Resposta: do arquivo `GlobalUsings.cs`, cujas diretivas `global using` valem para o projeto inteiro [@dollard-2021-csharp-10].
+
+## Resumo
+
+- O C# 9 saiu em novembro de 2020 e o C# 10, em novembro de 2021 [@msl-historia-csharp].
+- O acessor `init` permite atribuir propriedades só na inicialização [@torgersen-2020-csharp-9].
+- Os registros têm igualdade por valor e a expressão `with`, e continuam sendo tipos de referência [@torgersen-2020-csharp-9].
+- A postagem de maio de 2020 usava `data class` [@torgersen-2020-csharp-9-previa], e a de novembro usa `record` [@torgersen-2020-csharp-9].
+- As instruções de nível superior dispensam a classe e o `Main` [@torgersen-2020-csharp-9].
+- A `global using` vale para o projeto inteiro [@dollard-2021-csharp-10].
+- O *namespace* de escopo de arquivo tira um nível de aninhamento [@dollard-2021-csharp-10].
+
+## Exercícios
+
+1. Em que meses e anos a página de histórico dá o lançamento do C# 9 e do C# 10?
+2. Que problema dos inicializadores de objeto o acessor `init` resolve?
+3. Qual é a diferença entre `Equals` e `ReferenceEquals` para dois registros com o mesmo conteúdo?
+4. Por que a postagem de novembro de 2020 desaconselha registros mutáveis?
+5. Que mudou na declaração do registro entre a postagem de maio e a de novembro de 2020?
+6. Que três coisas as instruções de nível superior permitem além de escrever instruções soltas?
+7. Qual é a regra de posição do programa no arquivo e do número de arquivos com instruções de nível superior?
+8. Qual é o escopo de uma diretiva `global using`?
+9. O que muda na declaração do *namespace* de escopo de arquivo, em comparação com a forma com chaves?
+10. Cite os dois temas que a página de histórico dá como comuns ao C# 9 e ao C# 10.
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. Novembro de 2020 e novembro de 2021 [@msl-historia-csharp].
+2. Os inicializadores de objeto exigiam propriedades mutáveis; com `init`, a propriedade só se atribui na inicialização [@torgersen-2020-csharp-9].
+3. `Equals` dá verdadeiro, porque a igualdade é por valor; `ReferenceEquals` dá falso, porque os objetos são distintos [@torgersen-2020-csharp-9].
+4. Porque mudar valores pode alterar o resultado de `GetHashCode` com o tempo, o que é ruim para um objeto guardado numa tabela de dispersão [@torgersen-2020-csharp-9].
+5. A postagem de maio declara `public data class Person` [@torgersen-2020-csharp-9-previa], e a de novembro declara `public record Person`, sem o `class` [@torgersen-2020-csharp-9].
+6. Devolver um código de status, aguardar tarefas e usar `args` [@torgersen-2020-csharp-9].
+7. O programa vem depois dos `using` e antes das declarações de tipos e de *namespaces*, e só um arquivo do projeto pode ter instruções de nível superior [@torgersen-2020-csharp-9].
+8. O projeto inteiro, mais exatamente a compilação atual [@dollard-2021-csharp-10].
+9. A declaração vira uma instrução terminada em ponto e vírgula e sem chaves, o que tira um nível de aninhamento [@dollard-2021-csharp-10].
+10. Remover a cerimônia e separar os dados dos algoritmos [@msl-historia-csharp].

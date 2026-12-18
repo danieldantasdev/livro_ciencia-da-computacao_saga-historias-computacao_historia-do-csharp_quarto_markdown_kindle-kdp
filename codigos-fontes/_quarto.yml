@@ -28,6 +28,7 @@ book:
     - capitulos/10-design-em-aberto.qmd
     - capitulos/11-csharp-7.qmd
     - capitulos/12-csharp-8.qmd
+    - capitulos/13-csharp-9-10.qmd
     - referencias.qmd
 
 bibliography: referencias.bib
