@@ -1,0 +1,348 @@
+# C# 8: tipos de referência anuláveis e async streams {#sec-csharp-8}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Explicar os tipos de referência anuláveis (*nullable reference types*), o problema que resolvem e como se adota o recurso em código existente
+- Descrever os fluxos assíncronos (*async streams*), com `IAsyncEnumerable<T>` e `await foreach`, além dos índices, dos intervalos e dos métodos de interface padrão
+- Discutir a decisão de design de tornar a análise de nulos um aviso e não um erro
+
+## Conteúdo
+
+### O C# 8.0
+
+A página de histórico de versões da Microsoft Learn dá o C# 8.0 como lançado em setembro de 2019 e o chama de primeira versão principal que mira especificamente o .NET Core [@msl-historia-csharp].
+
+A mesma página lista, entre as novidades, os membros somente leitura, os métodos de interface padrão, melhorias na correspondência de padrões, as declarações `using`, as funções locais estáticas, os tipos de referência anuláveis, os fluxos assíncronos, os índices e intervalos e a atribuição com coalescência de nulos [@msl-historia-csharp]. Este capítulo trata de quatro desses itens: os tipos de referência anuláveis; os fluxos assíncronos; os índices e intervalos; e os métodos de interface padrão. Os demais ficam para a leitura da página de histórico.
+
+A postagem de 2018 avisa que os fluxos assíncronos, os índices e os intervalos dependem de tipos novos que fariam parte do .NET Standard 2.1, e que os métodos de interface padrão dependem de melhorias no ambiente de execução [@torgersen-2018-construindo-csharp-8]. A plataforma é assunto do volume 2 (*A História do .NET*, previsto e ainda não publicado), e este capítulo fica na linguagem.
+
+Antes do lançamento, em novembro de 2018, Mads Torgersen escreveu que o plano era lançar o C# 8.0 junto com o .NET Core 3.0 e que as novidades começariam a funcionar nas versões prévias do Visual Studio 2019 [@torgersen-2018-construindo-csharp-8].
+
+[a verificar: as notas de versão do C# 8.0 e as propostas do `csharplang`, em documento da época]
+
+### O problema do `null`
+
+Em novembro de 2017, a postagem de Torgersen que apresentou um protótipo dos tipos de referência anuláveis começa pelo problema. Ela conta que Tony Hoare, prêmio Turing, inventou a referência nula e depois a chamou, numa palestra, de *billion-dollar mistake* [@torgersen-2017-referencias-anulaveis].
+
+A postagem explica por que a referência nula persiste. No C#, ela é o valor padrão de todo tipo de referência, e é difícil dizer qual outro valor uma variável teria até receber o seu conteúdo. Além disso, às vezes o nulo faz sentido por si, para dizer que um campo não tem valor [@torgersen-2017-referencias-anulaveis].
+
+O problema que Torgersen aponta é que linguagens como o C# não deixam dizer se um nulo ali é uma boa ideia ou não [@torgersen-2017-referencias-anulaveis]. A Learn, em dezembro de 2026, descreve o objetivo do recurso nos mesmos termos: reduzir a chance de o código lançar `System.NullReferenceException`, com a declaração de quais variáveis podem guardar nulo e quais não podem [@msl-anulaveis].
+
+### Dizer a intenção: `string` e `string?`
+
+A postagem de 2017 diz que o primeiro passo é expressar a intenção: uma referência não deve ser nula, caso em que se pode desreferenciá-la, mas não atribuir nulo a ela; ou uma referência pode ser nula, caso em que se pode atribuir nulo, mas não se deve desreferenciá-la sem checar [@torgersen-2017-referencias-anulaveis].
+
+A saída óbvia seria criar dois tipos novos de referência, um seguro para não nulo e outro seguro para nulo. A postagem recusa esse caminho: só o código novo, com anotações, ganharia a segurança, e o código existente não ganharia nada [@torgersen-2017-referencias-anulaveis]. O caminho escolhido foi acrescentar uma só forma nova e reinterpretar as existentes. Em vez de dois tipos novos, o `string` sem anotação passa a significar não nulo, e o `string?` passa a significar que aceita nulo [@torgersen-2017-referencias-anulaveis].
+
+Torgersen dá três razões para o padrão não nulo. Ele acredita que é mais comum querer uma referência não nula. A linguagem já tem uma notação para tipos de valor anuláveis, e a analogia simplifica a explicação. Em terceiro lugar, ninguém deveria carregar nulos sem decidir que os quer [@torgersen-2017-referencias-anulaveis].
+
+A Learn, em dezembro de 2026, confirma que `string` e `string?` são o mesmo tipo em tempo de execução, `System.String`, e que o `?` informa o compilador sobre a intenção do código. O recurso é inteiramente de tempo de compilação, e o comportamento do programa em execução não muda [@msl-anulaveis].
+
+### O programa dos tipos de referência anuláveis
+
+O programa abaixo tem uma classe `Pessoa` com um nome obrigatório e um nome do meio opcional, um método que checa o nulo antes de usar e outro que não checa. O arquivo de projeto liga o recurso com `<Nullable>enable</Nullable>`.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+
+namespace Anulaveis
+{
+    class Pessoa
+    {
+        public string Nome { get; }
+        public string? NomeDoMeio { get; }
+
+        public Pessoa(string nome, string? nomeDoMeio)
+        {
+            Nome = nome;
+            NomeDoMeio = nomeDoMeio;
+        }
+    }
+
+    class Program
+    {
+        static int TamanhoSeguro(string? texto)
+        {
+            if (texto == null)
+            {
+                return 0;
+            }
+
+            return texto.Length;
+        }
+
+        static int TamanhoSemChecar(string? texto)
+        {
+            return texto.Length;
+        }
+
+        static void Main()
+        {
+            var ana = new Pessoa("Ana", "Maria");
+            var rui = new Pessoa("Rui", null);
+
+            Console.WriteLine("Ana: " + TamanhoSeguro(ana.NomeDoMeio));
+            Console.WriteLine("Rui: " + TamanhoSeguro(rui.NomeDoMeio));
+
+            try
+            {
+                Console.WriteLine(TamanhoSemChecar(rui.NomeDoMeio));
+            }
+            catch (NullReferenceException)
+            {
+                Console.WriteLine("Rui: NullReferenceException");
+            }
+        }
+    }
+}
+```
+
+A saída tem três linhas:
+
+```text
+Ana: 5
+Rui: 0
+Rui: NullReferenceException
+```
+
+O compilador não impede a compilação do método `TamanhoSemChecar`: ele emite o aviso `CS8602`, com a mensagem de que a referência desreferenciada pode ser nula. Em execução, a chamada com o nome do meio de Rui lança `NullReferenceException`, e o programa a captura para mostrar o efeito. Se o leitor ligar a propriedade `TreatWarningsAsErrors` do arquivo de projeto, o mesmo aviso vira erro e a compilação falha. No modo de linguagem do C# 7.3, o compilador recusa o valor `enable` da propriedade `Nullable` com o erro `CS8630`, e a mensagem diz que o valor é inválido para o C# 7.3.
+
+### Aviso e não erro
+
+A decisão de design que dá nome a esta seção está na postagem de 2017: toda a aplicação do comportamento de nulos seria feita por avisos, e não por erros, e quem quisesse podia tratar os avisos como erros [@torgersen-2017-referencias-anulaveis]. A postagem lista, ainda, as promessas que acompanham essa decisão.
+
+- Uma chave do compilador liga ou desliga os avisos novos, e quem não ligar compila o código antigo sem mudança [@torgersen-2017-referencias-anulaveis].
+- Os avisos reconhecem as formas existentes de checar nulo e não obrigam a mudar o código que já checa [@torgersen-2017-referencias-anulaveis].
+- As anotações não têm efeito semântico fora os avisos: não alteram a resolução de sobrecargas, o comportamento em execução nem o código IL (*Intermediate Language*, linguagem intermediária) gerado [@torgersen-2017-referencias-anulaveis].
+- Mesmo eliminando todos os avisos, não há garantia de segurança contra nulos [@torgersen-2017-referencias-anulaveis].
+
+O motivo é dito no mesmo texto: o recurso nasce para achar defeitos no código existente, e por isso é preciso reclamar do código antigo, mas sem exagero. Um aviso que dispararia o tempo todo em código escrito com cuidado seria desligado, e ninguém ganharia nada com ele. Em tais casos, a postagem diz que se erra pelo lado da conveniência e não da correção, para não produzir avisos em excesso [@torgersen-2017-referencias-anulaveis].
+
+Em novembro de 2018, a postagem sobre o C# 8.0 repete a decisão com outras palavras: o recurso é gentil, avisa e não dá erro, e como o código existente ganharia avisos novos, é preciso ativá-lo, no projeto, no arquivo ou até na linha [@torgersen-2018-construindo-csharp-8].
+
+A leitura do livro é que essa é uma troca consciente de rigor por adoção. O erro dá mais garantia, mas um recurso que quebra a compilação do código existente teria sido, em escala, ativado por poucos. O aviso permite começar por um arquivo e avançar. A postagem de 2017 sustenta o raciocínio ao dizer que, com avisos em excesso, muita gente os desligaria; a comparação com a alternativa do erro é interpretação deste livro.
+
+[a verificar: as notas do LDM (*Language Design Meeting*, reunião de design da linguagem) sobre a decisão de usar aviso, no repositório `csharplang`]
+
+### Falsos negativos, falsos positivos e o operador `!`
+
+A postagem de 2017 admite que a análise erra nos dois sentidos. Por conveniência, o compilador rastreia o estado de nulo de variáveis locais, de parâmetros e de campos e propriedades em cadeias como `p.MiddleName`, e não vê todas as formas de o valor mudar entre a checagem e o uso. São os falsos negativos, em que um perigo passa sem aviso [@torgersen-2017-referencias-anulaveis].
+
+Os falsos positivos são o contrário: o programador sabe que um valor não é nulo e o compilador não consegue provar. Para esse caso a postagem diz que se pensava num operador `!` no fim da expressão, que diz ao compilador para não se preocupar com ela [@torgersen-2017-referencias-anulaveis]. Depois o operador entrou na linguagem: a Learn, em dezembro de 2026, chama de operador de tolerância a nulos (*null-forgiving operator*) o `!` aplicado a uma variável do tipo `T?` e diz que a variável passa a ser tratada como não nula [@msl-anulaveis-referencia].
+
+Dois casos de criação de nulos ficaram sem aviso na proposta da postagem, por serem comuns demais. Um é a criação de um vetor com elemento não anulável, como `new string[10]`, e o outro é o construtor padrão de uma estrutura com campo de tipo de referência não anulável [@torgersen-2017-referencias-anulaveis].
+
+### Adotar em código existente
+
+Quando se liga o recurso num projeto antigo, o compilador produz muitos avisos de uma vez. A página da Learn sobre migração diz que a tarefa é sequenciar o trabalho: escolher um contexto padrão, expor os avisos arquivo a arquivo e convergir para `<Nullable>enable</Nullable>` no projeto inteiro [@msl-anulaveis-migracao].
+
+O contexto de nulos tem dois sinalizadores independentes: as anotações, que decidem se o `?` declara um tipo de referência anulável, e os avisos, que decidem se o compilador emite diagnósticos. A propriedade `Nullable` do arquivo de projeto os ajusta juntos, com os valores `disable`, `enable`, `warnings` e `annotations`, e a diretiva `#nullable` os muda dentro do arquivo [@msl-anulaveis-migracao].
+
+A página dá quatro estratégias, conforme o valor padrão do projeto: desligado, com `#nullable enable` em cada arquivo migrado; ligado, com `#nullable disable` nos arquivos ainda não migrados; só avisos, para uma migração em duas fases; e só anotações, para anotar primeiro a API (*application programming interface*, interface de programação) pública [@msl-anulaveis-migracao]. A migração, segundo a página, termina com o projeto em `enable` e sem nenhuma diretiva `#nullable` [@msl-anulaveis-migracao].
+
+Os projetos criados a partir dos modelos do .NET 6 já trazem `<Nullable>enable</Nullable>` [@msl-anulaveis-migracao]. Nos criados com modelos anteriores o recurso fica desligado até alguém ligá-lo no arquivo de projeto ou com diretivas `#nullable` [@msl-anulaveis-referencia].
+
+### Fluxos assíncronos
+
+O capítulo 8 mostrou que o `async`/`await` do C# 5.0 devolve um único resultado. A postagem de 2018 diz que isso não ajuda quando se quer consumir ou produzir fluxos contínuos de resultados, como os de um dispositivo de IoT (*Internet of Things*, internet das coisas) ou de um serviço na nuvem, e que os fluxos assíncronos vêm para isso [@torgersen-2018-construindo-csharp-8].
+
+Segundo a mesma postagem, o C# 8.0 introduz `IAsyncEnumerable<T>`, uma versão assíncrona de `IEnumerable<T>`. A linguagem permite consumir os elementos com `await foreach` e produzi-los com `yield return` num método `async` [@torgersen-2018-construindo-csharp-8].
+
+A Learn mostra o ganho com um exemplo de paginação. Sem fluxos assíncronos, o método precisa alocar a memória de todos os itens devolvidos e usar protocolos de progresso e de cancelamento que dificultam a leitura. Com o fluxo, o código que gera a sequência usa `yield return`, e quem consome usa `await foreach` como num `foreach` comum [@msl-fluxos-assincronos].
+
+A página diz ainda que o recurso depende de três interfaces acrescentadas ao .NET Standard 2.1 e implementadas no .NET Core 3.0: `IAsyncEnumerable<T>`, `IAsyncEnumerator<T>` e `IAsyncDisposable` [@msl-fluxos-assincronos].
+
+### O programa do fluxo assíncrono
+
+O programa abaixo produz os quadrados de 1 a 4 num método `async` que devolve `IAsyncEnumerable<int>` e os consome com `await foreach`. O método `Main` assíncrono é do C# 7.1 [@msl-historia-csharp].
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace AsyncStreams
+{
+    class Program
+    {
+        static async IAsyncEnumerable<int> GerarAsync(int quantidade)
+        {
+            for (int i = 1; i <= quantidade; i++)
+            {
+                await Task.Delay(10);
+                yield return i * i;
+            }
+        }
+
+        static async Task Main()
+        {
+            await foreach (var quadrado in GerarAsync(4))
+            {
+                Console.WriteLine("Recebi " + quadrado);
+            }
+
+            Console.WriteLine("Fim do fluxo");
+        }
+    }
+}
+```
+
+A saída tem cinco linhas:
+
+```text
+Recebi 1
+Recebi 4
+Recebi 9
+Recebi 16
+Fim do fluxo
+```
+
+O programa compila com `LangVersion` 8, mas usa também o `Main` assíncrono, do C# 7.1. No modo de linguagem do C# 7.3, o compilador o recusa com o erro `CS8370`, e entre as mensagens está a de que os fluxos assíncronos não estão disponíveis no C# 7.3.
+
+### Índices e intervalos
+
+A postagem de 2018 apresenta o tipo `Index`, que se cria a partir de um inteiro que conta do início ou com o prefixo `^`, que conta do fim, e o tipo `Range`, escrito como `x..y`, que forma uma fatia quando usado como índice [@torgersen-2018-construindo-csharp-8].
+
+A Learn detalha as regras. O índice `^n` equivale a `comprimento - n`, de modo que `^1` é o último elemento e `sequencia[^0]` lança exceção, como `sequencia[sequencia.Length]`. Num intervalo, o início é inclusivo e o fim é exclusivo [@msl-indices-intervalos].
+
+Índices e intervalos valem também para texto (`string`), `Span<T>` e `ReadOnlySpan<T>`, segundo a Learn [@msl-indices-intervalos]. O `Span<T>` é o tipo do capítulo 11.
+
+### Métodos de interface padrão
+
+A postagem de 2018 aponta o problema: depois de publicada, uma interface não aceita novos membros sem quebrar todos os que a implementam. No C# 8.0, um membro de interface pode ter corpo, e quem não implementa o membro recebe a implementação padrão [@torgersen-2018-construindo-csharp-8].
+
+A Learn mostra o uso mais comum: acrescentar com segurança membros a uma interface já lançada e usada por muitos clientes, e deixar que cada implementador dê uma implementação mais específica, como sobrescrita [@msl-interfaces-padrao].
+
+### O programa dos índices e da interface padrão
+
+O programa abaixo usa `Index`, `Range` e o operador `^` num vetor e acrescenta à interface `IRegistro` o método `GravarErro`, com implementação padrão. A classe `RegistroNoConsole` implementa só o método `Gravar`.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+
+namespace IndicesEInterfaces
+{
+    interface IRegistro
+    {
+        void Gravar(string mensagem);
+
+        void GravarErro(string erro) => Gravar("ERRO: " + erro);
+    }
+
+    class RegistroNoConsole : IRegistro
+    {
+        public void Gravar(string mensagem)
+        {
+            Console.WriteLine(mensagem);
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            int[] numeros = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+
+            Index inicio = 3;
+            Index fim = ^4;
+            Console.WriteLine(numeros[inicio] + ", " + numeros[fim]);
+
+            int[] trecho = numeros[inicio..fim];
+            Console.WriteLine(string.Join(" ", trecho));
+            Console.WriteLine("Último: " + numeros[^1]);
+
+            IRegistro registro = new RegistroNoConsole();
+            registro.GravarErro("disco cheio");
+        }
+    }
+}
+```
+
+A saída tem quatro linhas:
+
+```text
+3, 6
+3 4 5
+Último: 9
+ERRO: disco cheio
+```
+
+O programa compila com `LangVersion` 8 e roda no `net10.0`. No modo de linguagem do C# 7.3, o compilador recusa o programa com o erro `CS8370`, e entre as mensagens está a de que a implementação padrão de interface não está disponível no C# 7.3.
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-csharp8 reúne os marcos do capítulo.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| 15 nov. 2017 | Protótipo dos tipos de referência anuláveis | [@torgersen-2017-referencias-anulaveis] |
+| 13 nov. 2018 | Visão geral do que viria no C# 8.0 | [@torgersen-2018-construindo-csharp-8] |
+| set. 2019 | C# 8.0 | [@msl-historia-csharp] |
+
+: Marcos do C# 8.0 {#tbl-linha-csharp8}
+
+## Exemplos
+
+### Exemplo 1: o aviso que não impede a compilação
+
+No programa dos tipos de referência anuláveis, o método `TamanhoSemChecar` desreferencia um `string?` sem checar. Qual é o efeito disso para quem compila e para quem executa?
+
+Resposta: o compilador avisa que o valor pode ser nulo, mas não impede a compilação, porque a aplicação do recurso é por avisos [@torgersen-2017-referencias-anulaveis]. Em execução, nada mudou, e um valor nulo continua lançando `NullReferenceException` [@msl-anulaveis].
+
+### Exemplo 2: um intervalo no vetor
+
+No programa dos índices, o vetor tem os inteiros de 0 a 9, e o intervalo é `numeros[inicio..fim]`, com `inicio` igual a 3 e `fim` igual a `^4`. Quais são os elementos do trecho?
+
+Resposta: o `^4` é o índice 6, o início é inclusivo e o fim é exclusivo, e por isso o trecho é 3, 4 e 5 [@msl-indices-intervalos].
+
+### Exemplo 3: o parâmetro sem o `?`
+
+No programa dos tipos de referência anuláveis, o que mudaria no método `TamanhoSemChecar` se o parâmetro fosse `string`, e não `string?`?
+
+Resposta: o `string` sem anotação é não nulo, e por isso o corpo do método deixaria de receber o aviso de desreferência. Em compensação, quem passasse ao método uma referência que pode ser nula, como `rui.NomeDoMeio`, receberia um aviso na chamada [@torgersen-2017-referencias-anulaveis].
+
+## Resumo
+
+- O C# 8.0 foi lançado em setembro de 2019 e acrescentou, entre outros recursos, os tipos de referência anuláveis, os fluxos assíncronos, os índices e intervalos e os métodos de interface padrão [@msl-historia-csharp].
+- Nos tipos de referência anuláveis, o `string` sem anotação passa a ser não nulo, e o `string?` aceita nulo [@torgersen-2017-referencias-anulaveis].
+- A aplicação é por avisos, e não por erros [@torgersen-2017-referencias-anulaveis].
+- O recurso é inteiramente de tempo de compilação [@msl-anulaveis].
+- A adoção em código existente avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable` [@msl-anulaveis-migracao].
+- Os fluxos assíncronos usam `IAsyncEnumerable<T>`, `await foreach` e `yield return` num método `async` [@torgersen-2018-construindo-csharp-8].
+- Os índices e intervalos usam o `^` e o `..`, e o fim do intervalo é exclusivo [@msl-indices-intervalos].
+- Os métodos de interface padrão permitem acrescentar membros a uma interface publicada [@msl-interfaces-padrao].
+
+## Exercícios
+
+1. Cite quatro novidades do C# 8.0 listadas na página de histórico.
+2. Por que o `string` sem anotação passou a significar não nulo, e não aceitar nulo?
+3. Que promessas a postagem de 2017 faz sobre os avisos de nulo, além de eles serem avisos? Cite duas.
+4. Qual é a diferença entre um falso negativo e um falso positivo na análise de nulos?
+5. Para que serve o operador `!` no fim de uma expressão?
+6. Qual é a diferença entre os valores `enable` e `warnings` da propriedade `Nullable`?
+7. Que problema dos resultados únicos do `async`/`await` os fluxos assíncronos resolvem?
+8. No programa dos fluxos assíncronos, que construção consome os elementos de `GerarAsync`, e que palavra-chave os produz dentro dele?
+9. O que `numeros[^1]` devolve num vetor, e por que `numeros[^0]` lança exceção?
+10. Que problema os métodos de interface padrão resolvem?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. Por exemplo: membros somente leitura, métodos de interface padrão, tipos de referência anuláveis e fluxos assíncronos [@msl-historia-csharp].
+2. Porque Torgersen acredita que é mais comum querer uma referência não nula, porque a linguagem já tem notação para tipos de valor anuláveis e porque ninguém deveria carregar nulos sem decidir que os quer [@torgersen-2017-referencias-anulaveis].
+3. Por exemplo: uma chave do compilador liga ou desliga os avisos, e eles reconhecem as checagens de nulo que já existem [@torgersen-2017-referencias-anulaveis].
+4. No falso negativo, um perigo passa sem aviso; no falso positivo, o aviso aparece, embora o valor não seja nulo [@torgersen-2017-referencias-anulaveis].
+5. Diz ao compilador que o valor não é nulo, apesar do que ele conclui [@torgersen-2017-referencias-anulaveis]. O operador entrou na linguagem, e a Learn o chama de operador de tolerância a nulos [@msl-anulaveis-referencia].
+6. O `enable` liga as anotações e os avisos; o `warnings` liga só os avisos [@msl-anulaveis-migracao].
+7. Eles servem para consumir ou produzir sequências contínuas de resultados, em vez de um único resultado [@torgersen-2018-construindo-csharp-8].
+8. O `await foreach` consome, e o `yield return`, num método `async`, produz [@torgersen-2018-construindo-csharp-8].
+9. Devolve o último elemento; o `^0` equivale ao comprimento, que está fora do vetor [@msl-indices-intervalos].
+10. Eles permitem acrescentar membros a uma interface já publicada sem quebrar quem a implementa [@torgersen-2018-construindo-csharp-8].
+

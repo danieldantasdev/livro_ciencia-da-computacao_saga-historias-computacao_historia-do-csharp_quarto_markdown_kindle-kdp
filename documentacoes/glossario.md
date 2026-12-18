@@ -30,6 +30,9 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | método de extensão | Método estático que se chama como se fosse da instância. Plural: métodos de extensão | extension method |
 | *async/await* (assíncrono/aguardar) | Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código; "programação assíncrona" no texto corrido | assincronismo, async-await |
 | *nullable reference types* (tipos de referência anuláveis) | Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas | tipos nuláveis, nulabilidade |
+| *async streams* (fluxos assíncronos) | Sequências produzidas e consumidas de forma assíncrona, com `IAsyncEnumerable<T>`, `await foreach` e `yield return` em método `async`, do C# 8. Chamar de "fluxos assíncronos" no texto corrido | fluxos async, streams assíncronos |
+| método de interface padrão | Membro de interface com corpo, do C# 8, que permite acrescentar membros a uma interface publicada. Plural: métodos de interface padrão | default interface method, DIM |
+| índice e intervalo | Os tipos `Index` e `Range` e os operadores `^` e `..`, do C# 8. No texto corrido, "índices e intervalos" | ranges (solto), slices |
 | Ecma (*Ecma International*) | Organização de padrões que mantém o ECMA-334 (C#) e o ECMA-335 (CLI), pelo comitê TC49 (antes TC39). Grafia `Ecma` para a organização, `ECMA-334` só no número do padrão | ECMA (para a organização) |
 | *Fast-Track* (via rápida) | Processo pelo qual a ISO/IEC JTC 1 adota um padrão já aprovado pela Ecma. Capítulo 4 | via expressa |
 | exceção verificada (*checked exception*) | Exceção que o compilador obriga a declarar e tratar, como em Java. O C# não as tem. Capítulo 4 | exceção checada |

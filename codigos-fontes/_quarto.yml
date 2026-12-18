@@ -27,6 +27,7 @@ book:
     - capitulos/09-roslyn-csharp-6.qmd
     - capitulos/10-design-em-aberto.qmd
     - capitulos/11-csharp-7.qmd
+    - capitulos/12-csharp-8.qmd
     - referencias.qmd
 
 bibliography: referencias.bib
