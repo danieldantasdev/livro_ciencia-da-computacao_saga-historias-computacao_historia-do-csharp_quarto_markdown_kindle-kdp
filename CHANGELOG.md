@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- O `conferir-versoes.sh` passa a ler também os diagramas de `documentacoes/diagramas/`: acusa "hoje", "atual", "ainda não" e afins sem ano na mesma frase da legenda ou do texto, com o teste correspondente, e a regra do tempo relativo nos diagramas no `PADROES.md` passa a citar o script (tarefa #107).
 - Regras no `PADROES.md` que a retrospectiva da versão 1.1.0 mostrou faltar: a lacuna dita em frase direta no lugar da marca "a verificar" (que fica só nos documentos de planejamento), a fonte interessada ou a cópia de terceiros dita na primeira citação, a citação traduzida com advérbio ou modal conferida palavra por palavra, a data de acervo que não vale como lançamento, a data de leitura de proposta de repositório e o diagrama sem tempo relativo sem data. Os capítulos 12 a 15 e a entrada do `referencias.bib` que ainda não cumpriam foram acertados, e a coluna "Marcas" saiu do apêndice D, porque era sempre zero (tarefa #106).
 - Script `renderizar-diagramas.sh`, que abre no navegador todos os diagramas de `documentacoes/diagramas/` renderizados com o Mermaid do Quarto, sem serviço externo, e mostra o erro de sintaxe de cada um; com teste unitário e a regra no `PADROES.md` (tarefa #108).
 
