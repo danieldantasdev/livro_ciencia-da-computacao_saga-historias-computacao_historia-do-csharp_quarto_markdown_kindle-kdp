@@ -40,6 +40,15 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | Quando nenhuma fonte documenta um fato, o texto diz isso ao leitor em uma frase; o corpo do livro não traz marca de processo ("subagente", "prompt", "retornou erro", "foi bloqueada") | `grep -rniE "subagente\|prompt\|retornou erro\|bloquead\|403" codigos-fontes/capitulos` volta vazio |
 | A marca `[a verificar: ...]` diz só o que falta conferir e em que tipo de fonte; o relato da busca vai no PR. O resumo do capítulo não traz item de pendência além da frase fixa sobre as marcas | `grep -rn "a verificar" codigos-fontes/capitulos` e ler cada marca |
 
+### Figuras
+
+| Regra | Como conferir |
+| --- | --- |
+| Toda figura do miolo é um diagrama no estilo do [ADR002](documentacoes/registros-de-decisao-de-arquitetura/ADR002-estilo-dos-diagramas-da-saga.md): SVG (fonte) e PNG na largura do SVG (1x, com `width` e `height` pares) em `codigos-fontes/figuras/`, legível em escala de cinza, centralizado com a legenda no EPUB por `codigos-fontes/templates/epub.css` | `ls codigos-fontes/figuras`, ver cada figura em cinza e `grep -n "quarto-float-fig" codigos-fontes/templates/epub.css` |
+| Toda figura tem legenda com a fonte, `fig-alt` em português e referência `@fig-...` no texto, e só redesenha o que o capítulo já afirma | `grep -rn "fig-alt" codigos-fontes/capitulos` lista uma por figura; conferir fonte, `@fig-` e fatos contra o capítulo |
+| Gráfico de dados é só de barras (horizontais ou agrupadas): eixo começando em zero, valor escrito em cada barra e, havendo duas séries, uma em barra preenchida e outra em barra só com contorno; sem pizza nem dispersão | Abrir cada gráfico de `codigos-fontes/figuras/` em escala de cinza e conferir os valores contra o capítulo e a fonte |
+| Figura e tabela não repetem o mesmo conteúdo: se a figura redesenha a tabela vizinha, fica só a figura, com as fontes na legenda; a tabela só fica se trouxer dado que a figura não traz (por exemplo, datas exatas ou a ideia central de cada item); ao tirar uma tabela, as `[@chave]` de cada linha vão para a legenda, ligadas ao item, e os fatos sem figura vão para uma frase | Antes de inserir uma figura, ler a tabela do mesmo trecho e conferir que cada coluna traz algo a mais; `grep -rn "tabela acima\|tabela anterior\|linha da tabela" codigos-fontes/capitulos` não pode achar remissão a tabela removida, nem no `fig-alt`; procurar também "quadro", "tabela", "coluna" e "linha" nos objetivos, nos títulos de seção, nas convenções do capítulo 1 e nos resumos |
+
 ### Estrutura do capítulo
 
 | Regra | Como conferir |

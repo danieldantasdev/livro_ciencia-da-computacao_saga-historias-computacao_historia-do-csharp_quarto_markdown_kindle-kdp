@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Regras de figura iguais às do volume 2: o ADR002 (estilo dos diagramas) e o ADR001 (identidade visual da saga) em `documentacoes/registros-de-decisao-de-arquitetura/`, uma seção "Figuras" no `PADROES.md` com as quatro regras, o `gerar-figura.sh` e o `README.md` de `codigos-fontes/figuras/`, a fonte Inter em `codigos-fontes/capa/fontes/` e a centralização das figuras no `epub.css` (#46).
 - Checagem dos termos que a coluna "Evitar" do glossário manda não usar: o script `codigos-fontes/scripts/conferir-termos.sh`, o teste dele em `testes/unitarios/conferir-termos/` e um job `termos` no workflow `livro`, que falha o PR se um capítulo usar um desses termos (#44).
 - Seis regras de texto no `PADROES.md` da retrospectiva da v0.4.0: frase com várias chaves, fonte lida em parte, texto sobre modo de linguagem, parágrafo com uma ideia e até três chaves, exercício e texto sem relato de processo, e siglas dos Objetivos como primeira ocorrência (#43).
 
