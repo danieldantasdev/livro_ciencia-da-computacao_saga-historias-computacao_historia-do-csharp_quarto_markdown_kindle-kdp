@@ -1,0 +1,149 @@
+# Pessoas e comunidade {#sec-pessoas-comunidade}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Apresentar as pessoas que assinam as postagens e os artigos citados no livro, com o papel que cada fonte dá a cada uma
+- Descrever a comunidade (eventos, blogs e projetos de código aberto) e o que as fontes dizem da influência dela no design
+- Distinguir o que a fonte afirma do que o livro interpreta e explicar por que o cargo vem com a data da fonte
+
+## Conteúdo
+
+### Como o livro fala de pessoas
+
+As fontes deste capítulo foram lidas em 17 e 18 de dezembro de 2026, e o estado das páginas que mudam é o dessas datas. Três regras valem para tudo o que o capítulo diz de pessoas. A primeira: cada afirmação sobre uma pessoa tem uma fonte pública, e a fonte diz só o que a página diz. A segunda: o cargo vem como a página o dá e na data da página, porque um cargo muda e a página não o atualiza. A terceira: o livro só registra o que o trabalho da pessoa com o C# e com o .NET tem de público e de relevante para a história, e deixa de fora idade, endereço, família e saúde, mesmo quando alguma página traz esses dados. O capítulo não faz biografias.
+
+Quando uma página não traz o autor, o capítulo diz isso e só nomeia o autor se o endereço o indicar, com a ressalva. Quando o capítulo interpreta, a frase começa por "A leitura do livro é que".
+
+### Quem aparece nas fontes
+
+A equipe original de design e a divisão de trabalho de 2003 estão no capítulo @sec-projeto-cool, a partir de uma entrevista de Anders Hejlsberg [@artima-2003-processo]. Aqui entram as pessoas que assinam as postagens e os artigos que o livro cita, e esse é o critério de escolha.
+
+A retrospectiva do primeiro ano de código aberto do Roslyn, de 6 de abril de 2015, diz que Hejlsberg tornou público o código, ao vivo, no palco, em 3 de abril de 2014 [@green-2015-roslyn-ano-aberto]. As postagens dos anos seguintes mudam de voz. Mads Torgersen assina como *C# Lead Designer* (projetista-chefe do C#) a postagem do blog do .NET sobre o C# 7.0, de 24 de agosto de 2016, e a que anuncia o C# 11, de 8 de novembro de 2022 [@torgersen-2016-csharp7-previa; @torgersen-2022-csharp-11]. As páginas não dizem desde quando nem até quando ele ocupou o cargo; o que elas dão é o cargo na assinatura de cada postagem, e o capítulo não conclui nada sobre o intervalo.
+
+Kathleen Dollard assina como *Principal Program Manager* (gerente de programa principal) a postagem sobre o C# 10, de 8 de novembro de 2021, e a sobre a prévia do C# 13, de 9 de julho de 2024 [@dollard-2021-csharp-10; @dollard-2024-csharp-13-previa].
+
+Bill Wagner assina as postagens sobre o C# 14, de 17 de novembro de 2025, e sobre as uniões do C# 15, de 2 de abril de 2026, sem cargo na página [@wagner-2025-csharp-14; @wagner-2026-unioes-csharp-15].
+
+Outras pessoas aparecem pelo trabalho que a fonte descreve. Stephen Toub assina, em 16 de março de 2023, o artigo sobre o funcionamento do `async` e do `await`, como *Distinguished Engineer* (engenheiro-chefe) [@toub-2023-async]. Tanner Gooding assina, em 10 de agosto de 2021, a prévia da matemática genérica, como engenheiro de software da Microsoft [@gooding-2021-matematica-generica]. Phillip Carter assina, em 29 de abril de 2020, a primeira prévia dos geradores de código-fonte, como *Program Manager* (gerente de programa) [@carter-2020-geradores].
+
+A @tbl-pessoas reúne os papéis na data da fonte.
+
+| Pessoa | Papel dado pela fonte | Data | Fonte |
+| --- | --- | --- | --- |
+| Anders Hejlsberg | Faz o código do Roslyn público, no palco | 3 abr. 2014 (fato; a retrospectiva é de 6 abr. 2015) | [@green-2015-roslyn-ano-aberto] |
+| Mads Torgersen | C# Lead Designer | 24 ago. 2016 e 8 nov. 2022 | [@torgersen-2016-csharp7-previa; @torgersen-2022-csharp-11] |
+| Kathleen Dollard | Principal Program Manager | 8 nov. 2021 e 9 jul. 2024 | [@dollard-2021-csharp-10; @dollard-2024-csharp-13-previa] |
+| Stephen Toub | Distinguished Engineer | 16 mar. 2023 | [@toub-2023-async] |
+| Tanner Gooding | Engenheiro de software da Microsoft | 10 ago. 2021 | [@gooding-2021-matematica-generica] |
+| Phillip Carter | Program Manager | 29 abr. 2020 | [@carter-2020-geradores] |
+
+: Pessoas e papéis nas fontes do livro {#tbl-pessoas}
+
+A página inicial do `csharplang` diz, em dezembro de 2026, que o C# é desenhado pela LDT (*Language Design Team*, equipe de design da linguagem), em estreita coordenação com o Roslyn [@csharplang-leiame]. O livro não traz a lista de membros da LDT.
+
+### Blogs e artigos: quem explica
+
+Boa parte do que o livro sabe do porquê dos recursos vem de blogs e artigos. O capítulo @sec-csharp-4 cita uma série sobre variância cujas páginas não trazem autor e cujo endereço indica o blog de Eric Lippert, com comentários mais antigos de 16 de outubro de 2007 [@lippert-variancia-1]. O capítulo @sec-csharp-5 cita uma postagem sobre o *Async CTP* (*Community Technology Preview*, visão prévia da comunidade) cujo endereço indica o blog de Lucian Wischik, também sem autor e sem data na página [@lucian-async-ctp-refresh], e o artigo de Stephen Cleary na *MSDN Magazine* (*Microsoft Developer Network Magazine*) de março de 2013 [@cleary-2013-boas-praticas].
+
+A leitura do livro é que essas fontes têm um traço comum: explicam o recurso pela voz de quem trabalhou nele ou perto dele. Isso ajuda o livro, porque traz o motivo do design, e o limita, porque a maior parte das fontes é do fabricante da linguagem ou escrita por quem lida com ela no dia a dia. Por isso convém ler cada voz como a de quem a escreve, e não como visão neutra.
+
+### Código aberto: o Mono e a fundação
+
+O Mono é o projeto de código aberto que as fontes do livro mostram nascendo fora da Microsoft. Em uma mensagem à lista de discussão do Mono, de 13 de outubro de 2003, Miguel de Icaza conta que se interessou pela tecnologia assim que os documentos do .NET saíram, em dezembro de 2000, e que começou por um interpretador de código de bytes e, enquanto esperava as informações que faltavam, passou a escrever, como exercício, um compilador de C# [@icaza-2003-inicio-mono].
+
+Ele diz que, em abril de 2001, a Ecma (*Ecma International*) tinha publicado o formato de arquivo binário, o que o capítulo @sec-csharp-1 trata na padronização na Ecma, e que o anúncio do projeto estava planejado para 19 de julho de 2001, na conferência da O'Reilly, data em que, segundo ele, o projeto foi lançado oficialmente [@icaza-2003-inicio-mono].
+
+A mensagem é o relato de um participante, feito mais de dois anos depois dos fatos, e as datas são as que ele dá. Sobre a influência de quem participa, ele diz que o Mono é resultado das contribuições e das opiniões de quem contribui e de quem usa [@icaza-2003-inicio-mono]; é a influência na implementação do Mono, e não no design do C#.
+
+Do lado da Microsoft, uma postagem de blog cujo endereço indica o blog de S. Somasegar, e cuja página não traz autor nem data (a data de 3 de abril de 2014 vem do endereço e do texto, que fala do anúncio do mesmo dia), diz que a *.NET Foundation* (fundação .NET) é uma organização independente, criada para estimular o desenvolvimento aberto e a colaboração em torno das tecnologias de código aberto para o .NET [@somasegar-2014-fundacao-dotnet].
+
+A postagem diz ainda que a fundação seria um fórum para desenvolvedores comerciais e da comunidade e que começava com 24 projetos, entre eles o Roslyn e a família de projetos do ASP.NET, além das bibliotecas MimeKit e MailKit, da Xamarin [@somasegar-2014-fundacao-dotnet]. A leitura do livro é que a lista, ao incluir bibliotecas de uma empresa de fora da Microsoft, mostra que em 2014 o .NET já tinha partes mantidas por terceiros.
+
+O repositório do padrão da linguagem também fica no GitHub. Ele é o espaço de trabalho do comitê do padrão do C#, que o documento chama de `ECMA-TC49-TG2`, com o texto sob licença Creative Commons, o código das ferramentas sob a licença MIT e um código de conduta da .NET Foundation [@csharpstandard-leiame]. O mesmo documento avisa que o design da linguagem tem repositório próprio, o `csharplang` [@csharpstandard-leiame].
+
+### O que as fontes dizem da influência no design
+
+O capítulo @sec-design-em-aberto descreve o processo: discussões, patrocinadores, o marco `Any Time` aberto à contribuição e os limites que o repositório impõe. O documento do processo, em dezembro de 2026, explica por que o repositório existe: a comunidade é muito ativa e o time quer que o retorno dela seja ouvido e possa influenciar o design e o rumo da linguagem [@csharplang-processo]. Isso é a intenção declarada pelo repositório.
+
+As fontes do capítulo não medem essa influência: não contam quantos recursos nasceram de uma proposta de fora nem comparam propostas aceitas e rejeitadas. A leitura do livro é que o que se pode afirmar é o desenho do processo e os casos que o capítulo @sec-design-em-aberto documenta, e que um balanço da influência da comunidade exigiria um levantamento nos próprios dados do repositório, que o livro não faz.
+
+### Eventos
+
+Os eventos aparecem nas fontes como lugar de anúncio. O comunicado da Microsoft de 13 de setembro de 2005, em Los Angeles, traz no título a *Professional Developers Conference* (conferência de desenvolvedores profissionais) da empresa [@ms-2005-pdc-anuncio]. A retrospectiva do primeiro ano diz que o código do Roslyn foi aberto ao vivo, no palco [@green-2015-roslyn-ano-aberto]. O texto de uma postagem de abril de 2014 chama o 3 de abril de segundo dia da //BUILD 2014 [@delatorre-2014-roslyn]. A leitura do livro é que as fontes mostram os eventos como lugar de anúncio, e não como lugar de decisão de design.
+
+Há também um evento da comunidade .NET. O site da .NET Conf diz que ela é virtual desde o começo, que a edição de 2026 é a 16ª conferência on-line e que o evento reúne mais de cem mil espectadores ao vivo e patrocina centenas de eventos locais no mundo [@dotnetconf-2026]. Os números são os do organizador, no estado de 18 de dezembro de 2026.
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-pessoas reúne os marcos, na ordem das datas das fontes.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| dez. 2000 | Saem os documentos do .NET, segundo Icaza | [@icaza-2003-inicio-mono] |
+| 19 jul. 2001 | Lançamento oficial do Mono, segundo Icaza | [@icaza-2003-inicio-mono] |
+| 13 out. 2003 | Mensagem de Icaza sobre o início do Mono | [@icaza-2003-inicio-mono] |
+| 13 set. 2005 | Comunicado da Microsoft sobre a conferência de desenvolvedores | [@ms-2005-pdc-anuncio] |
+| 3 abr. 2014 | Código do Roslyn aberto e anúncio da .NET Foundation (fatos; a retrospectiva é de 2015) | [@green-2015-roslyn-ano-aberto; @somasegar-2014-fundacao-dotnet] |
+| 24 ago. 2016 | Postagem sobre o C# 7.0 assinada por Torgersen como C# Lead Designer | [@torgersen-2016-csharp7-previa] |
+| 8 nov. 2021 | Postagem sobre o C# 10 assinada por Dollard como Principal Program Manager | [@dollard-2021-csharp-10] |
+| 2026 (estado de 18 dez.) | 16ª .NET Conf, segundo o site do evento | [@dotnetconf-2026] |
+
+: Marcos de pessoas e comunidade {#tbl-linha-pessoas}
+
+## Exemplos
+
+### Exemplo 1: o cargo na data da fonte
+
+O que as postagens de 2016 e de 2022 permitem afirmar sobre o cargo de Torgersen?
+
+Resposta: que, em 24 de agosto de 2016 e em 8 de novembro de 2022, ele assinava como *C# Lead Designer* [@torgersen-2016-csharp7-previa; @torgersen-2022-csharp-11]. Elas não dizem desde quando nem até quando o cargo valeu.
+
+### Exemplo 2: o cuidado com a mensagem de Icaza
+
+O que a mensagem de 13 de outubro de 2003 permite afirmar sobre o lançamento do Mono?
+
+Resposta: que, segundo Icaza, o anúncio estava planejado para 19 de julho de 2001 e o projeto foi lançado oficialmente nessa data [@icaza-2003-inicio-mono]. É o relato de um participante, feito mais de dois anos depois, e nenhuma outra fonte do capítulo confirma a data.
+
+### Exemplo 3: o que é a .NET Foundation
+
+O que a postagem de 3 de abril de 2014 diz que a .NET Foundation é?
+
+Resposta: uma organização independente, criada para estimular o desenvolvimento aberto e a colaboração em torno das tecnologias de código aberto do .NET [@somasegar-2014-fundacao-dotnet]. O endereço da postagem é de um blog da Microsoft.
+
+## Resumo
+
+- O livro só registra o que há de público e de relevante sobre uma pessoa, com fonte e com o cargo na data da página, e não faz biografias.
+- Torgersen assina como C# Lead Designer em postagens de 2016 e de 2022, e Dollard, como Principal Program Manager, em postagens de 2021 e de 2024 [@torgersen-2016-csharp7-previa; @dollard-2021-csharp-10].
+- Parte do que se sabe do porquê dos recursos vem de blogs e artigos de quem trabalha neles ou perto deles, e a maioria é do fabricante [@lippert-variancia-1].
+- O Mono nasceu fora da Microsoft, e o relato do começo é de Icaza, mais de dois anos depois do lançamento [@icaza-2003-inicio-mono].
+- A .NET Foundation foi anunciada em 3 de abril de 2014, com 24 projetos, entre eles o Roslyn e bibliotecas da Xamarin [@somasegar-2014-fundacao-dotnet].
+- O repositório do `csharplang` diz querer que o retorno da comunidade influencie o design, e as fontes não medem essa influência [@csharplang-processo].
+- Em dezembro de 2026, a .NET Conf se descreve como um evento virtual, com os números do organizador [@dotnetconf-2026].
+
+## Exercícios
+
+1. Em que data o código do Roslyn se tornou público, e em que dia da //BUILD de 2014 foi isso?
+2. Que cargo as postagens dão a Mads Torgersen, e o que elas não dizem sobre ele?
+3. Que papel a retrospectiva do primeiro ano dá a Anders Hejlsberg na abertura do código do Roslyn?
+4. Em que datas saem as duas postagens de Kathleen Dollard que o capítulo cita, e com que cargo?
+5. O que o capítulo diz dos blogs e dos artigos como fonte do porquê dos recursos?
+6. Que caminho Miguel de Icaza diz ter seguido até escrever um compilador de C#?
+7. Que limite tem a mensagem de 13 de outubro de 2003 como fonte do início do Mono?
+8. O que a postagem de 3 de abril de 2014 diz que a .NET Foundation é e com quantos projetos ela começou?
+9. O que as fontes do capítulo dizem e não dizem da influência da comunidade no design?
+10. Que números o site da .NET Conf traz, no estado de 18 de dezembro de 2026, e de quem eles são?
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. Em 3 de abril de 2014, no segundo dia da //BUILD 2014 [@green-2015-roslyn-ano-aberto; @delatorre-2014-roslyn].
+2. *C# Lead Designer*, na assinatura das postagens de 24 de agosto de 2016 e de 8 de novembro de 2022; as páginas não dizem desde quando nem até quando ele ocupou o cargo [@torgersen-2016-csharp7-previa; @torgersen-2022-csharp-11].
+3. Ele tornou público o código, ao vivo, no palco [@green-2015-roslyn-ano-aberto].
+4. 8 de novembro de 2021 e 9 de julho de 2024, como *Principal Program Manager* [@dollard-2021-csharp-10; @dollard-2024-csharp-13-previa].
+5. Que explicam o recurso pela voz de quem trabalhou nele ou perto dele, o que traz o motivo do design; a leitura do livro é que isso também limita a fonte, porque boa parte é do fabricante da linguagem.
+6. Interessou-se pela tecnologia em dezembro de 2000, começou por um interpretador de código de bytes e, enquanto esperava as informações que faltavam, passou a escrever, como exercício, um compilador de C# [@icaza-2003-inicio-mono].
+7. É o relato de um participante, feito mais de dois anos depois dos fatos, e as datas são as dele [@icaza-2003-inicio-mono].
+8. Uma organização independente para estimular o desenvolvimento aberto em torno das tecnologias de código aberto do .NET, com 24 projetos [@somasegar-2014-fundacao-dotnet].
+9. Dizem que o repositório quer que o retorno da comunidade influencie o design [@csharplang-processo]; não medem quanto ela influenciou.
+10. Que a edição de 2026 é a 16ª conferência on-line, com mais de cem mil espectadores ao vivo e centenas de eventos locais patrocinados; os números são do organizador [@dotnetconf-2026].
