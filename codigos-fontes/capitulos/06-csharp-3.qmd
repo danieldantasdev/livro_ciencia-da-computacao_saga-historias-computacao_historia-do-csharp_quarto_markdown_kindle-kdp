@@ -44,7 +44,9 @@ A ligação entre as peças e o LINQ está nas fontes. Que as peças tenham sido
 
 ### Sintaxe de consulta e sintaxe de método
 
-Uma expressão de consulta é uma consulta escrita na sintaxe de consulta, com `from`, `where`, `orderby` e `select`. A Learn diz que a consulta pode ser escrita na sintaxe de consulta, na sintaxe de método ou em uma combinação das duas [@msl-consulta-basico]. Box e Hejlsberg explicam a relação: a expressão de consulta passa por uma tradução mecânica para chamadas de métodos com nomes específicos, de modo que toda consulta tem uma forma equivalente, mais longa, com a notação de ponto (`Where`, `OrderBy`, `Select`) [@box-hejlsberg-2007-linq]. Quais métodos o compilador chama depende do tipo consultado e dos métodos de extensão no escopo, e, como o `foreach`, a expressão de consulta é um atalho declarativo sobre código que se poderia escrever à mão [@box-hejlsberg-2007-linq]. A Learn acrescenta que algumas consultas só se escrevem na sintaxe de método [@msl-escrever-consultas].
+Uma expressão de consulta é uma consulta escrita na sintaxe de consulta, com `from`, `where`, `orderby` e `select`. A Learn diz que a consulta pode ser escrita na sintaxe de consulta, na sintaxe de método ou em uma combinação das duas [@msl-consulta-basico]. Box e Hejlsberg explicam a relação: a expressão de consulta passa por uma tradução mecânica para chamadas de métodos com nomes específicos, de modo que toda consulta tem uma forma equivalente, mais longa, com a notação de ponto (`Where`, `OrderBy`, `Select`) [@box-hejlsberg-2007-linq].
+
+Quais métodos o compilador chama depende do tipo consultado e dos métodos de extensão no escopo, e, como o `foreach`, a expressão de consulta é um atalho declarativo sobre código que se poderia escrever à mão [@box-hejlsberg-2007-linq]. A Learn acrescenta que algumas consultas só se escrevem na sintaxe de método [@msl-escrever-consultas].
 
 O programa mostra a equivalência: as duas formas devolvem os mesmos três nomes.
 

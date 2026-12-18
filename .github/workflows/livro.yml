@@ -40,3 +40,5 @@ jobs:
         run: sh codigos-fontes/scripts/conferir-glossario.sh
       - name: Conferir as URLs, os autores e as datas de acesso do referencias.bib
         run: sh codigos-fontes/scripts/conferir-fontes.sh
+      - name: Conferir as chaves de citação
+        run: sh codigos-fontes/scripts/conferir-citacoes.sh
