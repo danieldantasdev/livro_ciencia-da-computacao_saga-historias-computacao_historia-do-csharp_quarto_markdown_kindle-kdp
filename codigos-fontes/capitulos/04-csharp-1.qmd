@@ -159,7 +159,7 @@ Instruções: 1 é ímpar
 Instruções: 3 é ímpar
 ```
 
-O compilador do SDK 10.0.202 ainda aceita o modo de linguagem que corresponde ao C# 1 (`LangVersion` igual a `ISO-1`), e o programa compila nesse modo. Para isso, foi preciso desligar no projeto de teste a geração de dois arquivos que o SDK moderno acrescenta e que usam recursos posteriores ao C# 1. Nesse mesmo modo, uma classe genérica é recusada com o erro `CS8022`, o que confirma, na prática, a frase da documentação sobre os genéricos. Os testes que fazem essas duas conferências estão em `testes/unitarios/ExemplosDoLivro.Testes/`.
+O compilador do SDK 10.0.202 ainda aceita o modo de linguagem que corresponde ao C# 1 (`LangVersion` igual a `ISO-1`), e o programa compila nesse modo. Para isso, foi preciso desligar no projeto de teste a geração de dois arquivos que o SDK moderno acrescenta e que usam recursos posteriores ao C# 1. Nesse mesmo modo, uma classe genérica é recusada com o erro `CS8022`, o que confirma, na prática, a frase da documentação sobre os genéricos. Os testes que fazem essas duas conferências estão em `testes/integracoes/ExemplosDoLivro.Testes/`.
 
 ### Três decisões frente a Java e C++
 
