@@ -8,6 +8,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 14 (C# 11 e 12): os literais de texto brutos e os literais de texto UTF-8, os membros estáticos abstratos em interfaces, a matemática genérica e quando usá-la, os construtores primários, as expressões de coleção e as discussões do LDM que levaram a elas, com linha do tempo, três exemplos e dez exercícios com gabarito.
+- Três exemplos de código do capítulo 14 em `codigos-fontes/codigo/cap14-textos-brutos/`, `codigos-fontes/codigo/cap14-matematica-generica/` e `codigos-fontes/codigo/cap14-construtores-colecoes/` e os testes deles, que incluem a compilação nos modos C# 11 e C# 12 e a recusa nos modos anteriores.
+- Nove fontes novas no `referencias.bib` (quatro postagens do blog do .NET sobre o C# 11 e o C# 12, uma sobre a prévia da matemática genérica, uma página da Microsoft Learn e três notas do LDM) e cinco termos no glossário.
 - Capítulo 13 (C# 9 e 10): as propriedades `init`, os registros com a expressão `with` e a igualdade por valor, a passagem de `data class` a `record`, as estruturas de registro, as instruções de nível superior, as diretivas `global using` e os *namespaces* de escopo de arquivo, com um programa antes e depois, linha do tempo, três exemplos e dez exercícios com gabarito.
 - Três exemplos de código do capítulo 13 em `codigos-fontes/codigo/cap13-registros/`, `codigos-fontes/codigo/cap13-nivel-superior/` e `codigos-fontes/codigo/cap13-antes/` e os testes deles, que incluem a compilação nos modos C# 9 e C# 10 e a recusa nos modos anteriores.
 - Cinco fontes novas no `referencias.bib` (três postagens do blog do .NET sobre o C# 9 e o C# 10 e duas páginas da Microsoft Learn) e dois termos no glossário.
