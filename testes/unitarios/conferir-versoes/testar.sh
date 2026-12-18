@@ -1,0 +1,89 @@
+#!/bin/sh
+# Testa codigos-fontes/scripts/conferir-versoes.sh com capítulos de exemplo.
+# Uso, a partir da raiz do repositório: sh testes/unitarios/conferir-versoes/testar.sh
+
+script=codigos-fontes/scripts/conferir-versoes.sh
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+falhas=0
+
+verificar() { # descrição, status esperado, status obtido
+  if [ "$2" = "$3" ]; then echo "ok: $1"; else echo "FALHOU: $1 (esperado $2, obtido $3)"; falhas=$((falhas + 1)); fi
+}
+contem() { # descrição, saída, trecho
+  case "$2" in *"$3"*) echo "ok: $1" ;; *) echo "FALHOU: $1"; falhas=$((falhas + 1)) ;; esac
+}
+
+mkdir "$tmp/cap"
+: >"$tmp/vazio.txt"
+
+# Usos permitidos: tempo relativo com ano, "atual" de código, chave com ano, código, "agora" em exercício e
+# LangVersion que o exercício manda mudar.
+printf '%s\n' '# Capítulo' \
+  'Em dezembro de 2026, a página ainda é a versão mais recente.' \
+  'O escopo é a compilação atual, em geral o projeto.' \
+  'O acordo de 2001 [@ms-2001-acordo] não afeta os produtos então existentes.' \
+  'O exemplo compila no modo de linguagem do C# 8.' \
+  '```csharp' 'var hoje = DateTime.Today; // atual' '```' \
+  'A propriedade `Atual` e o `LangVersion` aparecem em código.' \
+  '## Exercícios' \
+  '1. Agora mude o exemplo e rode de novo.' \
+  '2. Acrescente `<LangVersion>11.0</LangVersion>` ao projeto e rode `dotnet build`. Qual recurso foi rejeitado?' \
+  '## Gabarito dos exercícios' \
+  '1. O resultado muda.' >"$tmp/cap/01.qmd"
+saida=$(sh "$script" "$tmp/cap" "$tmp/vazio.txt"); status=$?
+verificar "os usos permitidos passam" 0 "$status"
+
+# Tempo relativo sem data é achado, em prosa e em título.
+printf '%s\n' '# Capítulo' 'Hoje o C# é usado em muitos projetos.' \
+  '## O estado atual' 'Até pouco tempo o recurso era prévia, e atualmente é estável.' >"$tmp/cap/02.qmd"
+saida=$(sh "$script" "$tmp/cap" "$tmp/vazio.txt"); status=$?
+verificar "tempo relativo sem data falha" 1 "$status"
+contem "aponta a palavra em prosa" "$saida" '02.qmd:2: tempo relativo sem data'
+contem "aponta a palavra em título" "$saida" '02.qmd:3: tempo relativo sem data'
+contem "aponta a frase com duas palavras" "$saida" '02.qmd:4: tempo relativo sem data'
+case "$saida" in *01.qmd*) echo "FALHOU: não acusa o capítulo permitido"; falhas=$((falhas + 1)) ;; *) echo "ok: não acusa o capítulo permitido" ;; esac
+
+# "Só usa recursos" e variantes são achado.
+printf '%s\n' '# Capítulo' 'O exemplo só usa recursos do C# 2.' 'Ele foi escrito só com a sintaxe do C# 1.' \
+  'O programa usa só recursos antigos e só a sintaxe básica.' >"$tmp/cap/03.qmd"
+saida=$(sh "$script" "$tmp/cap" "$tmp/vazio.txt"); status=$?
+verificar "só usa recursos falha" 1 "$status"
+contem "aponta a primeira variante" "$saida" '03.qmd:2: "só usa recursos"'
+contem "aponta a segunda variante" "$saida" '03.qmd:3: "só usa recursos"'
+contem "aponta a terceira variante" "$saida" '03.qmd:4: "só usa recursos"'
+
+# Código de erro, "teste automatizado" e LangVersion em exercício e gabarito são achado.
+printf '%s\n' '# Capítulo' '## Exercícios' \
+  '1. Que erro `CS9058` o compilador dá?' \
+  '2. Qual `LangVersion` o livro usa nos testes?' \
+  '3. O resultado foi um teste automatizado?' \
+  '## Gabarito dos exercícios' \
+  '2. O `LangVersion` 11.0, por exemplo, acrescente-o ao projeto.' >"$tmp/cap/04.qmd"
+saida=$(sh "$script" "$tmp/cap" "$tmp/vazio.txt"); status=$?
+verificar "código de erro, LangVersion e teste em exercício falham" 1 "$status"
+contem "aponta o código de erro" "$saida" '04.qmd:3: código de erro do compilador em exercicios'
+contem "aponta o LangVersion sem instrução" "$saida" '04.qmd:4: LangVersion em exercicios sem instrução'
+contem "aponta o teste automatizado" "$saida" '04.qmd:5: "teste automatizado" em exercicios'
+contem "aponta o LangVersion no gabarito" "$saida" '04.qmd:7: LangVersion em gabarito'
+
+# Tempo relativo em tabela, "testes automatizados" no plural e "usa apenas recursos" também são achado.
+rm "$tmp/cap/04.qmd"
+printf '%s\n' '# Capítulo' '| Hoje | o recurso |' 'O programa usa apenas recursos antigos.' \
+  '## Gabarito dos exercícios' '1. Os testes automatizados mostram o resultado.' >"$tmp/cap/05.qmd"
+saida=$(sh "$script" "$tmp/cap" "$tmp/vazio.txt"); status=$?
+verificar "tabela, plural e variante falham" 1 "$status"
+contem "aponta o tempo relativo em tabela" "$saida" '05.qmd:2: tempo relativo sem data'
+contem "aponta usa apenas recursos" "$saida" '05.qmd:3: "só usa recursos"'
+contem "aponta testes automatizados no plural" "$saida" '05.qmd:5: "teste automatizado" em gabarito'
+rm "$tmp/cap/05.qmd"
+printf '%s\n' '# Capítulo' '## Exercícios' '1. Que erro `CS9058` aparece?' >"$tmp/cap/04.qmd"
+
+# Capítulo da lista com aviso só avisa.
+echo "04.qmd" >"$tmp/avisos.txt"
+rm "$tmp/cap/02.qmd" "$tmp/cap/03.qmd"
+saida=$(sh "$script" "$tmp/cap" "$tmp/avisos.txt"); status=$?
+verificar "capítulo da lista com aviso não falha" 0 "$status"
+contem "marca o achado como aviso" "$saida" "[aviso]"
+
+[ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }
