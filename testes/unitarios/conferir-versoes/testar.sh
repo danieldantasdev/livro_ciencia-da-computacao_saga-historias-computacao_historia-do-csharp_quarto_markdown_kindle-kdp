@@ -86,4 +86,30 @@ saida=$(sh "$script" "$tmp/cap" "$tmp/avisos.txt"); status=$?
 verificar "capítulo da lista com aviso não falha" 0 "$status"
 contem "marca o achado como aviso" "$saida" "[aviso]"
 
+# Sem argumento, o script lê os capítulos, os apêndices e o prefácio do repositório em que roda.
+raiz="$tmp/raiz"; mkdir -p "$raiz/codigos-fontes/capitulos" "$raiz/codigos-fontes/apendices" "$raiz/codigos-fontes/scripts"
+: >"$raiz/codigos-fontes/scripts/capitulos-com-aviso.txt"
+printf '%s\n' '# Limpo' >"$raiz/codigos-fontes/capitulos/01.qmd"
+printf '%s\n' '# Prefácio' >"$raiz/codigos-fontes/index.qmd"
+raizscript="$PWD/$script"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "sem argumento, capítulos e apêndices limpos passam" 0 "$status"
+printf '%s\n' '# Capítulo' 'Hoje o C# é usado.' >"$raiz/codigos-fontes/apendices/a.qmd"
+saida=$(cd "$raiz" && sh "$raizscript" 2>&1); status=$?
+verificar "sem argumento, defeito no apêndice falha" 1 "$status"
+contem "aponta o apêndice" "$saida" 'a.qmd:2'
+rm "$raiz/codigos-fontes/apendices/a.qmd"
+printf '%s\n' '# Capítulo' 'Hoje o C# é usado.' >"$raiz/codigos-fontes/index.qmd"
+saida=$(cd "$raiz" && sh "$raizscript" 2>&1); status=$?
+verificar "sem argumento, defeito no prefácio falha" 1 "$status"
+contem "aponta o prefácio" "$saida" 'index.qmd:2'
+
+# Pasta sem arquivo .qmd e apêndices ausentes sem argumento saem com 2, e não passam em silêncio.
+mkdir "$tmp/vazia"
+sh "$script" "$tmp/vazia" >/dev/null 2>&1; status=$?
+verificar "pasta sem arquivo sai com 2" 2 "$status"
+rm -r "$raiz/codigos-fontes/apendices"
+(cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
+verificar "apêndices ausentes sem argumento saem com 2" 2 "$status"
+
 [ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }

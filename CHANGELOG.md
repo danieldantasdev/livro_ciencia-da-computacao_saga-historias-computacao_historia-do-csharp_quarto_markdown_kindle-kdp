@@ -15,6 +15,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Os scripts `conferir-termos.sh`, `conferir-aspas.sh` e `conferir-versoes.sh` passam a ler também os apêndices e o prefácio (`index.qmd`), com o apêndice C de fora do de termos, e os testes deles cobrem a leitura sem argumento; os três saem com 2 quando não acham arquivo (tarefa #82).
+- Os comandos de conferência do `PADROES.md` ("a verificar", marcas de processo, "fontes lidas", "ECMA" e referências a tabela) passam a incluir os apêndices e o prefácio.
 - O apêndice C passa a trazer só a definição e a grafia para quem lê, sem a instrução de quem escreve ("depois da primeira ocorrência", "só em remissão"), e o resumo dele conta 96 termos (tarefa #83).
 - O sumário passa a pedir, no apêndice B, a versão da linguagem, a data e a plataforma, e não a versão do compilador, e diz que os apêndices não têm exemplos nem exercícios.
 

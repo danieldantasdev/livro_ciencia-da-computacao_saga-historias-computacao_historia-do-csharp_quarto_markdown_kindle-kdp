@@ -1,6 +1,6 @@
 #!/bin/sh
-# Procura nos capítulos três deslizes que a revisão repetiu e que o PADROES.md manda evitar.
-# Uso: conferir-versoes.sh [pasta-dos-capítulos] [capítulos-com-aviso]
+# Procura nos capítulos, nos apêndices e no prefácio três deslizes que a revisão repetiu e que o PADROES.md manda evitar.
+# Uso: conferir-versoes.sh [pasta] [capítulos-com-aviso]
 # Três achados:
 #  - tempo relativo sem data: "hoje", "atualmente", "atual", "recente" ou "até pouco tempo" numa frase sem um ano
 #    de quatro dígitos ("em dezembro de 2026"); vale em prosa, em título e em tabela;
@@ -11,16 +11,25 @@
 # Não conta bloco de código nem código em linha (salvo o código de erro e o LangVersion do terceiro achado, que
 # costumam vir em código em linha). Achado em capítulo falha (status 1), salvo o da lista "com aviso", que só avisa.
 # "Atual" depois de um substantivo de código ("a compilação atual", "o valor atual") não é tempo e fica de fora.
-# Só lê a pasta dos capítulos; apêndices e prefácio não são varridos (passe a pasta como primeiro argumento para conferi-los).
+# Sem a pasta como argumento, lê os capítulos, os apêndices e o prefácio (index.qmd).
 # A data da frase tem de ser a da leitura, o que o script não confere.
 # Limites: a frase que atravessa duas linhas é vista em partes, e a data de outra frase não vale para a palavra.
 
-pasta=${1:-codigos-fontes/capitulos}
+pasta=$1
 avisos=${2:-codigos-fontes/scripts/capitulos-com-aviso.txt}
 
 status=0
-for arquivo in "$pasta"/*.qmd; do
+# Sem a pasta como argumento, lê os capítulos, os apêndices e o prefácio (index.qmd).
+if [ -n "$pasta" ]; then
+  set -- "$pasta"/*.qmd
+else
+  [ -d codigos-fontes/apendices ] && [ -f codigos-fontes/index.qmd ] || { echo "apêndices ou prefácio não encontrados em codigos-fontes/" >&2; exit 2; }
+  set -- codigos-fontes/capitulos/*.qmd codigos-fontes/apendices/*.qmd codigos-fontes/index.qmd
+fi
+lidos=0
+for arquivo in "$@"; do
   [ -f "$arquivo" ] || continue
+  lidos=$((lidos + 1))
   nome=$(basename "$arquivo")
   nivel=erro
   if [ -f "$avisos" ] && grep -qxF "$nome" "$avisos"; then nivel=aviso; fi
@@ -54,4 +63,5 @@ for arquivo in "$pasta"/*.qmd; do
     [ "$nivel" = erro ] && status=1
   fi
 done
+[ "$lidos" -gt 0 ] || { echo "nenhum arquivo .qmd encontrado" >&2; exit 2; }
 exit $status

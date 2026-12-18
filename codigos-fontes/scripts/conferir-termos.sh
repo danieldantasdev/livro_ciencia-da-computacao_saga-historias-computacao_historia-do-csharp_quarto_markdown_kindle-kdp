@@ -1,14 +1,15 @@
 #!/bin/sh
-# Procura nos capítulos os termos que a coluna "Evitar" do glossário manda não usar.
-# Uso: conferir-termos.sh [glossário] [pasta-dos-capítulos] [capítulos-com-aviso] [termos-ignorados]
+# Procura nos capítulos, nos apêndices e no prefácio os termos que a coluna "Evitar" do glossário manda não usar.
+# Uso: conferir-termos.sh [glossário] [pasta] [capítulos-com-aviso] [termos-ignorados]
 # Achado em capítulo falha (status 1), salvo capítulo da lista "com aviso", que só avisa.
 # Termo de "Evitar" com condição entre parênteses fica de fora, e o revisor confere.
 # O termo estrangeiro em itálico (*termo*) é a forma permitida na primeira ocorrência, e por isso o texto entre asteriscos não é conferido.
-# Só lê a pasta dos capítulos (apêndices e prefácio ficam fora) e não vê a forma errada que o glossário não lista.
+# Sem a pasta como argumento, lê os capítulos, os apêndices (menos o C, que cita de propósito os termos a evitar) e o
+# prefácio (index.qmd). Não vê a forma errada que o glossário não lista.
 # A lista de ignorados guarda o termo que também é palavra comum do português; um por linha.
 
 glossario=${1:-documentacoes/glossario.md}
-pasta=${2:-codigos-fontes/capitulos}
+pasta=$2
 avisos=${3:-codigos-fontes/scripts/capitulos-com-aviso.txt}
 
 [ -f "$glossario" ] || { echo "glossário não encontrado: $glossario" >&2; exit 2; }
@@ -38,8 +39,19 @@ if [ -f "$ignorados" ]; then
 fi
 
 status=0
-for arquivo in "$pasta"/*.qmd; do
+# Sem a pasta como argumento, lê os capítulos, os apêndices e o prefácio (index.qmd).
+# O apêndice C (c-glossario.qmd) fica de fora, com ou sem argumento, porque cita de propósito os termos a evitar.
+if [ -n "$pasta" ]; then
+  set -- "$pasta"/*.qmd
+else
+  [ -d codigos-fontes/apendices ] && [ -f codigos-fontes/index.qmd ] || { echo "apêndices ou prefácio não encontrados em codigos-fontes/" >&2; exit 2; }
+  set -- codigos-fontes/capitulos/*.qmd codigos-fontes/apendices/*.qmd codigos-fontes/index.qmd
+fi
+lidos=0
+for arquivo in "$@"; do
   [ -f "$arquivo" ] || continue
+  case "$arquivo" in */c-glossario.qmd) continue ;; esac
+  lidos=$((lidos + 1))
   nome=$(basename "$arquivo")
   nivel=erro
   if [ -f "$avisos" ] && grep -qxF "$nome" "$avisos"; then nivel=aviso; fi
@@ -71,4 +83,5 @@ for arquivo in "$pasta"/*.qmd; do
     [ "$nivel" = erro ] && status=1
   fi
 done
+[ "$lidos" -gt 0 ] || { echo "nenhum arquivo .qmd encontrado" >&2; exit 2; }
 exit $status
