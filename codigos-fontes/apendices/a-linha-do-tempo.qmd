@@ -1,0 +1,151 @@
+# Apêndice A. Linha do tempo {.unnumbered #apx-linha-do-tempo}
+
+## Objetivos
+
+Reunir, em uma só linha do tempo, os marcos contados nos capítulos, com a data que o capítulo deu e a fonte que ele usou. Cada linha aponta para o capítulo que a explica; para o contexto e as ressalvas de cada data, leia o capítulo.
+
+## Conteúdo
+
+### Como ler
+
+As tabelas são divididas por período, e dentro de cada uma as linhas seguem a ordem do tempo. A coluna "Cap." indica o capítulo em que o marco é contado. As datas aparecem como o capítulo as escreveu, com o dia quando a fonte o dá e só com o mês ou o ano quando ela não dá mais do que isso. Ficaram de fora as linhas das tabelas dos capítulos que não trazem data na fonte, como as versões do Java do capítulo 18, que as fontes não datam. As versões do C# vêm da página de histórico de versões da Microsoft Learn [@msl-historia-csharp], e o estado das páginas é o de 17 e 18 de dezembro de 2026.
+
+### Antes do C# (1969 a 1999)
+
+| Data | Marco | Cap. | Fonte |
+| --- | --- | --- | --- |
+| 1969–1973 | Surge o C, no Bell Labs, a partir do B e do BCPL | 2 | [@ritchie-1993-c] |
+| 1978 | *The C Programming Language*, de Kernighan e Ritchie | 2 | [@ritchie-1993-c] |
+| out. 1979 | Funciona o Cpre, que acrescenta classes ao C | 2 | [@stroustrup-1993-cpp] |
+| verão de 1983 | O comitê ANSI X3J11 é criado para padronizar o C | 2 | [@ritchie-1993-c] |
+| dez. 1983 | O nome C++ entra na versão final de um texto de Stroustrup | 2 | [@stroustrup-1993-cpp] |
+| out. 1985 | Primeira versão comercial do C++ e o livro que o define | 2 | [@stroustrup-1993-cpp] |
+| fim de 1989 | O comitê ANSI conclui o relatório do padrão do C | 2 | [@ritchie-1993-c] |
+| 1991 | Início do projeto que daria origem ao Java | 2 | [@sun-1998-java-inicio] |
+| 23 mai. 1995 | A Sun anuncia o Java no SunWorld | 2 | [@sun-1995-java; @sun-1998-java-inicio] |
+| 1996 | Hejlsberg deixa a Borland e entra na Microsoft | 2 | [@msr-2005-hejlsberg] |
+| 23 jan. 1996 | A JavaSoft disponibiliza o Java 1.0 | 2 | [@javasoft-1996-java10] |
+| mar. 1996 | A Microsoft e a Sun assinam o contrato de licença do Java | 2 | [@ms-2001-acordo-sun] |
+| out. 1997 | A Sun abre processo contra a Microsoft sobre a licença do Java | 2 | [@ms-2001-acordo-sun] |
+: Antes do C# (1969 a 1999) {#tbl-apx-a1}
+
+### Do COOL ao C# 1.0 e à padronização (2000 a 2004)
+
+| Data | Marco | Cap. | Fonte |
+| --- | --- | --- | --- |
+| 26 jun. 2000 | A Microsoft apresenta o C# em comunicado de imprensa | 3 e 4 | [@ms-2000-anuncio-csharp] |
+| jul. 2000 | Primeira implementação amplamente distribuída | 3 e 4 | [@msl-especificacao-introducao] |
+| 11 jul. 2000 | *Professional Developers Conference* (PDC) em Orlando, prevista no comunicado para detalhes e versão preliminar | 3 | [@ms-2000-anuncio-csharp] |
+| dez. 2000 | Saem os documentos do .NET, segundo Icaza | 17 | [@icaza-2003-inicio-mono] |
+| 2001 | Kennedy e Syme publicam o desenho de genéricos para o CLR (*Common Language Runtime*, ambiente comum de execução de linguagens) | 5 | [@kennedy-syme-2001] |
+| 23 jan. 2001 | A Microsoft e a Sun encerram por acordo a disputa sobre a licença do Java | 2 | [@ms-2001-acordo-sun] |
+| 19 jul. 2001 | Lançamento oficial do Mono, segundo Icaza | 17 | [@icaza-2003-inicio-mono] |
+| dez. 2001 | A Ecma publica a 1ª edição do ECMA-334 | 4 | [@ecma-334-pagina; @msl-padroes-ecma] |
+| jan. 2002 | Versão final do Visual Studio .NET disponível para assinantes da *Microsoft Developer Network* (MSDN); a Learn dá o C# 1.0 nesse mês | 4 | [@ms-2002-lancamento-vsnet; @msl-historia-csharp] |
+| jan. 2002 | C# 1.0, com o Visual Studio .NET 2002 | 4 | [@msl-historia-csharp] |
+| 13 fev. 2002 | Lançamento oficial do Visual Studio .NET e do .NET Framework | 4 | [@ms-2002-lancamento-vsnet] |
+| dez. 2002 | A Ecma publica a 2ª edição do ECMA-334 | 4 | [@ecma-334-pagina] |
+| 2003 | ISO/IEC 23270:2003, na tabela de correspondência da Ecma | 4 | [@ecma-334-pagina] |
+| 2003 | Hejlsberg explica os métodos não virtuais por padrão e a ausência de exceções verificadas | 19 | [@artima-2003-virtual; @artima-2003-excecoes] |
+| abr. 2003 | C# 1.2, com o Visual Studio .NET 2003 | 4 | [@msl-historia-csharp] |
+| 30 jul. 2003 | Hejlsberg dá a entrevista publicada pela Artima | 3 | [@artima-2003-processo] |
+| 4 ago. 2003 | A Artima publica a parte I, sobre o processo de design | 3 | [@artima-2003-processo] |
+| 1 set. 2003 | A Artima publica a parte III, sobre delegados e componentes | 3 | [@artima-2003-delegados] |
+| 13 out. 2003 | Mensagem de Icaza sobre o início do Mono | 17 | [@icaza-2003-inicio-mono] |
+| 26 jan. 2004 | Hejlsberg compara os genéricos de C#, Java e C++ em entrevista | 5 | [@artima-2004-generics] |
+| 2 fev. 2004 | A Artima publica a parte VIII, sobre os tipos de valor | 3 | [@artima-2004-clr] |
+: Do COOL ao C# 1.0 e à padronização (2000 a 2004) {#tbl-apx-a2}
+
+### Dos genéricos ao `async` (2005 a 2012)
+
+| Data | Marco | Cap. | Fonte |
+| --- | --- | --- | --- |
+| 13 set. 2005 | O LINQ (*Language-Integrated Query*, consulta integrada à linguagem) é anunciado na PDC, em Los Angeles, com a primeira demonstração pública de Hejlsberg | 6, 17 e 19 | [@ms-2005-pdc-anuncio; @blog-2005-linq-demo] |
+| nov. 2005 | C# 2.0, com o Visual Studio 2005 | 5 | [@msl-historia-csharp] |
+| fev. 2007 | Box e Hejlsberg publicam o artigo "LINQ: .NET Language-Integrated Query" | 6 | [@box-hejlsberg-2007-linq] |
+| out. 2007 | Primeiros comentários na série de Lippert sobre variância | 7 | [@lippert-variancia-1] |
+| nov. 2007 | C# 3.0, com o Visual Studio 2008 | 6 | [@msl-historia-csharp] |
+| nov. 2008 | Primeiros comentários na postagem sobre o whitepaper do C# 4.0, que a postagem atribui a Mads Torgersen | 7 | [@blog-2008-csharp4-whitepaper] |
+| 19 mar. 2009 | Simple-Talk publica a entrevista em que Hejlsberg fala do *COOL* (linguagem orientada a objetos tipo C) | 3 | [@redgate-2009-hejlsberg] |
+| abr. 2010 | C# 4.0, com o Visual Studio 2010 | 7 | [@msl-historia-csharp] |
+| out. 2010 | Primeiros comentários nas postagens do Async CTP (*Community Technology Preview*, visão prévia) | 8 | [@csharpfaq-async; @somasegar-async] |
+| até out. 2011 | Visão prévia (CTP) do Roslyn | 9 | [@somasegar-roslyn-ctp; @lippert-roslyn-preview] |
+| ago. 2012 | C# 5.0, com o Visual Studio 2012 | 8 | [@msl-historia-csharp] |
+: Dos genéricos ao `async` (2005 a 2012) {#tbl-apx-a3}
+
+### Roslyn, design aberto e os C# 7 e 8 (2013 a 2019)
+
+| Data | Marco | Cap. | Fonte |
+| --- | --- | --- | --- |
+| mar. 2013 | Cleary publica o artigo de boas práticas na *MSDN Magazine* | 8 | [@cleary-2013-boas-praticas] |
+| 7 out. 2013 | O LDM (*Language Design Meeting*, reunião de design da linguagem) diz sim à ideia do `nameof` | 10 | [@ldm-2013-10-07] |
+| 2 abr. 2014 | Anúncio do TypeScript 1.0 | 18 | [@typescript-2014-versao-1-0] |
+| 3 abr. 2014 | Hejlsberg abre o código do Roslyn | 9 e 19 | [@green-2015-roslyn-ano-aberto] |
+| 3 abr. 2014 | Postagem "The Next Generation of .NET" | 9 | [@dotnet-2014-proxima-geracao] |
+| 3 abr. 2014 | Código do Roslyn aberto e anúncio da .NET Foundation (fatos; a retrospectiva é de 2015) | 17 | [@green-2015-roslyn-ano-aberto; @somasegar-2014-fundacao-dotnet] |
+| 7 mai. 2014 | O LDM corta os parâmetros de campo | 10 | [@ldm-2014-05-07] |
+| 21 mai. 2014 | O LDM mantém o `nameof` com ambiguidades | 10 | [@ldm-2014-05-21] |
+| 9 jul. 2014 | Detalhes do `nameof` fechados | 10 | [@ldm-2014-07-09] |
+| out. 2014 | Versão 5 da especificação do `nameof` | 10 e 19 | [@ldm-2014-10-15] |
+| até nov. 2014 | Postagem de Torgersen sobre o C# 6 | 9 | [@csharpfaq-csharp6] |
+| 6 abr. 2015 | Retrospectiva do primeiro ano de código aberto | 9 | [@green-2015-roslyn-ano-aberto] |
+| 15 mai. 2015 | Anúncio do Rust 1.0 | 18 | [@rust-2015-versao-1-0] |
+| jul. 2015 | C# 6.0, com o Visual Studio 2015 e o Roslyn | 9 | [@msl-historia-csharp] |
+| 30 nov. 2015 | TypeScript 1.7 habilita `async` e `await` para alvos ECMAScript 6 | 18 | [@typescript-2015-versao-1-7] |
+| fev. 2016 | Kotlin 1.0 | 18 | [@kotlin-2016-versao-1-0] |
+| 19 mai. 2016 | Entrevista de Torgersen e Campbell a Tim Anderson, do *The Register* | 19 | [@register-2016-torgersen-campbell] |
+| 24 ago. 2016 | Postagem preliminar sobre o C# 7.0 | 11 e 17 | [@torgersen-2016-csharp7-previa] |
+| 22 set. 2016 | TypeScript 2.0 traz tipos não anuláveis, com `--strictNullChecks` | 18 | [@typescript-2016-versao-2-0] |
+| 9 fev. 2017 | Notas de 2013 e de 2014 entram no `csharplang` | 10 | [@csharplang-commit-notas-2017] |
+| mar. 2017 | C# 7.0, com o Visual Studio 2017 | 11 | [@msl-historia-csharp] |
+| 9 mar. 2017 | Postagem final sobre o C# 7.0 | 11 | [@torgersen-2017-csharp7] |
+| ago. 2017 | C# 7.1 (versão pontual) | 11 | [@msl-historia-csharp] |
+| 3 ago. 2017 | Rider 2017.1 em disponibilidade geral | 16 | [@jetbrains-2017-rider] |
+| nov. 2017 | C# 7.2 (versão pontual) | 11 | [@msl-historia-csharp] |
+| 15 nov. 2017 | Protótipo dos tipos de referência anuláveis | 12 | [@torgersen-2017-referencias-anulaveis] |
+| 30 mar. 2018 | A RFC (*Request for Comments*) 2394 do Rust cita o C# como precedente | 18 | [@rust-rfc-2394] |
+| maio 2018 | C# 7.3 (versão pontual) | 11 | [@msl-historia-csharp] |
+| 13 nov. 2018 | Visão geral do que viria no C# 8.0 | 12 | [@torgersen-2018-construindo-csharp-8] |
+| set. 2019 | C# 8.0, com o .NET Core 3.0 | 12 | [@msl-historia-csharp] |
+| 7 nov. 2019 | Rust 1.39.0 traz `async` e `await` estáveis | 18 | [@rust-2019-async-await] |
+: Roslyn, design aberto e os C# 7 e 8 (2013 a 2019) {#tbl-apx-a4}
+
+### O C# moderno (2020 a 2026)
+
+| Data | Marco | Cap. | Fonte |
+| --- | --- | --- | --- |
+| 29 abr. 2020 | Primeira prévia dos geradores de código-fonte | 16 | [@carter-2020-geradores] |
+| 4 mai. 2020 | Nota do LDM sobre construtores primários e registros posicionais | 14 | [@ldm-2020-05-04] |
+| 20 mai. 2020 | Postagem sobre os planos do C# 9.0, ainda com `data class` | 13 | [@torgersen-2020-csharp-9-previa] |
+| nov. 2020 | C# 9, com o .NET 5 | 13 | [@msl-historia-csharp] |
+| 10 nov. 2020 | Postagem do lançamento do C# 9.0, já com `record` | 13 e 19 | [@torgersen-2020-csharp-9] |
+| 10 ago. 2021 | Postagem sobre a prévia da matemática genérica no .NET 6 | 14 | [@gooding-2021-matematica-generica] |
+| nov. 2021 | C# 10, com o .NET 6 | 13 | [@msl-historia-csharp] |
+| 8 nov. 2021 | Postagem do lançamento do C# 10 | 13 e 17 | [@dollard-2021-csharp-10] |
+| 18 abr. 2022 | Postagem de prévia do C# 11 | 14 | [@dollard-2022-csharp-11-previa] |
+| nov. 2022 | C# 11, com o .NET 7 | 14 | [@msl-historia-csharp] |
+| 8 nov. 2022 | Postagem do lançamento do C# 11 | 14 | [@torgersen-2022-csharp-11] |
+| 22 fev. 2023 | Nota do LDM que segue com a prévia dos construtores primários | 14 | [@ldm-2023-02-22] |
+| mar. 2023 | Toub publica o artigo sobre como o `async` e o `await` funcionam | 8 | [@toub-2023-async] |
+| 11 abr. 2023 | Postagem de prévia do C# 12 | 14 | [@dollard-2023-csharp-12-previa] |
+| 6 jun. 2023 | Prévia do C# Dev Kit | 16 | [@heuer-2023-csharp-dev-kit] |
+| 25 set. 2023 | Nota do LDM sobre construtores primários e expressões de coleção | 14 | [@ldm-2023-09-25] |
+| 4 out. 2023 | C# Dev Kit em disponibilidade geral | 16 | [@breiding-2023-csharp-dev-kit] |
+| nov. 2023 | C# 12, com o .NET 8 | 14 | [@msl-historia-csharp] |
+| 14 nov. 2023 | Postagem do lançamento do C# 12 | 14 | [@dollard-2023-csharp-12] |
+| 9 jul. 2024 | Postagem do C# 13 em prévia, com a atualização sobre os tipos de extensão | 15 e 19 | [@dollard-2024-csharp-13-previa] |
+| nov. 2024 | C# 13, com o .NET 9 | 15 | [@msl-historia-csharp] |
+| nov. 2025 | C# 14, com o .NET 10 | 15 | [@msl-historia-csharp] |
+| 17 nov. 2025 | Postagem de lançamento do C# 14 | 15 | [@wagner-2025-csharp-14] |
+| 2 abr. 2026 | Postagem sobre as uniões em prévia | 15 | [@wagner-2026-unioes-csharp-15] |
+| 5 out. 2026 | Notas que adotam as decisões simples por consentimento | 10 | [@csharplang-processo] |
+| nov. 2026 | C# 15, com o .NET 11 | 15 | [@msl-historia-csharp] |
+| 18 dez. 2026 | Estado do trabalho em andamento no Roslyn | 15 | [@roslyn-estado-recursos] |
+| 2026 (estado de 18 dez.) | 16ª .NET Conf, segundo o site do evento | 17 | [@dotnetconf-2026] |
+: O C# moderno (2020 a 2026) {#tbl-apx-a5}
+
+## Resumo
+
+- A linha do tempo reúne 104 linhas, de 1969 (o C) a dezembro de 2026, em cinco períodos; alguns fatos aparecem em mais de uma linha, porque cada capítulo os conta com a sua fonte.
+- Toda linha tem capítulo e fonte; o contexto e as ressalvas de cada data ficam no capítulo.
+- As versões do C# seguem a página de histórico, e cada data é a que ela dá.
