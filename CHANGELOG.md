@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.6.0] · Parte V - 2026-12-18
+
 ### Adicionado
 
 - Testes: o `livro.yml` roda os testes unitários, de integração e de arquitetura em cada PR, pelo `modelo-testes-livro.yml` do repositório central (SDK do .NET 10); os `testar.sh` dos scripts de conferência deixam o job `termos` e passam a rodar nos unitários.

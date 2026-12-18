@@ -4,13 +4,9 @@ O planejamento vivo fica no GitHub Project do repositório (visualizações Tabe
 
 ## Agora
 
-- v0.6.0 · Parte V (jun a jul/2027): capítulos 12 a 15.
-
-## Próximo
-
 - v0.7.0 · Parte VI e apêndices (ago/2027): capítulos 16 a 19 e apêndices A a D.
 
-## Depois
+## Próximo
 
 - v1.0.0 · Revisão e publicação KDP (set/2027).
 
