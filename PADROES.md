@@ -58,7 +58,7 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | --- | --- |
 | Sigla e termo em inglês vêm com a expansão ou a tradução na primeira ocorrência em texto corrido de cada capítulo (SDK, CLR, XML, DLL, API, LINQ, PDC, MSDN, JNI), sem exceção por capítulo anterior; a expansão fica no texto, e só o termo que o livro define entra no glossário; termo em inglês vai em itálico | Primeira ocorrência de cada sigla fora de tabela, título e bloco de código, por arquivo; os Objetivos contam como primeira ocorrência, e o título de capítulo ou de seção é isento |
 | "Ecma" para a organização; "ECMA" só nos números dos padrões (o ECMA-334, no masculino) e no título de documento citado | `grep -rnP "\bECMA\b(?!-)" codigos-fontes/capitulos` só acha título de documento |
-| Os termos seguem o [glossário](documentacoes/glossario.md); termo novo entra primeiro no glossário | Comparar com o glossário |
+| Os termos seguem o [glossário](documentacoes/glossario.md); termo novo entra primeiro no glossário; termo da coluna "Evitar" não aparece no texto | `sh codigos-fontes/scripts/conferir-termos.sh` sai com status 0 (o CI o roda em cada PR); os termos com condição entre parênteses são conferidos na leitura |
 | Português do Brasil, norma culta, sem anglicismo desnecessário | Leitura do capítulo |
 | Tabela de capítulo tem até quatro colunas (o `sumario.md` é exceção) | Contar as colunas da linha separadora (`\| --- \|`) |
 
