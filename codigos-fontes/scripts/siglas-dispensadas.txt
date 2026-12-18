@@ -1,0 +1,25 @@
+# Siglas que o livro dispensa de expansão: nome próprio de produto, empresa, evento, licença ou sistema, numeral romano
+# e código de grupo de padronização. É escolha do livro, não do glossário. Uma por linha; linha com # é comentário.
+ASP
+BCPL
+AT
+BUILD
+ECMA
+ESCAPE
+HOPL
+HP
+HTML
+IDEA
+II
+III
+JTC
+MAUI
+MIT
+NT
+PDP
+SC
+TC39
+TC49
+TG2
+TG3
+VIII

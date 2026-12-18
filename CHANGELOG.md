@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- O `conferir-siglas.sh` acusa, no CI, a sigla sem expansão na primeira ocorrência do arquivo, com a lista `siglas-dispensadas.txt` e teste unitário (tarefa #79).
 - O `conferir-citacoes.sh` acusa, no CI, o parágrafo com mais de três chaves de citação e a chave que não está no `referencias.bib`, com teste unitário (tarefa #80).
 - Script `conferir-glossario.sh`, que o CI roda em cada PR, e o teste dele: acusa termo que está só no glossário de trabalho ou só no apêndice C e a contagem errada de termos no resumo do apêndice (tarefa #83).
 - Regra no `PADROES.md`: o intervalo de versões não é a data de um recurso (tarefa #84).
@@ -16,6 +17,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Doze siglas que apareciam sem expansão na primeira ocorrência dos capítulos 1, 2, 3, 5, 7, 8 e 19 e do apêndice B ganharam a expansão (JDK, ANSI, ISO, ISO/IEC, ACM, PDC, CLR, EAP, APM, TAP, SDK e API), e o capítulo 2 passou a nomear a conferência HOPL-II depois da ACM (tarefa #79).
 - Sete parágrafos dos capítulos 2, 4, 6, 7 e 8 com mais de três chaves de citação foram divididos em dois, sem mudar o que dizem (tarefa #80).
 - O `conferir-fontes.sh` passa a acusar também a entrada do `referencias.bib` sem autor, editor ou organização e a entrada `@online` sem data de acesso, e o teste dele cobre os dois casos (tarefa #81).
 - Os scripts `conferir-termos.sh`, `conferir-aspas.sh` e `conferir-versoes.sh` passam a ler também os apêndices e o prefácio (`index.qmd`), com o apêndice C de fora do de termos, e os testes deles cobrem a leitura sem argumento; os três saem com 2 quando não acham arquivo (tarefa #82).
