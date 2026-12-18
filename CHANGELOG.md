@@ -15,6 +15,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- O `conferir-fontes.sh` passa a acusar também a entrada do `referencias.bib` sem autor, editor ou organização e a entrada `@online` sem data de acesso, e o teste dele cobre os dois casos (tarefa #81).
 - Os scripts `conferir-termos.sh`, `conferir-aspas.sh` e `conferir-versoes.sh` passam a ler também os apêndices e o prefácio (`index.qmd`), com o apêndice C de fora do de termos, e os testes deles cobrem a leitura sem argumento; os três saem com 2 quando não acham arquivo (tarefa #82).
 - Os comandos de conferência do `PADROES.md` ("a verificar", marcas de processo, "fontes lidas", "ECMA" e referências a tabela) passam a incluir os apêndices e o prefácio.
 - O apêndice C passa a trazer só a definição e a grafia para quem lê, sem a instrução de quem escreve ("depois da primeira ocorrência", "só em remissão"), e o resumo dele conta 96 termos (tarefa #83).
