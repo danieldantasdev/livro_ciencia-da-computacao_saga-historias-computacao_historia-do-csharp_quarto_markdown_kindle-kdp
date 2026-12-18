@@ -7,7 +7,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 ## Conteúdo
 
 **a verificar**
-:   Marca no texto para data, versão ou fato que ainda não foi conferido em fonte. O apêndice D lista as marcas que restam, por capítulo
+:   Marca de planejamento para data, versão ou fato ainda não conferido em fonte. O livro não a usa: o que as fontes não confirmaram é dito ao leitor numa frase de lacuna, listada por capítulo no apêndice D
 
 **analisador**
 :   Componente que examina o código em busca de problemas, sobre o Roslyn. Em inglês, *analyzer*

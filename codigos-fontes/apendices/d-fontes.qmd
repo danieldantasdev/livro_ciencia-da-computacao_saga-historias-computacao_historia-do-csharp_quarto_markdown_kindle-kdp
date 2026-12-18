@@ -66,22 +66,22 @@ Para reutilizar uma data ou um número do livro, siga o caminho inverso: encontr
 
 Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz isso ao leitor e não o afirma. Até a conferência de 18 de dezembro de 2026, os capítulos 2 a 15 traziam 28 marcas "a verificar" para isso; no estado dessa data, nenhum capítulo traz mais a marca. Nos capítulos 2 a 15, a conferência trocou as marcas por texto: o que as fontes confirmaram entrou com a chave de citação, e o que não pôde ser confirmado ficou dito ao leitor como lacuna. O @tbl-apx-d3 diz o que cada capítulo deixa por conferir. Quem tiver acesso a uma fonte primária para algum desses pontos pode usá-la no lugar da frase de lacuna.
 
-| Capítulo | Marcas | O que fica por conferir |
-| --- | --- | --- |
-| 2 | 0 | o mês de lançamento do Turbo Pascal, uma entrevista legível de Hejlsberg sobre a saída da Borland, as decisões judiciais de 1999 e 2000 do caso Sun contra Microsoft e o texto integral do acordo de 2001, ditos no texto como não lidos |
-| 3 | 0 | a função de cada integrante da equipe nos primeiros anos, a data de início do COOL e a da troca de nome e a influência de C, C++ e Java, ditos no texto como sem fonte de época |
-| 4 | 0 | o que mais foi distribuído na PDC de julho de 2000 e a correspondência das demais edições do ECMA-334 com as versões V1 a V7 e os números da ISO, ditos no texto como não confirmados |
-| 5 | 0 | a data do anúncio do C# 2.0 em si, a de uma especificação preliminar anterior e a documentação da Oracle que liga o JSR 14 à versão 5.0, ditas no texto como não lidas |
-| 6 | 0 | a especificação preliminar do C# 3.0 de 2005 em fonte oficial, as linguagens de consulta como influência e os depoimentos de Hejlsberg, ditos no texto como não lidos |
-| 7 | 0 | as datas das demais partes da série de Lippert e o *whitepaper* do C# 4.0, ditos no texto como não lidos |
-| 8 | 0 | os artigos de época de Lucian Wischik sobre o design do `async`, dito no texto como não lido |
-| 9 | 0 | como o Visual Studio consultava o compilador anterior, o arquivo de licença do Roslyn em 2014 e as notas de versão do C# 6.0 e as palestras da equipe, ditos no texto como não lidos |
-| 10 | 0 | as palestras de Torgersen e o blog do .NET sobre o processo de design, ditos no texto como não lidos |
-| 11 | 0 | as propostas e as notas de versão da época do C# 7.1 ao 7.3, ditas no texto como não lidas |
-| 12 | 0 | as notas do LDM que decidiram por aviso e as propostas de cada recurso do C# 8.0, ditas no texto como não lidas |
-| 13 | 0 | as notas do LDM e as propostas dos recursos do C# 9 e do C# 10 além dos citados, ditas no texto como não lidas |
-| 14 | 0 | as propostas dos recursos do C# 11 e do C# 12 além dos citados, ditas no texto como não lidas |
-| 15 | 0 | as notas de versão congeladas na data de cada lançamento, ditas no texto como não lidas |
+| Capítulo | O que fica por conferir |
+| --- | --- |
+| 2 | o mês de lançamento do Turbo Pascal, uma entrevista legível de Hejlsberg sobre a saída da Borland, as decisões judiciais de 1999 e 2000 do caso Sun contra Microsoft e o texto integral do acordo de 2001, ditos no texto como não lidos |
+| 3 | a função de cada integrante da equipe nos primeiros anos, a data de início do COOL e a da troca de nome e a influência de C, C++ e Java, ditos no texto como sem fonte de época |
+| 4 | o que mais foi distribuído na PDC de julho de 2000 e a correspondência das demais edições do ECMA-334 com as versões V1 a V7 e os números da ISO, ditos no texto como não confirmados |
+| 5 | a data do anúncio do C# 2.0 em si, a de uma especificação preliminar anterior e a documentação da Oracle que liga o JSR 14 à versão 5.0, ditas no texto como não lidas |
+| 6 | a especificação preliminar do C# 3.0 de 2005 em fonte oficial, as linguagens de consulta como influência e os depoimentos de Hejlsberg, ditos no texto como não lidos |
+| 7 | as datas das demais partes da série de Lippert e o *whitepaper* do C# 4.0, ditos no texto como não lidos |
+| 8 | os artigos de época de Lucian Wischik sobre o design do `async`, dito no texto como não lido |
+| 9 | como o Visual Studio consultava o compilador anterior, o arquivo de licença do Roslyn em 2014 e as notas de versão do C# 6.0 e as palestras da equipe, ditos no texto como não lidos |
+| 10 | as palestras de Torgersen e o blog do .NET sobre o processo de design, ditos no texto como não lidos |
+| 11 | as propostas e as notas de versão da época do C# 7.1 ao 7.3, ditas no texto como não lidas |
+| 12 | as notas do LDM que decidiram por aviso e as propostas de cada recurso do C# 8.0, ditas no texto como não lidas |
+| 13 | as notas do LDM e as propostas dos recursos do C# 9 e do C# 10 além dos citados, ditas no texto como não lidas |
+| 14 | as propostas dos recursos do C# 11 e do C# 12 além dos citados, ditas no texto como não lidas |
+| 15 | as notas de versão congeladas na data de cada lançamento, ditas no texto como não lidas |
 
 : O que fica por conferir {#tbl-apx-d3}
 

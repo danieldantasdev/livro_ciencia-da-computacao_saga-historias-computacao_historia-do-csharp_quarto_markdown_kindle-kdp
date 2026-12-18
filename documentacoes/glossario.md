@@ -66,7 +66,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | modelo semântico | O que o Roslyn responde sobre o significado do código (símbolos e tipos), a partir de uma compilação com as referências. `SemanticModel` só ao citar o tipo | modelo de semântica |
 | ECMA-334 | Padrão da Ecma para a linguagem C#. Grafia `ECMA-334`; a organização é `Ecma` | ECMA 334 |
 | ISO/IEC 23270 | Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270` | ISO 23270 |
-| a verificar | Marca no texto e nos documentos para data, versão ou fato ainda não conferido em fonte. Some quando a fonte é lida e citada | a confirmar, TODO |
+| a verificar | Marca de planejamento, só nos documentos `fontes-a-pesquisar` e `sumario`, para data, versão ou fato ainda não conferido em fonte. Não vai para o livro: nos capítulos, a lacuna é dita em frase ("O capítulo não leu X."). Some quando a fonte é lida e citada | a confirmar, TODO |
 | parâmetro de tipo | O nome que um tipo ou método genérico recebe no lugar de um tipo (o `T` de `List<T>`); o tipo escolhido no uso é o argumento de tipo | tipo genérico (para o parâmetro) |
 | restrição (*constraint*) | Condição que o C# exige de um argumento de tipo, escrita com `where` (por exemplo, `where T : IComparable<T>`) | limite |
 | apagamento de tipo (*type erasure*) | Técnica do Java em que o compilador tira os parâmetros de tipo e usa `Object` no bytecode; o C# não faz isso | eliminação de tipo |

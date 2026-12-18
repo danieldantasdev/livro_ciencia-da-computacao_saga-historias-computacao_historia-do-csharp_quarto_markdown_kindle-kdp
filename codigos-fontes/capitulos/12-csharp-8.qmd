@@ -20,7 +20,7 @@ A postagem de 2018 avisa que os fluxos assíncronos, os índices e os intervalos
 
 Antes do lançamento, em novembro de 2018, Mads Torgersen escreveu que o plano era lançar o C# 8.0 junto com o .NET Core 3.0 e que as novidades começariam a funcionar nas versões prévias do Visual Studio 2019 [@torgersen-2018-construindo-csharp-8].
 
-O arquivo de histórico de versões do repositório `csharplang` associa o C# 8.0 ao .NET Core 3.0 e ao Visual Studio 2019 versão 16.3, e lista os recursos principais que a Learn cita, mas sem data de calendário: a de setembro de 2019 vem só da Learn [@csharplang-versoes]. As propostas de cada recurso ficam em arquivos próprios desse repositório, e o capítulo não leu todas.
+O arquivo de histórico de versões do repositório `csharplang` associa o C# 8.0 ao .NET Core 3.0 e ao Visual Studio 2019 versão 16.3, e lista os recursos principais que a Learn cita, mas sem data de calendário: a de setembro de 2019 vem só da Learn [@csharplang-versoes]. As propostas de cada recurso ficam em arquivos próprios desse repositório, documentos vivos que não trazem data própria. O capítulo não leu todas, e o arquivo de histórico foi lido em 18 de dezembro de 2026.
 
 ### O problema do `null`
 
