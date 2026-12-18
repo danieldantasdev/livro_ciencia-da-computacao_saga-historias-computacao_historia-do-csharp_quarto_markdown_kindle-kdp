@@ -16,7 +16,7 @@ A página de histórico de versões da Microsoft Learn dá o C# 5.0 como lançad
 
 ### O código assíncrono antes do C# 5
 
-Um código assíncrono começa uma operação e devolve o controle ao chamador sem esperar o fim dela. Antes do C# 5, o .NET tinha três padrões para isso, e a Learn os reúne em uma página de visão geral [@msl-padroes-assincronos]. A @tbl-padroes-assincronos mostra como cada um expõe uma operação de leitura, e o que a documentação diz de cada um hoje.
+Um código assíncrono começa uma operação e devolve o controle ao chamador sem esperar o fim dela. Antes do C# 5, o .NET tinha três padrões para isso, e a Learn os reúne em uma página de visão geral [@msl-padroes-assincronos]. A @tbl-padroes-assincronos mostra como cada um expõe uma operação de leitura, e o que a documentação diz de cada um em dezembro de 2026.
 
 | Padrão | Como a leitura aparece | O que a Learn diz |
 | --- | --- | --- |

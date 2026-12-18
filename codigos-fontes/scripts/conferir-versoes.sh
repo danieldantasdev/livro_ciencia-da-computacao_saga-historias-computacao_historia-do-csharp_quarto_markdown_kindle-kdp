@@ -1,0 +1,56 @@
+#!/bin/sh
+# Procura nos capítulos três deslizes que a revisão repetiu e que o PADROES.md manda evitar.
+# Uso: conferir-versoes.sh [pasta-dos-capítulos] [capítulos-com-aviso]
+# Três achados:
+#  - tempo relativo sem data: "hoje", "atualmente", "atual", "recente" ou "até pouco tempo" numa frase sem um ano
+#    de quatro dígitos ("em dezembro de 2026"); vale em prosa, em título e em tabela;
+#  - "só usa recursos do C# X" e variantes ("usa só", "escrito só com", "só a sintaxe"): o teste prova que o exemplo
+#    compila nessa versão, e não que só usa recursos dela; o texto certo é "compila no modo de linguagem do C# X";
+#  - código de erro do compilador (CS e quatro dígitos), "teste automatizado" ou LangVersion nas seções Exercícios e
+#    Gabarito; o LangVersion fica permitido no exercício que manda o leitor mudá-lo (verbo no imperativo na linha).
+# Não conta bloco de código nem código em linha (salvo o código de erro e o LangVersion do terceiro achado, que
+# costumam vir em código em linha). Achado em capítulo falha (status 1), salvo o da lista "com aviso", que só avisa.
+# "Atual" depois de um substantivo de código ("a compilação atual", "o valor atual") não é tempo e fica de fora.
+# Só lê a pasta dos capítulos; apêndices e prefácio não são varridos (passe a pasta como primeiro argumento para conferi-los).
+# Limites: a frase que atravessa duas linhas é vista em partes, e a data de outra frase não vale para a palavra.
+
+pasta=${1:-codigos-fontes/capitulos}
+avisos=${2:-codigos-fontes/scripts/capitulos-com-aviso.txt}
+
+status=0
+for arquivo in "$pasta"/*.qmd; do
+  [ -f "$arquivo" ] || continue
+  nome=$(basename "$arquivo")
+  nivel=erro
+  if [ -f "$avisos" ] && grep -qxF "$nome" "$avisos"; then nivel=aviso; fi
+  achados=$(LC_ALL=C awk -v nome="$nome" -v nivel="$nivel" '
+    /^```/ { bloco = !bloco; next }
+    bloco { next }
+    /^## / { secao = ($0 ~ /^## (Exerc|Gabarito)/) ? ($0 ~ /^## Gabarito/ ? "gabarito" : "exercicios") : "" }
+    {
+      bruta = $0
+      l = $0; gsub(/`[^`]*`/, "", l); gsub(/\[@[^]]*\]/, "", l)
+      n = split(l, frases, /[.?!] +/)
+      for (i = 1; i <= n; i++) {
+        f = tolower(frases[i])
+        gsub(/(compilação|projeto|arquivo|diretório|pasta|contexto|método|classe|valor|posição|instância|objeto|elemento|linha|iteração|escopo|assembly) +atual/, "", f)
+        if (f ~ /(^|[^a-zà-ú])(hoje|atualmente|atuais|atual|recentes?|até pouco tempo)([^a-zà-ú]|$)/ && f !~ /[0-9][0-9][0-9][0-9]/)
+          print nome ":" FNR ": tempo relativo sem data: " substr(frases[i], 1, 60) " [" nivel "]"
+      }
+      t = tolower(l)
+      if (t ~ /só (usa|utiliza)(m)? (os |as )?(recursos|a sintaxe)|(usa|utiliza)(m)? (só|apenas) (os |as )?(recursos|a sintaxe)|apenas (recursos|a sintaxe)|escrito só (com|em)|só com (recursos|a sintaxe)|só a sintaxe/)
+        print nome ":" FNR ": \"só usa recursos\": diga \"compila no modo de linguagem do C# X\" [" nivel "]"
+      if (secao != "") {
+        if (bruta ~ /CS[0-9][0-9][0-9][0-9]/) print nome ":" FNR ": código de erro do compilador em " secao " [" nivel "]"
+        if (tolower(bruta) ~ /testes? automatizados?/) print nome ":" FNR ": \"teste automatizado\" em " secao " [" nivel "]"
+        if (bruta ~ /LangVersion/ && (secao == "gabarito" || bruta !~ /(Acrescente|Mude|Troque|Altere|Defina|Ajuste|Configure|Fixe|Coloque|Adicione|Use|Compile|Edite|Remova|Retire)/))
+          print nome ":" FNR ": LangVersion em " secao " sem instrução ao leitor [" nivel "]"
+      }
+    }
+  ' "$arquivo")
+  if [ -n "$achados" ]; then
+    echo "$achados"
+    [ "$nivel" = erro ] && status=1
+  fi
+done
+exit $status
