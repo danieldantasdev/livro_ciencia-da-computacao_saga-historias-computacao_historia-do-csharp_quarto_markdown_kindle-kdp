@@ -8,6 +8,9 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capítulo 19 (Lições de design e o futuro): seis lições de design, cada uma ligada a um episódio já contado e a uma fonte (contrato publicado, recurso geral, design aberto, premissa que envelhece, correção do `null` por adesão e abertura das ferramentas), os desafios abertos da compatibilidade e da complexidade crescente, o fechamento sem previsões e a linha do tempo dos episódios
+- Exemplo do capítulo 19 em `codigos-fontes/codigo/cap19-compatibilidade` e testes em `Capitulo19Testes`, que mostram o aviso do compilador com a anulabilidade ligada e a ausência dele com ela desligada
+- Três fontes novas no `referencias.bib`: a página da estratégia do C#, a página de mudanças incompatíveis do Roslyn para o .NET 10 e a entrevista de 2016 com Mads Torgersen e Dustin Campbell
 - Capítulo 18 (C# frente a Java, Kotlin, TypeScript e Rust): um mesmo programa nas cinco linguagens, com versão indicada, para comparar genéricos, anulabilidade, programação assíncrona e correspondência de padrões, o que as fontes dizem de influência entre as linguagens (a RFC 2394 do Rust, a proposta das corrotinas e a documentação dos genéricos do Kotlin citam o C#), a razão de o livro não comparar desempenho e a linha do tempo dos marcos de cada linguagem
 - Exemplos do capítulo 18 em `codigos-fontes/codigo/cap18-*` e testes em `Capitulo18Testes`, com o C# rodando pelo SDK do .NET e o Java, o Kotlin, o TypeScript e o Rust rodando em contêineres do Docker (`ExecutorDeContainers`)
 - Vinte e duas fontes novas no `referencias.bib` (Java, Kotlin, TypeScript e Rust) e os termos "monomorfização", "corrotina", "união discriminada" e "traço" no glossário

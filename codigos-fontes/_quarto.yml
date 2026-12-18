@@ -34,6 +34,7 @@ book:
     - capitulos/16-ferramentas.qmd
     - capitulos/17-pessoas-comunidade.qmd
     - capitulos/18-comparacoes.qmd
+    - capitulos/19-licoes-futuro.qmd
     - referencias.qmd
 
 bibliography: referencias.bib
