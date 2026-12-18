@@ -165,7 +165,7 @@ A ordem é cronológica na maior parte do caminho. Duas exceções são delibera
 
 **Versões.** Sempre dizemos de qual versão se fala. "C# 12" é a linguagem; "`net8.0`" ou ".NET 8" é a plataforma; "SDK 10.0.202" é a ferramenta. Quando o número é ambíguo, escrevemos a palavra: "versão da linguagem", "versão da plataforma".
 
-**Datas.** Toda data do livro vem de uma fonte, citada no texto. Quando duas fontes divergem, dizemos qual escolhemos e por quê. Data ou fato ainda não conferido recebe a marca "a verificar" e some quando a fonte é lida e citada. Os capítulos trazem a data de acesso de cada fonte online na lista de referências.
+**Datas.** Toda data do livro vem de uma fonte, citada no texto. Quando duas fontes divergem, dizemos qual escolhemos e por quê. Data ou fato que as fontes lidas não confirmam é dito ao leitor como lacuna, e a frase de lacuna é trocada pelo fato quando a fonte é lida e citada. Os capítulos trazem a data de acesso de cada fonte online na lista de referências.
 
 **Termos em inglês.** Na primeira vez que um termo técnico em inglês aparece, ele vem em *itálico*, seguido da tradução ou de uma explicação entre parênteses. Depois disso, usamos a tradução quando ela é de uso corrente, ou a sigla quando ela é o nome consagrado (LINQ, LDM). Em código, a grafia é sempre a original (`async`, `await`, `record`). A linguagem se escreve `C#`, e o nome de pasta e de arquivo usa `csharp`. Os termos e a grafia adotada estão no glossário.
 
@@ -202,7 +202,7 @@ Volte ao programa da abertura e experimente três valores de `LangVersion`, um d
 - Três números não se confundem: a versão da linguagem, a da plataforma e a do SDK. Sem `LangVersion`, o compilador escolhe a versão da linguagem pela plataforma de destino.
 - O C# teve uma versão por ano em novembro desde o C# 9; o C# 15, de novembro de 2026, é a mais recente em dezembro de 2026, mês em que o capítulo foi redigido.
 - O livro tem seis partes e quatro apêndices, em ordem em geral cronológica.
-- Toda data tem fonte; o que não foi conferido leva a marca "a verificar"; todo código foi executado.
+- Toda data tem fonte; o que não foi conferido é dito ao leitor como lacuna; todo código foi executado.
 
 ## Exercícios
 

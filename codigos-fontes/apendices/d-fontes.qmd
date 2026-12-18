@@ -8,7 +8,7 @@ Reunir as famílias de fontes em que o livro se apoia, só com o que foi consult
 
 ### Regras de uso das fontes
 
-1. **Só entra o que foi consultado.** A seção "Referências" tem 209 entradas, e cada uma é citada em pelo menos um capítulo. O que não pôde ser consultado aparece no texto como lacuna, dita em uma frase.
+1. **Só entra o que foi consultado.** A seção "Referências" tem 213 entradas, e cada uma é citada em pelo menos um capítulo. O que não pôde ser consultado aparece no texto como lacuna, dita em uma frase.
 2. **Cada fonte tem data de acesso.** As páginas da internet mudam, e a data de acesso diz quando o livro as consultou: de 17 a 18 de dezembro de 2026.
 3. **Fonte primária primeiro.** Documentação, anúncios, propostas de design e repositórios oficiais pesam mais do que reportagens e análises de terceiros, que aparecem identificadas como tais.
 4. **Opinião é atribuída.** O que é interpretação de quem escreveu a fonte aparece no texto como fala dessa pessoa, e o que é leitura do livro começa por "A leitura do livro é que".
@@ -16,7 +16,7 @@ Reunir as famílias de fontes em que o livro se apoia, só com o que foi consult
 
 ### As famílias de fontes
 
-A lista de referências tem 206 páginas da internet, 2 artigos e 1 trabalho de congresso. Os blogs de arquivo hospedados no mesmo site, como as postagens de Lippert, entram na família de blogs. O @tbl-apx-d1 reparte as 209 entradas por família.
+A lista de referências tem 210 páginas da internet, 2 artigos e 1 trabalho de congresso. Os blogs de arquivo hospedados no mesmo site, como as postagens de Lippert, entram na família de blogs. O @tbl-apx-d1 reparte as 213 entradas por família.
 
 | Família | Para que serve no livro | Entradas |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ A lista de referências tem 206 páginas da internet, 2 artigos e 1 trabalho de 
 | Entrevistas e artigos de Hejlsberg e da equipe original | O projeto COOL, as decisões de 2003 e 2004 e o LINQ | 13 |
 | Postagens de blog da equipe da linguagem e do .NET | Datas e razões de lançamentos e de decisões, versão a versão | 44 |
 | Artigos e entrevistas de terceiros | Relatos e explicações de quem não é a equipe da linguagem, sempre identificados como tais | 8 |
-| Padrões, comunicados e arquivos históricos | O mundo antes do C#, o anúncio de 2000, a padronização e o lançamento de 2002 | 13 |
+| Padrões, comunicados e arquivos históricos | O mundo antes do C#, o anúncio de 2000, a padronização e o lançamento de 2002 | 17 |
 | Documentação das outras linguagens | A comparação com Java, Kotlin, TypeScript e Rust | 25 |
 
 : Famílias de fontes {#tbl-apx-d1}
@@ -37,7 +37,7 @@ O @tbl-apx-d2 mostra, por capítulo, quantas entradas diferentes ele cita e quai
 | Capítulo | Entradas citadas | Famílias que mais aparecem |
 | --- | --- | --- |
 | 1 | 6 | Microsoft Learn; Padrões, comunicados e arquivos históricos |
-| 2 | 9 | Padrões, comunicados e arquivos históricos; Microsoft Learn |
+| 2 | 13 | Padrões, comunicados e arquivos históricos; Microsoft Learn |
 | 3 | 8 | Entrevistas e artigos de Hejlsberg e da equipe original; Microsoft Learn |
 | 4 | 13 | Microsoft Learn; Padrões, comunicados e arquivos históricos |
 | 5 | 14 | Microsoft Learn; Entrevistas e artigos de Hejlsberg e da equipe original |
@@ -64,11 +64,11 @@ Para reutilizar uma data ou um número do livro, siga o caminho inverso: encontr
 
 ### Lacunas declaradas
 
-Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz isso ao leitor, com a marca "a verificar", e não o afirma. No estado de 18 de dezembro de 2026, só o capítulo 2 traz marcas desse tipo, três, e os capítulos 1 e 3 a 19 não trazem nenhuma. Nos capítulos 3 a 15, a conferência trocou as marcas por texto: o que as fontes confirmaram entrou com a chave de citação, e o que não pôde ser confirmado ficou dito ao leitor como lacuna. O @tbl-apx-d3 diz o que cada capítulo deixa por conferir. Quem tiver acesso a uma fonte primária para algum desses pontos pode usá-la no lugar da marca.
+Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz isso ao leitor e não o afirma. Até a conferência de 18 de dezembro de 2026, os capítulos 2 a 15 traziam 28 marcas "a verificar" para isso; no estado dessa data, nenhum capítulo traz mais a marca. Nos capítulos 2 a 15, a conferência trocou as marcas por texto: o que as fontes confirmaram entrou com a chave de citação, e o que não pôde ser confirmado ficou dito ao leitor como lacuna. O @tbl-apx-d3 diz o que cada capítulo deixa por conferir. Quem tiver acesso a uma fonte primária para algum desses pontos pode usá-la no lugar da frase de lacuna.
 
 | Capítulo | Marcas | O que fica por conferir |
 | --- | --- | --- |
-| 2 | 3 | datas do Turbo Pascal e do Delphi, o caso da Sun contra a Microsoft e a influência de C, C++ e Java segundo os projetistas |
+| 2 | 0 | o mês de lançamento do Turbo Pascal, uma entrevista legível de Hejlsberg sobre a saída da Borland, as decisões judiciais de 1999 e 2000 do caso Sun contra Microsoft e o texto integral do acordo de 2001, ditos no texto como não lidos |
 | 3 | 0 | a função de cada integrante da equipe nos primeiros anos, a data de início do COOL e a da troca de nome e a influência de C, C++ e Java, ditos no texto como sem fonte de época |
 | 4 | 0 | o que mais foi distribuído na PDC de julho de 2000 e a correspondência das demais edições do ECMA-334 com as versões V1 a V7 e os números da ISO, ditos no texto como não confirmados |
 | 5 | 0 | a data do anúncio do C# 2.0 em si, a de uma especificação preliminar anterior e a documentação da Oracle que liga o JSR 14 à versão 5.0, ditas no texto como não lidas |
@@ -87,6 +87,6 @@ Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz is
 
 ## Resumo
 
-- Só entram fontes conferidas, cada uma com data de acesso; são 209 entradas, de 17 e 18 de dezembro de 2026.
+- Só entram fontes conferidas, cada uma com data de acesso; são 213 entradas, de 17 e 18 de dezembro de 2026.
 - A lista formatada fica nas "Referências"; este apêndice descreve as famílias de fontes e o caminho para conferi-las.
-- O que não pôde ser confirmado é dito como lacuna no próprio capítulo, com a marca "a verificar" ou numa frase que diz o que não foi lido, e não é afirmado.
+- O que não pôde ser confirmado é dito como lacuna no próprio capítulo, numa frase que diz o que não foi lido, e não é afirmado.
