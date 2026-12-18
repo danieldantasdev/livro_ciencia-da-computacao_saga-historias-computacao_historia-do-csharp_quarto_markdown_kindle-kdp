@@ -1,0 +1,368 @@
+# Roslyn, o compilador como serviço, e o C# 6 {#sec-roslyn-csharp-6}
+
+## Objetivos
+
+Ao terminar este capítulo, você será capaz de:
+
+- Contar como o compilador do C# deixou de ser uma caixa-preta e virou plataforma com o Roslyn, da visão prévia, com comentários de 2011, à abertura do código em 2014
+- Descrever as fases do compilador que o Roslyn expõe e a API (*application programming interface*, interface de programação) de sintaxe e de semântica, com um exemplo executável de verificador de código
+- Apresentar os recursos do C# 6.0 (interpolação de cadeias de caracteres, `?.`, `nameof`, entre outros), com um exemplo executável, e dizer o que as fontes afirmam sobre a relação deles com o Roslyn
+
+## Conteúdo
+
+### Do compilador fechado à plataforma
+
+A página de histórico de versões da Microsoft Learn dá o C# 6.0 como lançado em julho de 2015, com o Visual Studio 2015. Segundo a página, a versão trouxe recursos pequenos que deixaram o código mais enxuto e, ao lado deles, algo que a própria página diz não ser um recurso tradicional da linguagem: o Roslyn, o compilador como serviço, com o compilador do C# escrito em C# [@msl-historia-csharp]. Este capítulo trata das duas coisas, começando pelo Roslyn.
+
+Segundo a documentação do SDK (*software development kit*, kit de desenvolvimento de software) do Roslyn, os compiladores constroem um modelo detalhado do código, e o SDK dá acesso a esse modelo. A missão das APIs do Roslyn, nessa página, é abrir a caixa-preta, e com isso o compilador vira uma plataforma, com APIs para tarefas ligadas ao código [@msl-roslyn-sdk].
+
+Uma postagem de blog de arquivo sobre a visão prévia do Roslyn (a página não traz data; ver a próxima seção) usa a mesma imagem de caixa-preta: os compiladores gerenciados eram, historicamente, "opaque boxes" [@somasegar-roslyn-ctp]. Outra postagem da época apresenta o Roslyn como um conjunto de APIs de análise de código que a equipe passava a expor aos desenvolvedores [@lippert-roslyn-preview]. [a verificar: em que linguagem era escrito o compilador anterior ao Roslyn e como o Visual Studio o consultava, em documento da época]
+
+### A visão prévia de 2011
+
+As duas páginas que registram a visão prévia não trazem autor nem data. O endereço de uma indica o blog de S. Somasegar, e o da outra, o de Eric Lippert; os comentários mais antigos são de outubro de 2011, e os da segunda página começam em 19 de outubro.
+
+A visão prévia se chamou CTP (*Community Technology Preview*, visão prévia da comunidade). A primeira página diz que o Roslyn permite usar os compiladores do C# e do Visual Basic como serviço, com o compilador do C# reescrito em C# e o do Visual Basic em Visual Basic. Diz também que o CTP aceitava só um subconjunto de cada linguagem e que o trabalho se voltava para uma versão posterior ao Visual Studio 11 [@somasegar-roslyn-ctp].
+
+A segunda página diz que o CTP se instalava como extensão do Visual Studio 2010 SP1 (*Service Pack 1*, pacote de atualização 1), que era de qualidade anterior à beta e que a análise semântica estava longe de pronta. O texto diz que a equipe não anunciava datas nem veículo de lançamento [@lippert-roslyn-preview].
+
+### O código aberto em 2014
+
+Em 3 de abril de 2014, segundo a retrospectiva do primeiro ano de código aberto, Anders Hejlsberg tornou público o código do Roslyn, ao vivo, no palco, em São Francisco. A página tem como autor Anthony D. Green e a assinatura de Kasey Uhlenhuth, da equipe de linguagens gerenciadas. O código foi para o CodePlex e depois para o GitHub, porque, segundo o texto, muitos pediram o GitHub; a página não dá a data da mudança [@green-2015-roslyn-ano-aberto].
+
+Uma postagem de Cesar De la Torre traz a data de 2 de abril de 2014, mas o texto fala em 3 de abril, o segundo dia da //BUILD 2014. Ela dá o código em `roslyn.codeplex.com` e inclui uma seção sobre a *.NET Foundation* (fundação .NET) [@delatorre-2014-roslyn]. No blog do .NET, a postagem "The Next Generation of .NET", de 3 de abril de 2014, diz que o Roslyn fornece compiladores abertos do C# e do Visual Basic e que se podem criar ferramentas de análise de código com as mesmas APIs que a Microsoft usa no Visual Studio [@dotnet-2014-proxima-geracao].
+
+Hoje o repositório está em `github.com/dotnet/roslyn`. A página dele mostra a licença de código aberto MIT e diz que todo o trabalho nos compiladores acontece direto no GitHub [@github-roslyn]. As páginas de 2014 do capítulo não citam a licença. [a verificar: a licença do Roslyn na data da abertura do código, em página de 2014]
+
+### As fases do compilador
+
+A documentação do SDK descreve uma API que espelha o caminho do código pelo compilador, em quatro fases [@msl-roslyn-modelo]. Na fase de análise (*parse*), o texto é dividido em unidades léxicas (*tokens*) e analisado segundo a gramática, o que dá a árvore sintática. A fase de declaração forma uma tabela hierárquica de símbolos. A de ligação (*bind*) associa os nomes do código aos símbolos e dá o resultado da análise semântica. A de emissão (*emit*) produz a IL (*Intermediate Language*, linguagem intermediária). A @tbl-fases-roslyn resume.
+
+| Fase | O que o Roslyn expõe | Usado no Visual Studio por |
+| --- | --- | --- |
+| Análise | Árvore sintática | Estrutura do código e formatação |
+| Declaração | Tabela de símbolos | Navegador de objetos e navegação no código |
+| Ligação | Modelo semântico | Refatorações e "ir para a definição" |
+| Emissão | API que produz IL | Editar e continuar |
+
+: As fases do compilador e o que o Roslyn expõe em cada uma {#tbl-fases-roslyn}
+
+Fonte da tabela: [@msl-roslyn-modelo]. A página diz que o "editar e continuar" usa todas as fases, a emissão inclusive.
+
+Segundo a mesma página, o SDK tem quatro camadas de API: a do compilador, a de diagnósticos, na qual se ligam analisadores escritos pelo usuário, a de *scripting*, para o REPL (*read-eval-print loop*, laço de leitura, avaliação e impressão) do C#, e a de espaços de trabalho (*workspaces*), que trata soluções inteiras [@msl-roslyn-modelo].
+
+Pelo SDK também se criam analisadores e correções de código, que entendem a sintaxe e a semântica, e geradores de código-fonte, que criam código durante a compilação [@msl-roslyn-sdk]. O capítulo 16 volta a analisadores e geradores.
+
+### A sintaxe e a semântica
+
+O tutorial de sintaxe diz que as árvores sintáticas guardam todo o texto do arquivo, ou seja, são de fidelidade total: escrever a árvore de volta em texto reproduz o texto original. Diz também que são imutáveis. Os blocos de construção são quatro tipos: `SyntaxTree`, `SyntaxNode`, `SyntaxToken` e `SyntaxTrivia` [@msl-roslyn-sintaxe].
+
+O tutorial de semântica diz que a árvore dá a estrutura do código, e o significado vem do modelo semântico. A classe `Compilation` (no exemplo, `CSharpCompilation`) representa um projeto como o compilador o vê, com os arquivos de código, as referências a *assemblies* (montagens) e as opções. No tutorial, a lista de *namespaces* mostra só os dos assemblies referenciados. Associar nomes e expressões a símbolos se chama ligação (*binding*), e o `SemanticModel` responde por ela, com métodos como `GetSymbolInfo` e `GetTypeInfo` [@msl-roslyn-semantica].
+
+### Um verificador de `async void`
+
+O programa abaixo junta as duas APIs e retoma o capítulo 8. Ele examina um trecho de código em uma cadeia de caracteres e avisa de todo método `async void` que não parece tratador de evento, a diretriz do capítulo 8, que vem do artigo de Stephen Cleary [@cleary-2013-boas-praticas]. O critério é uma heurística simples: dois parâmetros, o primeiro `object` e o segundo de um tipo cujo nome termina em `EventArgs`.
+
+É um programa de console que usa o Roslyn como biblioteca, e não um analisador empacotado e ligado à compilação pela API de diagnósticos, caso que a documentação do SDK trata à parte [@msl-roslyn-sdk]. Ele usa a versão 5.13.0 do pacote `Microsoft.CodeAnalysis.CSharp` e o `net10.0`.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace VerificadorDeAsyncVoid
+{
+    class ColetorDeAsyncVoid : CSharpSyntaxWalker
+    {
+        public List<string> Avisos { get; } = new List<string>();
+
+        public override void VisitMethodDeclaration(MethodDeclarationSyntax metodo)
+        {
+            bool assincrono = metodo.Modifiers.Any(m => m.IsKind(SyntaxKind.AsyncKeyword));
+            bool semRetorno = metodo.ReturnType.ToString() == "void";
+            if (assincrono && semRetorno && !ParecidoComTratadorDeEvento(metodo))
+            {
+                string classe = ((ClassDeclarationSyntax)metodo.Parent).Identifier.Text;
+                int linha = metodo.GetLocation().GetLineSpan().StartLinePosition.Line + 1;
+                Avisos.Add("Aviso (linha " + linha + "): " + classe + "." + metodo.Identifier.Text
+                    + " é async void e não parece tratador de evento");
+            }
+            base.VisitMethodDeclaration(metodo);
+        }
+
+        static bool ParecidoComTratadorDeEvento(MethodDeclarationSyntax metodo)
+        {
+            var parametros = metodo.ParameterList.Parameters;
+            return parametros.Count == 2
+                && parametros[0].Type.ToString() == "object"
+                && parametros[1].Type.ToString().EndsWith("EventArgs");
+        }
+    }
+
+    class Program
+    {
+        const string CodigoAnalisado =
+@"using System;
+using System.Threading.Tasks;
+
+class Exemplo
+{
+    async void Dispara() { await Task.Delay(1); }
+    async void AoClicar(object remetente, EventArgs e) { await Task.Delay(1); }
+    async Task Correto() { await Task.Delay(1); }
+}";
+
+        const string CodigoComChamada =
+@"using System;
+class Teste { static void Main() { Console.WriteLine(""oi""); } }";
+
+        static void Main()
+        {
+            SyntaxTree arvore = CSharpSyntaxTree.ParseText(CodigoAnalisado);
+            CompilationUnitSyntax raiz = arvore.GetCompilationUnitRoot();
+            Console.WriteLine("Raiz: " + raiz.Kind() + ", " + raiz.Usings.Count + " using, "
+                + raiz.Members.Count + " membro");
+
+            var metodos = raiz.DescendantNodes().OfType<MethodDeclarationSyntax>().ToList();
+            Console.WriteLine("Métodos: " + string.Join(", ", metodos.Select(m => m.Identifier.Text)));
+
+            ColetorDeAsyncVoid coletor = new ColetorDeAsyncVoid();
+            coletor.Visit(raiz);
+            foreach (string aviso in coletor.Avisos)
+            {
+                Console.WriteLine(aviso);
+            }
+
+            SyntaxTree outra = CSharpSyntaxTree.ParseText(CodigoComChamada);
+            CSharpCompilation compilacao = CSharpCompilation.Create("Teste")
+                .AddReferences(
+                    MetadataReference.CreateFromFile(typeof(object).Assembly.Location),
+                    MetadataReference.CreateFromFile(typeof(Console).Assembly.Location))
+                .AddSyntaxTrees(outra);
+            SemanticModel modelo = compilacao.GetSemanticModel(outra);
+            InvocationExpressionSyntax chamada = outra.GetRoot()
+                .DescendantNodes().OfType<InvocationExpressionSyntax>().Single();
+            ISymbol simbolo = modelo.GetSymbolInfo(chamada).Symbol;
+            IMethodSymbol metodoChamado = (IMethodSymbol)simbolo;
+            Console.WriteLine("Símbolo: " + metodoChamado.ContainingType.ToDisplayString() + "."
+                + metodoChamado.Name + ", retorno " + metodoChamado.ReturnType.ToDisplayString());
+
+            const string comInterpolacao = "class C { string S(string n) { return $\"oi {n}\"; } }";
+            foreach (LanguageVersion versao in new[] { LanguageVersion.CSharp5, LanguageVersion.CSharp6 })
+            {
+                CSharpParseOptions opcoes = CSharpParseOptions.Default.WithLanguageVersion(versao);
+                CSharpCompilation modo = CSharpCompilation.Create("Modo", options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary))
+                    .AddReferences(MetadataReference.CreateFromFile(typeof(object).Assembly.Location))
+                    .AddSyntaxTrees(CSharpSyntaxTree.ParseText(comInterpolacao, opcoes));
+                List<string> erros = modo.GetDiagnostics()
+                    .Where(d => d.Severity == DiagnosticSeverity.Error).Select(d => d.Id).ToList();
+                Console.WriteLine("Modo " + versao + ": " + (erros.Count == 0 ? "sem erros" : string.Join(", ", erros)));
+            }
+        }
+    }
+}
+```
+
+A saída tem seis linhas:
+
+```text
+Raiz: CompilationUnit, 2 using, 1 membro
+Métodos: Dispara, AoClicar, Correto
+Aviso (linha 6): Exemplo.Dispara é async void e não parece tratador de evento
+Símbolo: System.Console.WriteLine, retorno void
+Modo CSharp5: CS8026
+Modo CSharp6: sem erros
+```
+
+As três primeiras linhas usam a sintaxe: a raiz, os métodos e o aviso, com o número da linha obtido do próprio nó. O método `AoClicar` não recebe aviso, porque casa com a heurística, e `Correto` devolve `Task`. A quarta linha usa a semântica: o modelo liga a chamada ao método `WriteLine` de `System.Console`, o que só é possível porque a compilação recebeu as referências aos *assemblies* de `object` e de `Console` [@msl-roslyn-semantica]. As duas últimas mostram o próprio Roslyn recusando uma interpolação de cadeias no modo C# 5 e aceitando no C# 6, tema da próxima seção.
+
+### O C# 6.0
+
+A página de histórico lista os recursos do C# 6.0: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão, o operador de propagação de null, a interpolação de cadeias e o `nameof`, além de inicializadores de índice, `await` em blocos `catch` e `finally` e valores padrão para propriedades somente de leitura. Segundo ela, o padrão que une os recursos é eliminar código repetitivo, para o texto ficar mais curto e legível [@msl-historia-csharp].
+
+Mads Torgersen declarou o objetivo de design em uma postagem de 2014 ou anterior: melhorar cenários simples do dia a dia, sem acrescentar muita bagagem conceitual. A página não traz a data, e os comentários mais antigos são de 20 de novembro de 2014. Ela descreve a versão de visualização do Visual Studio 2015 e avisa que alguns desenhos mudaram depois [@csharpfaq-csharp6]. Por isso, para a lista de recursos, o livro usa a página de histórico.
+
+A @tbl-recursos-csharp6 mostra onde cada recurso aparece no programa abaixo e onde a documentação o descreve.
+
+| Recurso | No programa | Fonte |
+| --- | --- | --- |
+| Interpolação de cadeias | `$"Olá, {Nome}!"` | [@msl-interpolacao] |
+| Operador `?.` | `Apelido?.Length` | [@msl-acesso-membros] |
+| `nameof` | `nameof(parametro)` | [@msl-nameof] |
+| Membro com corpo de expressão | `Saudacao => ...` | [@msl-operador-lambda] |
+| `using static` | `using static System.Math;` | [@msl-diretiva-using] |
+| Propriedade automática com valor inicial | `Nome { get; } = "Ada"` | [@msl-historia-csharp] |
+| Filtro de exceção | `catch (...) when (...)` | [@msl-historia-csharp] |
+| Inicializador de índice | `["um"] = 1` | [@msl-historia-csharp] |
+
+: Recursos do C# 6.0 no programa do capítulo {#tbl-recursos-csharp6}
+
+Cinco deles têm página própria na Learn. O `$` marca uma cadeia como interpolada, com expressões entre chaves, e a página diz que o compilador costuma transformá-la em uma chamada a `String.Format` [@msl-interpolacao]. O `?.` faz o acesso ao membro só se o operando não for `null`; do contrário o resultado é `null`, e o resto da cadeia de acessos não é avaliado [@msl-acesso-membros].
+
+O `nameof` produz o nome de uma variável, tipo ou membro como constante de cadeia, avaliada na compilação [@msl-nameof]. O corpo de expressão tem a forma `membro => expressão;` [@msl-operador-lambda].
+
+O `using static` nomeia um tipo cujos membros estáticos se usam sem o nome do tipo [@msl-diretiva-using]. Para os três últimos recursos da tabela, a página de histórico só os lista, e o comportamento é o que o programa mostra.
+
+Arquivo `Program.cs`:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using static System.Math;
+
+namespace RecursosDoCSharp6
+{
+    class Pessoa
+    {
+        public string Nome { get; } = "Ada";
+        public string Apelido { get; set; }
+        public string Saudacao => $"Olá, {Nome}!";
+        public int TamanhoDoApelido => Apelido?.Length ?? 0;
+    }
+
+    class Program
+    {
+        static void Validar(string parametro)
+        {
+            if (parametro == null)
+            {
+                throw new ArgumentNullException(nameof(parametro));
+            }
+        }
+
+        static void Tentar(string mensagem)
+        {
+            try
+            {
+                try
+                {
+                    throw new InvalidOperationException(mensagem);
+                }
+                catch (InvalidOperationException excecao) when (excecao.Message.StartsWith("fatal"))
+                {
+                    Console.WriteLine("Filtro aceitou: " + excecao.Message);
+                }
+            }
+            catch (InvalidOperationException excecao)
+            {
+                Console.WriteLine("Filtro recusou: " + excecao.Message);
+            }
+        }
+
+        static void Main()
+        {
+            Pessoa pessoa = new Pessoa();
+            Console.WriteLine(pessoa.Saudacao);
+            Console.WriteLine($"Tamanho do apelido: {pessoa.TamanhoDoApelido}");
+            pessoa.Apelido = "Lovelace";
+            Console.WriteLine($"Tamanho do apelido: {pessoa.TamanhoDoApelido}");
+
+            try { Validar(null); }
+            catch (ArgumentNullException excecao) { Console.WriteLine("nameof deu: " + excecao.ParamName); }
+
+            Console.WriteLine($"Raiz de 16: {Sqrt(16)}");
+
+            Dictionary<string, int> numeros = new Dictionary<string, int> { ["um"] = 1, ["dois"] = 2 };
+            Console.WriteLine($"dois = {numeros["dois"]}");
+
+            Tentar("fatal: disco cheio");
+            Tentar("falha comum");
+        }
+    }
+}
+```
+
+A saída tem oito linhas:
+
+```text
+Olá, Ada!
+Tamanho do apelido: 0
+Tamanho do apelido: 8
+nameof deu: parametro
+Raiz de 16: 4
+dois = 2
+Filtro aceitou: fatal: disco cheio
+Filtro recusou: falha comum
+```
+
+O programa só usa recursos do C# 6.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `6`) e confere que o modo do C# 5 o recusa. O erro é o `CS8026`, e, entre as mensagens, o compilador cita `using static`, `auto property initializer` e `readonly automatically implemented properties`.
+
+### O C# 6.0 e o Roslyn
+
+A página de histórico diz que a versão 6.0 saiu com o Roslyn [@msl-historia-csharp]. A postagem de Torgersen apresenta os recursos e não trata do Roslyn [@csharpfaq-csharp6]. Nenhuma fonte do capítulo diz que o Roslyn tenha tornado o C# 6.0 possível ou que os recursos tenham dependido dele. A leitura do livro é que as duas coisas chegaram juntas, e a ligação entre elas é de data. [a verificar: notas da versão do C# 6.0 e palestras da equipe do compilador sobre o design dos recursos, em documento da época]
+
+O volume 2 (previsto e ainda não publicado) fica fora deste livro; o Roslyn é tratado neste capítulo.
+
+### Linha do tempo do capítulo
+
+A @tbl-linha-roslyn reúne os marcos. As datas de outubro de 2011 e de novembro de 2014 são as dos comentários mais antigos, porque as páginas não trazem a data de publicação.
+
+| Data | Marco | Fonte |
+| --- | --- | --- |
+| até out. 2011 | Visão prévia (CTP) do Roslyn | [@somasegar-roslyn-ctp; @lippert-roslyn-preview] |
+| 3 abr. 2014 | Hejlsberg abre o código do Roslyn | [@green-2015-roslyn-ano-aberto] |
+| 3 abr. 2014 | Postagem "The Next Generation of .NET" | [@dotnet-2014-proxima-geracao] |
+| até nov. 2014 | Postagem de Torgersen sobre o C# 6 | [@csharpfaq-csharp6] |
+| 6 abr. 2015 | Retrospectiva do primeiro ano de código aberto | [@green-2015-roslyn-ano-aberto] |
+| jul. 2015 | C# 6.0, com o Visual Studio 2015 | [@msl-historia-csharp] |
+
+: Marcos do Roslyn e do C# 6.0 {#tbl-linha-roslyn}
+
+## Exemplos
+
+### Exemplo 1: ler a saída do filtro de exceção
+
+No programa dos recursos do C# 6.0, as duas últimas linhas são "Filtro aceitou: fatal: disco cheio" e "Filtro recusou: falha comum". Por que a segunda mensagem sai do `catch` de fora, e não do de dentro?
+
+Resposta: porque o filtro `when` do `catch` de dentro só aceita mensagens que começam com "fatal". Com "falha comum", o filtro dá falso, o `catch` de dentro não trata a exceção e ela segue para o de fora.
+
+### Exemplo 2: por que a compilação precisa de referências
+
+No verificador, a compilação recebe referências aos *assemblies* de `object` e de `Console`. O que mudaria sem a referência a `Console`?
+
+Resposta: a compilação não teria o assembly em que `Console` está definido, e o modelo semântico não teria como ligar a chamada `Console.WriteLine` ao símbolo do método. Como o tutorial mostra, a lista de *namespaces* da compilação traz só os dos assemblies referenciados [@msl-roslyn-semantica].
+
+### Exemplo 3: separar fato de interpretação
+
+Considere a frase "O Roslyn tornou o C# 6.0 possível". Separe o que as fontes do capítulo sustentam do que elas não sustentam e reescreva a frase.
+
+Resposta: a página de histórico diz que o C# 6.0 saiu em julho de 2015 e que o Roslyn foi lançado junto [@msl-historia-csharp]. Nenhuma fonte do capítulo diz que o Roslyn fosse necessário para os recursos. A frase reescrita: o C# 6.0 e o Roslyn saíram juntos em 2015, e as fontes do capítulo não dizem que um tenha dependido do outro.
+
+## Resumo
+
+- O Roslyn abriu a caixa-preta do compilador: as APIs dão acesso ao que o compilador sabe do código [@msl-roslyn-sdk]. Elas cobrem a árvore sintática, a tabela de símbolos, o modelo semântico e a emissão [@msl-roslyn-modelo].
+- A visão prévia tem postagens com comentários de outubro de 2011 [@lippert-roslyn-preview]. O código foi aberto em 3 de abril de 2014, primeiro no CodePlex e depois no GitHub [@green-2015-roslyn-ano-aberto].
+- A API de sintaxe lê a estrutura do código [@msl-roslyn-sintaxe]. A de semântica responde pelo sentido, sobre uma compilação com referências [@msl-roslyn-semantica].
+- O C# 6.0, de julho de 2015, trouxe recursos que cortam código repetitivo, como a interpolação, o `?.` e o `nameof` [@msl-historia-csharp].
+- As fontes do capítulo dizem que o C# 6.0 e o Roslyn saíram juntos, e não que um dependeu do outro [@msl-historia-csharp].
+
+## Exercícios
+
+1. Execute os dois programas do capítulo, se tiver o SDK do .NET, e confira que o verificador mostra seis linhas e o programa dos recursos do C# 6, oito. Anote a versão do SDK.
+2. Qual é a missão das APIs do Roslyn, segundo a documentação do SDK?
+3. Cite as quatro fases do compilador que o Roslyn expõe e o modelo de objetos de cada uma.
+4. Que duas propriedades o texto atribui às árvores sintáticas, e o que significa a primeira?
+5. Por que a compilação do exemplo recebe referências a *assemblies*?
+6. Quando o código do Roslyn foi aberto, e onde foi publicado primeiro e depois?
+7. Cite duas limitações da visão prévia do Roslyn de 2011.
+8. Que aviso o verificador do capítulo emite, e por que o método `AoClicar` não recebe aviso?
+9. Que erro o compilador aponta ao compilar o programa dos recursos do C# 6.0 no modo C# 5, e que recursos ele cita?
+10. Cite cinco recursos do C# 6.0 que a página de histórico lista.
+
+## Gabarito dos exercícios {.unnumbered}
+
+1. A resposta depende da versão instalada. No teste do texto, foi o SDK 10.0.202, com seis linhas no verificador e oito no programa dos recursos do C# 6.
+2. Abrir a caixa-preta dos compiladores; com o Roslyn, o compilador vira uma plataforma, com APIs para tarefas ligadas ao código [@msl-roslyn-sdk].
+3. Análise, com a árvore sintática; declaração, com a tabela de símbolos; ligação, com o resultado da análise semântica; e emissão, com a API que produz IL [@msl-roslyn-modelo].
+4. São de fidelidade total, pois escrever a árvore em texto reproduz o texto original, e imutáveis [@msl-roslyn-sintaxe].
+5. Porque a compilação é o projeto como o compilador o vê, com arquivos e referências, e só conhece o que as referências trazem [@msl-roslyn-semantica].
+6. Em 3 de abril de 2014; primeiro no CodePlex e depois no GitHub [@green-2015-roslyn-ano-aberto].
+7. Por exemplo: o CTP aceitava só um subconjunto de cada linguagem [@somasegar-roslyn-ctp]; a análise semântica estava longe de pronta, e a versão era de qualidade anterior à beta [@lippert-roslyn-preview].
+8. O aviso é "Exemplo.Dispara é async void e não parece tratador de evento"; o `AoClicar` tem dois parâmetros, `object` e um tipo terminado em `EventArgs`, e por isso a heurística o trata como tratador de evento.
+9. O `CS8026`, citando `using static`, `auto property initializer` e `readonly automatically implemented properties`.
+10. Por exemplo: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão e interpolação de cadeias [@msl-historia-csharp].

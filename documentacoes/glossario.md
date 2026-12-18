@@ -44,6 +44,8 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | `Span<T>` | Tipo que representa uma região contígua de memória, do C# 7.2. Sempre em código | span (solto) |
 | analisador | Componente que examina o código em busca de problemas, sobre o Roslyn. "analisador" no texto, *analyzer* só ao citar a ferramenta | analyzer (sem tradução) |
 | *source generator* (gerador de código-fonte) | Componente que gera código durante a compilação, sobre o Roslyn | gerador de código (sem "-fonte") |
+| árvore sintática | Representação em árvore do texto do código, produzida pela fase de análise do compilador; no Roslyn guarda todo o texto e não muda depois de criada. *Syntax tree* só ao citar o tipo `SyntaxTree` | árvore de sintaxe, AST |
+| modelo semântico | O que o Roslyn responde sobre o significado do código (símbolos e tipos), a partir de uma compilação com as referências. `SemanticModel` só ao citar o tipo | modelo de semântica |
 | ECMA-334 | Padrão da Ecma para a linguagem C#. Grafia `ECMA-334`; a organização é `Ecma` | ECMA 334 |
 | ISO/IEC 23270 | Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270` | ISO 23270 |
 | a verificar | Marca no texto e nos documentos para data, versão ou fato ainda não conferido em fonte. Some quando a fonte é lida e citada | a confirmar, TODO |
