@@ -25,12 +25,12 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | 13 | C# 9 e 10: records, top-level statements, global usings | Parte V | ~30 | 21/06/2027 | 02/07/2027 | v0.6.0 · Parte V |
 | 14 | C# 11 e 12: raw strings, generic math, primary constructors | Parte V | ~30 | 05/07/2027 | 16/07/2027 | v0.6.0 · Parte V |
 | 15 | C# 13, 14 e 15: o presente e o que está em discussão | Parte V | ~25 | 19/07/2027 | 23/07/2027 | v0.6.0 · Parte V |
-| 16 | Ferramentas: Visual Studio, VS Code, Rider, analyzers | Parte VI | ~25 | 26/07/2027 | 30/07/2027 | v0.7.0 · Parte VI e apêndices |
-| 17 | Pessoas e comunidade | Parte VI | ~20 | 02/08/2027 | 06/08/2027 | v0.7.0 · Parte VI e apêndices |
-| 18 | C# frente a Java, Kotlin, TypeScript e Rust | Parte VI | ~30 | 09/08/2027 | 20/08/2027 | v0.7.0 · Parte VI e apêndices |
-| 19 | Lições de design e o futuro | Parte VI | ~20 | 23/08/2027 | 27/08/2027 | v0.7.0 · Parte VI e apêndices |
-| A–D | Apêndices | — | ~30 | 16/08/2027 | 31/08/2027 | v0.7.0 · Parte VI e apêndices |
-| — | Revisão técnica, de português e publicação KDP | — | — | 01/09/2027 | 30/09/2027 | v1.0.0 · Revisão e publicação KDP |
+| 16 | Ferramentas: Visual Studio, VS Code, Rider, analyzers | Parte VI | ~25 | 26/07/2027 | 30/07/2027 | v0.7.0 · Parte VI |
+| 17 | Pessoas e comunidade | Parte VI | ~20 | 02/08/2027 | 06/08/2027 | v0.7.0 · Parte VI |
+| 18 | C# frente a Java, Kotlin, TypeScript e Rust | Parte VI | ~30 | 09/08/2027 | 20/08/2027 | v0.7.0 · Parte VI |
+| 19 | Lições de design e o futuro | Parte VI | ~20 | 23/08/2027 | 27/08/2027 | v0.7.0 · Parte VI |
+| A–D | Apêndices | — | ~30 | 16/08/2027 | 31/08/2027 | v0.7.0 · Parte VI |
+| — | Revisão técnica, de português e publicação KDP | — | — | 01/09/2027 | 30/09/2027 | v1.2.0 · Publicação KDP |
 
 ## Milestones
 
@@ -41,8 +41,14 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | v0.4.0 · Parte III | Parte III, A linguagem amadurece: capítulos 5 a 8 escritos e revisados pelo autor. | 30/04/2027 |
 | v0.5.0 · Parte IV | Parte IV, Roslyn e a abertura: capítulos 9 a 11 escritos e revisados pelo autor. | 18/06/2027 |
 | v0.6.0 · Parte V | Parte V, C# moderno: capítulos 12 a 15 escritos e revisados pelo autor. | 30/07/2027 |
-| v0.7.0 · Parte VI e apêndices | Parte VI, Ao redor da linguagem (capítulos 16 a 19), e os apêndices A a D. | 31/08/2027 |
-| v1.0.0 · Revisão e publicação KDP | Revisão técnica e de português do livro inteiro, capa, metadados e publicação na Amazon KDP. | 30/09/2027 |
+| v0.7.0 · Parte VI | Parte VI, Ao redor da linguagem (capítulos 16 a 19), e os apêndices A a D, que saíram nesta versão. | 31/08/2027 |
+| v0.8.0 · Revisão geral | Reservada para manter a numeração do volume 2; fechada, sem tarefas. A revisão geral entra na v1.2.0. | 05/09/2027 |
+| v0.9.0 · Apêndices | Reservada para manter a numeração do volume 2; fechada, sem tarefas, porque os apêndices saíram na v0.7.0. | 10/09/2027 |
+| v1.0.0 · Testes | Testes dos exemplos de código e dos scripts de conferência; fechada, sem tag. | 15/09/2027 |
+| v1.1.0 · Diagramas | Diagramas do projeto em `documentacoes/diagramas/`. | 20/09/2027 |
+| v1.2.0 · Publicação KDP | Revisão técnica e de português do livro inteiro, capa, metadados e publicação na Amazon KDP. | 30/09/2027 |
+| v1.3.0 · Verificação de links | Conferência semanal dos links do `referencias.bib`. | 31/10/2027 |
+| v1.4.0 · Publicação em produção | Publicação do livro em produção na Amazon KDP e registro do lançamento. | 30/11/2027 |
 
 ## Parte I. Antes do C# (1990–1999)
 
@@ -278,4 +284,4 @@ Fontes: os capítulos escritos, `documentacoes/glossario.md` e `documentacoes/fo
 
 ## Cronograma e esforço
 
-Estimativa de 1,5 hora de trabalho por página (pesquisa, escrita, exemplos e exercícios), registrada em cada tarefa. A revisão técnica e de português do livro inteiro e a preparação da publicação na KDP (capa, metadados, validação no Kindle Previewer) ficam em setembro de 2027, na milestone v1.0.0.
+Estimativa de 1,5 hora de trabalho por página (pesquisa, escrita, exemplos e exercícios), registrada em cada tarefa. A revisão técnica e de português do livro inteiro e a preparação da publicação na KDP (capa, metadados, validação no Kindle Previewer) ficam em setembro de 2027, na milestone v1.2.0.
