@@ -202,7 +202,7 @@ contem "nomeia a entrada sem citação" "$saida" "entrada que nenhum texto cita:
 case "$saida" in *"cita: citada"*|*"cita: junto"*|*"cita: narrada"*|*"cita: solta"*|*"cita: fim-de-frase"*) echo "FALHOU: acusou entrada citada"; falhas=$((falhas + 1)) ;; *) echo "ok: citação entre colchetes, em lista, narrativa e no fim da frase contam" ;; esac
 sh "$script" "$tmp/boa.bib" >/dev/null; status=$?
 verificar "só com o .bib, a falta de citação não é conferida" 0 "$status"
-# Casos de borda das citações: [-@chave], chave com ponto e dois-pontos, .bib vazio e pasta sem .qmd.
+# Entrada vazia: .bib sem entradas e pasta sem .qmd; casos de borda das citações: [-@chave], chave com ponto e dois-pontos, .bib vazio e pasta sem .qmd.
 mkdir "$tmp/textos2" "$tmp/vazia"
 printf '%s\n' 'Sem o autor [-@sem-autor]. Chave com ponto @a.b:c e com dois-pontos @d:e, no texto.' >"$tmp/textos2/cap.qmd"
 cat >"$tmp/borda.bib" <<'BIB'

@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Casos de entrada vazia nos testes dos scripts `conferir-aspas`, `conferir-citacoes`, `conferir-glossario`, `conferir-siglas`, `conferir-termos` e `conferir-versoes` (o `conferir-fontes` e o `renderizar-diagramas` já os tinham), e duas regras no `PADROES.md` da retrospectiva da v1.0.0: o auxiliar dos testes de integração fixa cultura e idioma e silencia a saída das ferramentas, e todo teste de script de conferência cobre a entrada vazia (tarefa #134).
 - O `conferir-fontes.sh` passa a acusar, no `referencias.bib`, a chave repetida e a entrada que nenhum texto cita, com teste unitário, e o `PADROES.md` ganha as regras da retrospectiva da v0.9.0: linha em branco antes da tabela com remissão, busca do valor antigo ao corrigir um fato, milestones iguais nos dois livros, `CHANGELOG.md` em ordem decrescente e o nome "Rascunho na KDP" da v1.2.0 (tarefa #130).
 
 ### Alterado

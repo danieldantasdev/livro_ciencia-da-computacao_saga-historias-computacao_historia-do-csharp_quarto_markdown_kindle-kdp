@@ -132,4 +132,17 @@ verificar "apêndices ausentes sem argumento saem com 2" 2 "$status"
 sh "$script" "$tmp/cap" "$tmp/vazio.txt" "$tmp/nao-existe.bib" >/dev/null 2>&1; status=$?
 verificar "bibliografia ausente sai com 2" 2 "$status"
 
+# Entrada vazia: .bib sem entradas e pasta sem .qmd saem com 2; .qmd vazio com .bib de verdade passa.
+mkdir "$tmp/sem-qmd" "$tmp/qmd-vazio"
+: >"$tmp/qmd-vazio/a.qmd"
+: >"$tmp/bib-vazio.bib"
+saida=$(sh "$script" "$tmp/qmd-vazio" "$tmp/vazio.txt" "$tmp/bib-vazio.bib" 2>&1); status=$?
+verificar ".bib sem entradas sai com 2" 2 "$status"
+contem "diz que o .bib não tem entrada" "$saida" "nenhuma entrada em"
+saida=$(sh "$script" "$tmp/sem-qmd" "$tmp/vazio.txt" "$tmp/ref.bib" 2>&1); status=$?
+verificar "pasta sem .qmd sai com 2" 2 "$status"
+contem "diz que não achou arquivo" "$saida" "nenhum arquivo .qmd encontrado"
+sh "$script" "$tmp/qmd-vazio" "$tmp/vazio.txt" "$tmp/ref.bib" >/dev/null 2>&1; status=$?
+verificar ".qmd vazio com .bib de verdade passa" 0 "$status"
+
 [ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }

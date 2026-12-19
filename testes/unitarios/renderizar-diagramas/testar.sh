@@ -47,6 +47,7 @@ mkdir "$tmp/com espaco" && cp -R "$tmp/r/." "$tmp/com espaco/"
 (cd "$tmp/com espaco" && MERMAID_JS="$tmp/falso.js" sh "$script" --preparar "$tmp/saida4")
 verificar "funciona numa pasta com espaço no nome" 0 $?
 
+# Entrada vazia: pasta sem a pasta de diagramas.
 mkdir "$tmp/vazio"
 (cd "$tmp/vazio" && MERMAID_JS="$tmp/falso.js" sh "$script" --preparar "$tmp/saida3" 2>/dev/null)
 verificar "sem pasta de diagramas, sai com 2" 2 $?
