@@ -14,6 +14,11 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Documento `documentacoes/publicacao-kdp.md`: os dados que vão ao painel da Amazon KDP (metadados, descrição da página e da série, palavras-chave e categorias propostas, direitos), o roteiro de envio e as decisões do Daniel que faltam, no molde do volume 2 e sem preço nem notas do painel, porque o repositório é público (tarefa #154).
 - Ajuste do EPUB para a KDP: depois de cada `quarto render`, o `ajustar-epub.sh` acrescenta ao EPUB o marco "Início da leitura", completa o endereço do índice e tira o `alt` das `div` das figuras, o que a KDP e o Kindle Previewer pediram no volume 2; fica registrado que o EPUB sai sem a capa dentro, e que a capa vai à parte no painel (tarefa #153).
 
+### Alterado
+
+- A lacuna de fonte e a data da consulta seguem o texto do volume 2: o livro diz "Nenhuma fonte do capítulo documenta X", "O capítulo não consultou X" e "consultada em", e não mais "O capítulo não leu X", "fonte lida" ou "lido em"; o glossário ganha o termo "fonte consultada" (e o apêndice C, o verbete), e o `conferir-termos.sh` passa a acusar a forma antiga (tarefa #158).
+
+
 ## [1.2.0] · Verificação de links - 2026-12-19
 
 ### Adicionado

@@ -128,6 +128,23 @@ contem "acusa o primeiro item" "$saida" '01.qmd:2: termo a evitar "lambdas"'
 contem "acusa o segundo item" "$saida" '01.qmd:3: termo a evitar "extension method"'
 case "$saida" in *01.qmd:4*) echo "FALHOU: acusou o termo com condição entre parênteses"; falhas=$((falhas + 1)) ;; *) echo "ok: termo com condição entre parênteses fica de fora" ;; esac
 
+# Fonte lida e "não leu" são formas a evitar; "consultada em" e a frase de lacuna do volume 2 passam.
+cat >"$tmp/glossario-fonte.md" <<'GLO'
+| Termo | O que é | Evitar |
+| --- | --- | --- |
+| fonte consultada | A fonte aberta e conferida antes de citar | fonte lida, fontes lidas, não leu, não lido, não lida, não lidos, não lidas, foi lido em, foi lida em, foram lidos em, foram lidas em |
+GLO
+mkdir "$tmp/cap-fonte"
+printf '%s\n' '# Capítulo' 'O capítulo não leu o artigo.' 'A página foi lida em 2026.' 'Cada fonte lida entra no apêndice.' 'Os textos ditos como não lidos.' >"$tmp/cap-fonte/01.qmd"
+printf '%s\n' '# Capítulo' 'O capítulo não consultou o artigo.' 'A página foi consultada em 2026.' 'Nenhuma fonte do capítulo documenta a data.' 'O arquivo pode ser lido em UTF-8.' >"$tmp/cap-fonte/02.qmd"
+saida=$(sh "$script" "$tmp/glossario-fonte.md" "$tmp/cap-fonte" "$tmp/vazio.txt" "$tmp/vazio.txt"); status=$?
+verificar "forma antiga de fonte lida falha" 1 "$status"
+contem "acusa \"não leu\"" "$saida" '01.qmd:2: termo a evitar "não leu" [erro]'
+contem "acusa \"foi lida em\"" "$saida" '01.qmd:3: termo a evitar "foi lida em" [erro]'
+contem "acusa \"não lidos\"" "$saida" '01.qmd:5: termo a evitar "não lidos" [erro]'
+contem "acusa \"fonte lida\"" "$saida" '01.qmd:4: termo a evitar "fonte lida" [erro]'
+case "$saida" in *02.qmd*) echo "FALHOU: forma nova de consultada passa"; falhas=$((falhas + 1)) ;; *) echo "ok: forma nova de consultada passa" ;; esac
+
 # Entrada vazia: pasta sem nenhum .qmd sai com 2 e um .qmd vazio passa.
 mkdir "$tmp/sem-qmd" "$tmp/qmd-vazio"
 : >"$tmp/qmd-vazio/a.qmd"

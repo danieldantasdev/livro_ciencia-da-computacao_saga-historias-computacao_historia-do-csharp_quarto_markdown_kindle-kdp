@@ -123,6 +123,9 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 **_Fast-Track_ (via rápida)**
 :   Processo pelo qual a ISO/IEC JTC 1 adota um padrão já aprovado pela Ecma. Capítulo 4
 
+**fonte consultada**
+:   A fonte que o livro abriu e conferiu antes de citar. O texto dá a data da consulta ("consultada em"), e o que nenhuma fonte documenta vira uma frase de lacuna no próprio capítulo
+
 **_generics_ (genéricos)**
 :   Parâmetros de tipo em classes, métodos e interfaces (`List<T>`)
 
@@ -293,5 +296,5 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 
 ## Resumo
 
-- São 95 termos, na grafia que o livro adotou.
+- São 96 termos, na grafia que o livro adotou.
 - O livro usa cada termo com a grafia indicada no verbete.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Confere o referencias.bib: a fonte é uma só e leva uma chave só, e toda entrada diz quem a escreveu e quando foi lida.
+# Confere o referencias.bib: a fonte é uma só e leva uma chave só, e toda entrada diz quem a escreveu e quando foi consultada.
 # Uso: conferir-fontes.sh [referencias.bib [pasta-dos-textos]]
 # Sem argumento, lê o referencias.bib do livro e os .qmd de codigos-fontes/. Com só o .bib, não confere as citações.
 # Cinco achados, que falham (status 1):

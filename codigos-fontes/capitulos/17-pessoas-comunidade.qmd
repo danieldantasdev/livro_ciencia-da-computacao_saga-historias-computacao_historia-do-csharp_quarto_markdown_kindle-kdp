@@ -12,7 +12,7 @@ Ao terminar este capítulo, você será capaz de:
 
 ### Como o livro fala de pessoas
 
-As fontes deste capítulo foram lidas em 17 e 18 de dezembro de 2026, e o estado das páginas que mudam é o dessas datas. Três regras valem para tudo o que o capítulo diz de pessoas. A primeira: cada afirmação sobre uma pessoa tem uma fonte pública, e a fonte diz só o que a página diz. A segunda: o cargo vem como a página o dá e na data da página, porque um cargo muda e a página não o atualiza. A terceira: o livro só registra o que o trabalho da pessoa com o C# e com o .NET tem de público e de relevante para a história, e deixa de fora idade, endereço, família e saúde, mesmo quando alguma página traz esses dados. O capítulo não faz biografias.
+As fontes deste capítulo foram consultadas em 17 e 18 de dezembro de 2026, e o estado das páginas que mudam é o dessas datas. Três regras valem para tudo o que o capítulo diz de pessoas. A primeira: cada afirmação sobre uma pessoa tem uma fonte pública, e a fonte diz só o que a página diz. A segunda: o cargo vem como a página o dá e na data da página, porque um cargo muda e a página não o atualiza. A terceira: o livro só registra o que o trabalho da pessoa com o C# e com o .NET tem de público e de relevante para a história, e deixa de fora idade, endereço, família e saúde, mesmo quando alguma página traz esses dados. O capítulo não faz biografias.
 
 Quando uma página não traz o autor, o capítulo diz isso e só nomeia o autor se o endereço o indicar, com a ressalva. Quando o capítulo interpreta, a frase começa por "A leitura do livro é que".
 
