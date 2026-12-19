@@ -13,7 +13,8 @@ flowchart TD
         figuras["<b>Figuras</b><br/>figuras/<br/>Em dezembro de 2026, só o gerar-figura.sh e o README"]
         texto["<b>Texto</b><br/>capitulos/ e apendices/, em .qmd<br/>19 capítulos, 4 apêndices e o prefácio"]
         refs["<b>Referências</b><br/>referencias.bib<br/>213 entradas, citadas com [@chave]"]
-        estilo["<b>Estilo do EPUB</b><br/>templates/epub.css<br/>Figuras centralizadas e tabelas com borda"]
+        estilo["<b>Estilo do EPUB</b><br/>templates/epub.css<br/>Roxo da saga em títulos, links e tabelas; figuras centralizadas"]
+        capa["<b>Capa</b><br/>capa/<br/>Modelo, fontes e volume-1/ (capa.jpg), gerados por gerar-capa.sh; a capa vai à parte para o painel da KDP"]
         quarto["<b>Quarto</b><br/>_quarto.yml<br/>Ordem dos capítulos e os formatos EPUB e PDF"]
         conferencia["<b>Conferência do texto</b><br/>scripts/, em sh<br/>Termos, aspas, fontes, versões, citações, siglas e glossário (a pasta traz também o renderizar-diagramas.sh, de apoio)"]
         livro["<b>Livro gerado</b><br/>_book/<br/>O EPUB e o PDF"]
@@ -26,7 +27,8 @@ flowchart TD
     texto -->|"lido na ordem do _quarto.yml"| quarto
     refs -->|"bibliografia"| quarto
     estilo -->|"usado no formato EPUB"| quarto
+    capa -.->|"não entra no EPUB"| livro
     quarto -->|"gera o EPUB e o PDF"| livro
 ```
 
-**Legenda:** cada caixa é uma pasta ou um arquivo de `codigos-fontes/`, com o caminho na segunda linha. A seta cheia é o que o Quarto lê para gerar o livro. A tracejada é o que não entra no livro: os exemplos, que o texto cita e o EPUB não inclui; as figuras, que só terão arquivo quando houver a primeira; e a conferência do texto, que roda no CI e não faz parte do livro. Em dezembro de 2026, a pasta `capa/` guarda só a fonte Inter e a licença; o modelo da capa ainda não está no repositório, e por isso não tem caixa. Este livro não tem passo de ajuste do EPUB depois da geração. Fica de fora quem testa os exemplos (`testes/integracoes/`, em `conteineres/testes.md`) e quem roda a geração no CI (em `sequencias/publicar-depois-do-merge.md`).
+**Legenda:** cada caixa é uma pasta ou um arquivo de `codigos-fontes/`, com o caminho na segunda linha. A seta cheia é o que o Quarto lê para gerar o livro. A tracejada é o que não entra no livro: os exemplos, que o texto cita e o EPUB não inclui; as figuras, que só terão arquivo quando houver a primeira; a capa, cujo `capa.jpg` fica fora do EPUB (o `_quarto.yml` não tem `epub-cover-image`) e é enviado à parte, na etapa de capa do painel da KDP; e a conferência do texto, que roda no CI e não faz parte do livro. Este livro não tem passo de ajuste do EPUB depois da geração. Fica de fora quem testa os exemplos (`testes/integracoes/`, em `conteineres/testes.md`) e quem roda a geração no CI (em `sequencias/publicar-depois-do-merge.md`).
