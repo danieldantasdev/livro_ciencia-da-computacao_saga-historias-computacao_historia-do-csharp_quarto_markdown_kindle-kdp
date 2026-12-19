@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Páginas "Agradecimentos" e "Sobre o autor" no começo do livro, depois do prefácio, como no volume 2; o texto é um rascunho vindo do volume 2, que o Daniel revisa no PR (tarefa #156).
 - Acabamento do PDF e do EPUB como no volume 2: código longo quebra a linha no PDF, o rodapé leva o número da página, e, no EPUB, a tabela e a imagem ocupam 100% da largura, o cabeçalho da tabela ganha borda de baixo e os títulos usam fonte com serifa; o autor nos metadados dos dois formatos passa a ser "Daniel Dantas", no lugar do nome de usuário (tarefa #155).
 - Documento `documentacoes/publicacao-kdp.md`: os dados que vão ao painel da Amazon KDP (metadados, descrição da página e da série, palavras-chave e categorias propostas, direitos), o roteiro de envio e as decisões do Daniel que faltam, no molde do volume 2 e sem preço nem notas do painel, porque o repositório é público (tarefa #154).
 - Ajuste do EPUB para a KDP: depois de cada `quarto render`, o `ajustar-epub.sh` acrescenta ao EPUB o marco "Início da leitura", completa o endereço do índice e tira o `alt` das `div` das figuras, o que a KDP e o Kindle Previewer pediram no volume 2; fica registrado que o EPUB sai sem a capa dentro, e que a capa vai à parte no painel (tarefa #153).
