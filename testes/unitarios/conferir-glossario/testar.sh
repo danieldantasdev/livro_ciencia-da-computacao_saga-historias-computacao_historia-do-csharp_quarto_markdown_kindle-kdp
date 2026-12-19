@@ -84,4 +84,19 @@ saida=$(sh "$script" "$tmp/g-vazio.md" "$tmp/ap-vazio.qmd"); status=$?
 verificar "glossário e apêndice vazios falham pelo resumo sem contagem" 1 "$status"
 contem "aponta o resumo sem contagem" "$saida" "não traz a linha"
 
+# Termo só do projeto (lista de exceção) não precisa estar no apêndice; sem a lista, o mesmo termo falta.
+printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' '| C# | A linguagem | C Sharp |' '| Cor do volume | Do processo | tema |' >"$tmp/g-proj.md"
+printf '%s\n' '**C#**' ':   A linguagem' '' '- São 1 termos.' >"$tmp/a-proj.qmd"
+printf '%s\n' '# comentário' 'Cor do volume' >"$tmp/so-projeto.txt"
+sh "$script" "$tmp/g-proj.md" "$tmp/a-proj.qmd" "$tmp/so-projeto.txt" >/dev/null; status=$?
+verificar "termo da lista de só do projeto fora do apêndice passa" 0 "$status"
+saida=$(sh "$script" "$tmp/g-proj.md" "$tmp/a-proj.qmd" "$tmp/nao-existe.txt"); status=$?
+verificar "o mesmo termo sem a lista falha" 1 "$status"
+contem "aponta o termo que falta" "$saida" "falta no apêndice C: cor do volume"
+# A lista não esconde termo a mais no apêndice.
+printf '%s\n' '**C#**' ':   A' '' '**Cor do volume**' ':   X' '' '**outro**' ':   Y' '' '- São 3 termos.' >"$tmp/a-proj2.qmd"
+saida=$(sh "$script" "$tmp/g-proj.md" "$tmp/a-proj2.qmd" "$tmp/so-projeto.txt"); status=$?
+verificar "a lista não esconde termo a mais no apêndice" 1 "$status"
+contem "aponta o termo a mais" "$saida" "não está no glossário: outro"
+
 [ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }
