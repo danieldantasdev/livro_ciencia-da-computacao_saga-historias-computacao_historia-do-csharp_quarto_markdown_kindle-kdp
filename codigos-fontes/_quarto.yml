@@ -17,6 +17,8 @@ book:
   author: "Daniel Dantas"
   chapters:
     - index.qmd
+    - agradecimentos.qmd
+    - sobre-o-autor.qmd
     - capitulos/01-introducao.qmd
     - capitulos/02-mundo-antes.qmd
     - capitulos/03-projeto-cool.qmd
