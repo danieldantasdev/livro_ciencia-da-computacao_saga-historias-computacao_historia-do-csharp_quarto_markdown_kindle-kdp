@@ -6,6 +6,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Alterado
+
+- Versão 1.1.0 renomeada de Publicação KDP para Rascunho na KDP, nos dois livros, porque ela só deixa o livro como rascunho no painel; a publicação de fato é a da 1.3.0. A milestone e o título do release acompanham o nome novo, e a numeração não muda (tarefa #128).
+
 ## [1.0.0] · Diagramas - 2026-12-18
 
 ### Adicionado

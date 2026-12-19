@@ -13,7 +13,7 @@ timeline
         14 de dezembro de 2026 : v0.1.0 Estrutura inicial : v0.2.0 Parte I
         15 de dezembro de 2026 : v0.3.0 Parte II : v0.4.0 Parte III : v0.5.0 Parte IV : v0.6.0 Parte V
         16 de dezembro de 2026 : v0.7.0 Apêndices : v0.8.0 Revisão geral
-        18 de dezembro de 2026 : v0.9.0 Testes : v1.0.0 Diagramas : v1.1.0 Publicação KDP
+        18 de dezembro de 2026 : v0.9.0 Testes : v1.0.0 Diagramas : v1.1.0 Rascunho na KDP
     section .NET, planejadas
         31 de agosto de 2027 : v1.2.0 Verificação de links
         30 de setembro de 2027 : v1.3.0 Publicação em produção
@@ -22,7 +22,7 @@ timeline
         17 de dezembro de 2026 : v0.2.0 Parte I : v0.3.0 Parte II : v0.4.0 Parte III : v0.5.0 Parte IV
         18 de dezembro de 2026 : v0.6.0 Parte V : v0.7.0 Parte VI e apêndices : v0.8.0 Revisão geral : v1.0.0 Diagramas
     section C#, planejadas
-        30 de setembro de 2027 : v1.1.0 Publicação KDP
+        30 de setembro de 2027 : v1.1.0 Rascunho na KDP
         31 de outubro de 2027 : v1.2.0 Verificação de links
         30 de novembro de 2027 : v1.3.0 Publicação em produção
 ```
