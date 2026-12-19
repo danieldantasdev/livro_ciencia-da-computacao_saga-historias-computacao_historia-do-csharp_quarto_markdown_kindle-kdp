@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1332" width="1000" height="1332">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Marcos do mundo antes do C#</title>
+<desc>Linha do tempo com doze marcos, em ordem de data e sem escala: 1969–1973, Surge o C, no Bell Labs; 1978, Livro de Kernighan e Ritchie; out. 1979, Funciona o Cpre, que acrescenta classes ao C; dez. 1983, O nome C++ entra na versão final de um texto; fim de 1989, O comitê ANSI conclui o relatório do padrão do C; 1991, Início do projeto que daria origem ao Java; 23 maio 1995, A Sun anuncia o Java; 23 jan. 1996, A JavaSoft disponibiliza o Java 1.0; mar. 1996, Microsoft e Sun assinam o contrato de licença do Java; 1996, Hejlsberg deixa a Borland e entra na Microsoft; out. 1997, A Sun abre processo contra a Microsoft; 23 jan. 2001, Acordo encerra a disputa.</desc>
+<rect width="1000" height="1332" fill="#FFFFFF"/>
+<line x1="340" y1="62" x2="340" y2="1272" stroke="#5B3BB0" stroke-width="6"/>
+<circle cx="340" cy="62" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="73" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">1969–1973</text>
+<text x="386" y="73" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Surge o C, no Bell Labs</text>
+<circle cx="340" cy="140" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="151" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">1978</text>
+<text x="386" y="151" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Livro de Kernighan e Ritchie</text>
+<circle cx="340" cy="218" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="229" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">out. 1979</text>
+<text x="386" y="229" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Funciona o Cpre, que</text>
+<text x="386" y="273" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">acrescenta classes ao C</text>
+<circle cx="340" cy="340" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="351" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">dez. 1983</text>
+<text x="386" y="351" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O nome C++ entra na versão</text>
+<text x="386" y="395" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">final de um texto</text>
+<circle cx="340" cy="462" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="473" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">fim de 1989</text>
+<text x="386" y="473" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O comitê ANSI conclui o</text>
+<text x="386" y="517" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">relatório do padrão do C</text>
+<circle cx="340" cy="584" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="595" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">1991</text>
+<text x="386" y="595" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Início do projeto que</text>
+<text x="386" y="639" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">daria origem ao Java</text>
+<circle cx="340" cy="706" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="717" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">23 maio 1995</text>
+<text x="386" y="717" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">A Sun anuncia o Java</text>
+<circle cx="340" cy="784" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="795" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">23 jan. 1996</text>
+<text x="386" y="795" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">A JavaSoft disponibiliza</text>
+<text x="386" y="839" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">o Java 1.0</text>
+<circle cx="340" cy="906" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="917" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">mar. 1996</text>
+<text x="386" y="917" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Microsoft e Sun assinam o</text>
+<text x="386" y="961" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">contrato de licença do Java</text>
+<circle cx="340" cy="1028" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="1039" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">1996</text>
+<text x="386" y="1039" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Hejlsberg deixa a Borland</text>
+<text x="386" y="1083" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">e entra na Microsoft</text>
+<circle cx="340" cy="1150" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="1161" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">out. 1997</text>
+<text x="386" y="1161" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">A Sun abre processo contra</text>
+<text x="386" y="1205" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">a Microsoft</text>
+<circle cx="340" cy="1272" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="1283" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">23 jan. 2001</text>
+<text x="386" y="1283" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Acordo encerra a disputa</text>
+</svg>
