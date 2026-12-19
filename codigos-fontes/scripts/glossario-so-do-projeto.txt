@@ -1,2 +1,3 @@
 # Termos do documentacoes/glossario.md que são do processo do projeto e não do livro: não entram no apêndice C.
 # Um termo por linha, como está na primeira coluna do glossário; linha com # é comentário.
+Figura
