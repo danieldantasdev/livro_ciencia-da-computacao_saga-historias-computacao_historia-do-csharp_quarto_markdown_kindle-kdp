@@ -36,6 +36,11 @@ saida=$(sh "$script" "$tmp/glossario.md" "$tmp/cap" "$tmp/avisos.txt" "$tmp/vazi
 verificar "capítulo da lista com aviso não falha" 0 "$status"
 contem "marca o achado como aviso" "$saida" "[aviso]"
 
+# Nome que só está contido em outro da lista ("101.qmd" lista, "01.qmd" capítulo) não é capítulo com aviso.
+mkdir "$tmp/capx"; cp "$tmp/cap/01.qmd" "$tmp/capx/01.qmd"; echo "101.qmd" >"$tmp/avisos-x.txt"
+sh "$script" "$tmp/glossario.md" "$tmp/capx" "$tmp/avisos-x.txt" "$tmp/vazio.txt" >/dev/null; status=$?
+verificar "nome contido em outro da lista não é aviso" 1 "$status"
+
 echo "limite" >"$tmp/ignorados.txt"
 printf '%s\n' 'O limite aparece.' >"$tmp/cap/03.qmd"; rm "$tmp/cap/01.qmd"
 sh "$script" "$tmp/glossario.md" "$tmp/cap" "$tmp/vazio.txt" "$tmp/vazio.txt" >/dev/null; status=$?
@@ -101,6 +106,27 @@ verificar "pasta sem arquivo sai com 2" 2 "$status"
 rm -r "$raiz/codigos-fontes/apendices"
 (cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
 verificar "apêndices ausentes sem argumento saem com 2" 2 "$status"
+
+# Normalização do ignorado (linha inteira, não pedaço) e da chave de citação (não é prosa).
+mkdir "$tmp/capn"
+printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' '| restrição | Condição de tipo | limite, limites |' '| lambda | Função | lambdas |' >"$tmp/glossario-n.md"
+echo "limite" >"$tmp/ignorados-n.txt"
+printf '%s\n' '# Capítulo' 'Os limites aparecem aqui.' >"$tmp/capn/01.qmd"
+saida=$(sh "$script" "$tmp/glossario-n.md" "$tmp/capn" "$tmp/vazio.txt" "$tmp/ignorados-n.txt"); status=$?
+verificar "termo ignorado vale só como linha inteira" 1 "$status"
+contem "ainda acusa o termo que só contém o ignorado" "$saida" '01.qmd:2: termo a evitar "limites" [erro]'
+printf '%s\n' '# Capítulo' 'A fonte [@msl-lambdas] descreve a função.' >"$tmp/capn/01.qmd"
+sh "$script" "$tmp/glossario-n.md" "$tmp/capn" "$tmp/vazio.txt" "$tmp/ignorados-n.txt" >/dev/null; status=$?
+verificar "termo dentro da chave de citação não é achado" 0 "$status"
+
+# Itens da coluna Evitar separados por vírgula sem espaço, e item com condição entre parênteses fica de fora.
+printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' '| lambda | Função | lambdas,extension method, tuple (sozinho) |' >"$tmp/glossario-v.md"
+printf '%s\n' '# Capítulo' 'Usamos lambdas aqui.' 'Veja o extension method.' 'Um tuple (sozinho) aparece.' >"$tmp/capn/01.qmd"
+saida=$(sh "$script" "$tmp/glossario-v.md" "$tmp/capn" "$tmp/vazio.txt" "$tmp/vazio.txt"); status=$?
+verificar "itens separados por vírgula sem espaço são todos conferidos" 1 "$status"
+contem "acusa o primeiro item" "$saida" '01.qmd:2: termo a evitar "lambdas"'
+contem "acusa o segundo item" "$saida" '01.qmd:3: termo a evitar "extension method"'
+case "$saida" in *01.qmd:4*) echo "FALHOU: acusou o termo com condição entre parênteses"; falhas=$((falhas + 1)) ;; *) echo "ok: termo com condição entre parênteses fica de fora" ;; esac
 
 # Entrada vazia: pasta sem nenhum .qmd sai com 2 e um .qmd vazio passa.
 mkdir "$tmp/sem-qmd" "$tmp/qmd-vazio"

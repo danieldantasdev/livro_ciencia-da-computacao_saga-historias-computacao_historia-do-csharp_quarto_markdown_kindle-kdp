@@ -66,6 +66,11 @@ saida=$(sh "$script" "$tmp/cap" "$tmp/avisos.txt"); status=$?
 verificar "capítulo da lista com aviso não falha" 0 "$status"
 contem "marca o achado como aviso" "$saida" "[aviso]"
 
+# Nome que só está contido em outro da lista ("103.qmd" lista, "03.qmd" capítulo) não é capítulo com aviso.
+mkdir "$tmp/capx"; cp "$tmp/cap/03.qmd" "$tmp/capx/03.qmd"; echo "103.qmd" >"$tmp/avisos-x.txt"
+sh "$script" "$tmp/capx" "$tmp/avisos-x.txt" >/dev/null; status=$?
+verificar "nome contido em outro da lista não é aviso" 1 "$status"
+
 # Sem argumento, o script lê os capítulos, os apêndices e o prefácio do repositório em que roda.
 raiz="$tmp/raiz"; mkdir -p "$raiz/codigos-fontes/capitulos" "$raiz/codigos-fontes/apendices" "$raiz/codigos-fontes/scripts"
 : >"$raiz/codigos-fontes/scripts/capitulos-com-aviso.txt"
@@ -91,6 +96,12 @@ verificar "pasta sem arquivo sai com 2" 2 "$status"
 rm -r "$raiz/codigos-fontes/apendices"
 (cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
 verificar "apêndices ausentes sem argumento saem com 2" 2 "$status"
+
+# Contagem de palavras com espaço duplo: três palavras separadas por dois espaços continuam sendo três.
+mkdir "$tmp/capw"
+printf '%s\n' '# Capítulo' 'Disse “um  dois  tres” [@a] e depois “um  dois  tres” [@b].' >"$tmp/capw/01.qmd"
+sh "$script" "$tmp/capw" "$tmp/vazio.txt" >/dev/null; status=$?
+verificar "aspas com três palavras separadas por espaço duplo não são citação literal" 0 "$status"
 
 # Entrada vazia: pasta sem nenhum .qmd sai com 2 e um .qmd vazio passa.
 mkdir "$tmp/sem-qmd" "$tmp/qmd-vazio"

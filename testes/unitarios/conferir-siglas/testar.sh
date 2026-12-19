@@ -111,6 +111,11 @@ saida=$(sh "$script" "$tmp/cap" "$tmp/aviso.txt" "$tmp/vazio.txt"); status=$?
 verificar "capítulo na lista de aviso sai com 0" 0 "$status"
 contem "marca o achado como aviso" "$saida" "[aviso]"
 
+# Nome que só está contido em outro da lista ("101.qmd" lista, "01.qmd" capítulo) não é capítulo com aviso.
+mkdir "$tmp/capx"; cp "$tmp/cap/01.qmd" "$tmp/capx/01.qmd"; echo "101.qmd" >"$tmp/avisos-x.txt"
+sh "$script" "$tmp/capx" "$tmp/avisos-x.txt" "$tmp/vazio.txt" >/dev/null; status=$?
+verificar "nome contido em outro da lista não é aviso" 1 "$status"
+
 # Sem argumento, lê capítulos, apêndices e prefácio do repositório em que roda.
 raiz="$tmp/raiz"; mkdir -p "$raiz/codigos-fontes/capitulos" "$raiz/codigos-fontes/apendices" "$raiz/codigos-fontes/scripts"
 : >"$raiz/codigos-fontes/scripts/capitulos-com-aviso.txt"; : >"$raiz/codigos-fontes/scripts/siglas-dispensadas.txt"

@@ -152,6 +152,38 @@ saida=$(rodar "$tmp/a.qmd" "$tmp/d5.qmd"); status=$?
 verificar "valor não numérico na tabela de famílias falha" 1 "$status"
 contem "aponta o valor" "$saida" "valor que não é número na tabela de famílias do apêndice D: ~2"
 
+# Normalização do tipo (@Online em maiúscula) e do número de capítulo com zero à esquerda ("08", octal inválido no printf).
+sed 's/^@online{a/@Online{a/' "$tmp/ref.bib" >"$tmp/ref-maiuscula.bib"
+sh "$script" "$tmp/ref-maiuscula.bib" "$tmp/a.qmd" "$tmp/d.qmd" "$tmp/cap" >/dev/null 2>&1; status=$?
+verificar "tipo da entrada em maiúscula é contado" 0 "$status"
+mkdir "$tmp/cap8"
+printf '%s\n' 'Capítulo 8 cita [@a].' >"$tmp/cap8/08-async.qmd"
+cat >"$tmp/a8.qmd" <<'QMD'
+| Data | Marco | Cap. | Fonte |
+| --- | --- | --- | --- |
+| 2012 | Zero à esquerda | 08 | [@a] |
+: Tabela
+
+- A linha do tempo reúne 1 linhas.
+QMD
+sh "$script" "$tmp/ref.bib" "$tmp/a8.qmd" "$tmp/d.qmd" "$tmp/cap8" >/dev/null 2>&1; status=$?
+verificar "capítulo 08 na coluna Cap. acha o arquivo 08-" 0 "$status"
+
+# "N entradas" dentro de tabela não conta, e chave da coluna Fonte com ponto no fim vale sem o ponto.
+sed 's/| 2 | 9 | Docs |/| 2 | 99 entradas citadas | Docs |/' "$tmp/d.qmd" >"$tmp/d6.qmd"
+sh "$script" "$tmp/ref.bib" "$tmp/a.qmd" "$tmp/d6.qmd" "$tmp/cap" >/dev/null 2>&1; status=$?
+verificar "N entradas dentro de tabela não é conferido" 0 "$status"
+cat >"$tmp/a9.qmd" <<'QMD'
+| Data | Marco | Cap. | Fonte |
+| --- | --- | --- | --- |
+| 1972 | Ponto no fim da chave da fonte | 2 | @ab. |
+: Tabela
+
+- A linha do tempo reúne 1 linhas.
+QMD
+sh "$script" "$tmp/ref.bib" "$tmp/a9.qmd" "$tmp/d.qmd" "$tmp/cap2" >/dev/null 2>&1; status=$?
+verificar "chave da coluna Fonte com ponto no fim passa" 0 "$status"
+
 # Entrada vazia: apêndices e .bib sem conteúdo passam; pasta sem capítulos acusa as linhas do apêndice A.
 : >"$tmp/vazio.qmd"
 : >"$tmp/vazio.bib"
