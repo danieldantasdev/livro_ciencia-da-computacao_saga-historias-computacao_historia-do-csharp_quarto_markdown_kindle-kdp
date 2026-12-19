@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Exemplos de porta sem volta do livro no `PADROES.md` (enviar à KDP, fechar uma versão, trocar a capa já enviada, renomear a chave de uma referência citada e renumerar uma milestone com tag), no lugar do marcador "preencher" (tarefa #157).
 - Páginas "Agradecimentos" e "Sobre o autor" no começo do livro, depois do prefácio, como no volume 2; o texto é um rascunho vindo do volume 2, que o Daniel revisa no PR (tarefa #156).
 - Acabamento do PDF e do EPUB como no volume 2: código longo quebra a linha no PDF, o rodapé leva o número da página, e, no EPUB, a tabela e a imagem ocupam 100% da largura, o cabeçalho da tabela ganha borda de baixo e os títulos usam fonte com serifa; o autor nos metadados dos dois formatos passa a ser "Daniel Dantas", no lugar do nome de usuário (tarefa #155).
 - Documento `documentacoes/publicacao-kdp.md`: os dados que vão ao painel da Amazon KDP (metadados, descrição da página e da série, palavras-chave e categorias propostas, direitos), o roteiro de envio e as decisões do Daniel que faltam, no molde do volume 2 e sem preço nem notas do painel, porque o repositório é público (tarefa #154).
