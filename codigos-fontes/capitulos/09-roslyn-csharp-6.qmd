@@ -298,8 +298,6 @@ O programa compila no modo de linguagem do C# 6.0: o teste automatizado compila 
 
 A página de histórico diz que a versão 6.0 saiu com o Roslyn [@msl-historia-csharp]. A postagem de Torgersen apresenta os recursos e não trata do Roslyn [@csharpfaq-csharp6]. Nenhuma fonte do capítulo diz que o Roslyn tenha tornado o C# 6.0 possível ou que os recursos tenham dependido dele. A leitura do livro é que as duas coisas chegaram juntas, e a ligação entre elas é de data. Um artigo de maio de 2014 da revista *Microsoft Developer Network Magazine* (*MSDN Magazine*), sobre uma prévia do C# 6.0 de março daquele ano, diz que os recursos específicos da linguagem estavam implementados inteiramente no compilador, sem depender de uma versão nova do .NET Framework [@michaelis-2014-csharp6-preview]. O capítulo não leu as notas de versão do C# 6.0 da época nem as palestras da equipe do compilador.
 
-O volume 2 (previsto e ainda não publicado) fica fora deste livro; o Roslyn é tratado neste capítulo.
-
 ### Linha do tempo do capítulo
 
 A @tbl-linha-roslyn reúne os marcos. As datas de outubro de 2011 e de novembro de 2014 são as dos comentários mais antigos, porque as páginas não trazem a data de publicação.
