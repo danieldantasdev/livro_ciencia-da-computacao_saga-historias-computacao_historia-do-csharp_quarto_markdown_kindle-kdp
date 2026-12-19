@@ -31,7 +31,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | 19 | Lições de design e o futuro | Parte VI | ~20 | 23/08/2027 | 27/08/2027 | v0.7.0 · Parte VI |
 | A–D | Apêndices | — | ~30 | 16/08/2027 | 03/09/2027 | v0.8.0 · Apêndices |
 | — | Revisão técnica, didática e de português, e o prefácio | — | — | 01/09/2027 | 05/09/2027 | v0.9.0 · Revisão geral |
-| — | Capa, metadados e rascunho na KDP | — | — | 06/09/2027 | 30/09/2027 | v1.2.0 · Rascunho na KDP |
+| — | Capa, metadados e rascunho na KDP | — | — | 06/09/2027 | 15/11/2027 | v1.4.0 · Rascunho na KDP |
 
 ## Milestones
 
@@ -47,9 +47,10 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | v0.9.0 · Revisão geral | Revisão técnica, didática e de português do livro, parte por parte, e o prefácio. | 05/09/2027 |
 | v1.0.0 · Testes | Testes dos exemplos de código e dos scripts de conferência, rodando no CI. | 15/09/2027 |
 | v1.1.0 · Diagramas | Diagramas do projeto em `documentacoes/diagramas/`. | 20/09/2027 |
-| v1.2.0 · Rascunho na KDP | Capa, metadados, validação do EPUB no Kindle Previewer e rascunho completo na Amazon KDP, sem publicar. | 30/09/2027 |
-| v1.3.0 · Verificação de links | Conferência semanal dos links do `referencias.bib`. | 31/10/2027 |
-| v1.4.0 · Publicação em produção | Publicação do livro em produção na Amazon KDP e registro do lançamento. | 30/11/2027 |
+| v1.2.0 · Verificação de links | Conferência semanal dos links do `referencias.bib`. | 30/09/2027 |
+| v1.3.0 · Alinhamento com o .NET | Alinhamento do livro com o volume 2 da saga, a definir. | 31/10/2027 |
+| v1.4.0 · Rascunho na KDP | Capa, metadados, validação do EPUB no Kindle Previewer e rascunho completo na Amazon KDP, sem publicar. | 15/11/2027 |
+| v1.5.0 · Publicação em produção | Publicação do livro em produção na Amazon KDP e registro do lançamento. | 30/11/2027 |
 
 ## Parte I. Antes do C# (1990–1999)
 

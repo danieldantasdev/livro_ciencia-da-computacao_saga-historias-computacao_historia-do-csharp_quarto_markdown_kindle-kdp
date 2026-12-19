@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [1.2.0] · Verificação de links - 2026-12-19
+
 ### Adicionado
 
 - O CI reprova o PR quando o `quarto render` acusa uma citação que não é entrada do `referencias.bib` (`Citeproc: citation ... not found`), pelo input `citacao-nao-resolvida-reprova` que o modelo central trouxe na versão 2.10.0; cobre a citação sem colchete que o `conferir-citacoes.sh` não vê (tarefa #148).
@@ -23,6 +25,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Versões reordenadas, para o rascunho e a publicação na KDP ficarem por último e na mesma ordem do volume 2: a Verificação de links passa a ser a 1.2.0 (era a 1.3.0), nasce a 1.3.0 · Alinhamento com o .NET (sem tarefas por ora), o Rascunho na KDP passa a ser a 1.4.0 (era a 1.2.0) e a Publicação em produção a 1.5.0 (era a 1.4.0). Nenhuma tag existente muda: a reordenação só afeta as versões da 1.2.0 em diante. O diagrama `milestones-e-versoes` e o processo `do-epub-ao-painel-da-kdp` mostram as versões novas (tarefa #151).
 - Versões do livro na mesma ordem e com os mesmos nomes do volume 2, com a Parte VI (0.7.0) e os apêndices (0.8.0) em versões separadas e os Testes (1.0.0) com tag e release: a Revisão geral passa a 0.9.0, os Diagramas a 1.1.0, o Rascunho na KDP a 1.2.0, a Verificação de links a 1.3.0 e a Publicação em produção a 1.4.0 (tarefa #132).
 - Versão 1.2.0 (antes 1.1.0, Publicação KDP) renomeada para Rascunho na KDP, nos dois livros, porque ela só deixa o livro como rascunho no painel; a publicação de fato é a da 1.4.0. A milestone acompanha o nome novo (tarefa #128).
 

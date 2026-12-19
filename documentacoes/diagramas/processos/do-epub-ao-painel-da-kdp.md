@@ -4,7 +4,7 @@
 - **Tipo:** processo
 - **Assunto:** publicação
 - **Descreve:** `codigos-fontes/_quarto.yml`, `.github/workflows/publicar.yml`
-- **Última conferência:** 2026-12-18
+- **Última conferência:** 2026-12-19
 
 ```mermaid
 flowchart TD
@@ -24,8 +24,8 @@ flowchart TD
         conteudo["Conteúdo: EPUB e capa, enviados à parte"]
         previa["Prévia no visualizador do painel"]
         preco["Preço e direitos de venda"]
-        rascunho["Salva como rascunho<br/>v1.2.0, tarefa #28"]
-        revisao["Envia para revisão<br/>v1.4.0, tarefa #69"]
+        rascunho["Salva como rascunho<br/>v1.4.0, tarefa #28"]
+        revisao["Envia para revisão<br/>v1.5.0, tarefa #69"]
         noar(["Página no ar<br/>anota o link e o ASIN"])
     end
 
