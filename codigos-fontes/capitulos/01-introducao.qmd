@@ -228,3 +228,5 @@ Volte ao programa da abertura e experimente três valores de `LangVersion`, um d
 7. (a) plataforma; (b) linguagem; (c) SDK.
 8. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste volume; se é "onde e como o programa roda, e quem mantém a plataforma?", é do volume 2.
 9. O C# 11, em novembro de 2022; os destaques são os literais de texto bruto e a matemática genérica [@msl-historia-csharp; @csharplang-versoes].
+
+Teste do CI: veja a citação [@chave-que-nao-existe-no-bib].
