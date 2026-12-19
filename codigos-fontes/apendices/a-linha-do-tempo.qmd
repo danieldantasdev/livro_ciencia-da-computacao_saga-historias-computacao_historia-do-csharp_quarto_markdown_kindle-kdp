@@ -65,7 +65,6 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | fev. 2007 | Box e Hejlsberg publicam o artigo "LINQ: .NET Language-Integrated Query" | 6 | [@box-hejlsberg-2007-linq] |
 | out. 2007 | Primeiros comentários na série de Lippert sobre variância | 7 | [@lippert-variancia-1] |
 | nov. 2007 | C# 3.0, com o Visual Studio 2008 | 6 | [@msl-historia-csharp] |
-| nov. 2008 | Primeiros comentários na postagem sobre o *whitepaper* (documento técnico) do C# 4.0, que a postagem atribui a Mads Torgersen | 7 | [@blog-2008-csharp4-whitepaper] |
 | 19 mar. 2009 | Simple-Talk publica a entrevista em que Hejlsberg fala do *COOL* (linguagem orientada a objetos tipo C) | 3 | [@redgate-2009-hejlsberg] |
 | abr. 2010 | C# 4.0, com o Visual Studio 2010 | 7 | [@msl-historia-csharp] |
 | out. 2010 | Primeiros comentários nas postagens do *Async CTP* (*Community Technology Preview*, visão prévia da comunidade) | 8 | [@csharpfaq-async; @somasegar-async] |

@@ -14,7 +14,7 @@ Ao terminar este capítulo, você será capaz de:
 
 O estado das fontes neste capítulo é o de 18 de dezembro de 2026. A página de histórico de versões da Microsoft Learn dá o C# 1.0 como lançado em janeiro de 2002, com o Visual Studio .NET 2002, e o C# 6.0 como lançado em julho de 2015, com o Visual Studio 2015 [@msl-historia-csharp]. A mesma página diz que, junto do C# 6.0, a Microsoft lançou o Roslyn, o compilador como serviço, e que o compilador do C# passou a ser escrito em C# [@msl-historia-csharp]. O capítulo @sec-roslyn-csharp-6 conta como o Roslyn chegou até aí.
 
-O que o Roslyn mudou para as ferramentas está na página do SDK (*software development kit*, kit de desenvolvimento de software) da plataforma de compiladores. Ela lista recursos do ambiente de desenvolvimento integrado que dependem do modelo de código que só o compilador constrói, como o IntelliSense, a refatoração, a renomeação inteligente, a busca de todas as referências e a navegação até a definição, e diz que abrir essa caixa-preta para as ferramentas é a missão central das APIs (*application programming interface*, interface de programação) do Roslyn [@msl-roslyn-sdk].
+O que o Roslyn mudou para as ferramentas está na página do SDK (*software development kit*, kit de desenvolvimento de software) da plataforma de compiladores. Ela lista recursos do ambiente de desenvolvimento integrado que dependem do modelo de código que só o compilador constrói, como o IntelliSense (a sugestão de código enquanto se digita), a refatoração, a renomeação inteligente, a busca de todas as referências e a navegação até a definição, e diz que abrir essa caixa-preta para as ferramentas é a missão central das APIs (*application programming interface*, interface de programação) do Roslyn [@msl-roslyn-sdk].
 
 Para o Visual Studio, o tutorial de analisadores da Learn descreve a divisão de trabalho assim: a plataforma de compiladores fornece o arcabouço que roda a análise enquanto a pessoa escreve o código, e fornece também os recursos de interface do Visual Studio para corrigi-lo, como os sublinhados no editor, a lista de erros, as sugestões da lâmpada e a prévia das correções [@msl-tutorial-analisador]. A leitura do livro é que essas duas páginas sugerem que parte da inteligência do editor passou a vir do próprio compilador, e que por isso analisadores e geradores são extensões do compilador. As fontes do capítulo não descrevem as ferramentas anteriores ao Roslyn.
 
@@ -22,7 +22,7 @@ Para o Visual Studio, o tutorial de analisadores da Learn descreve a divisão de
 
 Segundo a página do SDK, um analisador entende a sintaxe e a semântica do código e detecta práticas que merecem correção; uma correção de código (*code fix*) oferece uma ou mais correções para os erros que os analisadores ou o compilador apontam. As duas peças costumam vir juntas, num só projeto, e usam análise estática: não executam o código nem oferecem os benefícios de um teste [@msl-roslyn-sdk].
 
-A mesma página aponta três cenários para escrevê-los: impor as regras de código de uma equipe, orientar o uso de uma biblioteca por meio de analisadores empacotados com ela no NuGet e dar orientação geral à comunidade [@msl-roslyn-sdk]. A página do Visual Studio sobre analisadores descreve analisadores ao vivo, ligados ao projeto, que quem faz uma biblioteca entrega nos pacotes NuGet dela e que, por serem movidos pelo Roslyn, produzem avisos enquanto a pessoa digita, antes de terminar a linha [@msl-vs-analisadores].
+A mesma página aponta três cenários para escrevê-los: impor as regras de código de uma equipe, orientar o uso de uma biblioteca por meio de analisadores empacotados com ela no NuGet (o gerenciador de pacotes do .NET) e dar orientação geral à comunidade [@msl-roslyn-sdk]. A página do Visual Studio sobre analisadores descreve analisadores ao vivo, ligados ao projeto, que quem faz uma biblioteca entrega nos pacotes NuGet dela e que, por serem movidos pelo Roslyn, produzem avisos enquanto a pessoa digita, antes de terminar a linha [@msl-vs-analisadores].
 
 Os analisadores da própria Microsoft também chegam pelo SDK do .NET. A página da Learn sobre análise de código diz que, no estado de 18 de dezembro de 2026, eles vêm com o SDK, que a análise vem ligada por padrão nos projetos para o .NET 5 ou posterior e que as violações aparecem com o prefixo `CA` ou `IDE`, para não se confundirem com os erros do compilador, sendo `CA` o prefixo das regras de qualidade de código [@msl-analise-dotnet]. Aqui `IDE` é um prefixo de regra, sem relação com a sigla IDE, de ambiente de desenvolvimento integrado. A página do Visual Studio sobre a instalação dos analisadores data a inclusão no SDK: a partir do Visual Studio 2019 16.8 e do .NET 5.0 [@msl-vs-analisadores-instalar].
 
@@ -221,7 +221,11 @@ Depois da correção: 0 diagnósticos
 
 O analisador se registra para os símbolos de método e relata um diagnóstico quando o método é comum, público e começa com letra minúscula. Só `somar` é acusado, porque `Dobrar` já começa com maiúscula. A correção de código recebe o diagnóstico, troca o identificador por um com a inicial em maiúscula e devolve o documento novo. O `Main` roda o analisador pela compilação, aplica a correção e roda o analisador de novo, que não acha mais nada.
 
-O programa roda tudo num console e não dentro de um ambiente de desenvolvimento integrado, porque assim cada passo vira uma linha de saída. O livro não empacotou este analisador para um ambiente de desenvolvimento integrado; o tutorial da Learn mostra o caminho completo, com um analisador que sugere o `const`, e traz um projeto de testes que, segundo a página, é bem mais rápido do que testar à mão numa segunda instância do Visual Studio [@msl-tutorial-analisador]. O `.csproj` do analisador silencia cinco avisos de código `RS`, que o compilador emite sobre projetos que implementam analisadores. O do gerador silencia quatro deles, sem o `RS1016`, que trata da correção de código. A leitura do livro é que esses avisos miram o pacote de um analisador, e não um console como este.
+O programa roda tudo num console e não dentro de um ambiente de desenvolvimento integrado, porque assim cada passo vira uma linha de saída. O livro não empacotou este analisador para um ambiente de desenvolvimento integrado; o tutorial da Learn mostra o caminho completo, com um analisador que sugere o `const`, e traz um projeto de testes que, segundo a página, é bem mais rápido do que testar à mão numa segunda instância do Visual Studio [@msl-tutorial-analisador].
+
+O `.csproj` do analisador silencia cinco avisos de código `RS`, que o compilador emite sobre projetos que implementam analisadores. O do gerador silencia quatro deles, sem o `RS1016`, que trata da correção de código.
+
+A leitura do livro é que esses avisos miram o pacote de um analisador, e não um console como este.
 
 O programa compila no modo de linguagem do C# 14.
 
@@ -422,7 +426,7 @@ Resposta: porque a regra relata os métodos públicos cujo nome começa com letr
 
 No programa do gerador, o que aconteceria com a classe `Pessoa` se ela não fosse `partial`?
 
-Resposta: o gerador cria uma segunda declaração de `Pessoa`, e é a palavra `partial` que faz as duas declarações valerem como uma classe só. No exemplo, ela aparece na classe escrita à mão e na gerada.
+Resposta: o gerador cria uma segunda declaração de `Pessoa`, e é a palavra `partial` que faz as duas declarações valerem como uma classe só; sem ela, as duas não se juntariam. No exemplo, ela aparece na classe escrita à mão e na gerada.
 
 ### Exemplo 3: a correção de código e o gerador
 
@@ -447,12 +451,14 @@ Resposta: a correção responde a um diagnóstico de um analisador ou do compila
 2. O que a página do SDK da plataforma de compiladores chama de analisador e o que chama de correção de código?
 3. Quais são os três cenários que a página do SDK aponta para escrever analisadores e correções de código?
 4. Que prefixos a página de análise de código usa nas violações, e para que serve esse uso?
-5. A partir de que versão do Visual Studio e do .NET os analisadores da Microsoft vêm no SDK?
+5. Que mudança no `Codigo` do exemplo do analisador faria o `Main` mostrar dois diagnósticos antes da correção?
 6. O que fazem as duas partes de um gerador de código-fonte, segundo a postagem de 29 de abril de 2020?
 7. Por que o `Main` do exemplo do analisador roda o analisador uma segunda vez, depois da correção?
 8. O que a página da interface `IIncrementalGenerator` diz sobre guardar estado no gerador?
 9. Em que data o C# Dev Kit chegou à disponibilidade geral, e que extensões formam o conjunto?
 10. De que fatores, segundo o capítulo, depende a escolha de um ambiente?
+11. Que recursos do ambiente de desenvolvimento dependem do modelo de código que o compilador constrói, segundo a página do SDK?
+12. Qual ambiente é da JetBrains e em que data o Rider 2017.1 chegou à disponibilidade geral?
 
 ## Gabarito dos exercícios {.unnumbered}
 
@@ -460,9 +466,11 @@ Resposta: a correção responde a um diagnóstico de um analisador ou do compila
 2. Analisador é o componente que entende a sintaxe e a semântica e detecta práticas que merecem correção; correção de código é a que oferece uma ou mais correções para o que os analisadores ou o compilador apontam [@msl-roslyn-sdk].
 3. Impor as regras de código da equipe, orientar o uso de uma biblioteca por analisadores empacotados com ela e dar orientação geral [@msl-roslyn-sdk].
 4. `CA` ou `IDE`, para que as violações se distingam dos erros do compilador; `CA` é o prefixo das regras de qualidade de código [@msl-analise-dotnet].
-5. A partir do Visual Studio 2019 16.8 e do .NET 5.0 [@msl-vs-analisadores-instalar].
+5. Trocar `Dobrar` por `dobrar` no `Codigo`: a regra relata cada método público de inicial minúscula, e então `somar` e `dobrar` seriam acusados.
 6. Receber um objeto `Compilation`, que representa o código em compilação, e gerar arquivos de código C# que entram na compilação [@carter-2020-geradores].
 7. Para confirmar que, depois da correção, o analisador não acusa mais nada; o programa mostra o resultado na quarta linha da saída.
 8. Que o compilador controla o tempo de vida do gerador, e por isso o estado não deve ficar guardado nele [@msl-iincrementalgenerator].
 9. Em 4 de outubro de 2023; o conjunto tem a extensão de C#, a do C# Dev Kit e, opcional, a de recursos de inteligência artificial [@breiding-2023-csharp-dev-kit; @msl-csharp-dev-kit].
 10. Do sistema operacional, da licença, do tipo de projeto e do hábito de quem programa; as fontes são dos fabricantes e descrevem cada produto pelo que ele destaca.
+11. O IntelliSense, a refatoração, a renomeação inteligente, a busca de todas as referências e a navegação até a definição [@msl-roslyn-sdk].
+12. O Rider; 3 de agosto de 2017 [@jetbrains-2017-rider].

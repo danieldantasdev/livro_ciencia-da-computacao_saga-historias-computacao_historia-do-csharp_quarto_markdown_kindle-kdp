@@ -35,7 +35,7 @@ O nome COOL aparece em uma única fonte deste capítulo: uma entrevista de Richa
 
 A equipe gostou do nome e chegou a considerar mantê-lo no produto final, mas os advogados de marca registrada não aprovaram: nas palavras de Hejlsberg, "the trademark lawyers weren't, um, cool with it" [@redgate-2009-hejlsberg]. Foi então formado um comitê para escolher o nome. Ele queria uma referência à herança do C e chegou a C#. Hejlsberg recorda outros candidatos, entre eles e-C, Safe C, C-square, C-cube, C-prime, C-star e Cesium, e diz estar satisfeito com a escolha final [@redgate-2009-hejlsberg].
 
-O que a entrevista não traz é a data. Ela não diz quando o projeto começou nem quando o nome mudou. O comunicado de imprensa da Microsoft de 26 de junho de 2000, o primeiro texto público que lemos sobre a linguagem, já a chama de C# e não menciona o codinome [@ms-2000-anuncio-csharp]. Isso permite dizer que a troca aconteceu antes do anúncio, mas não diz quanto antes. Nenhuma fonte do capítulo dá a data de início do projeto nem a da troca de nome, e os relatos secundários que circulam sobre isso não foram usados.
+O que a entrevista não traz é a data. Ela não diz quando o projeto começou nem quando o nome mudou. O comunicado de imprensa da Microsoft de 26 de junho de 2000, o primeiro texto público do capítulo sobre a linguagem, já a chama de C# e não menciona o codinome [@ms-2000-anuncio-csharp]. Isso permite dizer que a troca aconteceu antes do anúncio, mas não diz quanto antes. Nenhuma fonte do capítulo dá a data de início do projeto nem a da troca de nome, e os relatos secundários que circulam sobre isso não foram usados.
 
 Uma ressalva também sobre a expansão da sigla: a fonte é uma entrevista de 2009, nove anos depois do anúncio, em que Hejlsberg fala de memória. O livro registra a expansão que ele deu e o resto como lacuna.
 
@@ -64,9 +64,9 @@ Hejlsberg explica, nas entrevistas da Artima, o raciocínio por trás de várias
 
 **Um sistema de tipos unificado.** Na parte VIII da série, Hejlsberg descreve duas escolas para o assunto. Uma torna tudo objeto e paga o custo de desempenho, e ele conta que a experiência com Smalltalk o convenceu de que alocar tudo no *heap* (área de memória dinâmica) rende desempenho ruim. A outra divide o sistema de tipos em primitivos e classes, como Java e C++ [@artima-2004-clr]. O C# e o ambiente de execução tomaram um terceiro caminho: os tipos de valor são tão eficientes quanto os primitivos de Java ou de C++ e são tratados como valores, e só viram objetos no *heap*, sob demanda, por *boxing* (empacotamento) e *unboxing* (desempacotamento) [@artima-2004-clr].
 
-**Propriedades e eventos.** Na parte III, Hejlsberg liga as duas ideias a um modelo de componente: uma classe que se expõe por propriedades, métodos e eventos, tratados como cidadãos de primeira classe da linguagem [@artima-2003-delegados]. Ele reconhece que isso pode parecer açúcar sintático, mas diz que, em linguagens sem esse apoio, o programador precisa forçar a vista para enxergar o modelo. O exemplo dele é o Java, em que uma propriedade é um par de métodos `getX` e `setX`, enquanto uma ferramenta de inspeção mostra apenas `x` [@artima-2003-delegados].
+**Propriedades e eventos.** Na parte III, Hejlsberg liga as duas ideias a um modelo de componente: uma classe que se expõe por propriedades, métodos e eventos, tratados como cidadãos de primeira classe da linguagem (com o mesmo status dos demais elementos, e não um acréscimo) [@artima-2003-delegados]. Ele reconhece que isso pode parecer açúcar sintático (uma forma mais curta de escrever o que já se escreveria de outro jeito), mas diz que, em linguagens sem esse apoio, o programador precisa forçar a vista para enxergar o modelo. O exemplo dele é o Java, em que uma propriedade é um par de métodos `getX` e `setX`, enquanto uma ferramenta de inspeção mostra apenas `x` [@artima-2003-delegados].
 
-**Delegados.** Ainda na parte III, Hejlsberg contrasta o Java, em que os eventos exigem interfaces de ouvintes e adaptadores, com o C#, em que basta que as assinaturas sejam compatíveis [@artima-2003-delegados]. Ele afirma que a chamada por um delegado pode ser mais eficiente que o despacho por interface, porque a busca do método virtual é feita uma só vez, na criação do delegado, e que o envio a vários destinos (*multicast*) é um assunto ortogonal [@artima-2003-delegados]. Para ele, os delegados acrescentam um tipo de expressividade que classes e interfaces não oferecem [@artima-2003-delegados].
+**Delegados.** Ainda na parte III, Hejlsberg contrasta o Java, em que os eventos exigem interfaces de ouvintes e adaptadores, com o C#, em que basta que as assinaturas sejam compatíveis [@artima-2003-delegados]. Ele afirma que a chamada por um delegado pode ser mais eficiente que o despacho por interface (a escolha, em tempo de execução, de qual método atende à chamada), porque a busca do método virtual é feita uma só vez, na criação do delegado, e que o envio a vários destinos (*multicast*, chamar vários métodos de uma só vez) é uma questão à parte [@artima-2003-delegados]. Para ele, os delegados acrescentam um tipo de expressividade que classes e interfaces não oferecem [@artima-2003-delegados].
 
 O programa abaixo mostra as quatro decisões em poucas linhas. Os quatro recursos já existiam no C# 1.0, mas a sintaxe do programa usa recursos posteriores ao C# 1.0 (instruções de nível superior e interpolação de texto), por isso ele exige um *SDK* (kit de desenvolvimento de software) com suporte a esses recursos. Foi executado com o SDK 10.0.202 (C# 14, alvo `net10.0`). O projeto completo está em `codigos-fontes/codigo/cap03-decisoes-iniciais/`.
 
@@ -126,7 +126,7 @@ Celsius: 25, Fahrenheit: 77
 Aviso: a temperatura mudou para 30
 ```
 
-Cada linha mostra pelo menos uma das decisões. O `int` guardado em um `object` é o sistema de tipos unificado. O `Celsius` e o `Fahrenheit` são propriedades, e o `Fahrenheit` nem tem campo próprio: é uma conta feita na leitura, com a aparência de um campo. O `AvisoDeMudanca` é um delegado, e o `Mudou`, um evento, ao qual o assinante liga o método `AoMudar` com o operador `+=`. O `?` em `AvisoDeMudanca?` só indica que o evento pode estar sem assinante.
+Cada linha mostra pelo menos uma das decisões. O `int` guardado em um `object` é o sistema de tipos unificado. O `Celsius` e o `Fahrenheit` são propriedades, e o `Fahrenheit` nem tem campo próprio: é uma conta feita na leitura, com a aparência de um campo. A chamada `42.ToString()` mostra o mesmo ponto do `object`: até um literal `int` responde como objeto, com métodos. O `AvisoDeMudanca` é um delegado, e o `Mudou`, um evento, ao qual o assinante liga o método `AoMudar` com o operador `+=`. O `?` em `AvisoDeMudanca?` só indica que o evento pode estar sem assinante.
 
 ### O que as fontes não dizem
 
@@ -156,7 +156,7 @@ A @tbl-linha-cool reúne as datas deste capítulo e diz, na coluna da direita, d
 
 Execute o programa do capítulo. Para cada linha impressa, diga qual das quatro decisões ela demonstra: sistema de tipos unificado, propriedade, delegado ou evento. A linha "Aviso: a temperatura mudou para 30" mostra duas ao mesmo tempo: qual é o evento e qual é o delegado?
 
-Resposta: a linha mostra o evento `Mudou` disparado, e o delegado `AvisoDeMudanca` é o tipo que descreve o método que o assinante liga.
+Resposta: a linha 1 (`int como object: 42 (Int32)`) mostra o sistema de tipos unificado, pelo `int` tratado como `object`; a linha 2 (`Texto de um literal: 42`), o mesmo, porque até um literal `int` tem métodos; a linha 3 (`Celsius: 25, Fahrenheit: 77`), as propriedades; e a linha 4 mostra o evento `Mudou` disparado, e o delegado `AvisoDeMudanca` é o tipo que descreve o método que o assinante liga.
 
 ### Exemplo 2: ler a @tbl-linha-cool
 
@@ -177,30 +177,31 @@ Resposta: nas entrevistas de 2003, Hejlsberg compara decisões do C# com as do J
 - COOL era o codinome da linguagem, e a equipe gostava do nome; segundo Hejlsberg, os advogados de marca registrada não aprovaram, e um comitê escolheu C#.
 - O comunicado de 26 de junho de 2000 apresenta o C# como linguagem moderna e orientada a objetos para a plataforma .NET, com herança do Visual C++.
 - Quatro decisões iniciais: um sistema de tipos unificado com *boxing*, propriedades e eventos como parte da linguagem, e delegados no lugar das interfaces de ouvintes.
+- A especificação lista as metas da linguagem: simples, moderna, de propósito geral e orientada a objetos, com apoio à engenharia de software, a componentes distribuídos, à portabilidade, à internacionalização e a sistemas hospedados e embarcados.
 - As fontes do capítulo não dizem quando o projeto começou, quando o nome mudou, nem quem propôs cada recurso; o capítulo registra isso como lacuna.
 
 ## Exercícios
 
-1. Execute o programa do capítulo, se tiver o SDK do .NET, e anote a versão do SDK e a saída.
+1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira a saída.
 2. Quem fazia parte da equipe original de design do C#, segundo Hejlsberg?
 3. A especificação oficial nomeia três inventores principais. Quais?
 4. O que significa a sigla COOL, segundo Hejlsberg, e por que o nome não foi mantido?
 5. Quais são as duas "escolas" de sistema de tipos que Hejlsberg descreve, e qual caminho o C# tomou?
 6. Que problema dos eventos em Java os delegados resolvem, segundo Hejlsberg?
 7. O programa do capítulo tem uma propriedade sem campo próprio. Qual é ela e como é calculada?
-8. Em quanto tempo, e em qual ordem, aconteceram o anúncio do C# e a entrevista em que Hejlsberg fala do COOL?
+8. Qual é a data do anúncio do C# e que evento o comunicado previa para apresentar os detalhes e a versão técnica preliminar?
 9. Por que o livro não afirma que o projeto COOL começou em determinado ano? Responda em até cinco linhas.
 10. Escreva um programa que declare um delegado e um evento próprios (por exemplo, um contador que avisa quando chega a dez) e execute-o.
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
+1. A saída é a que o capítulo mostra.
 2. Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e Anders Hejlsberg [@artima-2003-processo].
 3. Anders Hejlsberg, Scott Wiltamuth e Peter Golde [@msl-especificacao-introducao].
 4. *C-style Object Oriented Language*; a equipe gostava do nome, mas os advogados de marca registrada não aprovaram [@redgate-2009-hejlsberg].
 5. Tornar tudo objeto, com custo de desempenho, ou dividir os tipos em primitivos e classes, como Java e C++; o C# tomou um terceiro caminho, com tipos de valor eficientes que só viram objetos por *boxing* quando preciso [@artima-2004-clr].
 6. No Java, os eventos exigem interfaces de ouvintes e adaptadores; com delegados, basta que as assinaturas sejam compatíveis [@artima-2003-delegados].
 7. `Fahrenheit`: é calculada na leitura, a partir de `celsius`, pela conta `celsius * 9 / 5 + 32`.
-8. O anúncio veio primeiro, em 26 de junho de 2000, e a entrevista foi publicada em 19 de março de 2009, quase nove anos depois [@ms-2000-anuncio-csharp; @redgate-2009-hejlsberg].
+8. O anúncio foi em 26 de junho de 2000, e o comunicado previa a PDC, em 11 de julho de 2000, em Orlando [@ms-2000-anuncio-csharp].
 9. Porque nenhuma fonte do capítulo dá a data de início. A entrevista de 2003 só diz que a equipe ficou quatro anos na mesma sala, sem dizer a partir de quando [@artima-2003-processo]. Calcular um ano a partir disso seria inferência, e o livro só registra fato com fonte.
 10. A resposta depende da sua solução. O ponto é declarar o tipo do delegado, declarar o evento com esse tipo e disparar o evento quando a condição for cumprida.

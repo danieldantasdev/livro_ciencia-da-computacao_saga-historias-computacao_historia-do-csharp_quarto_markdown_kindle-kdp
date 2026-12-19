@@ -30,7 +30,7 @@ A @tbl-versoes mostra as versões usadas nos exemplos e como cada programa roda.
 
 ### O mesmo programa nas cinco linguagens
 
-O programa faz quatro coisas, uma por recurso comparado. Escolhe o maior de dois valores, com um tipo genérico. Busca no dicionário uma chave que não existe e imprime um texto no lugar do valor ausente. Espera, de modo assíncrono, um número que chega depois de dez milissegundos. Calcula a área de duas figuras, um quadrado e um retângulo. A saída é a mesma nas cinco linguagens:
+O programa faz quatro coisas, uma por recurso comparado. Escolhe o maior de dois valores, com um tipo genérico. Busca no dicionário uma chave que não existe e imprime um texto no lugar do valor ausente. Obtém, de modo assíncrono, o número 42; em C#, Kotlin, TypeScript e Rust ele chega depois de dez milissegundos, e o Java o devolve sem espera. Calcula a área de duas figuras, um quadrado e um retângulo. A saída é a mesma nas cinco linguagens:
 
 ```text
 7
@@ -277,7 +277,7 @@ O Kotlin usa corrotinas (*coroutines*). A proposta pública de design diz que o 
 
 O Rust ganhou a sintaxe `async`/`await` estável na versão 1.39.0. A postagem de 7 de novembro de 2019 diz que a sintaxe chega ao Rust estável na quinta-feira, 7 de novembro, como parte dessa versão [@rust-2019-async-await]. No programa, `async fn obter()` é aguardada com `.await` dentro de `main`, e o executor que a roda vem da biblioteca Tokio, pela anotação `#[tokio::main]`.
 
-O Java, no programa, não usa sintaxe nova: usa a classe `CompletableFuture`, da biblioteca, presente desde a versão 1.8 segundo a documentação [@java-completablefuture]. `supplyAsync` inicia a tarefa e `join` espera o resultado.
+O Java, no programa, não usa sintaxe nova: usa a classe `CompletableFuture`, da biblioteca, presente desde a versão 1.8 segundo a documentação [@java-completablefuture]. `supplyAsync` inicia a tarefa e `join` espera o resultado; o programa em Java não inclui a espera de dez milissegundos.
 
 A leitura do livro é que, no estado de 18 de dezembro de 2026, o C#, o TypeScript, o Kotlin e o Rust têm palavras-chave para a espera assíncrona (no Kotlin, `suspend`), e que o Java do exemplo usa a classe `CompletableFuture`, da biblioteca. As datas ordenam as adoções: o C# em 2012, o TypeScript em 2015 e o Rust em 2019, como as fontes as dão.
 
@@ -315,7 +315,7 @@ A leitura do livro é que, nas fontes consultadas, as referências escritas ao C
 
 ### Por que o livro não compara desempenho
 
-Os cinco programas esperam dez milissegundos e imprimem quatro linhas. Isso não mede nada, e o capítulo não usa o programa para dizer qual linguagem é mais rápida.
+Os cinco programas imprimem quatro linhas, e quatro deles esperam dez milissegundos. Isso não mede nada, e o capítulo não usa o programa para dizer qual linguagem é mais rápida.
 
 Uma comparação de desempenho, para valer no livro, teria de trazer o código da medição, a versão de cada linguagem, a máquina, o número de repetições e o resultado de cada rodada, de modo que outra pessoa repetisse a conta. O livro não tem essa medição. Por isso registra o que as fontes afirmam como afirmação do projeto, e não como resultado.
 
@@ -370,7 +370,7 @@ Resposta: que a proposta cita o C# entre os precedentes da sintaxe de `async`/`a
 - Nos genéricos, o C# mantém o tipo em tempo de execução, o Java e o Kotlin apagam o tipo, e o Rust faz a monomorfização em tempo de compilação [@msl-genericos-tempo-execucao; @oracle-tutorial-erasure; @rust-livro-genericos].
 - Na anulabilidade, o Kotlin e o C# marcam o tipo, o Java usa `Optional`, o TypeScript 2.0 trouxe tipos não anuláveis em 22 de setembro de 2016 e o Rust usa o enum `Option<T>` [@kotlin-nulidade; @java-optional; @rust-livro-enum].
 - Na programação assíncrona, o C# 5.0 é de 2012, o TypeScript 1.7 é de 2015 e o Rust 1.39.0 é de 2019; o Kotlin usa corrotinas e o Java do exemplo usa `CompletableFuture` [@msl-historia-csharp; @typescript-2015-versao-1-7; @rust-2019-async-await].
-- Na correspondência de padrões, o Java a recebeu em etapas, do Java 16 ao Java 21, e o Kotlin, o TypeScript e o Rust cobrem os casos sem braço final [@jep-395-registros; @jep-409-seladas; @jep-441-padroes-no-switch].
+- Na correspondência de padrões, o Java a recebeu em etapas, do Java 16 ao Java 21, e o Kotlin, o TypeScript e o Rust cobrem os casos sem braço final; só o programa em C# termina com o braço `_`, que a classe `closed` do C# 15 dispensaria [@jep-395-registros; @jep-409-seladas; @jep-441-padroes-no-switch; @msl-csharp-15].
 - Sobre influência, a RFC 2394 do Rust cita o C# como precedente, a proposta das corrotinas do Kotlin o cita como exemplo e a documentação dos genéricos do Kotlin diz que `in` e `out` já foram usados no C# [@rust-rfc-2394; @kotlin-keep-corrotinas; @kotlin-genericos].
 - O livro não compara desempenho, porque não tem medição reproduzível; as declarações dos projetos ficam registradas como declarações.
 
@@ -379,10 +379,10 @@ Resposta: que a proposta cita o C# entre os precedentes da sintaxe de `async`/`a
 1. Que quatro recursos o capítulo compara, e que quatro linhas os programas imprimem?
 2. Em que versão e em que mês o C# trouxe os genéricos? E o `async` e o `await`?
 3. O que a documentação do Kotlin diz de um tipo genérico em tempo de execução?
-4. O que o Rust usa no lugar de `null`, segundo o livro oficial?
+4. Como o Java e o Rust indicam, no programa, que um valor pode faltar?
 5. Em que data a postagem do TypeScript 2.0 foi publicada, e por que os tipos não anuláveis vieram por um modo à parte?
 6. Para que alvos o TypeScript 1.7 habilitou o `async` e o `await`, e em que data saiu a postagem?
-7. Em que versão do Rust o `async` e o `await` ficaram estáveis, e de que data é a postagem?
+7. Se você acrescentasse uma terceira forma ao programa em Rust e esquecesse o braço dela no `match`, o que o compilador faria?
 8. Em que versão do Java entraram os registros, as classes seladas e a correspondência de padrões no `switch`?
 9. O que a RFC 2394 do Rust diz do C#?
 10. Por que o capítulo não diz qual das cinco linguagens é a mais rápida?
@@ -392,10 +392,10 @@ Resposta: que a proposta cita o C# entre os precedentes da sintaxe de `async`/`a
 1. Genéricos, anulabilidade, programação assíncrona e correspondência de padrões; as linhas são `7`, `sem valor`, `42` e `9 e 10`.
 2. Os genéricos vieram no C# 2.0, em novembro de 2005; o `async` e o `await`, no C# 5.0, em agosto de 2012 [@msl-historia-csharp].
 3. Que as verificações são feitas em tempo de compilação e que, em tempo de execução, as instâncias não guardam os argumentos de tipo, o que a página chama de apagamento [@kotlin-genericos].
-4. O enum `Option<T>`, com as variantes `None` e `Some(T)`, porque a linguagem não tem valores nulos [@rust-livro-enum].
+4. O Java envolve o resultado da busca em `Optional.ofNullable` e usa `orElse` [@java-optional]; o Rust não tem `null` e devolve um `Option<T>`, com as variantes `None` e `Some(T)`, e o programa usa `unwrap_or` [@rust-livro-enum].
 5. Em 22 de setembro de 2016; porque a mudança quebra programas existentes, e por isso vem pelo modo `--strictNullChecks` [@typescript-2016-versao-2-0].
 6. Para alvos ECMAScript 6, em postagem de 30 de novembro de 2015 [@typescript-2015-versao-1-7].
-7. Na 1.39.0, e a postagem é de 7 de novembro de 2019 [@rust-2019-async-await].
+7. O programa não compilaria, porque os braços de um `match` precisam cobrir todas as possibilidades [@rust-livro-match].
 8. Os registros no Java 16, as classes seladas no Java 17 e a correspondência de padrões no `switch` e os padrões de registro no Java 21 [@jep-395-registros; @jep-409-seladas; @jep-440-padroes-de-registro; @jep-441-padroes-no-switch].
 9. Que o C# está entre os precedentes da sintaxe de `async`/`await` e que o Rust se afasta dele ao mostrar o tipo interno de retorno [@rust-rfc-2394].
 10. Porque o livro não tem medição reproduzível e registra as declarações dos projetos como declarações, não como resultado.

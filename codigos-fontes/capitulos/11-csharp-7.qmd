@@ -317,13 +317,13 @@ A @tbl-linha-csharp7 reúne os marcos do capítulo.
 
 No programa do capítulo, `Descrever(-3)` devolve "inteiro negativo" e `Descrever(8)` devolve "inteiro 8". O que aconteceria se as duas cláusulas `case int` trocassem de lugar?
 
-Resposta: a cláusula `case int n` casaria primeiro com qualquer inteiro, inclusive o negativo, e a cláusula com `when` nunca seria alcançada, porque vale a primeira que casar; o compilador sinaliza as cláusulas que não podem ser alcançadas [@torgersen-2017-csharp7].
+Resposta: a cláusula `case int n` casaria primeiro com qualquer inteiro, inclusive o negativo, e a cláusula com `when` nunca seria alcançada, porque vale a primeira que casar [@torgersen-2017-csharp7].
 
 ### Exemplo 2: trocar o parâmetro `out` por uma tupla
 
 O método `Limites` do programa devolve uma tupla. Como ele ficaria com parâmetros `out`, e o que muda para quem chama?
 
-Resposta: o método passaria a ser `void Limites(int[] numeros, out int minimo, out int maximo)`, e o chamador precisaria passar duas variáveis na chamada. Com a tupla, uma só expressão devolve os dois valores, e a desconstrução os separa. Segundo Torgersen, os parâmetros `out` exigem, em geral, declarar as variáveis antes e não funcionam com métodos assíncronos [@torgersen-2017-csharp7].
+Resposta: o método passaria a ser `void Limites(int[] numeros, out int minimo, out int maximo)`, e o chamador precisaria passar duas variáveis na chamada. Com a tupla, uma só expressão devolve os dois valores, e a desconstrução os separa. Segundo Torgersen, antes do C# 7.0 era preciso declarar as variáveis antes da chamada; com `out var`, o chamador as declara no ponto da chamada, mas ainda precisa de uma variável para cada valor devolvido [@torgersen-2017-csharp7].
 
 ### Exemplo 3: a visão e a cópia
 
@@ -337,6 +337,8 @@ Resposta: o método `Dobrar` alterou os elementos do `Span<int>` `meio`, e os me
 - As tuplas devolvem vários valores como tipos de valor, e a desconstrução os separa em variáveis [@torgersen-2017-csharp7].
 - As funções locais declaram auxiliares dentro de um método, e a correspondência de padrões do C# 7.0 tem os padrões de constante, de tipo e `var` [@torgersen-2017-csharp7].
 - O `ref` de retorno devolve uma referência a uma variável, e o chamador a altera [@msl-retorno-ref].
+- A variável `out` pode ser declarada na própria chamada, como em `int.TryParse("42", out var numero)` [@torgersen-2017-csharp7].
+- O ganho buscado é evitar pausas da coleta de lixo, no `ref` de retorno, e cópias e alocações, no `Span<T>`; as fontes não dão o tamanho do ganho [@torgersen-2017-csharp7; @msl-memoria-spans].
 - O `Span<T>` é uma visão de uma região de memória, sem cópia, e precisa ficar na pilha [@msl-memoria-spans].
 
 ## Exercícios
@@ -350,17 +352,17 @@ Resposta: o método `Dobrar` alterou os elementos do `Span<int>` `meio`, e os me
 7. Que dois padrões, além do padrão de constante, a postagem dá como exemplos do C# 7.0, e em quais duas construções eles passaram a valer?
 8. Para que serve a função local no caso do iterador que confere argumentos?
 9. Cite uma restrição do `Span<T>` e o tipo que não a tem.
-10. Que tipo de estrutura, listado no C# 7.2, acessa a memória gerenciada diretamente e precisa estar sempre na pilha?
+10. No programa dos `ref`, o que a linha `Depois do ref` mostra, e por que o elemento do vetor mudou?
 
 ## Gabarito dos exercícios {.unnumbered}
 
 1. Devolve "outro tipo": nenhuma das cláusulas anteriores casa com um `double`, e a cláusula `default` é avaliada por último [@torgersen-2017-csharp7].
 2. Por exemplo: variáveis `out`, tuplas e desconstrução, correspondência de padrões, funções locais e `ref` locais [@msl-historia-csharp].
 3. Um elemento de configuração para escolher a versão da linguagem [@msl-historia-csharp].
-4. Por exemplo: os parâmetros `out`, que são desajeitados, e o `System.Tuple<...>`, que é verboso e exige alocação [@torgersen-2017-csharp7].
+4. Por exemplo: os parâmetros `out` e o `System.Tuple<...>`, que é verboso e exige a alocação de um objeto [@torgersen-2017-csharp7].
 5. Com uma família de tipos genéricos chamada `ValueTuple<...>`; se o *framework* não os traz, instala-se o pacote `System.ValueTuple` pelo NuGet [@torgersen-2017-csharp7].
 6. Para permitir várias sobrecargas com números diferentes de valores [@torgersen-2017-csharp7].
 7. O padrão de tipo (`T x`) e o padrão `var`, na expressão `is` e nas cláusulas `case` da instrução `switch` [@torgersen-2017-csharp7].
-8. O auxiliar fica dentro do método que confere os argumentos e não fica disponível por engano para outros membros, e os argumentos ficam no escopo, sem precisarem ser repassados [@torgersen-2017-csharp7].
+8. O iterador só começa a rodar em `MoveNext`; o método envoltório confere os argumentos na hora da chamada, e a função local guarda o auxiliar, sem deixá-lo disponível por engano para outros membros [@torgersen-2017-csharp7].
 9. Um campo de classe não pode ser do tipo `Span<T>`; o `Memory<T>` pode ficar no *heap* e não tem essa restrição [@msl-memoria-spans].
-10. O `ref struct` [@msl-historia-csharp].
+10. Mostra `1 15 -39 0 9`: `Localizar` devolveu uma referência ao elemento do vetor, e a atribuição `lugar = 9` alterou esse elemento [@msl-retorno-ref].

@@ -189,13 +189,13 @@ A postagem do C# 11 lembra que os membros estáticos abstratos servem a mais do 
 
 ### Construtores primários
 
-Os construtores primários chegaram aos registros no C# 9, como parte da sintaxe posicional do capítulo 13 [@dollard-2023-csharp-12-previa]. No C# 12 eles passam a valer para todas as classes e estruturas, não só para registros [@dollard-2023-csharp-12]. O construtor primário põe os parâmetros do construtor na própria declaração do tipo.
+Os registros posicionais do capítulo 13 já declaravam os parâmetros na própria declaração do tipo [@torgersen-2020-csharp-9]. No C# 12 esse recurso, o construtor primário, passa a valer para todas as classes e estruturas, não só para registros [@dollard-2023-csharp-12]. Ele põe os parâmetros do construtor na própria declaração do tipo.
 
-A postagem de lançamento lista os usos mais comuns do parâmetro: passá-lo ao construtor da classe base, inicializar um campo ou propriedade, usá-lo num membro de instância e tirar código repetitivo de injeção de dependência [@dollard-2023-csharp-12]. Ela descreve o parâmetro como algo que está no escopo da declaração inteira do tipo [@dollard-2023-csharp-12]. Só nos registros o compilador gera uma propriedade pública para cada parâmetro [@dollard-2023-csharp-12].
+A postagem de lançamento lista os usos mais comuns do parâmetro: passá-lo ao construtor da classe base, inicializar um campo ou propriedade, usá-lo num membro de instância e tirar código repetitivo de injeção de dependência (receber de fora os objetos de que a classe depende) [@dollard-2023-csharp-12]. Ela descreve o parâmetro como algo que está no escopo da declaração inteira do tipo [@dollard-2023-csharp-12]. Só nos registros o compilador gera uma propriedade pública para cada parâmetro [@dollard-2023-csharp-12].
 
 ### O programa dos construtores primários e das coleções
 
-O programa abaixo declara uma classe `ContaBancaria` com construtor primário, adaptada do exemplo da postagem de lançamento, e usa expressões de coleção. O programa está na pasta `codigos-fontes/codigo/cap14-construtores-colecoes/`.
+O programa abaixo declara uma classe `ContaBancaria` com construtor primário, adaptada do exemplo da postagem de lançamento, e usa expressões de coleção, explicadas na seção seguinte: elas criam coleções com colchetes, e `..` espalha os elementos de outra coleção. O programa está na pasta `codigos-fontes/codigo/cap14-construtores-colecoes/`.
 
 Arquivo `Program.cs`:
 
@@ -257,7 +257,7 @@ A nota traz duas saídas para unificar os dois casos: tratar o construtor primá
 
 A nota de 22 de fevereiro de 2023 revisa a especificação que seria lançada em prévia, com poucos comentários. O time viu espaço para trabalhos futuros, como corpos de construtor primário e a geração de propriedades públicas, e disse que nenhum deles era impedido pelo estado da proposta [@ldm-2023-02-22]. A conclusão foi seguir com a prévia [@ldm-2023-02-22].
 
-A leitura do livro é que o C# 12 lançou a proposta que a revisão de 2020 criticou: parâmetros no escopo do tipo e propriedades públicas só nos registros [@dollard-2023-csharp-12]. A nota de 2020 dizia preferir o contrário [@ldm-2020-05-04], e as fontes do capítulo não explicam por que o time mudou.
+A leitura do livro é que o C# 12 lançou a proposta que a revisão de 2020 criticou: parâmetros no escopo do tipo e propriedades públicas só nos registros [@dollard-2023-csharp-12]. Segundo a nota de 2020, o time tinha a impressão de que gerar sempre as propriedades era o preferido [@ldm-2020-05-04], e as fontes do capítulo não explicam por que o time mudou.
 
 Em novembro de 2023, a postagem de lançamento dizia que o time considerava deixar marcar o parâmetro como `readonly` e indicar que uma propriedade pública seja criada [@dollard-2023-csharp-12]. A leitura do livro é que a discussão seguia aberta.
 
@@ -267,7 +267,7 @@ A nota de 25 de setembro de 2023, escrita antes do lançamento do C# 12, tratou 
 
 No segundo ponto, a nota discute o que o compilador pode assumir de uma coleção numa expressão de coleção. O LDM considerou razoável que o que o programador escreve explicitamente seja avaliado da esquerda para a direita, de modo que `[i++, i++, i++]` dê `[0, 1, 2]` [@ldm-2023-09-25].
 
-O LDM concluiu também que o compilador pode reordenar a enumeração das coleções espalhadas com `..` (*spread*), desde que as implementações de `IEnumerable` não tenham efeitos colaterais, e que as regras deveriam dizer isso [@ldm-2023-09-25].
+O LDM concluiu também que o compilador pode reordenar a enumeração das coleções espalhadas com `..` (*spread*), desde que as implementações de `IEnumerable` (a interface das coleções que se podem percorrer) não tenham efeitos colaterais, e que as regras deveriam dizer isso [@ldm-2023-09-25].
 
 ### Linha do tempo do capítulo
 
@@ -314,15 +314,17 @@ Resposta: não. No C# 12 só os registros geram uma propriedade pública para ca
 - A matemática genérica permite um único método para todos os tipos numéricos, com o parâmetro restrito a `INumber<T>` [@msl-matematica-generica].
 - Os construtores primários passaram a valer para todas as classes e estruturas no C# 12 [@dollard-2023-csharp-12].
 - As expressões de coleção unificam a criação de coleções numa sintaxe com colchetes e o elemento de espalhamento [@dollard-2023-csharp-12].
+- A matemática genérica compensa quando o mesmo algoritmo numérico precisa valer para vários tipos, e pouco quando o programa usa um só tipo numérico; a leitura é do livro, a partir da Learn [@msl-matematica-generica].
+- Em setembro de 2023, o LDM concluiu que o compilador pode reordenar a enumeração das coleções espalhadas, se não houver efeitos colaterais [@ldm-2023-09-25].
 - Uma nota de 2020 já discutia como alinhar o construtor primário e os registros posicionais [@ldm-2020-05-04].
 
 ## Exercícios
 
 1. Em que meses e anos a página de histórico dá o lançamento do C# 11 e do C# 12?
-2. Quantas aspas duplas, no mínimo, delimitam um literal de texto bruto?
+2. Dado `int[] a = [1, 2];`, que elementos tem `int[] b = [.. a, 3];`?
 3. Como incluir no conteúdo de um literal bruto uma sequência de três ou mais aspas?
 4. O que determina quanto espaço em branco é removido do começo das linhas de um literal bruto de várias linhas?
-5. Que tipo o literal UTF-8 com o sufixo `u8` devolve?
+5. Num programa que só soma `int`, a matemática genérica compensa? Justifique.
 6. Por que a interface `IMonoid<TSelf>` da postagem do C# 11 (`IMonoide<TSelf>` no programa do capítulo) recebe um parâmetro de tipo para si mesma?
 7. Como um método genérico chama um membro estático abstrato de uma interface?
 8. Que problema a matemática genérica resolve, segundo a Learn?
@@ -332,10 +334,10 @@ Resposta: não. No C# 12 só os registros geram uma propriedade pública para ca
 ## Gabarito dos exercícios {.unnumbered}
 
 1. Novembro de 2022 e novembro de 2023 [@msl-historia-csharp].
-2. Três [@dollard-2022-csharp-11-previa].
+2. Os elementos 1, 2 e 3: o elemento de espalhamento `..` inclui na coleção os elementos de `a` [@msl-historia-csharp].
 3. Abrir e fechar o literal com pelo menos uma aspa a mais que a maior sequência do conteúdo [@dollard-2022-csharp-11-previa].
 4. A posição das aspas finais [@torgersen-2022-csharp-11].
-5. Um `ReadOnlySpan<byte>` [@torgersen-2022-csharp-11].
+5. Resposta livre: pouco, porque o recurso faz sentido quando o mesmo algoritmo numérico precisa valer para vários tipos, e um programa com um só tipo numérico tem pouco a ganhar [@msl-matematica-generica].
 6. Porque os membros estáticos não têm `this`, e o tipo precisa se referir a si mesmo [@torgersen-2022-csharp-11].
 7. Pelo parâmetro de tipo, como em `T.Zero`, e não pela interface [@gooding-2021-matematica-generica].
 8. A necessidade de uma sobrecarga para cada tipo numérico: um único método genérico, restrito a um tipo parecido com número, serve a todos [@msl-matematica-generica].

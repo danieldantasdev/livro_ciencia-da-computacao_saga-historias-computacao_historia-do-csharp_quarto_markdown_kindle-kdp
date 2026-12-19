@@ -266,6 +266,8 @@ Resposta: do arquivo `GlobalUsings.cs`, cujas diretivas `global using` valem par
 - As instruções de nível superior dispensam a classe e o `Main` [@torgersen-2020-csharp-9].
 - A `global using` vale para o projeto inteiro [@dollard-2021-csharp-10].
 - O *namespace* de escopo de arquivo tira um nível de aninhamento [@dollard-2021-csharp-10].
+- A partir do C# 10, os registros também podem ser declarados como `record struct` [@dollard-2021-csharp-10].
+- No exemplo do capítulo, o antes tem 32 linhas em dois arquivos e o depois, 19 em três; a tendência é tirar do programa o que não diz o que ele faz, tema que a página de histórico lista para as duas versões [@msl-historia-csharp].
 
 ## Exercícios
 
@@ -276,9 +278,9 @@ Resposta: do arquivo `GlobalUsings.cs`, cujas diretivas `global using` valem par
 5. Que mudou na declaração do registro entre a postagem de maio e a de novembro de 2020?
 6. Que três coisas as instruções de nível superior permitem além de escrever instruções soltas?
 7. Qual é a regra de posição do programa no arquivo e do número de arquivos com instruções de nível superior?
-8. Qual é o escopo de uma diretiva `global using`?
+8. Reescreva com instruções de nível superior, supondo `using System;` no topo: `class Program { static void Main() { Console.WriteLine("oi"); } }`.
 9. O que muda na declaração do *namespace* de escopo de arquivo, em comparação com a forma com chaves?
-10. Cite os dois temas que a página de histórico dá como comuns ao C# 9 e ao C# 10.
+10. Que dois dos temas que a página de histórico cita para o C# 9 também aparecem no C# 10?
 
 ## Gabarito dos exercícios {.unnumbered}
 
@@ -289,6 +291,6 @@ Resposta: do arquivo `GlobalUsings.cs`, cujas diretivas `global using` valem par
 5. A postagem de maio declara `public data class Person` [@torgersen-2020-csharp-9-previa], e a de novembro declara `public record Person`, sem o `class` [@torgersen-2020-csharp-9].
 6. Devolver um código de status, aguardar tarefas e usar `args` [@torgersen-2020-csharp-9].
 7. O programa vem depois dos `using` e antes das declarações de tipos e de *namespaces*, e só um arquivo do projeto pode ter instruções de nível superior [@torgersen-2020-csharp-9].
-8. O projeto inteiro, mais exatamente a compilação atual [@dollard-2021-csharp-10].
+8. `Console.WriteLine("oi");`, sem a classe nem o `Main`, depois dos `using` [@torgersen-2020-csharp-9].
 9. A declaração vira uma instrução terminada em ponto e vírgula e sem chaves, o que tira um nível de aninhamento [@dollard-2021-csharp-10].
 10. Remover a cerimônia e separar os dados dos algoritmos [@msl-historia-csharp].

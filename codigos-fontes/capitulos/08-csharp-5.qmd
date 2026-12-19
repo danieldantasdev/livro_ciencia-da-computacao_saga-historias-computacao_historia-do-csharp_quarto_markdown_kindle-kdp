@@ -5,8 +5,8 @@
 Ao terminar este capítulo, você será capaz de:
 
 - Explicar o problema do código assíncrono antes do C# 5.0 (*callbacks*, eventos e `IAsyncResult`)
-- Descrever `async` e `await` e a transformação que o compilador faz em uma máquina de estados, com um exemplo executável
-- Registrar os erros comuns de uso (o bloqueio de contexto e o `async void`) e como evitá-los
+- Descrever `async` e `await`, com um exemplo executável, e a transformação que o compilador faz em uma máquina de estados
+- Reconhecer os erros comuns de uso (o bloqueio de contexto e o `async void`) e explicar como evitá-los
 
 ## Conteúdo
 
@@ -16,7 +16,7 @@ A página de histórico de versões da Microsoft Learn dá o C# 5.0 como lançad
 
 ### O código assíncrono antes do C# 5.0
 
-Um código assíncrono começa uma operação e devolve o controle ao chamador sem esperar o fim dela. Antes do C# 5.0, o .NET tinha três padrões para isso, e a Learn os reúne em uma página de visão geral [@msl-padroes-assincronos]. A @tbl-padroes-assincronos mostra como cada um expõe uma operação de leitura, e o que a documentação diz de cada um em dezembro de 2026.
+Um código assíncrono começa uma operação e devolve o controle ao chamador sem esperar o fim dela. Antes do C# 5.0, o .NET tinha três padrões para isso, e a Learn os reúne em uma página de visão geral [@msl-padroes-assincronos]. A @tbl-padroes-assincronos mostra como cada um expõe uma operação de leitura, e o que a documentação diz de cada um em dezembro de 2026. Uma `Task` representa uma operação em andamento; no APM (*Asynchronous Programming Model*, modelo de programação assíncrona), o objeto `IAsyncResult` faz esse papel.
 
 | Padrão | Como a leitura aparece | O que a Learn diz |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Os tipos de retorno de um método `async` são `Task`, `Task<TResult>` e `void` 
 
 Uma exceção lançada em um método `async Task` fica guardada na tarefa devolvida e é relançada quando a tarefa é aguardada [@msl-tipos-retorno-async; @msl-operador-await]. A biblioteca de tarefas (TPL, *Task Parallel Library*), que a Learn apresenta como o modelo novo a partir do .NET Framework 4 [@msl-apm], é só citada aqui; o detalhe fica para o volume 2 (previsto e ainda não publicado).
 
-O programa do capítulo mostra o comportamento em três momentos: o método `DobrarAsync` imprime "antes do await", devolve o controle ao chamador (que vê a tarefa ainda incompleta) e só imprime "depois do await" quando o `TaskCompletionSource` recebe o resultado (`SetResult`). Já o método que lança uma exceção entrega ao chamador uma tarefa com falha, e é o `await` que a relança.
+O programa do capítulo mostra o comportamento em três momentos. O `TaskCompletionSource` cria uma tarefa que o próprio programa conclui, com `SetResult`, e faz aqui o papel de uma operação demorada. Os momentos são estes: o método `DobrarAsync` imprime "antes do await", devolve o controle ao chamador (que vê a tarefa ainda incompleta) e só imprime "depois do await" quando o `TaskCompletionSource` recebe o resultado (`SetResult`). Já o método que lança uma exceção entrega ao chamador uma tarefa com falha, e é o `await` que a relança.
 
 ### A máquina de estados
 
@@ -76,7 +76,7 @@ Na seção sobre o `SynchronizationContext` e o `ConfigureAwait`, Toub explica q
 
 Em console, o contexto é o *thread pool* (conjunto de linhas de execução), e não há o travamento. Usar `ConfigureAwait(false)` evita o travamento, e, quando se bloqueia, as exceções vêm empacotadas em uma `AggregateException` [@cleary-2013-boas-praticas].
 
-**Assíncrono até o fim.** A tabela de diretrizes do artigo tem três linhas: evitar `async void`, com a exceção dos tratadores de evento; ir *async all the way*, sem misturar código que bloqueia com código assíncrono sem pesar as consequências, com a exceção do `Main` de um programa de console; e configurar o contexto com `ConfigureAwait(false)` quando possível, salvo nos métodos que exigem o contexto [@cleary-2013-boas-praticas]. Segundo o artigo, o `Main` é a exceção porque, na época, não podia ser `async`, e por isso o programa do capítulo, escrito para o C# 5.0, termina em `ExecutarAsync().Wait()` [@cleary-2013-boas-praticas]. Em versões mais novas da linguagem esse limite pode não valer, e o livro não o trata.
+**Assíncrono até o fim.** A tabela de diretrizes do artigo tem três linhas: evitar `async void`, com a exceção dos tratadores de evento; ir *async all the way*, sem misturar código que bloqueia com código assíncrono sem pesar as consequências, com a exceção do `Main` de um programa de console; e configurar o contexto com `ConfigureAwait(false)` quando possível, salvo nos métodos que exigem o contexto [@cleary-2013-boas-praticas]. Segundo o artigo, o `Main` é a exceção porque, na época, não podia ser `async`, e por isso o programa do capítulo, escrito para o C# 5.0, termina em `ExecutarAsync().Wait()` [@cleary-2013-boas-praticas].
 
 ### O programa do capítulo
 
@@ -191,33 +191,33 @@ Resposta: uma postagem de 2010 diz que o F# já trazia o recurso no Visual Studi
 ## Resumo
 
 - O C# 5.0, de agosto de 2012, com o Visual Studio 2012, foi uma versão focada em `async` e `await` [@msl-historia-csharp].
-- Antes dele, o .NET tinha o APM, com `IAsyncResult`, o EAP, com eventos, e a `Task`; a Learn, em dezembro de 2026, recomenda o TAP (*Task-based Asynchronous Pattern*, padrão assíncrono baseado em tarefas) para código novo [@msl-padroes-assincronos; @toub-2023-async].
+- Antes dele, o .NET tinha o APM, com `IAsyncResult`, o EAP, com eventos, e o TAP (*Task-based Asynchronous Pattern*, padrão assíncrono baseado em tarefas), com `Task`; a Learn, em dezembro de 2026, o recomenda para código novo [@msl-padroes-assincronos; @toub-2023-async].
 - O recurso apareceu em 2010 em uma visão prévia, o Async CTP, que tinha limitações e rodava sobre o Visual Studio 2010 [@lucian-async-ctp-refresh; @kyle-async-ctp].
 - O compilador reescreve o método `async` em uma máquina de estados, e o `await` não bloqueia a linha de execução [@toub-2023-async; @msl-operador-await].
 - Os erros comuns são o `async void`, que o chamador não consegue observar, e o bloqueio com `Wait` ou `Result`, que pode travar em um contexto de sincronização [@cleary-2013-boas-praticas].
 
 ## Exercícios
 
-1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem sete linhas. Anote a versão do SDK.
+1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem sete linhas.
 2. Quais são os três padrões assíncronos do .NET que a Learn reúne, e qual é o recomendado para código novo?
 3. Quando o C# 5.0 foi lançado, e com qual versão do Visual Studio?
-4. Que recurso do programa o compilador recusa no modo de linguagem do C# 4.0?
+4. Qual valor o `await` produz para uma `Task<TResult>` e para uma `Task`?
 5. O que acontece com uma exceção lançada dentro de um método `async Task`?
 6. Cite dois motivos para evitar o `async void`.
 7. Por que o `Task.Wait` pode travar em uma interface gráfica e não em um programa de console?
 8. O que significa ir *async all the way*, e qual é a exceção apontada por Cleary?
 9. Em que tipo o compilador gera a máquina de estados na compilação de lançamento, e na de depuração?
-10. Cite duas limitações do Async CTP.
+10. Reescreva `DobrarComContinuacao` com `async` e `await`.
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
+1. A saída é a das sete linhas mostradas no capítulo.
 2. O APM, o EAP e o TAP; o TAP é o recomendado para código novo [@msl-padroes-assincronos].
 3. Em agosto de 2012, com o Visual Studio 2012 [@msl-historia-csharp].
-4. A função assíncrona (`async`): o modo do C# 4.0 não a tem.
+4. O `await` produz `TResult` para uma `Task<TResult>` e nenhum valor para uma `Task` [@msl-operador-await].
 5. Ela fica guardada na tarefa devolvida e é relançada quando a tarefa é aguardada [@msl-tipos-retorno-async].
 6. Por exemplo: o chamador não tem como saber que o método terminou; a exceção é lançada no contexto de sincronização e o `catch` do chamador não a pega; o método é difícil de testar [@cleary-2013-boas-praticas].
 7. Porque o contexto de sincronização da interface gráfica deixa rodar um trecho de código por vez: o `await` tenta retomar nele, que está ocupado pela linha de execução que espera. Em console o contexto é o *thread pool* e não há esse travamento [@cleary-2013-boas-praticas].
 8. Que não se deve misturar código que bloqueia com código assíncrono sem pesar as consequências; a exceção é o `Main` de um programa de console [@cleary-2013-boas-praticas].
 9. Em uma `struct` na compilação de lançamento e em uma classe na de depuração [@toub-2023-async].
-10. Por exemplo: o CTP tinha cerca de metade do suporte de linguagem; faltavam o depurador e o *IntelliSense*; era preciso usar o `TaskEx` em toda parte [@lucian-async-ctp-refresh].
+10. `static async Task<int> DobrarComAwait(int valor) { int v = await Task.FromResult(valor); return v * 2; }` O `await` entrega o resultado da tarefa, e o método devolve `Task<int>` [@msl-operador-await].
