@@ -8,12 +8,14 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capa do volume 1 (`codigos-fontes/capa/volume-1/`): degraus das versões do C# em âmbar sobre o fundo índigo da saga, gerada do mesmo modelo do volume 2 e exportada em JPEG de 1600 x 2560 px para enviar à parte, na etapa de capa do painel da KDP; as fontes Source Serif 4 e Inter e as licenças OFL ficam em `codigos-fontes/capa/fontes/` e não vão para a KDP (tarefa #49).
 - O `conferir-versoes.sh` passa a ler também os diagramas de `documentacoes/diagramas/`: acusa "hoje", "atual", "ainda não" e afins sem ano na mesma frase da legenda ou do texto, com o teste correspondente, e a regra do tempo relativo nos diagramas no `PADROES.md` passa a citar o script (tarefa #107).
 - Regras no `PADROES.md` que a retrospectiva da versão 1.1.0 mostrou faltar: a lacuna dita em frase direta no lugar da marca "a verificar" (que fica só nos documentos de planejamento), a fonte interessada ou a cópia de terceiros dita na primeira citação, a citação traduzida com advérbio ou modal conferida palavra por palavra, a data de acervo que não vale como lançamento, a data de leitura de proposta de repositório e o diagrama sem tempo relativo sem data. Os capítulos 12 a 15 e a entrada do `referencias.bib` que ainda não cumpriam foram acertados, e a coluna "Marcas" saiu do apêndice D, porque era sempre zero (tarefa #106).
 - Script `renderizar-diagramas.sh`, que abre no navegador todos os diagramas de `documentacoes/diagramas/` renderizados com o Mermaid do Quarto, sem serviço externo, e mostra o erro de sintaxe de cada um; com teste unitário e a regra no `PADROES.md` (tarefa #108).
 
 ### Alterado
 
+- O miolo do EPUB e do PDF passa a usar o roxo da saga (#5B3BB0) em títulos e links, e o EPUB também nas linhas das tabelas (só a cor da borda muda, sem mexer no layout); o texto corrido e o código não mudam, e a capa continua fora do EPUB (tarefa #49).
 - Os diagramas `da-fonte-ao-livro` e `testes` passam de C4 para `flowchart` com `subgraph`, porque o C4 saía com setas em diagonal e rótulos sobrepostos; as legendas deixam de dizer que toda seta é horizontal ou vertical (tarefa #108).
 
 ## [1.1.0] · Diagramas - 2026-12-18

@@ -52,3 +52,9 @@ format:
     documentclass: scrbook
     papersize: a5
     toc: true
+    include-in-header:
+      - text: |
+          \usepackage{xcolor}
+          \definecolor{roxosaga}{HTML}{5B3BB0}
+          \addtokomafont{disposition}{\color{roxosaga}}
+          \AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=roxosaga,urlcolor=roxosaga,citecolor=roxosaga}}
