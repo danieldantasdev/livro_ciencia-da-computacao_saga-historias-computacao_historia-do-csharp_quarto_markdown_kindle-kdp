@@ -22,7 +22,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | C++ | A linguagem derivada do C com classes inspiradas no Simula. Grafia `C++`; em nome de arquivo, `cpp` | CPP, C plus plus |
 | Java | A linguagem e o ambiente de execução da Sun, anunciados em 1995. Grafia `Java` | JAVA |
 | Visual J++ | A ferramenta de desenvolvimento Java da Microsoft, da qual Hejlsberg foi arquiteto. Grafia `Visual J++` | VJ++, J++ (sozinho) |
-| Turbo Pascal | Ambiente integrado de desenvolvimento da Borland, de que Hejlsberg foi o autor original. Só o ano de 1983 consta em fonte lida, o do disquete do Computer History Museum (capítulo 2) | Turbo-Pascal |
+| Turbo Pascal | Ambiente integrado de desenvolvimento da Borland, de que Hejlsberg foi o autor original. Só o ano de 1983 consta em fonte consultada, o do disquete do Computer History Museum (capítulo 2) | Turbo-Pascal |
 | Delphi | Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Lançado em 14 de fevereiro de 1995, segundo a Embarcadero (capítulo 2) | Delphi Pascal (como nome do Delphi) |
 | *generics* (genéricos) | Parâmetros de tipo em classes, métodos e interfaces (`List<T>`). No texto, "genéricos" depois da primeira ocorrência | templates (só ao comparar com C++) |
 | *LINQ* (*Language-Integrated Query*, consulta integrada à linguagem) | Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência | Linq, linq |
@@ -99,3 +99,4 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | corrotina (*coroutine*) | Mecanismo do Kotlin para computações que se suspendem e retomam, usado para programação assíncrona e geradores. Capítulo 18 | coroutine (sem tradução) |
 | união discriminada (TypeScript) | União de tipos do TypeScript em que todos os membros têm uma propriedade comum de tipo literal, o que permite estreitar o tipo. Não é a *union* do C# 15. Capítulo 18 | discriminated union |
 | traço (*trait*) | Conjunto de comportamentos que um tipo do Rust implementa. Capítulo 18 | trait (sem tradução) |
+| fonte consultada | A fonte que o livro abriu e conferiu antes de citar; o texto dá a data da consulta ("consultada em"). A lacuna sai como "Nenhuma fonte do capítulo documenta X." ou "O capítulo não consultou X.". O livro não conta que leu a fonte | fonte lida, fontes lidas, não leu, não lido, não lida, não lidos, não lidas, foi lido em, foi lida em, foram lidos em, foram lidas em |
