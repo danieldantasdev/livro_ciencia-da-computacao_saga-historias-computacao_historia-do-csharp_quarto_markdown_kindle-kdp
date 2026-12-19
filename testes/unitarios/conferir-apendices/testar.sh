@@ -203,4 +203,33 @@ verificar "apêndice D ausente dá status 2" 2 "$status"
 sh "$script" "$tmp/ref.bib" "$tmp/a.qmd" "$tmp/d.qmd" "$tmp/nao-existe" >/dev/null 2>&1; status=$?
 verificar "pasta de capítulos ausente dá status 2" 2 "$status"
 
+# Tabela de famílias sem a coluna "Entradas" (como a do livro do .NET) não é conferida: o texto de uma coluna não vira número.
+cat >"$tmp/d-sem-coluna.qmd" <<'QMD'
+# Apêndice D
+
+Tem 5 entradas.
+
+| Família | Para que serve | Exemplos de uso |
+| --- | --- | --- |
+| Documentação | Docs | CLR, BCL |
+| Artigos | Artigos | Capítulos 10 e 12 |
+QMD
+sh "$script" "$tmp/ref.bib" "$tmp/a.qmd" "$tmp/d-sem-coluna.qmd" "$tmp/cap" >/dev/null 2>&1; status=$?
+verificar "tabela de famílias sem a coluna Entradas passa" 0 "$status"
+
+# A coluna "Entradas" é achada pelo nome, em qualquer posição: no meio da tabela, com a soma errada, falha.
+cat >"$tmp/d-coluna-meio.qmd" <<'QMD'
+# Apêndice D
+
+Tem 5 entradas.
+
+| Família | Entradas | Para que serve |
+| --- | --- | --- |
+| Documentação | 4 | Docs |
+| Artigos | 2 | Artigos |
+QMD
+saida=$(sh "$script" "$tmp/ref.bib" "$tmp/a.qmd" "$tmp/d-coluna-meio.qmd" "$tmp/cap" 2>&1); status=$?
+verificar "coluna Entradas no meio com soma errada falha" 1 "$status"
+contem "aponta a soma da coluna do meio" "$saida" "a tabela de famílias do apêndice D soma 6 entradas, e o referencias.bib tem 5"
+
 [ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }

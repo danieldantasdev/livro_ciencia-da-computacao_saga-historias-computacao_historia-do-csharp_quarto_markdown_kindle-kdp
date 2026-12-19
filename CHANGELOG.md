@@ -17,6 +17,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 ### Alterado
 
 - A lacuna de fonte e a data da consulta seguem o texto do volume 2: o livro diz "Nenhuma fonte do capítulo documenta X", "O capítulo não consultou X" e "consultada em", e não mais "O capítulo não leu X", "fonte lida" ou "lido em"; o glossário ganha o termo "fonte consultada" (e o apêndice C, o verbete), e o `conferir-termos.sh` passa a acusar a forma antiga (tarefa #158).
+- Os conferidores de siglas, de chaves de citação, de apêndices e de glossário seguem os do volume 2: a sigla em negrito com a expansão entre parênteses vale, a legenda de figura não entra na contagem de chaves por parágrafo, a coluna "Entradas" do apêndice D é achada pelo nome, e o glossário aceita uma lista de termos só do projeto (`glossario-so-do-projeto.txt`, vazia por enquanto); cada mudança tem um caso de teste que falha sem ela (tarefa #165).
 
 
 ## [1.2.0] · Verificação de links - 2026-12-19

@@ -5,7 +5,7 @@
 #  - um "N entradas" na prosa do apêndice D diferente da quantidade de entradas do referencias.bib;
 #  - o "X páginas da internet, Y artigos e Z trabalho" do apêndice D diferente da contagem por tipo (@online, @article,
 #    @inproceedings);
-#  - a soma da coluna "Entradas" da tabela de famílias do apêndice D diferente do total do .bib;
+#  - a soma da coluna "Entradas" da tabela de famílias do apêndice D diferente do total do .bib (a tabela sem essa coluna não é conferida);
 #  - o "reúne N linhas" do resumo do apêndice A diferente do número de linhas das tabelas dele;
 #  - a chave [@chave] de uma linha do apêndice A que não aparece no capítulo citado na própria linha (com mais de um
 #    capítulo na coluna "Cap.", basta aparecer em um deles);
@@ -58,18 +58,18 @@ if [ -n "$frase" ]; then
   fi
 fi
 
-# Apêndice D: soma da coluna "Entradas" da tabela de famílias.
+# Apêndice D: soma da coluna "Entradas" da tabela de famílias (só quando a tabela tem essa coluna).
 soma=$(awk -F'|' '
-  /^\| Família \|/ { dentro = 1; next }
+  /^\| Família \|/ { for (i = 2; i < NF; i++) { h = $i; gsub(/^ +| +$/, "", h); if (h == "Entradas") col = i }; dentro = 1; next }
   dentro && /^\| ---/ { next }
-  dentro && /^\|/ { v = $(NF - 1); gsub(/ /, "", v); if (v ~ /^[0-9]+$/) { s += v; n++ }; next }
+  dentro && /^\|/ { if (col) { v = $col; gsub(/ /, "", v); if (v ~ /^[0-9]+$/) { s += v; n++ } }; next }
   dentro { exit }
   END { if (n > 0) print s }
 ' "$ap_d")
 awk -F'|' '
-  /^\| Família \|/ { dentro = 1; next }
+  /^\| Família \|/ { for (i = 2; i < NF; i++) { h = $i; gsub(/^ +| +$/, "", h); if (h == "Entradas") col = i }; dentro = 1; next }
   dentro && /^\| ---/ { next }
-  dentro && /^\|/ { v = $(NF - 1); gsub(/ /, "", v); if (v !~ /^[0-9]+$/) print "valor que não é número na tabela de famílias do apêndice D: " v; next }
+  dentro && /^\|/ { if (col) { v = $col; gsub(/ /, "", v); if (v !~ /^[0-9]+$/) print "valor que não é número na tabela de famílias do apêndice D: " v }; next }
   dentro { exit }
 ' "$ap_d" >>"$achados"
 if [ -n "$soma" ] && [ "$soma" != "$total" ]; then
