@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 776" width="1000" height="776">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Marcos do Roslyn e do C# 6.0</title>
+<desc>Linha do tempo com 6 marcos, em ordem de data e sem escala: até out. 2011, Visão prévia (CTP) do Roslyn; 3 abr. 2014, Hejlsberg abre o código do Roslyn; 3 abr. 2014, Postagem &quot;The Next Generation of .NET&quot;; até nov. 2014, Postagem de Torgersen sobre o C# 6.0; 6 abr. 2015, Retrospectiva do primeiro ano de código aberto; jul. 2015, C# 6.0, com o Visual Studio 2015.</desc>
+<rect width="1000" height="776" fill="#FFFFFF"/>
+<line x1="340" y1="62" x2="340" y2="184" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="184" x2="340" y2="306" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="306" x2="340" y2="428" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="428" x2="340" y2="550" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="550" x2="340" y2="672" stroke="#5B3BB0" stroke-width="6"/>
+<circle cx="340" cy="62" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="73" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">até out. 2011</text>
+<text x="386" y="73" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Visão prévia (CTP)</text>
+<text x="386" y="117" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do Roslyn</text>
+<circle cx="340" cy="184" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="195" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">3 abr. 2014</text>
+<text x="386" y="195" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Hejlsberg abre o código</text>
+<text x="386" y="239" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do Roslyn</text>
+<circle cx="340" cy="306" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="317" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">3 abr. 2014</text>
+<text x="386" y="317" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem &quot;The Next</text>
+<text x="386" y="361" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Generation of .NET&quot;</text>
+<circle cx="340" cy="428" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="439" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">até nov. 2014</text>
+<text x="386" y="439" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem de Torgersen</text>
+<text x="386" y="483" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">sobre o C# 6.0</text>
+<circle cx="340" cy="550" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="561" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">6 abr. 2015</text>
+<text x="386" y="561" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Retrospectiva do primeiro</text>
+<text x="386" y="605" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">ano de código aberto</text>
+<circle cx="340" cy="672" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="683" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">jul. 2015</text>
+<text x="386" y="683" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 6.0, com o</text>
+<text x="386" y="727" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Visual Studio 2015</text>
+</svg>

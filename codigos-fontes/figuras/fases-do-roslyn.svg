@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1216" width="1000" height="1216">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>As fases do compilador e o que o Roslyn expõe em cada uma</title>
+<desc>Quatro caixas em sequência, de cima para baixo, ligadas por setas: análise, que expõe a árvore sintática e é usada no Visual Studio na estrutura do código e na formatação; declaração, que expõe a tabela de símbolos e é usada no navegador de objetos e na navegação no código; ligação, que expõe o modelo semântico e é usada nas refatorações e em ir para a definição; emissão, que expõe a API que produz IL e é usada em editar e continuar.</desc>
+<rect width="1000" height="1216" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Análise</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Expõe: árvore sintática</text>
+<text x="80" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">No Visual Studio: estrutura do código e</text>
+<text x="80" y="246" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">formatação</text>
+<line x1="500" y1="290" x2="500" y2="324" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="484,320 516,320 500,348" fill="#5B3BB0"/>
+<rect x="40" y="350" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="412" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Declaração</text>
+<text x="80" y="468" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Expõe: tabela de símbolos</text>
+<text x="80" y="512" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">No Visual Studio: navegador de objetos e</text>
+<text x="80" y="556" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">navegação no código</text>
+<line x1="500" y1="600" x2="500" y2="634" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="484,630 516,630 500,658" fill="#5B3BB0"/>
+<rect x="40" y="660" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="722" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Ligação</text>
+<text x="80" y="778" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Expõe: modelo semântico</text>
+<text x="80" y="822" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">No Visual Studio: refatorações e</text>
+<text x="80" y="866" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">&quot;ir para a definição&quot;</text>
+<line x1="500" y1="910" x2="500" y2="944" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="484,940 516,940 500,968" fill="#5B3BB0"/>
+<rect x="40" y="970" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="1032" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Emissão</text>
+<text x="80" y="1088" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Expõe: API que produz IL</text>
+<text x="80" y="1132" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">No Visual Studio: editar e continuar</text>
+</svg>

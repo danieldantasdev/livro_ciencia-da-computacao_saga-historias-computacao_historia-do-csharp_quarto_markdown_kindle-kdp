@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1020" width="1000" height="1020">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Marcos do caminho do nameof e do processo de design aberto</title>
+<desc>Linha do tempo com 8 marcos, em ordem de data e sem escala: 7 out. 2013, O LDM diz sim à ideia do nameof; 7 maio 2014, O LDM corta os parâmetros de campo; 21 maio 2014, O LDM mantém o nameof com ambiguidades; 9 jul. 2014, Detalhes do nameof fechados; out. 2014, Versão 5 da especificação do nameof; jul. 2015, C# 6.0, com o nameof; 9 fev. 2017, Notas de 2013 e de 2014 entram no csharplang; 5 out. 2026, Notas que adotam as decisões simples por consentimento. O trecho entre 2017 e 2026 é tracejado, porque pula nove anos.</desc>
+<rect width="1000" height="1020" fill="#FFFFFF"/>
+<line x1="340" y1="62" x2="340" y2="184" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="184" x2="340" y2="306" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="306" x2="340" y2="428" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="428" x2="340" y2="550" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="550" x2="340" y2="672" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="672" x2="340" y2="750" stroke="#5B3BB0" stroke-width="6"/>
+<line x1="340" y1="750" x2="340" y2="872" stroke="#5B3BB0" stroke-width="6" stroke-dasharray="14 12"/>
+<circle cx="340" cy="62" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="73" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">7 out. 2013</text>
+<text x="386" y="73" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O LDM diz sim à ideia</text>
+<text x="386" y="117" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do nameof</text>
+<circle cx="340" cy="184" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="195" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">7 maio 2014</text>
+<text x="386" y="195" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O LDM corta os</text>
+<text x="386" y="239" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">parâmetros de campo</text>
+<circle cx="340" cy="306" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="317" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">21 maio 2014</text>
+<text x="386" y="317" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O LDM mantém o nameof</text>
+<text x="386" y="361" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">com ambiguidades</text>
+<circle cx="340" cy="428" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="439" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">9 jul. 2014</text>
+<text x="386" y="439" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Detalhes do nameof</text>
+<text x="386" y="483" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">fechados</text>
+<circle cx="340" cy="550" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="561" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">out. 2014</text>
+<text x="386" y="561" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Versão 5 da especificação</text>
+<text x="386" y="605" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do nameof</text>
+<circle cx="340" cy="672" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="683" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">jul. 2015</text>
+<text x="386" y="683" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 6.0, com o nameof</text>
+<circle cx="340" cy="750" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="761" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">9 fev. 2017</text>
+<text x="386" y="761" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Notas de 2013 e de 2014</text>
+<text x="386" y="805" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">entram no csharplang</text>
+<circle cx="340" cy="872" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="883" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">5 out. 2026</text>
+<text x="386" y="883" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Notas que adotam as</text>
+<text x="386" y="927" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">decisões simples por</text>
+<text x="386" y="971" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">consentimento</text>
+</svg>

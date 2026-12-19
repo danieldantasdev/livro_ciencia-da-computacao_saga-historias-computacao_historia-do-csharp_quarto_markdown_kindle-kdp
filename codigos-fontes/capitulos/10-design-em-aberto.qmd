@@ -35,20 +35,11 @@ Uma nota de Mads Torgersen de janeiro de 2015, publicada no repositório do Rosl
 
 ### O ciclo de uma proposta
 
-O processo de design, descrito em um documento do repositório, leva uma ideia de uma semente solta até a especificação final (o ECMA-334, o padrão da linguagem C# mantido pela Ecma) de um recurso lançado [@csharplang-processo]. A @tbl-etapas-proposta resume as etapas.
+O processo de design, descrito em um documento do repositório, leva uma ideia de uma semente solta até a especificação final (o ECMA-334, o padrão da linguagem C# mantido pela Ecma) de um recurso lançado [@csharplang-processo]. A @fig-ciclo-da-proposta mostra as etapas.
 
-| Etapa | O que acontece | Como termina |
-| --- | --- | --- |
-| Proposta | Uma ideia vira uma discussão aberta | Um membro da LDT decide patrocinar |
-| Patrocinada | Há uma *issue* (item de acompanhamento) e um modelo de proposta preenchido | O LDM aprova ou rejeita |
-| Triada | O LDM aprovou e a atribuiu a um marco de desenvolvimento | Sai em uma versão do C# ou é rejeitada |
-| Implementada | Está no Roslyn e saiu em uma versão oficial | A especificação ECMA-334 a incorpora |
-| Especificada | Está na especificação ECMA-334 | Estado final |
-| Rejeitada | O LDM a rejeitou | Em geral, estado final |
+![As etapas de uma proposta no `csharplang`, com o que acontece em cada uma e como ela termina; a etapa especificada é o estado final, e a rejeitada pode sair da patrocinada ou da triada. Fonte: elaborada a partir de [@csharplang-processo].](../figuras/ciclo-da-proposta.png){#fig-ciclo-da-proposta width=70% fig-alt="Cinco caixas em sequência, de cima para baixo, ligadas por setas: proposta, uma ideia que vira uma discussão aberta; patrocinada, com uma issue e um modelo de proposta preenchido; triada, aprovada pelo LDM e atribuída a um marco de desenvolvimento; implementada, no Roslyn e em uma versão oficial; e especificada, na especificação ECMA-334, estado final. As setas dizem como cada etapa termina: um membro da LDT decide patrocinar; o LDM aprova; sai em uma versão do C#; a ECMA-334 a incorpora. À direita, uma caixa tracejada, rejeitada, ligada por linhas tracejadas à patrocinada e à triada: o LDM a rejeitou, com o marco Likely Never."}
 
-: Etapas de uma proposta no `csharplang` {#tbl-etapas-proposta}
-
-Fonte da tabela: [@csharplang-processo]. A etapa "Proposta" começa quando se abre uma discussão, e a de "Rejeitada" leva o marco `Likely Never` (provavelmente nunca).
+A etapa "Rejeitada" leva o marco `Likely Never` (provavelmente nunca) e, em geral, é estado final [@csharplang-processo].
 
 Na primeira etapa, o documento avisa que a ideia é bem-vinda, mas que não há garantia de adoção, e que a maioria dos recursos não passa dessa etapa. Para avançar, um membro da LDT precisa decidir ser o *champion* (patrocinador) da ideia, o que significa levá-la a um LDM futuro [@csharplang-processo].
 
@@ -155,20 +146,9 @@ O programa compila no modo do C# 14. No modo do C# 13, a compilação é recusad
 
 ### Linha do tempo do capítulo
 
-A @tbl-linha-design reúne o caminho do `nameof` e o marco do processo.
+A @fig-nameof-linha-do-tempo reúne o caminho do `nameof` e o marco do processo.
 
-| Data | Marco | Fonte |
-| --- | --- | --- |
-| 7 out. 2013 | O LDM diz sim à ideia do `nameof` | [@ldm-2013-10-07] |
-| 7 maio 2014 | O LDM corta os parâmetros de campo | [@ldm-2014-05-07] |
-| 21 maio 2014 | O LDM mantém o `nameof` com ambiguidades | [@ldm-2014-05-21] |
-| 9 jul. 2014 | Detalhes do `nameof` fechados | [@ldm-2014-07-09] |
-| out. 2014 | Versão 5 da especificação do `nameof` | [@ldm-2014-10-15] |
-| jul. 2015 | C# 6.0, com o `nameof` | [@msl-historia-csharp] |
-| 9 fev. 2017 | Notas de 2013 e de 2014 entram no `csharplang` | [@csharplang-commit-notas-2017] |
-| 5 out. 2026 | Notas que adotam as decisões simples por consentimento | [@csharplang-processo] |
-
-: Marcos do design aberto e do caminho do `nameof` {#tbl-linha-design}
+![Marcos do caminho do `nameof` e do processo de design aberto, em ordem de data e sem escala entre os marcos; o trecho tracejado pula de 2017 a 2026. Fonte: elaborada a partir de [@ldm-2013-10-07] (7 de outubro de 2013), [@ldm-2014-05-07] (7 de maio de 2014), [@ldm-2014-05-21] (21 de maio de 2014), [@ldm-2014-07-09] (9 de julho de 2014), [@ldm-2014-10-15] (a versão 5 da especificação), [@msl-historia-csharp] (o C# 6.0), [@csharplang-commit-notas-2017] (as notas no `csharplang`) e [@csharplang-processo] (as decisões por consentimento).](../figuras/nameof-linha-do-tempo.png){#fig-nameof-linha-do-tempo width=70% fig-alt="Linha do tempo vertical com oito marcos, em ordem de data e sem escala, com o trecho entre 2017 e 2026 tracejado: 7 de outubro de 2013, o LDM diz sim à ideia do nameof; 7 de maio de 2014, o LDM corta os parâmetros de campo; 21 de maio de 2014, o LDM mantém o nameof com ambiguidades; 9 de julho de 2014, detalhes do nameof fechados; outubro de 2014, versão 5 da especificação do nameof; julho de 2015, C# 6.0, com o nameof; 9 de fevereiro de 2017, notas de 2013 e de 2014 entram no csharplang; 5 de outubro de 2026, notas que adotam as decisões simples por consentimento."}
 
 ## Exemplos
 
