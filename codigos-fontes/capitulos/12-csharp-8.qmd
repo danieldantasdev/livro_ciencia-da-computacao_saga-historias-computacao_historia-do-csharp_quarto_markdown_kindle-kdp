@@ -28,7 +28,7 @@ Em novembro de 2017, a postagem de Torgersen que apresentou um protótipo dos ti
 
 A postagem explica por que a referência nula persiste. No C#, ela é o valor padrão de todo tipo de referência, e é difícil dizer qual outro valor uma variável teria até receber o seu conteúdo. Além disso, às vezes o nulo faz sentido por si, para dizer que um campo não tem valor [@torgersen-2017-referencias-anulaveis].
 
-O problema que Torgersen aponta é que linguagens como o C# não deixam dizer se um nulo ali é uma boa ideia ou não [@torgersen-2017-referencias-anulaveis]. A Learn, em dezembro de 2026, descreve o objetivo do recurso nos mesmos termos: reduzir a chance de o código lançar `System.NullReferenceException`, com a declaração de quais variáveis podem guardar nulo e quais não podem [@msl-anulaveis].
+O problema que Torgersen aponta é que linguagens como o C# não deixam dizer se um nulo ali é uma boa ideia ou não [@torgersen-2017-referencias-anulaveis]. A Learn, em dezembro de 2026, descreve o objetivo do recurso nos mesmos termos: reduzir a chance de o código lançar `System.NullReferenceException`, com a declaração de quais variáveis podem guardar nulo e quais não podem [@msl-anulaveis-guia].
 
 ### Dizer a intenção: `string` e `string?`
 
@@ -38,7 +38,7 @@ A saída óbvia seria criar dois tipos novos de referência, um seguro para não
 
 Torgersen dá três razões para o padrão não nulo. Ele acredita que é mais comum querer uma referência não nula. A linguagem já tem uma notação para tipos de valor anuláveis, e a analogia simplifica a explicação. Em terceiro lugar, ninguém deveria carregar nulos sem decidir que os quer [@torgersen-2017-referencias-anulaveis].
 
-A Learn, em dezembro de 2026, confirma que `string` e `string?` são o mesmo tipo em tempo de execução, `System.String`, e que o `?` informa o compilador sobre a intenção do código. O recurso é inteiramente de tempo de compilação, e o comportamento do programa em execução não muda [@msl-anulaveis].
+A Learn, em dezembro de 2026, confirma que `string` e `string?` são o mesmo tipo em tempo de execução, `System.String`, e que o `?` informa o compilador sobre a intenção do código. O recurso é inteiramente de tempo de compilação, e o comportamento do programa em execução não muda [@msl-anulaveis-guia].
 
 ### O programa dos tipos de referência anuláveis
 
@@ -284,7 +284,7 @@ A @tbl-linha-csharp8 reúne os marcos do capítulo.
 | Data | Marco | Fonte |
 | --- | --- | --- |
 | 15 nov. 2017 | Protótipo dos tipos de referência anuláveis | [@torgersen-2017-referencias-anulaveis] |
-| 13 nov. 2018 | Visão geral do que viria no C# 8.0 | [@torgersen-2018-construindo-csharp-8] |
+| 12 nov. 2018 | Visão geral do que viria no C# 8.0 | [@torgersen-2018-construindo-csharp-8] |
 | set. 2019 | C# 8.0 | [@msl-historia-csharp] |
 
 : Marcos do C# 8.0 {#tbl-linha-csharp8}
@@ -295,7 +295,7 @@ A @tbl-linha-csharp8 reúne os marcos do capítulo.
 
 No programa dos tipos de referência anuláveis, o método `TamanhoSemChecar` desreferencia um `string?` sem checar. Qual é o efeito disso para quem compila e para quem executa?
 
-Resposta: o compilador avisa que o valor pode ser nulo, mas não impede a compilação, porque a imposição do recurso é por avisos [@torgersen-2017-referencias-anulaveis]. Em execução, nada mudou, e um valor nulo continua lançando `NullReferenceException` [@msl-anulaveis].
+Resposta: o compilador avisa que o valor pode ser nulo, mas não impede a compilação, porque a imposição do recurso é por avisos [@torgersen-2017-referencias-anulaveis]. Em execução, nada mudou, e um valor nulo continua lançando `NullReferenceException` [@msl-anulaveis-guia].
 
 ### Exemplo 2: um intervalo no vetor
 
@@ -315,7 +315,7 @@ Resposta: o `string` sem anotação é não nulo, e por isso o corpo do método 
 - Nos tipos de referência anuláveis, o `string` sem anotação passa a ser não nulo, e o `string?` aceita nulo [@torgersen-2017-referencias-anulaveis].
 - A imposição é por avisos, e não por erros [@torgersen-2017-referencias-anulaveis]. A escolha é uma troca de rigor por adoção: o erro daria mais garantia, mas quebraria a compilação do código existente, e essa comparação é interpretação do livro.
 - O operador `!` diz ao compilador que um valor não é nulo, nos falsos positivos [@msl-anulaveis-referencia].
-- O recurso é inteiramente de tempo de compilação [@msl-anulaveis].
+- O recurso é inteiramente de tempo de compilação [@msl-anulaveis-guia].
 - A adoção em código existente avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable` [@msl-anulaveis-migracao].
 - Os fluxos assíncronos usam `IAsyncEnumerable<T>`, `await foreach` e `yield return` num método `async` [@torgersen-2018-construindo-csharp-8].
 - Os índices e intervalos usam o `^` e o `..`, e o fim do intervalo é exclusivo [@msl-indices-intervalos].

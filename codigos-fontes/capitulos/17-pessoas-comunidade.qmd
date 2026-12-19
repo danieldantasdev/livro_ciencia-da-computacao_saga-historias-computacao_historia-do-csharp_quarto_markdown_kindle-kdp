@@ -24,7 +24,7 @@ A retrospectiva do primeiro ano de código aberto do Roslyn, de 6 de abril de 20
 
 Kathleen Dollard assina como *Principal Program Manager* (gerente de programa principal) a postagem sobre o C# 10, de 8 de novembro de 2021, e a sobre a prévia do C# 13, de 9 de julho de 2024 [@dollard-2021-csharp-10; @dollard-2024-csharp-13-previa].
 
-Bill Wagner assina as postagens sobre o C# 14, de 17 de novembro de 2025, e sobre as uniões do C# 15, de 2 de abril de 2026, sem cargo na página [@wagner-2025-csharp-14; @wagner-2026-unioes-csharp-15].
+Bill Wagner assina as postagens sobre o C# 14, de 17 de novembro de 2025, e sobre as uniões do C# 15, de 2 de abril de 2026, com o cargo *C# / .NET Principal Content developer* na página [@wagner-2025-csharp-14; @wagner-2026-unioes-csharp-15].
 
 Outras pessoas aparecem pelo trabalho que a fonte descreve. Stephen Toub assina, em 16 de março de 2023, o artigo sobre o funcionamento do `async` e do `await`, como *Distinguished Engineer* (engenheiro-chefe) [@toub-2023-async]. Tanner Gooding assina, em 10 de agosto de 2021, a prévia da matemática genérica, como engenheiro de software da Microsoft [@gooding-2021-matematica-generica]. Phillip Carter assina, em 29 de abril de 2020, a primeira prévia dos geradores de código-fonte, como *Program Manager* (gerente de programa) [@carter-2020-geradores].
 

@@ -14,6 +14,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Regras no `PADROES.md` que a retrospectiva da versão 1.1.0 mostrou faltar: a lacuna dita em frase direta no lugar da marca "a verificar" (que fica só nos documentos de planejamento), a fonte interessada ou a cópia de terceiros dita na primeira citação, a citação traduzida com advérbio ou modal conferida palavra por palavra, a data de acervo que não vale como lançamento, a data de leitura de proposta de repositório e o diagrama sem tempo relativo sem data. Os capítulos 12 a 15 e a entrada do `referencias.bib` que ainda não cumpriam foram acertados, e a coluna "Marcas" saiu do apêndice D, porque era sempre zero (tarefa #106).
 - Script `renderizar-diagramas.sh`, que abre no navegador todos os diagramas de `documentacoes/diagramas/` renderizados com o Mermaid do Quarto, sem serviço externo, e mostra o erro de sintaxe de cada um; com teste unitário e a regra no `PADROES.md` (tarefa #108).
 
+### Corrigido
+
+- Revisão técnica das datas, versões, números e citações dos 19 capítulos contra as fontes: a chave `msl-anulaveis` deixa de apontar para duas páginas, a postagem de 12 de novembro de 2018, a contagem das linhas do conjunto de trabalho do Roslyn, o cargo de Bill Wagner, o papel do `Start` no `async`, a data da especificação do C# 2.0 e outras imprecisões; o `params` do capítulo 15 passa a citar a proposta do C# 13 (tarefa #115).
+
 ### Alterado
 
 - Revisão da didática dos 19 capítulos: o resumo passa a cobrir todos os objetivos, os exemplos respondem a todas as linhas da saída, cada capítulo tem pelo menos um exercício de aplicar, e saem os exercícios que cobravam resultado de teste, conta de datas sem relação com o conteúdo ou o que o texto não ensinou; o capítulo 18 diz que o programa em Java não espera os dez milissegundos dos outros (tarefa #114).
