@@ -23,7 +23,7 @@ Num projeto `book`, cada `quarto render` limpa o `_book/`. Para ter os dois form
 
 **Build automático.** O `.github/workflows/livro.yml` roda em cada PR e chama o workflow reutilizável do repositório central (`modelo-livro-quarto.yml@v2`), que executa `quarto render --to epub` e `quarto render --to pdf` em `codigos-fontes/`, confere que cada formato gerou o seu arquivo e anexa o resultado como artefato. O `.github/workflows/publicar.yml` roda depois do merge na `main`: quando o CHANGELOG tem uma versão fechada sem tag, cria a tag `vX.Y.Z` e o release, fecha a milestone e anexa o EPUB e o PDF.
 
-**Versões da KDP.** A v1.1.0 ("Rascunho na KDP") só deixa o livro como rascunho no painel da Amazon KDP, sem publicar; a única publicação de fato é a v1.3.0 ("Publicação em produção"). As milestones e as versões são as mesmas nos dois livros da saga.
+**Versões da KDP.** A v1.2.0 ("Rascunho na KDP") só deixa o livro como rascunho no painel da Amazon KDP, sem publicar; a única publicação de fato é a v1.4.0 ("Publicação em produção"). As milestones e as versões são as mesmas nos dois livros da saga.
 
 **Validar o EPUB.** Antes de qualquer upload na Amazon KDP, abra o `.epub` gerado no [Kindle Previewer](https://kdp.amazon.com/pt_BR/help/topic/G202131170) e confira a conversão, o sumário e as figuras em tela pequena. Erros do Previewer viram tarefa com o rótulo `área: publicação-kdp`.
 
