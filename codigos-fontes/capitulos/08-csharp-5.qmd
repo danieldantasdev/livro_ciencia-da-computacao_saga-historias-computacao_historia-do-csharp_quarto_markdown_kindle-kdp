@@ -60,7 +60,7 @@ O programa do capítulo mostra o comportamento em três momentos. O `TaskComplet
 
 ### A máquina de estados
 
-O artigo de Toub explica o que o compilador faz: ele reescreve o método `async` em um método baseado em uma máquina de estados. Na compilação de lançamento, a máquina é uma `struct`, e, se o método termina de forma síncrona, ela nunca sai da pilha; na de depuração, o compilador a gera como classe [@toub-2023-async]. O método gerado cria um `AsyncTaskMethodBuilder` (construtor de métodos assíncronos), que por padrão se associa à `Task`, põe o estado em -1 e chama `Start`, que se resume a chamar o método `MoveNext` da máquina [@toub-2023-async].
+O artigo de Toub explica o que o compilador faz: ele reescreve o método `async` em um método baseado em uma máquina de estados. Na compilação de lançamento, a máquina é uma `struct`, e, se o método termina de forma síncrona, ela nunca sai da pilha; na de depuração, o compilador a gera como classe [@toub-2023-async]. O método gerado cria um `AsyncTaskMethodBuilder` (construtor de métodos assíncronos), que por padrão se associa à `Task`, põe o estado em -1 e chama `Start`, que executa o primeiro `MoveNext` da máquina e também salva e restaura o `ExecutionContext` (o contexto de execução) [@toub-2023-async].
 
 O estado -1 indica execução, ou antes da primeira chamada; zero ou mais indica suspensão no `await` de índice correspondente; e -2, que a operação terminou [@toub-2023-async]. Os valores locais do método viram campos da máquina, e os esperadores (*awaiters*) também [@toub-2023-async].
 

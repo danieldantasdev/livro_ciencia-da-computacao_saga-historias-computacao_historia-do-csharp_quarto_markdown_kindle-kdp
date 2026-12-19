@@ -88,7 +88,7 @@ No modo de linguagem do C# 10, o compilador recusa o programa, e entre os erros 
 
 O C# 11 trouxe também os literais de texto UTF-8. A postagem de lançamento explica que os textos do C# são por padrão UTF-16 (*Unicode Transformation Format* de 16 bits), enquanto a codificação mais comum na internet é UTF-8, e que o sufixo `u8` dá o texto já em bytes UTF-8 [@torgersen-2022-csharp-11]. O resultado é um `ReadOnlySpan<byte>` [@torgersen-2022-csharp-11]. O capítulo 11 apresentou o `Span<T>`, de que o `ReadOnlySpan<T>` é a versão somente leitura.
 
-A postagem de prévia mostrava outra forma. Nela, o literal era convertido para `byte[]` ou `Span<byte>` pela atribuição, sem sufixo [@dollard-2022-csharp-11-previa]. A leitura do livro é que o recurso mudou de forma entre a prévia e o lançamento, como o `data class` do capítulo 13 virou `record`. O capítulo não traz exemplo executável desse recurso.
+A postagem de prévia mostrava outra forma. Nela, o literal era convertido para `byte[]`, `Span<byte>` ou `ReadOnlySpan<byte>` pela atribuição, sem sufixo [@dollard-2022-csharp-11-previa]. A leitura do livro é que o recurso mudou de forma entre a prévia e o lançamento, como o `data class` do capítulo 13 virou `record`. O capítulo não traz exemplo executável desse recurso.
 
 ### Membros estáticos abstratos em interfaces
 

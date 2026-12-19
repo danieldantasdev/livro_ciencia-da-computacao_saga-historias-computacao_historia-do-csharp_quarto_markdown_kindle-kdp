@@ -104,7 +104,7 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | 15 nov. 2017 | Protótipo dos tipos de referência anuláveis | 12 | [@torgersen-2017-referencias-anulaveis] |
 | 30 mar. 2018 | A RFC (*Request for Comments*, pedido de comentários) 2394 do Rust cita o C# como precedente | 18 | [@rust-rfc-2394] |
 | maio 2018 | C# 7.3 (versão pontual) | 11 | [@msl-historia-csharp] |
-| 13 nov. 2018 | Visão geral do que viria no C# 8.0 | 12 | [@torgersen-2018-construindo-csharp-8] |
+| 12 nov. 2018 | Visão geral do que viria no C# 8.0 | 12 | [@torgersen-2018-construindo-csharp-8] |
 | set. 2019 | C# 8.0, com o .NET Core 3.0 | 12 | [@msl-historia-csharp] |
 | 7 nov. 2019 | Rust 1.39.0 traz `async` e `await` estáveis | 18 | [@rust-2019-async-await] |
 : Roslyn, design aberto e os C# 7.0 e 8.0 (2013 a 2019) {#tbl-apx-a4}
@@ -145,6 +145,6 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 
 ## Resumo
 
-- A linha do tempo reúne 104 linhas, de 1969 (o C) a dezembro de 2026, em cinco períodos; alguns fatos aparecem em mais de uma linha, porque cada capítulo os conta com a sua fonte.
+- A linha do tempo reúne 103 linhas, de 1969 (o C) a dezembro de 2026, em cinco períodos; alguns fatos aparecem em mais de uma linha, porque cada capítulo os conta com a sua fonte.
 - Toda linha tem capítulo e fonte; o contexto e as ressalvas de cada data ficam no capítulo.
 - As versões do C# seguem a página de histórico, e cada data é a que ela dá.

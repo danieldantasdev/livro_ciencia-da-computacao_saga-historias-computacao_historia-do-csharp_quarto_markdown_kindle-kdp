@@ -210,7 +210,7 @@ Os argumentos de expressões de coleção usam um elemento `with(...)` no começ
 
 O documento de estado de recursos do Roslyn diz que reflete o trabalho em andamento do time do compilador, que não é uma lista exaustiva e que a versão-alvo de um recurso não é garantia [@roslyn-estado-recursos]. Por isso, nada nesta seção é promessa.
 
-No estado de 18 de dezembro de 2026, o conjunto de trabalho do C# tem dez linhas de trabalho, e nove delas estão marcadas como em andamento; a décima, *Runtime Async Streams*, tem outro estado [@roslyn-estado-recursos]. Quatro das nove são as expressões de dicionário (*dictionary expressions*), o `await` condicional nulo (*null-conditional await*), a comparação relacional encadeada (*chained relational comparison*) e o acesso a membro estático com tipo alvo (*target-typed static member access*) [@roslyn-estado-recursos].
+No estado de 18 de dezembro de 2026, o conjunto de trabalho do C# tem onze linhas de trabalho: nove estão marcadas como em andamento, *Runtime Async Streams* tem outro estado e *Unsafe evolution* já foi mesclada como prévia [@roslyn-estado-recursos]. Quatro das nove são as expressões de dicionário (*dictionary expressions*), o `await` condicional nulo (*null-conditional await*), a comparação relacional encadeada (*chained relational comparison*) e o acesso a membro estático com tipo alvo (*target-typed static member access*) [@roslyn-estado-recursos].
 
 Os outros cinco são a ordem de modificadores mais livre (*relax modifier ordering*), a atribuição composta em inicializadores (*compound assignment in initializers*), os membros de extensão em receptores sem tipo (*extension members on typeless receivers*), as constantes de extensão (*extension constants*) e a inferência de parâmetro de tipo a partir de restrições (*type parameter inference from constraints*) [@roslyn-estado-recursos].
 
@@ -242,7 +242,7 @@ A @tbl-linha-csharp13-15 reúne os marcos do capítulo.
 
 No programa do C# 13, o que a chamada `Somar()` devolve e por quê?
 
-Resposta: devolve zero, porque o programa chama `Somar()` sem argumentos. Sem valores, o `ReadOnlySpan<int>` fica vazio e o `foreach` não soma nada.
+Resposta: devolve zero, porque o programa chama `Somar()` sem argumentos. Sem valores, o `ReadOnlySpan<int>` fica vazio e o `foreach` não soma nada, porque a coleção `params` vazia é permitida [@csharplang-proposta-params-collections].
 
 ### Exemplo 2: a atribuição que não acontece
 

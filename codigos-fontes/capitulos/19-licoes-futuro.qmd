@@ -150,7 +150,7 @@ A @tbl-linha-licoes reúne os episódios em que as lições se apoiam.
 | out. 2014 | `nameof` com ao menos cinco versões de especificação | [@ldm-2014-10-15] |
 | 19 maio 2016 | Entrevista de Torgersen e Campbell a Tim Anderson, do *The Register* | [@register-2016-torgersen-campbell] |
 | set. 2019 | C# 8.0 traz os tipos de referência anuláveis | [@msl-historia-csharp] |
-| nov. 2020 | Postagem do C# 9 com `record` no lugar de `data class` | [@torgersen-2020-csharp-9] |
+| 10 nov. 2020 | Postagem do C# 9 com `record` no lugar de `data class` | [@torgersen-2020-csharp-9] |
 | 9 jul. 2024 | Tipos de extensão adiados para as prévias do C# 14 | [@dollard-2024-csharp-13-previa] |
 | nov. 2026 | C# 15 | [@msl-historia-csharp] |
 
