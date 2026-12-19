@@ -71,7 +71,7 @@ O livro é escrito para quem programa, ou quer entender como se programa, e se i
 
 A linguagem C# nasceu junto com uma plataforma, e as duas histórias se cruzam o tempo todo. A plataforma (o .NET, o CLR (*Common Language Runtime*, ambiente de execução comum de linguagens), as bibliotecas, as implementações como Mono, Xamarin e Unity, e as pilhas de aplicação como o Blazor e o MAUI) é assunto do volume 2, *A História do .NET*, que está previsto e ainda não foi publicado.
 
-A regra que seguimos é simples. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste volume. Se é "onde e como o programa roda, e quem mantém a plataforma?", é do volume 2. Quando um tema pertence às duas histórias, este livro dá um parágrafo e indica a remissão. O Roslyn é a única peça "de plataforma" que recebe tratamento detalhado aqui, porque é o compilador da própria linguagem; o volume 2 o cita só como marco.
+A regra que seguimos é simples. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste volume. Se é "onde e como o programa roda, e quem mantém a plataforma?", é do volume 2. Quando um tema pertence às duas histórias, este livro dá um parágrafo e indica a remissão. O Roslyn é a única peça "de plataforma" que recebe tratamento detalhado aqui, porque é o compilador da própria linguagem.
 
 A documentação oficial reconhece o vínculo: a linguagem depende de tipos e métodos que a especificação chama de biblioteca padrão, entregues pela plataforma .NET em vários pacotes, e cada versão da linguagem pode acrescentar exigências [@msl-historia-csharp]. É por isso que a fronteira, nítida no papel, é porosa na prática.
 
