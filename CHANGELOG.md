@@ -6,30 +6,6 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
-## [0.8.0] · Revisão geral - 2026-12-18
-
-### Adicionado
-
-- Prefácio do livro, em primeira pessoa: a pergunta que o livro responde, por que foi escrito, o que o volume cobre e a remissão ao volume 2, a regra das fontes e como ler (tarefa #118).
-- Capa do volume 1 (`codigos-fontes/capa/volume-1/`): degraus das versões do C# em âmbar sobre o fundo índigo da saga, gerada do mesmo modelo do volume 2 e exportada em JPEG de 1600 x 2560 px para enviar à parte, na etapa de capa do painel da KDP; as fontes Source Serif 4 e Inter e as licenças OFL ficam em `codigos-fontes/capa/fontes/` e não vão para a KDP (tarefa #49).
-- O `conferir-versoes.sh` passa a ler também os diagramas de `documentacoes/diagramas/`: acusa "hoje", "atual", "ainda não" e afins sem ano na mesma frase da legenda ou do texto, com o teste correspondente, e a regra do tempo relativo nos diagramas no `PADROES.md` passa a citar o script (tarefa #107).
-- Regras no `PADROES.md` que a retrospectiva da versão 1.1.0 mostrou faltar: a lacuna dita em frase direta no lugar da marca "a verificar" (que fica só nos documentos de planejamento), a fonte interessada ou a cópia de terceiros dita na primeira citação, a citação traduzida com advérbio ou modal conferida palavra por palavra, a data de acervo que não vale como lançamento, a data de leitura de proposta de repositório e o diagrama sem tempo relativo sem data. Os capítulos 12 a 15 e a entrada do `referencias.bib` que ainda não cumpriam foram acertados, e a coluna "Marcas" saiu do apêndice D, porque era sempre zero (tarefa #106).
-- Script `renderizar-diagramas.sh`, que abre no navegador todos os diagramas de `documentacoes/diagramas/` renderizados com o Mermaid do Quarto, sem serviço externo, e mostra o erro de sintaxe de cada um; com teste unitário e a regra no `PADROES.md` (tarefa #108).
-
-### Corrigido
-
-- Revisão técnica das datas, versões, números e citações dos 19 capítulos contra as fontes: a chave `msl-anulaveis` deixa de apontar para duas páginas, a postagem de 12 de novembro de 2018, a contagem das linhas do conjunto de trabalho do Roslyn, o cargo de Bill Wagner, o papel do `Start` no `async`, a data da especificação do C# 2.0 e outras imprecisões; o `params` do capítulo 15 passa a citar a proposta do C# 13 (tarefa #115).
-
-### Alterado
-
-- Milestones, tags e releases do livro alinhados com os do volume 2, na mesma ordem e com a versão acompanhando a milestone: a versão 1.1.0 · Diagramas passa a 1.0.0, a Publicação KDP a 1.1.0, a Verificação de links a 1.2.0 e a Publicação em produção a 1.3.0; a Revisão geral sai como 0.8.0 e os Testes ficam como 0.9.0, sem tag (tarefa #124).
-- A frase do capítulo 7 sobre o DLR passa a dizer só o que a página da Learn diz: que ele acrescenta objetos dinâmicos ao C# e ao Visual Basic e faz parte do .NET (tarefa #124).
-- Revisão da didática dos 19 capítulos: o resumo passa a cobrir todos os objetivos, os exemplos respondem a todas as linhas da saída, cada capítulo tem pelo menos um exercício de aplicar, e saem os exercícios que cobravam resultado de teste, conta de datas sem relação com o conteúdo ou o que o texto não ensinou; o capítulo 18 diz que o programa em Java não espera os dez milissegundos dos outros (tarefa #114).
-- Fronteira com o volume 2: o capítulo 4 passa a dizer que a padronização da CLI fica para o volume 2, o capítulo 1 deixa de dizer como o volume 2 trata o Roslyn, e o capítulo 9 perde uma frase redundante sobre o volume 2 (tarefa #116).
-- Revisão de português e de termos dos capítulos 1 a 19, dos apêndices A a D e do glossário: a versão do C# passa a ter ".0" do C# 1 ao C# 8 e não do C# 9 em diante, as remissões a tabela levam artigo feminino, "maio" vai por extenso, o termo "linha de execução (*thread*)" vale no glossário e no apêndice C, os capítulos 2 e 3 ganham a seção "Resumo", e saem o verbete "a verificar" do apêndice C e o relato das marcas do apêndice D (tarefa #113).
-- O miolo do EPUB e do PDF passa a usar o roxo da saga (#5B3BB0) em títulos e links, e o EPUB também nas linhas das tabelas (só a cor da borda muda, sem mexer no layout); o texto corrido e o código não mudam, e a capa continua fora do EPUB (tarefa #49).
-- Os diagramas `da-fonte-ao-livro` e `testes` passam de C4 para `flowchart` com `subgraph`, porque o C4 saía com setas em diagonal e rótulos sobrepostos; as legendas deixam de dizer que toda seta é horizontal ou vertical (tarefa #108).
-
 ## [1.0.0] · Diagramas - 2026-12-18
 
 ### Adicionado
@@ -57,6 +33,30 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Os comandos de conferência do `PADROES.md` ("a verificar", marcas de processo, "fontes lidas", "ECMA" e referências a tabela) passam a incluir os apêndices e o prefácio.
 - O apêndice C passa a trazer só a definição e a grafia para quem lê, sem a instrução de quem escreve ("depois da primeira ocorrência", "só em remissão"), e o resumo dele conta 96 termos (tarefa #83).
 - O sumário passa a pedir, no apêndice B, a versão da linguagem, a data e a plataforma, e não a versão do compilador, e diz que os apêndices não têm exemplos nem exercícios.
+
+## [0.8.0] · Revisão geral - 2026-12-18
+
+### Adicionado
+
+- Prefácio do livro, em primeira pessoa: a pergunta que o livro responde, por que foi escrito, o que o volume cobre e a remissão ao volume 2, a regra das fontes e como ler (tarefa #118).
+- Capa do volume 1 (`codigos-fontes/capa/volume-1/`): degraus das versões do C# em âmbar sobre o fundo índigo da saga, gerada do mesmo modelo do volume 2 e exportada em JPEG de 1600 x 2560 px para enviar à parte, na etapa de capa do painel da KDP; as fontes Source Serif 4 e Inter e as licenças OFL ficam em `codigos-fontes/capa/fontes/` e não vão para a KDP (tarefa #49).
+- O `conferir-versoes.sh` passa a ler também os diagramas de `documentacoes/diagramas/`: acusa "hoje", "atual", "ainda não" e afins sem ano na mesma frase da legenda ou do texto, com o teste correspondente, e a regra do tempo relativo nos diagramas no `PADROES.md` passa a citar o script (tarefa #107).
+- Regras no `PADROES.md` que a retrospectiva da versão 1.1.0 mostrou faltar: a lacuna dita em frase direta no lugar da marca "a verificar" (que fica só nos documentos de planejamento), a fonte interessada ou a cópia de terceiros dita na primeira citação, a citação traduzida com advérbio ou modal conferida palavra por palavra, a data de acervo que não vale como lançamento, a data de leitura de proposta de repositório e o diagrama sem tempo relativo sem data. Os capítulos 12 a 15 e a entrada do `referencias.bib` que ainda não cumpriam foram acertados, e a coluna "Marcas" saiu do apêndice D, porque era sempre zero (tarefa #106).
+- Script `renderizar-diagramas.sh`, que abre no navegador todos os diagramas de `documentacoes/diagramas/` renderizados com o Mermaid do Quarto, sem serviço externo, e mostra o erro de sintaxe de cada um; com teste unitário e a regra no `PADROES.md` (tarefa #108).
+
+### Corrigido
+
+- Revisão técnica das datas, versões, números e citações dos 19 capítulos contra as fontes: a chave `msl-anulaveis` deixa de apontar para duas páginas, a postagem de 12 de novembro de 2018, a contagem das linhas do conjunto de trabalho do Roslyn, o cargo de Bill Wagner, o papel do `Start` no `async`, a data da especificação do C# 2.0 e outras imprecisões; o `params` do capítulo 15 passa a citar a proposta do C# 13 (tarefa #115).
+
+### Alterado
+
+- Milestones, tags e releases do livro alinhados com os do volume 2, na mesma ordem e com a versão acompanhando a milestone: a versão 1.1.0 · Diagramas passa a 1.0.0, a Publicação KDP a 1.1.0, a Verificação de links a 1.2.0 e a Publicação em produção a 1.3.0; a Revisão geral sai como 0.8.0 e os Testes ficam como 0.9.0, sem tag (tarefa #124).
+- A frase do capítulo 7 sobre o DLR passa a dizer só o que a página da Learn diz: que ele acrescenta objetos dinâmicos ao C# e ao Visual Basic e faz parte do .NET (tarefa #124).
+- Revisão da didática dos 19 capítulos: o resumo passa a cobrir todos os objetivos, os exemplos respondem a todas as linhas da saída, cada capítulo tem pelo menos um exercício de aplicar, e saem os exercícios que cobravam resultado de teste, conta de datas sem relação com o conteúdo ou o que o texto não ensinou; o capítulo 18 diz que o programa em Java não espera os dez milissegundos dos outros (tarefa #114).
+- Fronteira com o volume 2: o capítulo 4 passa a dizer que a padronização da CLI fica para o volume 2, o capítulo 1 deixa de dizer como o volume 2 trata o Roslyn, e o capítulo 9 perde uma frase redundante sobre o volume 2 (tarefa #116).
+- Revisão de português e de termos dos capítulos 1 a 19, dos apêndices A a D e do glossário: a versão do C# passa a ter ".0" do C# 1 ao C# 8 e não do C# 9 em diante, as remissões a tabela levam artigo feminino, "maio" vai por extenso, o termo "linha de execução (*thread*)" vale no glossário e no apêndice C, os capítulos 2 e 3 ganham a seção "Resumo", e saem o verbete "a verificar" do apêndice C e o relato das marcas do apêndice D (tarefa #113).
+- O miolo do EPUB e do PDF passa a usar o roxo da saga (#5B3BB0) em títulos e links, e o EPUB também nas linhas das tabelas (só a cor da borda muda, sem mexer no layout); o texto corrido e o código não mudam, e a capa continua fora do EPUB (tarefa #49).
+- Os diagramas `da-fonte-ao-livro` e `testes` passam de C4 para `flowchart` com `subgraph`, porque o C4 saía com setas em diagonal e rótulos sobrepostos; as legendas deixam de dizer que toda seta é horizontal ou vertical (tarefa #108).
 
 ## [0.7.0] · Parte VI e apêndices - 2026-12-18
 
