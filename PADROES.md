@@ -37,6 +37,8 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | Fonte lida só em parte (trecho da busca, página incompleta, artigo longo com trecho não lido) só sustenta o que está na parte lida; o resto vira frase de lacuna no capítulo ("O capítulo não leu X."), e o `note` do `.bib` diz o que a fonte é, sem relato da leitura | Para cada fato do capítulo, achar o trecho lido que o sustenta |
 | Fonte lida por subagente volta com o trecho que apoia cada fato, o autor e a data tirados da página; fato sem trecho de apoio não entra no capítulo | Pedir o trecho na leitura e conferir o campo `note` do `.bib` |
 | Toda entrada do `.bib` tem `author` (ou `editor`; `organization`, quando a página não traz o autor) e, se for `@online`, `urldate` | `sh codigos-fontes/scripts/conferir-fontes.sh` sai com 0 |
+| Toda entrada do `.bib` é citada por algum capítulo, apêndice ou prefácio e tem chave única; entrada que nenhum texto cita sai do `.bib` (a regra 02 do CI central a reprova), e a chave repetida some sem aviso do Quarto | `sh codigos-fontes/scripts/conferir-fontes.sh` sai com 0 |
+| Ao corrigir um fato (data, número, nome), busca-se o valor antigo em capítulos, resumo, objetivos, tabelas, exercícios, gabaritos e apêndices, e todos os trechos mudam juntos; o mesmo fato em dois lugares com valores diferentes é erro | `grep -rn "<valor antigo>" codigos-fontes/capitulos codigos-fontes/apendices codigos-fontes/index.qmd` volta vazio |
 | O campo `note` do `.bib` descreve a fonte (tipo, idioma, o que a página não traz), não como ela foi lida | Ler os `note` e procurar relato de processo |
 | Fonte sem autor na página, identificada só pelo endereço (blog), leva a ressalva na primeira menção do autor, antes de qualquer outra frase que use o nome, e no `note` do `.bib` | Procurar no texto o nome do autor sem a ressalva |
 | Nome de método, tipo ou variável citado no texto é igual ao do código do capítulo | Procurar no `.qmd` os nomes do `Program.cs` e comparar |
@@ -89,9 +91,18 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | Português do Brasil, norma culta, sem anglicismo desnecessário | Leitura do capítulo |
 | A versão do C# em prosa leva ".0" do C# 1 ao C# 8 ("C# 5.0") e não leva do C# 9 em diante ("C# 14"); "C# 7.x", "C# 7.1" e afins ficam como estão, e citação, título de página, mensagem do compilador e código não mudam | `grep -rnE "C# ([1-8])([^.0-9x]\|$)" codigos-fontes/capitulos codigos-fontes/apendices` e `grep -rnE "C# (9\|1[0-9])\.0" codigos-fontes/capitulos codigos-fontes/apendices` só devem achar citação, mensagem do compilador ou o texto de tabela que reproduz a fonte |
 | Remissão a tabela leva artigo feminino ("A @tbl-versoes mostra"), porque o Quarto escreve "Tabela N"; o mês de maio não se abrevia ("20 maio 2018") | `grep -rnE "(^\|[^A-Za-z])(O\|o\|um\|do\|no\|ao\|pelo) @tbl-" codigos-fontes` e `grep -rn "mai\." codigos-fontes/capitulos codigos-fontes/apendices` voltam vazios |
+| Tabela com remissão `@tbl-` tem uma linha em branco entre a frase que a apresenta e a tabela, porque sem ela o Quarto não resolve a remissão | `cd codigos-fontes && quarto render --to epub 2>&1 \| grep -c "Unable to resolve crossref"` dá 0 |
 | Título e termo em inglês no corpo e nos títulos levam itálico e tradução na primeira ocorrência (também em título de seção); "post", "download", "runtime" e "online" viram "postagem", "baixar", "ambiente de execução" e "na internet" | Ler os títulos e `grep -rniE "\b(post\|download\|runtime\|online)\b" codigos-fontes/capitulos codigos-fontes/apendices` |
 | Depois de "O programa abaixo…", a frase seguinte repete o sujeito ("O programa está na pasta"), em vez de "Ele", quando o último termo citado é outro | Leitura dos exemplos |
 | Tabela de capítulo tem até quatro colunas (o `sumario.md` é exceção) | Contar as colunas da linha separadora (`\| --- \|`) |
+
+### Versões e milestones
+
+| Regra | Como conferir |
+| --- | --- |
+| A lista de milestones e versões (número e tema) é a mesma nos dois livros da saga, e a versão acompanha a milestone; mudar a lista, o tema ou a numeração pede o mesmo PR no outro livro, e só a v0.7.0 muda de nome (o C# tem a Parte VI) | `gh api "repos/:owner/:repo/milestones?state=all" --jq '.[].title'` nos dois repositórios dá a mesma lista |
+| As seções do `CHANGELOG.md` ficam da maior para a menor versão, com "Não lançado" no topo, porque o `publicar` lê a primeira seção | `grep -n "^## \[" CHANGELOG.md` mostra as versões em ordem decrescente |
+| Versão que só deixa o livro como rascunho no painel da KDP chama-se "Rascunho na KDP" (v1.1.0); só a "Publicação em produção" (v1.3.0) publica de fato | `grep -rn "Publicação KDP" ROADMAP.md documentacoes` volta vazio |
 
 ## Diagramas
 
