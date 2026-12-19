@@ -60,4 +60,15 @@ printf '%s\n' '**Termo técnico**' ':   X' '' '- São 1 termos.' >"$tmp/a2.qmd"
 sh "$script" "$tmp/g2.md" "$tmp/a2.qmd" >/dev/null; status=$?
 verificar "termo que começa por Termo passa" 0 "$status"
 
+# Entrada vazia: apêndice sem verbetes acusa os termos do glossário; glossário e apêndice vazios acusam o resumo sem contagem.
+printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' '| X | y | z |' >"$tmp/g-um.md"
+printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' >"$tmp/g-vazio.md"
+: >"$tmp/ap-vazio.qmd"
+saida=$(sh "$script" "$tmp/g-um.md" "$tmp/ap-vazio.qmd"); status=$?
+verificar "apêndice vazio falha" 1 "$status"
+contem "aponta o termo que falta" "$saida" "termo do glossário que falta no apêndice C: x"
+saida=$(sh "$script" "$tmp/g-vazio.md" "$tmp/ap-vazio.qmd"); status=$?
+verificar "glossário e apêndice vazios falham pelo resumo sem contagem" 1 "$status"
+contem "aponta o resumo sem contagem" "$saida" "não traz a linha"
+
 [ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }

@@ -102,4 +102,13 @@ rm -r "$raiz/codigos-fontes/apendices"
 (cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
 verificar "apêndices ausentes sem argumento saem com 2" 2 "$status"
 
+# Entrada vazia: pasta sem nenhum .qmd sai com 2 e um .qmd vazio passa.
+mkdir "$tmp/sem-qmd" "$tmp/qmd-vazio"
+: >"$tmp/qmd-vazio/a.qmd"
+saida=$(sh "$script" "$tmp/glossario.md" "$tmp/sem-qmd" "$tmp/vazio.txt" "$tmp/vazio.txt" 2>&1); status=$?
+verificar "pasta sem .qmd sai com 2" 2 "$status"
+contem "diz que não achou arquivo" "$saida" "nenhum arquivo .qmd encontrado"
+sh "$script" "$tmp/glossario.md" "$tmp/qmd-vazio" "$tmp/vazio.txt" "$tmp/vazio.txt" >/dev/null 2>&1; status=$?
+verificar ".qmd vazio passa" 0 "$status"
+
 [ "$falhas" -eq 0 ] && echo "todos os testes passaram" || { echo "$falhas falha(s)"; exit 1; }
