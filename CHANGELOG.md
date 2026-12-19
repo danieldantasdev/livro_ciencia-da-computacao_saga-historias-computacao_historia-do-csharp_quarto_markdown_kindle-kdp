@@ -6,6 +6,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- Ajuste do EPUB para a KDP: depois de cada `quarto render`, o `ajustar-epub.sh` acrescenta ao EPUB o marco "Início da leitura", completa o endereço do índice e tira o `alt` das `div` das figuras, o que a KDP e o Kindle Previewer pediram no volume 2; fica registrado que o EPUB sai sem a capa dentro, e que a capa vai à parte no painel (tarefa #153).
+
 ## [1.2.0] · Verificação de links - 2026-12-19
 
 ### Adicionado
