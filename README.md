@@ -38,6 +38,7 @@ Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
 | [documentacoes/diagramas](documentacoes/diagramas/README.md) | Os diagramas de arquitetura do projeto, em Mermaid |
 | [documentacoes/registros-de-decisao-de-arquitetura](documentacoes/registros-de-decisao-de-arquitetura/README.md) | Registros de decisão de arquitetura |
 | [documentacoes/sumario.md](documentacoes/sumario.md) | Sumário, objetivos por capítulo, páginas e cronograma |
+| [documentacoes/publicacao-kdp.md](documentacoes/publicacao-kdp.md) | Os dados que vão ao painel da Amazon KDP, o roteiro de envio e as decisões que faltam |
 | [documentacoes/fontes-a-pesquisar.md](documentacoes/fontes-a-pesquisar.md) | Onde procurar as fontes do livro |
 | [documentacoes/glossario.md](documentacoes/glossario.md) | Os termos do projeto, uma palavra por ideia |
 | [PADROES.md](PADROES.md) | A régua de qualidade e as regras de código ou de texto |
