@@ -39,7 +39,7 @@ A regra 6 não é hipotética. No estado de 18 de dezembro de 2026, a página de
 
 ### C# 13
 
-No estado de 18 de dezembro de 2026, a página de novidades dá o C# 13 como suportado no .NET 9 [@msl-csharp-13]. Ela lista dez recursos, entre eles as coleções em `params` (*params collections*), o novo tipo `lock`, a sequência de escape `\e` e a prioridade de resolução de sobrecarga, e mais o `field` como recurso em prévia a partir do Visual Studio 17.12 [@msl-csharp-13].
+No estado de 18 de dezembro de 2026, a página de novidades dá o C# 13 como suportado no .NET 9 [@msl-csharp-13]. Ela lista dez recursos, entre eles o `params` de coleções (*params collections*), o novo tipo `lock`, a sequência de escape `\e` e a prioridade de resolução de sobrecarga, além do `field`, recurso em prévia a partir do Visual Studio 17.12 [@msl-csharp-13].
 
 A postagem de julho de 2024 mostra o C# 13 ainda em formação, nas prévias do .NET 9 [@dollard-2024-csharp-13-previa]. Ela agrupa os recursos em temas como `params`, o objeto `lock` e as propriedades parciais [@dollard-2024-csharp-13-previa].
 
@@ -47,7 +47,7 @@ A primeira novidade é a extensão do `params`. Antes, o modificador valia para 
 
 A postagem de julho de 2024 descreve a mudança como estender o `params` a qualquer tipo que se possa construir com uma expressão de coleção [@dollard-2024-csharp-13-previa]. É a ligação com o capítulo 14.
 
-A segunda novidade é o tipo `System.Threading.Lock`, que o .NET 9 trouxe para a sincronização de *threads* (linhas de execução). Quando o alvo de um `lock` é um objeto desse tipo, o compilador usa o método `EnterScope()` em vez da interface de programação de aplicações (*application programming interface*, API) tradicional baseada em `Monitor`, e nenhum outro código precisa mudar [@msl-csharp-13].
+A segunda novidade é o tipo `System.Threading.Lock`, que o .NET 9 trouxe para a sincronização de linhas de execução (*threads*). Quando o alvo de um `lock` é um objeto desse tipo, o compilador usa o método `EnterScope()` em vez da interface de programação de aplicações (*application programming interface*, API) tradicional baseada em `Monitor`, e nenhum outro código precisa mudar [@msl-csharp-13].
 
 A terceira é a sequência de escape `\e`, que representa o caractere ESCAPE, o Unicode U+001B. Antes se usava `\u001b` ou `\x1b`, e a Learn desaconselha o `\x1b` porque os caracteres seguintes, se forem dígitos hexadecimais, passam a fazer parte da sequência [@msl-csharp-13].
 
@@ -101,7 +101,7 @@ A saída tem três linhas:
 a, b
 ```
 
-A chamada sem argumentos, `Somar()`, devolve zero. O programa compila no modo de linguagem do C# 13. No modo do C# 12, o compilador o recusa, e entre os erros está o `CS9202`, com a mensagem de que as coleções em `params` não estão disponíveis no C# 12.0.
+A chamada sem argumentos, `Somar()`, devolve zero. O programa compila no modo de linguagem do C# 13. No modo do C# 12, o compilador o recusa, e entre os erros está o `CS9202`, com a mensagem de que o `params` de coleções não está disponível no C# 12.0.
 
 ### Dos tipos de extensão aos membros de extensão
 
@@ -127,7 +127,7 @@ O `field` é uma palavra contextual que o compilador troca por um campo de apoio
 
 A atribuição condicional nula permite usar `?.` e `?[]` no lado esquerdo de uma atribuição ou de uma atribuição composta, e o lado direito só é avaliado quando o lado esquerdo não é nulo. O incremento e o decremento, `++` e `--`, não são permitidos [@msl-csharp-14].
 
-As conversões implícitas para `Span<T>` e `ReadOnlySpan<T>` dão a esses tipos, que o capítulo 11 apresentou, suporte de primeira classe na linguagem, com conversões entre `ReadOnlySpan<T>`, `Span<T>` e `T[]` [@msl-csharp-14].
+As conversões implícitas para `Span<T>` e `ReadOnlySpan<T>` dão a esses tipos, que o capítulo 11 apresentou, suporte nativo na linguagem, com conversões entre `ReadOnlySpan<T>`, `Span<T>` e `T[]` [@msl-csharp-14].
 
 ### O programa do C# 14
 
@@ -210,9 +210,9 @@ Os argumentos de expressões de coleção usam um elemento `with(...)` no começ
 
 ### Propostas em discussão
 
-O documento de estado de recursos do Roslyn diz refletir o trabalho em andamento do time do compilador, não ser uma lista exaustiva, e que a versão-alvo de um recurso não é garantia [@roslyn-estado-recursos]. Por isso, nada nesta seção é promessa.
+O documento de estado de recursos do Roslyn diz que reflete o trabalho em andamento do time do compilador, que não é uma lista exaustiva e que a versão-alvo de um recurso não é garantia [@roslyn-estado-recursos]. Por isso, nada nesta seção é promessa.
 
-No estado de 18 de dezembro de 2026, o conjunto de trabalho do C# tem dez linhas de trabalho, e nove delas estão marcadas como em andamento; a décima, *Runtime Async Streams*, tem outro estado [@roslyn-estado-recursos]. São as expressões de dicionário (*dictionary expressions*), o `await` condicional nulo (*null-conditional await*), a comparação relacional encadeada (*chained relational comparison*) e o acesso a membro estático com tipo alvo (*target-typed static member access*) [@roslyn-estado-recursos].
+No estado de 18 de dezembro de 2026, o conjunto de trabalho do C# tem dez linhas de trabalho, e nove delas estão marcadas como em andamento; a décima, *Runtime Async Streams*, tem outro estado [@roslyn-estado-recursos]. Quatro das nove são as expressões de dicionário (*dictionary expressions*), o `await` condicional nulo (*null-conditional await*), a comparação relacional encadeada (*chained relational comparison*) e o acesso a membro estático com tipo alvo (*target-typed static member access*) [@roslyn-estado-recursos].
 
 Os outros cinco são a ordem de modificadores mais livre (*relax modifier ordering*), a atribuição composta em inicializadores (*compound assignment in initializers*), os membros de extensão em receptores sem tipo (*extension members on typeless receivers*), as constantes de extensão (*extension constants*) e a inferência de parâmetro de tipo a partir de restrições (*type parameter inference from constraints*) [@roslyn-estado-recursos].
 

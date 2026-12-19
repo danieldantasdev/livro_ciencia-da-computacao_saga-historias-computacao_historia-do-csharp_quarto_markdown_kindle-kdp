@@ -1,20 +1,20 @@
-# C# 7.x: tuplas, pattern matching, ref e Span {#sec-csharp-7}
+# C# 7.x: tuplas, correspondência de padrões, `ref` e `Span<T>` {#sec-csharp-7}
 
 ## Objetivos
 
 Ao terminar este capítulo, você será capaz de:
 
 - Explicar as tuplas, a desconstrução, as funções locais e as variáveis `out` declaradas na chamada (`out var`), com um exemplo executável
-- Descrever a correspondência de padrões (*pattern matching*) na forma inicial do C# 7
+- Descrever a correspondência de padrões (*pattern matching*) na forma inicial do C# 7.0
 - Explicar `ref` locais, `ref` de retorno e `Span<T>`, o ganho de desempenho que buscavam e a série de versões 7.0 a 7.3
 
 ## Conteúdo
 
 ### As versões 7.x
 
-A página de histórico de versões da Microsoft Learn dá o C# 7.0 como lançado em março de 2017, com o Visual Studio 2017 [@msl-historia-csharp]. O C# 6.0, do capítulo 9, é de julho de 2015 [@msl-historia-csharp], e o capítulo 10 mostrou como o design da linguagem passou a ser público. Segundo a postagem de Torgersen sobre o C# 7.0, quem quiser conhecer o processo de design que levou a esse conjunto de recursos encontra notas, propostas e discussões no site do GitHub do design da linguagem C# [@torgersen-2017-csharp7].
+A página de histórico de versões da Microsoft Learn dá o C# 7.0 como lançado em março de 2017, com o Visual Studio 2017 [@msl-historia-csharp]. O C# 6.0, do capítulo 9, é de julho de 2015 [@msl-historia-csharp], e o capítulo 10 mostrou como o design da linguagem passou a ser público. Segundo a postagem de Mads Torgersen sobre o C# 7.0, quem quiser conhecer o processo de design que levou a esse conjunto de recursos encontra notas, propostas e discussões no site do GitHub do design da linguagem C# [@torgersen-2017-csharp7].
 
-Segundo Mads Torgersen, o C# 7.0 trouxe foco em consumo de dados, simplificação do código e desempenho, e talvez os maiores recursos fossem as tuplas e a correspondência de padrões [@torgersen-2017-csharp7]. A página de histórico lista os recursos da versão 7.0: variáveis `out`, tuplas e desconstrução, correspondência de padrões, funções locais, mais membros com corpo de expressão, `ref` locais e `ref` de retorno, além de descartes (*discards*), literais binários e separadores de dígitos e expressões `throw` [@msl-historia-csharp].
+Segundo Mads Torgersen, o C# 7.0 trouxe foco em consumo de dados, simplificação do código e desempenho, e talvez os maiores recursos fossem as tuplas e a correspondência de padrões [@torgersen-2017-csharp7]. A página de histórico lista os recursos da versão 7.0: variáveis `out`, tuplas e desconstrução, correspondência de padrões, funções locais, mais membros com corpo de expressão, `ref` locais e `ref` de retorno, além de descartes (*discards*), literais binários, separadores de dígitos e expressões `throw` [@msl-historia-csharp].
 
 O C# 7.1 foi a primeira versão pontual (*point release*) da linguagem, segundo a página, e trouxe um elemento de configuração para escolher a versão da linguagem [@msl-historia-csharp]. A leitura do livro é que esse elemento corresponde à propriedade `LangVersion` do arquivo de projeto. A @tbl-versoes-7 resume as quatro versões.
 
@@ -37,7 +37,7 @@ O uso mais comum são os métodos de nome `Try...`, em que o retorno booleano di
 
 ### Tuplas
 
-Segundo Torgersen, devolver mais de um valor era ruim nas opções antigas: os parâmetros `out`, o tipo `System.Tuple<...>`, que é verboso e exige a alocação de um objeto, um tipo próprio para cada método e tipos anônimos devolvidos por `dynamic`, com custo alto e sem checagem de tipos [@torgersen-2017-csharp7].
+Segundo Torgersen, devolver mais de um valor era ruim nas opções antigas: os parâmetros `out`; o tipo `System.Tuple<...>`, que é verboso e exige a alocação de um objeto; um tipo próprio para cada método; e tipos anônimos devolvidos por `dynamic`, com custo alto e sem checagem de tipos [@torgersen-2017-csharp7].
 
 O C# 7.0 acrescenta tipos de tupla e literais de tupla. Os elementos têm os nomes padrão `Item1`, `Item2` e assim por diante, e se pode dar nomes melhores. As tuplas são tipos de valor, os elementos são campos públicos e mutáveis, e a igualdade é por valor [@torgersen-2017-csharp7].
 
@@ -51,7 +51,7 @@ Outra forma de usar tuplas é desconstruí-las. Uma declaração de desconstruç
 
 Qualquer tipo pode ser desconstruído, desde que tenha um método `Deconstruct`, de instância ou de extensão, com parâmetros `out`. A postagem explica que se usam parâmetros `out`, e não um retorno em tupla, para permitir várias sobrecargas com números diferentes de valores [@torgersen-2017-csharp7]. A Learn confirma que o método devolve `void`, que cada componente é um parâmetro `out` e que as sobrecargas se distinguem pelo número de parâmetros [@msl-desconstrucao].
 
-Os descartes aparecem na postagem final como `_`, para ignorar valores de que não se precisa [@torgersen-2017-csharp7]. A postagem preliminar, de 24 de agosto de 2016, previa *curingas* (*wildcards*) com `*` e dizia que ainda era incerto se entrariam no C# 7.0. Ela avisava, ainda, que alguns recursos podem mudar ou sumir: "Some of these features may change or disappear" [@torgersen-2016-csharp7-previa].
+Os descartes aparecem na postagem final como `_`, para ignorar valores de que não se precisa [@torgersen-2017-csharp7]. A postagem preliminar, de 24 de agosto de 2016, previa curingas (*wildcards*) com `*` e dizia que ainda era incerto se entrariam no C# 7.0. Ela avisava, ainda, que alguns recursos podem mudar ou sumir: "Some of these features may change or disappear" [@torgersen-2016-csharp7-previa].
 
 ### Funções locais
 
@@ -215,7 +215,7 @@ Fatorial de 5: 120
 Depois do ref: 1 15 -39 0 9
 ```
 
-O programa compila no modo de linguagem do C# 7.0. No modo do C# 6, o compilador o recusa com o erro `CS8059`, e entre as mensagens está a de que as tuplas não estão disponíveis no C# 6.
+O programa compila no modo de linguagem do C# 7.0. No modo do C# 6.0, o compilador o recusa com o erro `CS8059`, e entre as mensagens está a de que as tuplas não estão disponíveis no C# 6.0.
 
 ### `ref struct` e `Span<T>`
 
@@ -223,7 +223,7 @@ A página de histórico lista, no C# 7.2, o `ref struct`: um tipo de estrutura q
 
 Segundo a Learn, o .NET tem tipos interligados que representam uma região contígua e tipada de memória, pensados para algoritmos que evitam copiar memória ou alocar no *heap* (área de memória gerenciada) além do necessário. Criar um trecho de memória (`Span<T>`) não duplica o *buffer* (área de memória): só se atualizam a referência e os deslocamentos, que formam a visão da memória [@msl-memoria-spans].
 
-O `Span<T>` pode ser apoiado por um vetor, por uma área de memória alocada com `stackalloc` ou por um ponteiro para memória não gerenciada. Como precisa ficar na pilha, tem restrições: um campo de classe não pode ser do tipo `Span<T>`, e um `Span<T>` não pode ser usado em operações assíncronas [@msl-memoria-spans]. O `ReadOnlySpan<T>` é a versão imutável, e o `Memory<T>` é o tipo que pode ficar no *heap*, sem as restrições do `Span<T>` [@msl-memoria-spans]. A postagem de Rich Lander de 30 de maio de 2018, que anunciou o .NET Core 2.1, diz que a versão acrescentou o `Span<T>`, um tipo primitivo novo que opera sobre dados sem alocações [@lander-2018-dotnet-core-2-1]. O capítulo não leu fonte que diga em que versões de outras implementações do .NET ele chegou.
+O `Span<T>` pode ser apoiado por um vetor, por uma área de memória alocada com `stackalloc` ou por um ponteiro para memória não gerenciada. Como precisa ficar na pilha, tem restrições: um campo de classe não pode ser do tipo `Span<T>`, e um `Span<T>` não pode ser usado em operações assíncronas [@msl-memoria-spans]. O `ReadOnlySpan<T>` é a versão imutável, e o `Memory<T>` é o tipo que pode ficar no *heap*, sem as restrições do `Span<T>` [@msl-memoria-spans]. A postagem de Rich Lander de 30 de maio de 2018, que anunciou o .NET Core 2.1, diz que o .NET Core 2.1 acrescentou o `Span<T>`, um tipo primitivo novo que opera sobre dados sem alocações [@lander-2018-dotnet-core-2-1]. O capítulo não leu fonte que diga em que versões de outras implementações do .NET ele chegou.
 
 O programa abaixo mostra um recorte de vetor, um `Span<int>` sobre `stackalloc` e um `ReadOnlySpan<char>` sobre um texto. Ele compila no modo de linguagem do C# 7.2 e roda no `net10.0`.
 
@@ -284,17 +284,17 @@ Soma da pilha: 24
 Ano: 2017
 ```
 
-A alteração do trecho aparece no vetor original, o que mostra que o `Span<int>` é uma visão, e não uma cópia. O programa compila no modo C# 7.2 e é recusado nos modos C# 7.1, C# 7.0 e C# 6, com a mensagem de que o recurso `ref structs` (estruturas `ref`) não está disponível; os códigos de erro são `CS8302`, `CS8107` e `CS8059`. Se um campo `Span<int>` for declarado em uma classe, o compilador o recusa com o erro `CS8345`.
+A alteração do trecho aparece no vetor original, o que mostra que o `Span<int>` é uma visão, e não uma cópia. O programa compila no modo do C# 7.2 e é recusado nos modos do C# 7.1, do C# 7.0 e do C# 6.0, com a mensagem de que o recurso `ref structs` (estruturas `ref`) não está disponível; os códigos de erro são `CS8302`, `CS8107` e `CS8059`. Se um campo `Span<int>` for declarado em uma classe, o compilador o recusa com o erro `CS8345`.
 
 ### O ganho de desempenho
 
 As fontes dizem o motivo do ganho, e não o tamanho dele. Para os `ref` de retorno, Torgersen cita evitar pausas da coleta de lixo em dados grandes [@torgersen-2017-csharp7]. Para o `Span<T>`, a Learn cita evitar cópias e alocações [@msl-memoria-spans].
 
-A versão 7.3 reuniu o tema: segundo a página de histórico, um dos dois temas foi dar a código seguro o desempenho de código inseguro, com itens como o acesso a campos fixos sem fixar e a reatribuição de `ref` locais [@msl-historia-csharp].
+A versão 7.3 reuniu dois temas: segundo a página de histórico, um deles foi dar a código seguro o desempenho de código inseguro, com itens como o acesso a campos fixos sem fixar e a reatribuição de `ref` locais [@msl-historia-csharp].
 
 ### O que veio depois
 
-O C# 7.1 também permitiu um ponto de entrada assíncrono (`async Main`) [@msl-historia-csharp]. Segundo o capítulo 8, o `Main` não podia ser assíncrono na época do C# 5. O próximo capítulo abre a Parte V com o C# 8.
+O C# 7.1 também permitiu um ponto de entrada assíncrono (`async Main`) [@msl-historia-csharp]. Segundo o capítulo 8, o `Main` não podia ser assíncrono na época do C# 5.0. O próximo capítulo abre a Parte V com o C# 8.0.
 
 ### Linha do tempo do capítulo
 

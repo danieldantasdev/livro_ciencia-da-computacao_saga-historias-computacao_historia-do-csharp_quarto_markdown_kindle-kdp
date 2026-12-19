@@ -17,7 +17,7 @@ O capítulo 9 contou a abertura do código do Roslyn. Este conta a abertura do d
 
 A mesma página diz que o C# é desenhado pela equipe de design da linguagem (LDT, *Language Design Team*), em estreita coordenação com o Roslyn, que implementa a linguagem. No repositório ficam as propostas de recursos, as notas das reuniões de design e um resumo do histórico de versões [@csharplang-leiame].
 
-Esse histórico lista, na versão C# 6, o item de compilador como serviço (Roslyn) ao lado dos recursos da linguagem [@csharplang-versoes].
+Esse histórico lista, na versão C# 6.0, o item de compilador como serviço (Roslyn) ao lado dos recursos da linguagem [@csharplang-versoes].
 
 Até pouco tempo antes da leitura da página, em 17 de dezembro de 2026, os artefatos do design também ficavam no repositório do Roslyn, e a página pede um tempo para a mudança das propostas ativas [@csharplang-leiame]. As notas de 2013 e de 2014 entraram no `csharplang` em um *commit* (registro de alteração) de 9 de fevereiro de 2017 [@csharplang-commit-notas-2017].
 
@@ -31,7 +31,7 @@ O mesmo documento descreve o estilo: as notas são a voz coletiva do LDM e cobre
 
 O ciclo das notas começa, em geral, com anotações brutas, marcadas como tal e limpas depois; quando ficam prontas, uma discussão é aberta para a comunidade comentar as decisões [@csharplang-notas-leiame]. As notas ficam em pastas por ano [@csharplang-leiame].
 
-Uma nota de Mads Torgersen de janeiro de 2015, publicada no repositório do Roslyn, diz que as notas de design são documentos de um momento no tempo e que serão publicadas como *issues* no GitHub, onde por um período se pode comentá-las, e que as reações alimentam as reuniões seguintes [@torgersen-2015-notas-design-2015-01-21]. A mesma nota, sobre o time de design do C# 7 naquele começo de 2015, diz que Anders Hejlsberg, como arquiteto-chefe da linguagem, tinha a palavra final, e que Torgersen montava a pauta, conduzia as reuniões e escrevia as notas [@torgersen-2015-notas-design-2015-01-21]. Este capítulo se apoia em documentos de repositórios do GitHub; o capítulo não leu as palestras de Torgersen sobre o processo nem o blog do .NET.
+Uma nota de Mads Torgersen de janeiro de 2015, publicada no repositório do Roslyn, diz que as notas de design são documentos de um momento no tempo e que serão publicadas como *issues* (itens de acompanhamento) no GitHub, onde por um período se pode comentá-las, e que as reações alimentam as reuniões seguintes [@torgersen-2015-notas-design-2015-01-21]. A mesma nota, sobre a equipe de design do C# 7.0 naquele começo de 2015, diz que Anders Hejlsberg, como arquiteto-chefe da linguagem, tinha a palavra final, e que Torgersen montava a pauta, conduzia as reuniões e escrevia as notas [@torgersen-2015-notas-design-2015-01-21]. Este capítulo se apoia em documentos de repositórios do GitHub; ele não leu as palestras de Torgersen sobre o processo nem o blog do .NET.
 
 ### O ciclo de uma proposta
 
@@ -81,11 +81,11 @@ A conclusão das notas é que a LDT gostou do operador e viu poucos problemas, e
 
 Nas notas de 9 de julho de 2014, os detalhes foram fechados. O texto diz que o desenho geral fora decidido em 7 de outubro de 2013, mas que várias questões ficaram sem resposta. Entre as respostas: ambiguidades não são erro, e o resultado é o identificador dado, sem resolver apelidos [@ldm-2014-07-09].
 
-**As cinco versões da especificação.** O documento de outubro de 2014 chama-se "spec v5", e traz as versões v1 a v4 como links para discussões. Ele pergunta por que a LDT voltava tanto a esse recurso e responde com o ciclo do design: propor, especificar, implementar, experimentar e, se algo preocupar, recomeçar [@ldm-2014-10-15].
+**As cinco versões da especificação.** O documento de outubro de 2014 chama-se "spec v5" e traz as versões v1 a v4 como ligações para discussões. Ele pergunta por que a LDT voltava tanto a esse recurso e responde com o ciclo do design: propor, especificar, implementar, experimentar e, se algo preocupar, recomeçar [@ldm-2014-10-15].
 
-O mesmo documento resume o que cada versão ensinou: as v1 e v2 tinham o problema de não permitir `nameof(this.p)`, a v3 não permitia `nameof(MyClass1.p)` e era difícil nomear grupos de métodos, e a v4 levantou a questão do nome devolvido para os tipos [@ldm-2014-10-15]. O arquivo tem a data de 15 de outubro de 2014 no nome e cita um LDM conjunto de C# e de Visual Basic em 22 de outubro de 2014; por isso o texto diz só *outubro de 2014*.
+O mesmo documento resume o que cada versão ensinou: as v1 e v2 tinham o problema de não permitir `nameof(this.p)`, a v3 não permitia `nameof(MyClass1.p)` e era difícil nomear grupos de métodos, e a v4 levantou a questão do nome devolvido para os tipos [@ldm-2014-10-15]. O arquivo tem a data de 15 de outubro de 2014 no nome e cita um LDM conjunto de C# e de Visual Basic em 22 de outubro de 2014; por isso o texto diz só "outubro de 2014".
 
-**O lançamento e o depois.** O histórico de versões lista o `nameof` no C# 6, a versão do Visual Studio 2015 [@csharplang-versoes], lançada em julho de 2015 [@msl-historia-csharp]. O mesmo histórico mostra que o `nameof` continuou mudando nas versões seguintes: o C# 11 estendeu o escopo dele em atributos, o C# 12 relaxou restrições sobre membros de instância, e o C# 14 permitiu tipos genéricos sem argumentos, como `nameof(List<>)` [@csharplang-versoes].
+**O lançamento e o depois.** O histórico de versões lista o `nameof` no C# 6.0, a versão do Visual Studio 2015 [@csharplang-versoes], lançada em julho de 2015 [@msl-historia-csharp]. O mesmo histórico mostra que o `nameof` continuou mudando nas versões seguintes: o C# 11 estendeu o escopo dele em atributos, o C# 12 relaxou restrições sobre membros de instância, e o C# 14 permitiu tipos genéricos sem argumentos, como `nameof(List<>)` [@csharplang-versoes].
 
 ### Outros caminhos
 
@@ -151,7 +151,7 @@ Mover
 List
 ```
 
-O programa compila no modo C# 14. No modo do C# 13, a compilação é recusada com o erro `CS9260`, e a mensagem diz que o recurso dos tipos genéricos sem argumentos no `nameof` não está disponível. Com `List<int>` no lugar de `List<>`, o programa inteiro compila no modo do C# 6.
+O programa compila no modo do C# 14. No modo do C# 13, a compilação é recusada com o erro `CS9260`, e a mensagem diz que o recurso dos tipos genéricos sem argumentos no `nameof` não está disponível. Com `List<int>` no lugar de `List<>`, o programa inteiro compila no modo do C# 6.0.
 
 ### Linha do tempo do capítulo
 
@@ -160,11 +160,11 @@ A @tbl-linha-design reúne o caminho do `nameof` e o marco do processo.
 | Data | Marco | Fonte |
 | --- | --- | --- |
 | 7 out. 2013 | O LDM diz sim à ideia do `nameof` | [@ldm-2013-10-07] |
-| 7 mai. 2014 | O LDM corta os parâmetros de campo | [@ldm-2014-05-07] |
-| 21 mai. 2014 | O LDM mantém o `nameof` com ambiguidades | [@ldm-2014-05-21] |
+| 7 maio 2014 | O LDM corta os parâmetros de campo | [@ldm-2014-05-07] |
+| 21 maio 2014 | O LDM mantém o `nameof` com ambiguidades | [@ldm-2014-05-21] |
 | 9 jul. 2014 | Detalhes do `nameof` fechados | [@ldm-2014-07-09] |
 | out. 2014 | Versão 5 da especificação do `nameof` | [@ldm-2014-10-15] |
-| jul. 2015 | C# 6, com o `nameof` | [@msl-historia-csharp] |
+| jul. 2015 | C# 6.0, com o `nameof` | [@msl-historia-csharp] |
 | 9 fev. 2017 | Notas de 2013 e de 2014 entram no `csharplang` | [@csharplang-commit-notas-2017] |
 | 5 out. 2026 | Notas que adotam as decisões simples por consentimento | [@csharplang-processo] |
 
@@ -182,7 +182,7 @@ Resposta: está na etapa de proposta. Para avançar, um membro da LDT precisa de
 
 A pauta de 7 de outubro de 2013 traz "Local functions <not enough scenarios>" e "nameof operator <yes>". O que cada resultado diz sobre o futuro dos recursos, e o que o histórico de versões mostra depois?
 
-Resposta: as notas dizem que as funções locais não teriam cenários suficientes naquele dia, e que o `nameof` recebeu um sim [@ldm-2013-10-07]. O histórico lista o `nameof` no C# 6 e as funções locais no C# 7.0, portanto um "não" de um dia não foi definitivo [@csharplang-versoes].
+Resposta: as notas dizem que as funções locais não teriam cenários suficientes naquele dia, e que o `nameof` recebeu um sim [@ldm-2013-10-07]. O histórico lista o `nameof` no C# 6.0 e as funções locais no C# 7.0, portanto um "não" de um dia não foi definitivo [@csharplang-versoes].
 
 ### Exemplo 3: o que o programa não responde
 
@@ -195,12 +195,12 @@ Resposta: não. O programa só mostra o comportamento do compilador usado no exe
 - O `csharplang` é o repositório oficial do design do C#, onde os recursos são desenvolvidos, adotados e especificados [@csharplang-leiame].
 - O LDM é a reunião em que a LDT decide e desenha, e as notas públicas não dizem quem falou o quê [@csharplang-notas-leiame].
 - Uma ideia vira discussão, ganha um patrocinador, é triada, implementada e, por fim, especificada no ECMA-334, ou é rejeitada [@csharplang-processo].
-- O `nameof` teve ao menos cinco versões de especificação até outubro de 2014 [@ldm-2014-10-15] e continuou mudando depois do C# 6 [@csharplang-versoes].
+- O `nameof` teve ao menos cinco versões de especificação até outubro de 2014 [@ldm-2014-10-15] e continuou mudando depois do C# 6.0 [@csharplang-versoes].
 - A comunidade discute e pode contribuir, mas só envia *issue* ou *pull request* com uma proposta por convite de um patrocinador, e as propostas podem ser adiadas ou rejeitadas [@csharplang-leiame].
 
 ## Exercícios
 
-1. Execute o programa do capítulo, se tiver o SDK (*Software Development Kit*, kit de desenvolvimento de software) do .NET, e confira que ele mostra quatro linhas. Anote a versão do SDK.
+1. Execute o programa do capítulo, se tiver o SDK (*software development kit*, kit de desenvolvimento de software) do .NET, e confira que ele mostra quatro linhas. Anote a versão do SDK.
 2. Onde fica o repositório do design do C#, e que três coisas ele guarda?
 3. Cite os três fins das notas do LDM.
 4. O que o documento sobre as notas quer dizer com "as notas não são atas"?
@@ -220,6 +220,6 @@ Resposta: não. O programa só mostra o comportamento do compilador usado no exe
 5. Proposta, patrocinada, triada, implementada e especificada no ECMA-334; a rejeição pode acontecer no caminho [@csharplang-processo].
 6. São recursos aprovados e abertos à contribuição da comunidade; o documento pede que se pergunte antes de começar, porque a equipe do compilador tem recursos limitados [@csharplang-processo].
 7. Porque limitar o recurso prejudicaria cenários reais, e a ambiguidade era o ponto dele, já que só o nome importa [@ldm-2014-05-21].
-8. O `nameof` ao C# 6, as funções locais ao C# 7.0 e os construtores primários ao C# 12 [@csharplang-versoes].
+8. O `nameof` ao C# 6.0, as funções locais ao C# 7.0 e os construtores primários ao C# 12 [@csharplang-versoes].
 9. No C# 14 [@csharplang-versoes]. No modo do C# 13, a compilação é recusada.
 10. Por exemplo: só se envia uma *issue* ou *pull request* com a proposta por convite de um patrocinador, e a proposta que só torna opcionalmente ilegal uma sintaxe é rejeitada [@csharplang-leiame].

@@ -29,10 +29,10 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | expressão lambda | Função anônima escrita com `=>`. Plural: expressões lambda | lambdas |
 | método de extensão | Método estático que se chama como se fosse da instância. Plural: métodos de extensão | extension method |
 | *async/await* (assíncrono/aguardar) | Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código; "programação assíncrona" no texto corrido | assincronismo, async-await |
-| *nullable reference types* (tipos de referência anuláveis) | Recurso do C# 8 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas | tipos nuláveis, nulabilidade |
-| *async streams* (fluxos assíncronos) | Sequências produzidas e consumidas de forma assíncrona, com `IAsyncEnumerable<T>`, `await foreach` e `yield return` em método `async`, do C# 8. Chamar de "fluxos assíncronos" no texto corrido | fluxos async, streams assíncronos |
-| método de interface padrão | Membro de interface com corpo, do C# 8, que permite acrescentar membros a uma interface publicada. Plural: métodos de interface padrão | default interface method, DIM |
-| índice e intervalo | Os tipos `Index` e `Range` e os operadores `^` e `..`, do C# 8. No texto corrido, "índices e intervalos" | ranges, slices |
+| *nullable reference types* (tipos de referência anuláveis) | Recurso do C# 8.0 que distingue referências que podem ser nulas das que não podem. Chamar de "tipos de referência anuláveis"; sigla NRT só em tabelas | tipos nuláveis, nulabilidade |
+| *async streams* (fluxos assíncronos) | Sequências produzidas e consumidas de forma assíncrona, com `IAsyncEnumerable<T>`, `await foreach` e `yield return` em método `async`, do C# 8.0. Chamar de "fluxos assíncronos" no texto corrido | fluxos async, streams assíncronos |
+| método de interface padrão | Membro de interface com corpo, do C# 8.0, que permite acrescentar membros a uma interface publicada. Plural: métodos de interface padrão | default interface method, DIM |
+| índice e intervalo | Os tipos `Index` e `Range` e os operadores `^` e `..`, do C# 8.0. No texto corrido, "índices e intervalos" | ranges, slices |
 | Ecma (*Ecma International*) | Organização de padrões que mantém o ECMA-334 (C#) e o ECMA-335 (CLI), pelo comitê TC49 (antes TC39). Grafia `Ecma` para a organização, `ECMA-334` só no número do padrão | ECMA (para a organização) |
 | *Fast-Track* (via rápida) | Processo pelo qual a ISO/IEC JTC 1 adota um padrão já aprovado pela Ecma. Capítulo 4 | via expressa |
 | exceção verificada (*checked exception*) | Exceção que o compilador obriga a declarar e tratar, como em Java. O C# não as tem. Capítulo 4 | exceção checada |
@@ -44,7 +44,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | tipo anulável | Tipo de valor que aceita `null` (`int?`), do C# 2.0. Distinto dos tipos de referência anuláveis | nullable |
 | *record* (registro) | Tipo com igualdade por valor e sintaxe curta, do C# 9. "registro" no texto, `record` em código | struct de dados (como sinônimo) |
 | *pattern matching* (correspondência de padrões) | Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido | casamento de padrões |
-| expressão `switch` | Expressão com `switch` e braços `=>` que devolve um valor, do C# 8. "expressão `switch`" no texto | switch expression |
+| expressão `switch` | Expressão com `switch` e braços `=>` que devolve um valor, do C# 8.0. "expressão `switch`" no texto | switch expression |
 | instrução `switch` | Instrução com `switch` e cláusulas `case`, desde o C# 1.0. "instrução `switch`" no texto | comando switch, declaração switch |
 | *top-level statements* (instruções de nível superior) | Programa sem classe `Main` explícita, do C# 9. "instruções de nível superior" no texto | comandos de topo |
 | diretiva `global using` | Diretiva `using` que vale para o projeto inteiro, do C# 10. "diretiva `global using`" no texto | using global, usings globais |
@@ -66,7 +66,6 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | modelo semântico | O que o Roslyn responde sobre o significado do código (símbolos e tipos), a partir de uma compilação com as referências. `SemanticModel` só ao citar o tipo | modelo de semântica |
 | ECMA-334 | Padrão da Ecma para a linguagem C#. Grafia `ECMA-334`; a organização é `Ecma` | ECMA 334 |
 | ISO/IEC 23270 | Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270` | ISO 23270 |
-| a verificar | Marca de planejamento, só nos documentos `fontes-a-pesquisar` e `sumario`, para data, versão ou fato ainda não conferido em fonte. Não vai para o livro: nos capítulos, a lacuna é dita em frase ("O capítulo não leu X."). Some quando a fonte é lida e citada | a confirmar, TODO |
 | parâmetro de tipo | O nome que um tipo ou método genérico recebe no lugar de um tipo (o `T` de `List<T>`); o tipo escolhido no uso é o argumento de tipo | tipo genérico (para o parâmetro) |
 | restrição (*constraint*) | Condição que o C# exige de um argumento de tipo, escrita com `where` (por exemplo, `where T : IComparable<T>`) | limite |
 | apagamento de tipo (*type erasure*) | Técnica do Java em que o compilador tira os parâmetros de tipo e usa `Object` no bytecode; o C# não faz isso | eliminação de tipo |
@@ -92,7 +91,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | contexto de sincronização | Objeto (`SynchronizationContext`) que decide em que linha de execução o código continua depois de um `await` | *sync context* |
 | `async void` | Método assíncrono que devolve `void`, usado só em tratadores de evento, porque o chamador não o aguarda nem pega a exceção dele | |
 | APM, EAP e TAP | Os três padrões assíncronos do .NET: modelo com `IAsyncResult`, padrão baseado em eventos e padrão baseado em tarefas; o TAP é o recomendado | |
-| *thread* (linha de execução) | Sequência de execução de um programa; no texto, a primeira ocorrência traz as duas formas, e depois se usa *thread* | |
+| linha de execução (*thread*) | Sequência de execução de um programa; no texto, a primeira ocorrência traz as duas formas (*thread* em itálico) e depois se usa "linha de execução" | |
 | correção de código | Sugestão que corrige o problema que um analisador ou o compilador aponta; costuma vir no mesmo projeto do analisador. *Code fix* em itálico só ao citar o termo da fonte | *code fix* fora de itálico |
 | *incremental generator* (gerador incremental) | Forma do *source generator* que divide a geração em etapas pequenas e reaproveita resultados; no estado de 18 de dezembro de 2026, o documento do Roslyn diz que substitui a primeira forma | gerador de código incremental |
 | *.NET Foundation* (fundação .NET) | Organização independente anunciada em 3 de abril de 2014 para estimular o desenvolvimento aberto das tecnologias de código aberto do .NET, segundo a postagem de Somasegar. *.NET Foundation* em itálico, com a tradução, na primeira ocorrência | .NET Fundação |

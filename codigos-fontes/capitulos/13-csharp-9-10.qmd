@@ -1,4 +1,4 @@
-# C# 9 e 10: registros, instruções de nível superior e *global usings* {#sec-csharp-9-10}
+# C# 9 e 10: registros, instruções de nível superior e diretivas `global using` {#sec-csharp-9-10}
 
 ## Objetivos
 
@@ -14,7 +14,7 @@ Ao terminar este capítulo, você será capaz de:
 
 A página de histórico de versões da Microsoft Learn dá o C# 9 como lançado em novembro de 2020 e o C# 10 como lançado em novembro de 2021 [@msl-historia-csharp]. A página diz que o C# 9 continua três temas das versões anteriores: remover a cerimônia, separar os dados dos algoritmos e dar mais padrões em mais lugares [@msl-historia-csharp]. Sobre o C# 10, diz que continua o trabalho nos temas de remover a cerimônia, separar os dados dos algoritmos e melhorar o desempenho.
 
-Entre as novidades do C# 9, a página lista os registros, os *setters* (acessores de atribuição) somente de inicialização, as instruções de nível superior e melhorias na correspondência de padrões. Entre as do C# 10, lista as estruturas de registro, as diretivas `global using` e a declaração de *namespace* de escopo de arquivo [@msl-historia-csharp]. Este capítulo trata de seis desses itens, os registros, os *setters* somente de inicialização, as instruções de nível superior, as estruturas de registro, as diretivas `global using` e os *namespaces* de escopo de arquivo, e deixa a correspondência de padrões e os demais para a leitura da página.
+Entre as novidades do C# 9, a página lista os registros, os *setters* (acessores de atribuição) somente de inicialização, as instruções de nível superior e melhorias na correspondência de padrões. Entre as do C# 10, lista as estruturas de registro, as diretivas `global using` e a declaração de *namespace* de escopo de arquivo [@msl-historia-csharp]. Este capítulo trata de seis desses itens: os registros, os *setters* somente de inicialização, as instruções de nível superior, as estruturas de registro, as diretivas `global using` e os *namespaces* de escopo de arquivo, e deixa a correspondência de padrões e os demais para a leitura da página.
 
 No repositório `csharplang`, as propostas dos registros e das estruturas de registro ficam nas pastas do C# 9 e do C# 10 [@csharplang-proposta-registros; @csharplang-proposta-record-structs]. As propostas são documentos vivos, lidos em 18 de dezembro de 2026, sem data própria. As notas da reunião de design da linguagem (*Language Design Meeting*, LDM) de 13 de janeiro de 2021 tratam das diretivas `global using` e dos *namespaces* de escopo de arquivo e registram que se permite um único *namespace* de escopo de arquivo por arquivo [@ldm-2021-01-13]. O capítulo não leu as notas dos demais recursos.
 
@@ -24,7 +24,7 @@ Há duas postagens de Mads Torgersen sobre o C# 9. A de 20 de maio de 2020 descr
 
 Torgersen explica o ponto de partida. Os inicializadores de objeto permitem criar um objeto de forma flexível e legível, mas exigem propriedades mutáveis, porque funcionam chamando o construtor e depois atribuindo aos *setters* [@torgersen-2020-csharp-9].
 
-As propriedades somente de inicialização corrigem isso. Elas trazem um acessor `init`, variante do `set` que só pode ser chamada durante a inicialização do objeto. Depois dela, qualquer atribuição à propriedade é erro [@torgersen-2020-csharp-9].
+As propriedades somente de inicialização corrigem isso. Elas trazem um acessor `init`, variante do `set` que só pode ser chamada durante a inicialização do objeto. Depois da inicialização, qualquer atribuição à propriedade é erro [@torgersen-2020-csharp-9].
 
 ### Registros
 
@@ -95,7 +95,7 @@ Ana Silva
 Rui rui@exemplo.com
 ```
 
-O texto das duas primeiras linhas é o que o compilador gera para o registro: a Learn diz que, em tipos de registro, o compilador sintetiza um método `ToString` [@msl-registros]. O programa compila no modo de linguagem do C# 9. No modo do C# 8, o compilador o recusa, e entre os erros está o `CS8400`, com a mensagem de que os *setters* somente de inicialização não estão disponíveis no C# 8.0.
+O texto das duas primeiras linhas é o que o compilador gera para o registro: a Learn diz que, em tipos de registro, o compilador sintetiza um método `ToString` [@msl-registros]. O programa compila no modo de linguagem do C# 9. No modo do C# 8.0, o compilador o recusa, e entre os erros está o `CS8400`, com a mensagem de que os *setters* somente de inicialização não estão disponíveis no C# 8.0.
 
 ### De `data class` a `record`
 
@@ -107,7 +107,7 @@ A partir do C# 10, os registros também podem ser declarados como `record struct
 
 ### Instruções de nível superior
 
-A postagem de novembro de 2020 começa pela cerimônia: um programa simples exige muito código repetido, o que assusta quem começa e polui o código com níveis de indentação. No C# 9.0 se pode escrever o programa principal no nível superior do arquivo [@torgersen-2020-csharp-9].
+A postagem de novembro de 2020 começa pela cerimônia: um programa simples exige muito código repetido, o que assusta quem começa e polui o código com níveis de indentação. No C# 9 se pode escrever o programa principal no nível superior do arquivo [@torgersen-2020-csharp-9].
 
 Qualquer instrução é permitida. O programa tem de vir depois dos `using` e antes das declarações de tipos e de *namespaces*, e só um arquivo do projeto pode ter instruções de nível superior. Pode-se devolver um código de status, aguardar tarefas e usar `args`, um parâmetro *magic* (mágico) [@torgersen-2020-csharp-9].
 
@@ -172,7 +172,7 @@ Olá, Ana
 Olá, Rui
 ```
 
-O programa compila nos modos de linguagem C# 8, C# 9 e C# 10.
+O programa compila nos modos de linguagem C# 8.0, C# 9 e C# 10.
 
 O depois faz o mesmo com os recursos do C# 9 e do C# 10. O `Program.cs` não tem `using`, classe nem `Main`, o `GlobalUsings.cs` concentra as diretivas e o `Mensagens.cs` usa o *namespace* de escopo de arquivo.
 
@@ -219,7 +219,7 @@ Olá, Rui
 
 O programa compila no modo de linguagem do C# 10. No modo do C# 9, o compilador o recusa com o erro `CS8773`, e entre as mensagens está a de que a diretiva `global using` não está disponível no C# 9.0.
 
-A leitura do livro é que a tendência é essa: cada passo tira do programa uma parte que não diz o que ele faz. A página de histórico sustenta o sentido geral ao listar a remoção da cerimônia como tema do C# 9 e do C# 10 [@msl-historia-csharp].
+A leitura do livro é que a tendência é reduzir a cerimônia: cada passo tira do programa uma parte que não diz o que ele faz. A página de histórico sustenta o sentido geral ao listar a remoção da cerimônia como tema do C# 9 e do C# 10 [@msl-historia-csharp].
 
 A medida da redução, neste exemplo: o antes tem 32 linhas em dois arquivos, 20 no `Program.cs` e 12 no `Mensagens.cs`; o depois tem 19 em três, 8 no `Program.cs`, 2 no `GlobalUsings.cs` e 9 no `Mensagens.cs`.
 
@@ -229,8 +229,8 @@ A @tbl-linha-csharp9-10 reúne os marcos do capítulo.
 
 | Data | Marco | Fonte |
 | --- | --- | --- |
-| 20 mai. 2020 | Postagem sobre os planos do C# 9.0, ainda com `data class` | [@torgersen-2020-csharp-9-previa] |
-| 10 nov. 2020 | Postagem do lançamento do C# 9.0, já com `record` | [@torgersen-2020-csharp-9] |
+| 20 maio 2020 | Postagem sobre os planos do C# 9, ainda com `data class` | [@torgersen-2020-csharp-9-previa] |
+| 10 nov. 2020 | Postagem do lançamento do C# 9, já com `record` | [@torgersen-2020-csharp-9] |
 | nov. 2020 | C# 9 | [@msl-historia-csharp] |
 | 8 nov. 2021 | Postagem do lançamento do C# 10 | [@dollard-2021-csharp-10] |
 | nov. 2021 | C# 10 | [@msl-historia-csharp] |

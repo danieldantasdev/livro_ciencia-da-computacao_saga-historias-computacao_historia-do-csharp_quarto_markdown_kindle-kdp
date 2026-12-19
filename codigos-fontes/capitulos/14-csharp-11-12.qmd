@@ -1,20 +1,20 @@
-# C# 11 e 12: literais de texto brutos, matemática genérica e construtores primários {#sec-csharp-11-12}
+# C# 11 e 12: literais de texto bruto, matemática genérica e construtores primários {#sec-csharp-11-12}
 
 ## Objetivos
 
 Ao terminar este capítulo, você será capaz de:
 
-- Explicar os literais de texto brutos (*raw string literals*) e os membros estáticos abstratos em interfaces
+- Explicar os literais de texto bruto (*raw string literals*) e os membros estáticos abstratos em interfaces
 - Descrever a matemática genérica (*generic math*) e quando faz sentido usá-la
-- Apresentar os construtores primários, as expressões de coleção e as discussões que levaram a elas
+- Apresentar os construtores primários, as expressões de coleção e as discussões de projeto sobre esses recursos
 
 ## Conteúdo
 
 ### O C# 11 e o C# 12
 
-A página de histórico de versões da Microsoft Learn dá o C# 11 como lançado em novembro de 2022 e o C# 12 como lançado em novembro de 2023 [@msl-historia-csharp]. Entre os recursos do C# 11, a página lista os literais de texto brutos, o suporte à matemática genérica, os literais de texto UTF-8 (*Unicode Transformation Format*, formato de transformação Unicode, de 8 bits) e os padrões de lista [@msl-historia-csharp]. Entre os do C# 12, lista os construtores primários e as expressões de coleção, entre outros [@msl-historia-csharp].
+A página de histórico de versões da Microsoft Learn dá o C# 11 como lançado em novembro de 2022 e o C# 12 como lançado em novembro de 2023 [@msl-historia-csharp]. Entre os recursos do C# 11, a página lista os literais de texto bruto, o suporte à matemática genérica, os literais de texto UTF-8 (*Unicode Transformation Format*, formato de transformação Unicode, de 8 bits) e os padrões de lista [@msl-historia-csharp]. Entre os do C# 12, lista os construtores primários e as expressões de coleção, entre outros [@msl-historia-csharp].
 
-O capítulo trata de seis itens: os literais de texto brutos, os literais de texto UTF-8, os membros estáticos abstratos em interfaces, a matemática genérica, os construtores primários e as expressões de coleção. Os padrões de lista e os demais recursos das duas versões estão na página.
+O capítulo trata de seis itens: os literais de texto bruto, os literais de texto UTF-8, os membros estáticos abstratos em interfaces, a matemática genérica, os construtores primários e as expressões de coleção. Os padrões de lista e os demais recursos das duas versões estão na página.
 
 Para o C# 11, as fontes são duas postagens do blog do .NET: a de prévia, de Kathleen Dollard, de 18 de abril de 2022 [@dollard-2022-csharp-11-previa], e a de lançamento, de Mads Torgersen, de 8 de novembro de 2022 [@torgersen-2022-csharp-11].
 
@@ -24,11 +24,11 @@ A matemática genérica tem ainda a postagem de Tanner Gooding, de 10 de agosto 
 
 As discussões de projeto vêm de três notas das reuniões de design da linguagem (*Language Design Meeting*, LDM), publicadas no repositório `csharplang`: as de 4 de maio de 2020 [@ldm-2020-05-04], 22 de fevereiro de 2023 [@ldm-2023-02-22] e 25 de setembro de 2023 [@ldm-2023-09-25]. As notas não indicam um autor individual, foram lidas em 18 de dezembro de 2026, e o capítulo usa só as partes sobre construtores primários e expressões de coleção.
 
-As propostas do repositório `csharplang` descrevem os literais de texto brutos e os membros estáticos abstratos em interfaces, no C# 11, e as expressões de coleção, no C# 12 [@csharplang-proposta-literal-bruto; @csharplang-proposta-estaticos-abstratos; @csharplang-proposta-expressoes-colecao]. São documentos vivos, lidos em 18 de dezembro de 2026, sem data própria. O capítulo não leu as propostas dos demais recursos do C# 11 e do C# 12.
+As propostas do repositório `csharplang` descrevem os literais de texto bruto e os membros estáticos abstratos em interfaces, no C# 11, e as expressões de coleção, no C# 12 [@csharplang-proposta-literal-bruto; @csharplang-proposta-estaticos-abstratos; @csharplang-proposta-expressoes-colecao]. São documentos vivos, lidos em 18 de dezembro de 2026, sem data própria. O capítulo não leu as propostas dos demais recursos do C# 11 e do C# 12.
 
-### Literais de texto brutos
+### Literais de texto bruto
 
-A postagem de lançamento do C# 11 parte de uma observação: muito do que se põe em literais de texto é código de outra linguagem, como dados estruturados, marcação, expressões regulares e consultas [@torgersen-2022-csharp-11]. Os caracteres especiais desse texto, como a barra invertida e as aspas, têm significado especial nos literais do C#, e escapar todos eles dá trabalho e causa erros [@torgersen-2022-csharp-11]. A resposta é uma forma de literal sem nenhum caractere de escape.
+A postagem de lançamento do C# 11 parte de uma observação: muito do que se põe em literais de texto é código de outra linguagem, como dados estruturados, marcação, expressões regulares e consultas [@torgersen-2022-csharp-11]. Caracteres como a barra invertida e as aspas têm significado especial nos literais do C#, e escapar todos eles dá trabalho e causa erros [@torgersen-2022-csharp-11]. A resposta é uma forma de literal sem nenhum caractere de escape.
 
 Segundo a postagem de prévia, o literal bruto começa e termina com pelo menos três aspas duplas. Dentro delas, aspas simples são conteúdo, e qualquer quantidade de aspas menor que a de abertura também é conteúdo. Para ter no conteúdo uma sequência de três ou mais aspas, abre-se e fecha-se o literal com pelo menos uma aspa a mais que essa sequência [@dollard-2022-csharp-11-previa].
 
@@ -82,7 +82,7 @@ True
 
 As duas primeiras linhas são idênticas, e a terceira confirma que as duas variáveis têm o mesmo conteúdo. O literal de várias linhas fecha as aspas na mesma coluna em que abre o conteúdo, e por isso a saída não traz o recuo do código. As chaves e as aspas internas do texto aparecem sem nenhum escape.
 
-No modo de linguagem do C# 10, o compilador recusa o programa, e entre os erros está o `CS8936`, com a mensagem de que os literais de texto brutos não estão disponíveis no C# 10.0.
+No modo de linguagem do C# 10, o compilador recusa o programa, e entre os erros está o `CS8936`, com a mensagem de que os literais de texto bruto não estão disponíveis no C# 10.0.
 
 ### Literais de texto UTF-8
 
@@ -92,7 +92,7 @@ A postagem de prévia mostrava outra forma. Nela, o literal era convertido para 
 
 ### Membros estáticos abstratos em interfaces
 
-A postagem de lançamento do C# 11 faz uma pergunta: como abstrair operações que são estáticas por natureza, como os operadores? A postagem responde que a resposta tradicional era ruim [@torgersen-2022-csharp-11]. No C# 11, as interfaces passaram a aceitar membros estáticos abstratos, que a postagem chama de *static virtual members* e que estavam em prévia no C# 10 [@torgersen-2022-csharp-11].
+A postagem de lançamento do C# 11 faz uma pergunta: como abstrair operações que são estáticas por natureza, como os operadores? A postagem responde que a solução tradicional era ruim [@torgersen-2022-csharp-11]. No C# 11, as interfaces passaram a aceitar membros estáticos abstratos, que a postagem chama de *static virtual members* e que estavam em prévia no C# 10 [@torgersen-2022-csharp-11].
 
 A prévia de 2021 já mostrava a ideia com o nome de membros estáticos abstratos em interfaces. Segundo a postagem de Gooding, o membro é ao mesmo tempo estático e abstrato, só existe em interfaces e não é acessível pela própria interface: chamar `IParseable<Guid>.Parse(...)` é um erro de compilação, porque não há objeto para despachar a chamada [@gooding-2021-matematica-generica]. Para funcionar, o tipo real tem de aparecer em algum lugar, e esse lugar é um parâmetro de tipo [@gooding-2021-matematica-generica].
 
@@ -106,7 +106,7 @@ O efeito prático é descrito pela mesma página. Antes, somar dois números exi
 
 ### O programa da matemática genérica
 
-O programa abaixo tem duas partes. A primeira é uma adaptação do `IMonoid<TSelf>` da postagem, com o nome `IMonoide<TSelf>`, um tipo `Inteiro` que o implementa e um método `SomarTudo` restrito a ele. A segunda é um método `Somar` restrito a `INumber<T>`, chamado com `int` e com `double`. Ele está na pasta `codigos-fontes/codigo/cap14-matematica-generica/`.
+O programa abaixo tem duas partes. A primeira é uma adaptação do `IMonoid<TSelf>` da postagem, com o nome `IMonoide<TSelf>`, um tipo `Inteiro` que o implementa e um método `SomarTudo` restrito a ele. A segunda é um método `Somar` restrito a `INumber<T>`, chamado com `int` e com `double`. O programa está na pasta `codigos-fontes/codigo/cap14-matematica-generica/`.
 
 Arquivo `Program.cs`:
 
@@ -191,11 +191,11 @@ A postagem do C# 11 lembra que os membros estáticos abstratos servem a mais do 
 
 Os construtores primários chegaram aos registros no C# 9, como parte da sintaxe posicional do capítulo 13 [@dollard-2023-csharp-12-previa]. No C# 12 eles passam a valer para todas as classes e estruturas, não só para registros [@dollard-2023-csharp-12]. O construtor primário põe os parâmetros do construtor na própria declaração do tipo.
 
-A postagem de lançamento lista os usos mais comuns do parâmetro: passá-lo ao construtor da classe base, inicializar um campo ou propriedade, usá-lo num membro de instância e tirar código repetitivo de injeção de dependência [@dollard-2023-csharp-12]. Ela descreve o parâmetro como um parâmetro que está no escopo da declaração inteira do tipo [@dollard-2023-csharp-12]. Só nos registros o compilador gera uma propriedade pública para cada parâmetro [@dollard-2023-csharp-12].
+A postagem de lançamento lista os usos mais comuns do parâmetro: passá-lo ao construtor da classe base, inicializar um campo ou propriedade, usá-lo num membro de instância e tirar código repetitivo de injeção de dependência [@dollard-2023-csharp-12]. Ela descreve o parâmetro como algo que está no escopo da declaração inteira do tipo [@dollard-2023-csharp-12]. Só nos registros o compilador gera uma propriedade pública para cada parâmetro [@dollard-2023-csharp-12].
 
 ### O programa dos construtores primários e das coleções
 
-O programa abaixo declara uma classe `ContaBancaria` com construtor primário, adaptada do exemplo da postagem de lançamento, e usa expressões de coleção. Ele está na pasta `codigos-fontes/codigo/cap14-construtores-colecoes/`.
+O programa abaixo declara uma classe `ContaBancaria` com construtor primário, adaptada do exemplo da postagem de lançamento, e usa expressões de coleção. O programa está na pasta `codigos-fontes/codigo/cap14-construtores-colecoes/`.
 
 Arquivo `Program.cs`:
 
@@ -247,7 +247,7 @@ Na classe, `numero` e `titular` não viram propriedades automaticamente: as prop
 
 A postagem de lançamento do C# 12 lembra que, antes dele, criar coleções exigia uma sintaxe diferente para cada caso: uma para `int[]`, outra para `List<int>`, outra para `Span<int>` [@dollard-2023-csharp-12]. As expressões de coleção são uma sintaxe única, com colchetes, e o compilador gera código rápido para elas [@dollard-2023-csharp-12].
 
-O elemento de espalhamento (*spread element*), escrito com dois pontos antes da expressão, inclui na coleção os elementos de outras coleções [@msl-historia-csharp]. No programa, `[.. primeiros, .. ultimos, 7]` junta dois vetores e mais um valor. Em novembro de 2023, a postagem dizia que o time considerava, para uma versão futura, estender as expressões de coleção a dicionários e ao uso de `var` [@dollard-2023-csharp-12].
+O elemento de espalhamento (*spread element*), escrito com `..` antes da expressão, inclui na coleção os elementos de outras coleções [@msl-historia-csharp]. No programa, `[.. primeiros, .. ultimos, 7]` junta dois vetores e mais um valor. Em novembro de 2023, a postagem dizia que o time considerava, para uma versão futura, estender as expressões de coleção a dicionários e ao uso de `var` [@dollard-2023-csharp-12].
 
 ### As discussões que levaram aos construtores primários
 
@@ -275,7 +275,7 @@ A @tbl-linha-csharp11-12 reúne os marcos do capítulo.
 
 | Data | Marco | Fonte |
 | --- | --- | --- |
-| 4 mai. 2020 | Nota do LDM sobre construtores primários e registros posicionais | [@ldm-2020-05-04] |
+| 4 maio 2020 | Nota do LDM sobre construtores primários e registros posicionais | [@ldm-2020-05-04] |
 | 10 ago. 2021 | Postagem sobre a prévia da matemática genérica no .NET 6 | [@gooding-2021-matematica-generica] |
 | 18 abr. 2022 | Postagem de prévia do C# 11 | [@dollard-2022-csharp-11-previa] |
 | 8 nov. 2022 | Postagem do lançamento do C# 11 | [@torgersen-2022-csharp-11] |

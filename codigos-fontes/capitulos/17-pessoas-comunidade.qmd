@@ -53,7 +53,7 @@ A leitura do livro é que essas fontes têm um traço comum: explicam o recurso 
 
 O Mono é o projeto de código aberto que as fontes do livro mostram nascendo fora da Microsoft. Em uma mensagem à lista de discussão do Mono, de 13 de outubro de 2003, Miguel de Icaza conta que se interessou pela tecnologia assim que os documentos do .NET saíram, em dezembro de 2000, e que começou por um interpretador de código de bytes e, enquanto esperava as informações que faltavam, passou a escrever, como exercício, um compilador de C# [@icaza-2003-inicio-mono].
 
-Ele diz que, em abril de 2001, a Ecma (*Ecma International*) tinha publicado o formato de arquivo binário, o que o capítulo @sec-csharp-1 trata na padronização na Ecma, e que o anúncio do projeto estava planejado para 19 de julho de 2001, na conferência da O'Reilly, data em que, segundo ele, o projeto foi lançado oficialmente [@icaza-2003-inicio-mono].
+Ele diz que, em abril de 2001, a Ecma (*Ecma International*) tinha publicado o formato de arquivo binário, assunto de que o capítulo @sec-csharp-1 trata ao falar da padronização na Ecma, e que o anúncio do projeto estava planejado para 19 de julho de 2001, na conferência da O'Reilly, data em que, segundo ele, o projeto foi lançado oficialmente [@icaza-2003-inicio-mono].
 
 A mensagem é o relato de um participante, feito mais de dois anos depois dos fatos, e as datas são as que ele dá. Sobre a influência de quem participa, ele diz que o Mono é resultado das contribuições e das opiniões de quem contribui e de quem usa [@icaza-2003-inicio-mono]; é a influência na implementação do Mono, e não no design do C#.
 
@@ -65,13 +65,13 @@ O repositório do padrão da linguagem também fica no GitHub. Ele é o espaço 
 
 ### O que as fontes dizem da influência no design
 
-O capítulo @sec-design-em-aberto descreve o processo: discussões, patrocinadores, o marco `Any Time` aberto à contribuição e os limites que o repositório impõe. O documento do processo, em dezembro de 2026, explica por que o repositório existe: a comunidade é muito ativa e o time quer que o retorno dela seja ouvido e possa influenciar o design e o rumo da linguagem [@csharplang-processo]. Isso é a intenção declarada pelo repositório.
+O capítulo @sec-design-em-aberto descreve o processo: discussões, patrocinadores, o marco `Any Time` aberto à contribuição e os limites que o repositório impõe. O documento do processo, em dezembro de 2026, explica por que o repositório existe: a comunidade é muito ativa e a equipe quer que o retorno dela seja ouvido e possa influenciar o design e o rumo da linguagem [@csharplang-processo]. Isso é a intenção declarada pelo repositório.
 
 As fontes do capítulo não medem essa influência: não contam quantos recursos nasceram de uma proposta de fora nem comparam propostas aceitas e rejeitadas. A leitura do livro é que o que se pode afirmar é o desenho do processo e os casos que o capítulo @sec-design-em-aberto documenta, e que um balanço da influência da comunidade exigiria um levantamento nos próprios dados do repositório, que o livro não faz.
 
 ### Eventos
 
-Os eventos aparecem nas fontes como lugar de anúncio. O comunicado da Microsoft de 13 de setembro de 2005, em Los Angeles, traz no título a *Professional Developers Conference* (conferência de desenvolvedores profissionais) da empresa [@ms-2005-pdc-anuncio]. A retrospectiva do primeiro ano diz que o código do Roslyn foi aberto ao vivo, no palco [@green-2015-roslyn-ano-aberto]. O texto de uma postagem de abril de 2014 chama o 3 de abril de segundo dia da //BUILD 2014 [@delatorre-2014-roslyn]. A leitura do livro é que as fontes mostram os eventos como lugar de anúncio, e não como lugar de decisão de design.
+Os eventos aparecem nas fontes como lugar de anúncio. O comunicado da Microsoft de 13 de setembro de 2005, em Los Angeles, traz no título a *Professional Developers Conference* (conferência de desenvolvedores profissionais) da empresa [@ms-2005-pdc-anuncio]. A retrospectiva do primeiro ano diz que o código do Roslyn foi aberto ao vivo, no palco [@green-2015-roslyn-ano-aberto]. O texto de uma postagem de abril de 2014 chama o dia 3 de abril de segundo dia da //BUILD 2014 [@delatorre-2014-roslyn]. A leitura do livro é que as fontes mostram os eventos como lugar de anúncio, e não como lugar de decisão de design.
 
 Há também um evento da comunidade .NET. O site da .NET Conf diz que ela é virtual desde o começo, que a edição de 2026 é a 16ª conferência on-line e que o evento reúne mais de cem mil espectadores ao vivo e patrocina centenas de eventos locais no mundo [@dotnetconf-2026]. Os números são os do organizador, no estado de 18 de dezembro de 2026.
 
