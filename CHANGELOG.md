@@ -16,6 +16,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- O link da fonte `javasoft-1996-java10` (comunicado de imprensa da JavaSoft de 23 de janeiro de 1996), que o Tech Insider tirou do ar, passa a apontar para a cópia do Internet Archive de 16 de fevereiro de 2026, que a nota da entrada já citava como origem da leitura (tarefa #142).
 - O link da fonte `sun-1995-java` (comunicado de imprensa da Sun de 23 de maio de 1995), que o Tech Insider tirou do ar, passa a apontar para a cópia do Internet Archive de 26 de novembro de 2024, que a nota da entrada já citava como origem da leitura (tarefa #141).
 
 ### Alterado
