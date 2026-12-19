@@ -138,30 +138,13 @@ Sobre a influência direta do C e do C++ na sintaxe do C#, o que se pode ler com
 
 ### Linha do tempo do capítulo
 
-A @tbl-linha reúne as datas deste capítulo. Todas vêm das fontes citadas, e a coluna da direita diz de qual. Na parte jurídica, a tabela cobre só o que o comunicado de 2001 informa: o contrato de 1996, o processo de 1997 e o acordo de 2001.
+A @fig-linha-do-tempo-antes-do-csharp reúne as datas deste capítulo. As datas da figura vêm das fontes citadas na legenda. Na parte jurídica, a figura cobre só o que o comunicado de 2001 informa: o contrato de 1996, o processo de 1997 e o acordo de 2001. Duas datas ficaram de fora do desenho: o comitê ANSI X3J11, criado no verão de 1983 para padronizar o C [@ritchie-1993-c], e a primeira versão comercial do C++, em outubro de 1985, com o livro que o define [@stroustrup-1993-cpp].
 
-| Data | Marco | Fonte |
-| --- | --- | --- |
-| 1969–1973 | Surge o C, no Bell Labs, a partir do B e do BCPL | [@ritchie-1993-c] |
-| 1978 | *The C Programming Language*, de Kernighan e Ritchie | [@ritchie-1993-c] |
-| out. 1979 | Funciona o Cpre, que acrescenta classes ao C | [@stroustrup-1993-cpp] |
-| verão de 1983 | O comitê ANSI X3J11 é criado para padronizar o C | [@ritchie-1993-c] |
-| dez. 1983 | O nome C++ entra na versão final de um texto de Stroustrup | [@stroustrup-1993-cpp] |
-| out. 1985 | Primeira versão comercial do C++ e o livro que o define | [@stroustrup-1993-cpp] |
-| fim de 1989 | O comitê ANSI conclui o relatório do padrão do C | [@ritchie-1993-c] |
-| 1991 | Início do projeto que daria origem ao Java | [@sun-1998-java-inicio] |
-| 23 maio 1995 | A Sun anuncia o Java no SunWorld | [@sun-1995-java; @sun-1998-java-inicio] |
-| 23 jan. 1996 | A JavaSoft disponibiliza o Java 1.0 | [@javasoft-1996-java10] |
-| mar. 1996 | A Microsoft e a Sun assinam o contrato de licença do Java | [@ms-2001-acordo-sun] |
-| 1996 | Hejlsberg deixa a Borland e entra na Microsoft | [@msr-2005-hejlsberg] |
-| out. 1997 | A Sun abre processo contra a Microsoft sobre a licença do Java | [@ms-2001-acordo-sun] |
-| 23 jan. 2001 | Acordo encerra a disputa | [@ms-2001-acordo-sun] |
-
-: Marcos do mundo antes do C# {#tbl-linha}
+![Marcos do mundo antes do C#, em ordem de data e sem escala entre os marcos. Fonte: elaborada a partir de [@ritchie-1993-c] (o C, o livro de 1978 e o relatório do ANSI), [@stroustrup-1993-cpp] (o Cpre e o nome C++), [@sun-1998-java-inicio] (o projeto Java de 1991), [@sun-1995-java; @sun-1998-java-inicio] (o anúncio de 1995), [@javasoft-1996-java10] (o Java 1.0), [@ms-2001-acordo-sun] (o contrato, o processo e o acordo) e [@msr-2005-hejlsberg] (Hejlsberg na Microsoft).](../figuras/linha-do-tempo-antes-do-csharp.png){#fig-linha-do-tempo-antes-do-csharp width=70% fig-alt="Linha do tempo vertical com doze marcos, em ordem de data e sem escala: 1969 a 1973, surge o C, no Bell Labs; 1978, livro de Kernighan e Ritchie; outubro de 1979, funciona o Cpre, que acrescenta classes ao C; dezembro de 1983, o nome C++ entra na versão final de um texto; fim de 1989, o comitê ANSI conclui o relatório do padrão do C; 1991, início do projeto que daria origem ao Java; 23 de maio de 1995, a Sun anuncia o Java; 23 de janeiro de 1996, a JavaSoft disponibiliza o Java 1.0; março de 1996, Microsoft e Sun assinam o contrato de licença do Java; 1996, Hejlsberg deixa a Borland e entra na Microsoft; outubro de 1997, a Sun abre processo contra a Microsoft; 23 de janeiro de 2001, acordo encerra a disputa."}
 
 ## Exemplos
 
-### Exemplo 1: ler uma linha da @tbl-linha
+### Exemplo 1: ler uma data da @fig-linha-do-tempo-antes-do-csharp
 
 Pergunta: quantos meses separam o anúncio do Java no SunWorld da disponibilização do Java 1.0?
 

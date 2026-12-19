@@ -77,11 +77,11 @@ A documentação oficial reconhece o vínculo: a linguagem depende de tipos e m�
 
 ### Três números que não se confundem
 
-A frase "uso o C# 14" parece clara, mas esconde uma pergunta: de que número se está falando? Neste livro, três números nunca se misturam.
+A frase "uso o C# 14" parece clara, mas esconde uma pergunta: de que número se está falando? Neste livro, três números nunca se misturam, e a @fig-tres-numeros-de-versao os põe lado a lado: a versão da linguagem (o número do C#, que define quais construções de sintaxe são aceitas), a versão da plataforma (o número do .NET ao qual o programa se destina) e a versão do SDK (o número da ferramenta instalada).
 
-1. **A versão da linguagem**: o número do C# (por exemplo, 14). É o que define quais construções de sintaxe são aceitas. A documentação lista valores como `14.0`, `13.0` e assim por diante, além de `latest` e `preview`, e diz que cada valor numérico faz o compilador aceitar apenas a sintaxe daquela versão ou de versões anteriores [@msl-versionamento].
-2. **A versão da plataforma**: o número do .NET ao qual o programa se destina (por exemplo, `net10.0`).
-3. **A versão do SDK**: o número da ferramenta instalada (por exemplo, o SDK 10.0.202 do nosso teste).
+Quanto à versão da linguagem, a documentação lista valores como `14.0`, `13.0` e assim por diante, além de `latest` e `preview`, e diz que cada valor numérico faz o compilador aceitar apenas a sintaxe daquela versão ou de versões anteriores [@msl-versionamento].
+
+![Os três números de versão, com os valores do exemplo de abertura. Fonte: elaborada a partir de [@msl-versionamento], que sustenta a versão da linguagem e o padrão por plataforma; a versão da plataforma e a do SDK são definições do livro.](../figuras/tres-numeros-de-versao.png){#fig-tres-numeros-de-versao width=70% fig-alt="Três caixas empilhadas: versão da linguagem, C# 14, controlada por LangVersion; versão da plataforma, net10.0, o .NET de destino do programa; versão do SDK, 10.0.202, a ferramenta instalada. Uma seta vai da plataforma para a linguagem, com o rótulo: é o padrão, se LangVersion não for fixada."}
 
 Cada SDK traz um compilador, e é o SDK que se instala; por isso o livro fala de versão do SDK, e não de versão do compilador. Se você não fixa a versão da linguagem, o compilador escolhe uma a partir da plataforma de destino. A documentação traz a tabela de padrões, da qual extraímos, em seleção nossa, as linhas mais úteis para este livro [@msl-versionamento]:
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 866" width="1000" height="866">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Três caminhos para o sistema de tipos</title>
+<desc>Três caixas empilhadas com os caminhos para o sistema de tipos: tudo é objeto, que paga o custo de desempenho de alocar tudo no heap; primitivos e classes, como em Java e C++; e o caminho do C#, em destaque, com tipos de valor tão eficientes quanto os primitivos, que só viram objetos no heap, sob demanda, por boxing e unboxing.</desc>
+<rect width="1000" height="866" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="4"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Tudo é objeto</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Paga o custo de desempenho:</text>
+<text x="80" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">tudo é alocado no heap</text>
+<rect x="40" y="286" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="4"/>
+<text x="80" y="348" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Primitivos e classes</text>
+<text x="80" y="404" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Divide os tipos em primitivos</text>
+<text x="80" y="448" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">e classes, como Java e C++</text>
+<rect x="40" y="532" width="920" height="294" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="80" y="594" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">O caminho do C#</text>
+<text x="80" y="650" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">Tipos de valor tão eficientes quanto</text>
+<text x="80" y="694" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">os primitivos de Java ou de C++,</text>
+<text x="80" y="738" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">que só viram objetos no heap, sob</text>
+<text x="80" y="782" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">demanda, por boxing e unboxing</text>
+</svg>
