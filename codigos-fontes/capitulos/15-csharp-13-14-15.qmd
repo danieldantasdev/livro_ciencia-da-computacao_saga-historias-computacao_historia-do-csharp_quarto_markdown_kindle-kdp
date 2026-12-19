@@ -29,7 +29,7 @@ O arquivo de histórico de versões do repositório `csharplang` associa o C# 13
 A convenção para atualizar o capítulo a cada nova versão tem seis regras.
 
 1. Toda afirmação sobre o estado de uma versão traz a data do estado, que neste capítulo é 18 de dezembro de 2026.
-2. A página de histórico de versões da Learn define o mês de lançamento, e a página de novidades de cada versão define a lista de recursos. O mês de lançamento nunca se cita à página de novidades.
+2. A página de histórico de versões da Learn define o mês de lançamento, e a página de novidades de cada versão define a lista de recursos. O mês de lançamento nunca se tira da página de novidades.
 3. Cada versão nova ganha uma seção própria, na ordem: lista de recursos, postagem do blog do .NET e exemplo executável, quando o livro tiver como rodá-lo.
 4. Todo exemplo traz um teste que o compila no modo de linguagem da versão e, quando o texto disser que a versão anterior o recusa, um teste que confirma a recusa.
 5. O que estava na seção de propostas e foi lançado sai dela e entra na seção da versão. O que sair da lista de trabalho sem ser lançado é registrado como saído, e não apagado.
@@ -109,11 +109,9 @@ Uma nota das reuniões de design da linguagem (*Language Design Meeting*, LDM) d
 
 A postagem de julho de 2024 conta o que veio depois. Os tipos de extensão (*extension types*) tinham sido mostrados no evento Build, e o time visava ter partes-chave deles no C# 13, mas o design e a implementação precisariam de mais tempo. A postagem pedia para procurá-los nas primeiras prévias do C# 14 [@dollard-2024-csharp-13-previa].
 
-O C# 14 trouxe os membros de extensão, e a Learn os descreve como uma sintaxe nova que permite declarar propriedades de extensão além de métodos, e membros que estendem o tipo em vez de uma instância dele [@msl-csharp-14]. A postagem de lançamento os chama de recurso principal do C# 14 [@wagner-2025-csharp-14].
+O C# 14 trouxe os membros de extensão, e a Learn os descreve como uma sintaxe nova que permite declarar propriedades de extensão além de métodos, e membros que estendem o tipo em vez de uma instância dele [@msl-csharp-14]. A postagem de lançamento os chama de recurso principal do C# 14 [@wagner-2025-csharp-14]. A seção do C# 14 mostra a sintaxe.
 
 A leitura do livro é que a nota de 2023, a postagem de 2024 e a página do C# 14 descrevem fases de uma mesma linha de design, que mudou de nome pelo caminho. Nenhuma das fontes citadas diz numa só frase que os tipos de extensão de 2024 e os membros de extensão de 2025 são o mesmo recurso. A ligação é leitura do livro, não fato registrado, e junta três nomes: *roles and extensions* (papéis e extensões) na nota de 2023, *extension types* (tipos de extensão) na postagem de 2024 e membros de extensão na página do C# 14.
-
-O `field` aparece em prévia na página do C# 13 [@msl-csharp-13] e como recurso na do C# 14 [@msl-csharp-14].
 
 ### C# 14
 
@@ -123,7 +121,7 @@ A postagem de 17 de novembro de 2025 diz que o C# 14 é lançado com o .NET 10 e
 
 Os membros de extensão se declaram num bloco `extension`. Os membros do primeiro bloco do exemplo da Learn se chamam como membros de instância, por exemplo `sequence.IsEmpty`, e os de um bloco só com o tipo do receptor se chamam como membros estáticos do tipo, por exemplo `IEnumerable<int>.Identity` [@msl-csharp-14]. A postagem diz que a sintaxe nova é totalmente compatível com os métodos de extensão existentes [@wagner-2025-csharp-14].
 
-O `field` é uma palavra contextual que o compilador troca por um campo de apoio que ele mesmo cria, e por isso o corpo de um acessor pode usá-lo sem que o campo seja declarado [@msl-csharp-14]. A Learn avisa de uma possível quebra: se o tipo já tem um símbolo chamado `field`, o código pode ser lido de outra forma, e `@field` ou `this.field` desfazem a ambiguidade [@msl-csharp-14].
+O `field` é uma palavra contextual que o compilador troca por um campo de apoio que ele mesmo cria, e por isso o corpo de um acessor pode usá-lo sem que o campo seja declarado [@msl-csharp-14]. Ele aparece em prévia na página do C# 13 [@msl-csharp-13] e como recurso na do C# 14. A Learn avisa de uma possível quebra: se o tipo já tem um símbolo chamado `field`, o código pode ser lido de outra forma, e `@field` ou `this.field` desfazem a ambiguidade [@msl-csharp-14].
 
 A atribuição condicional nula permite usar `?.` e `?[]` no lado esquerdo de uma atribuição ou de uma atribuição composta, e o lado direito só é avaliado quando o lado esquerdo não é nulo. O incremento e o decremento, `++` e `--`, não são permitidos [@msl-csharp-14].
 
@@ -244,7 +242,7 @@ A @tbl-linha-csharp13-15 reúne os marcos do capítulo.
 
 No programa do C# 13, o que a chamada `Somar()` devolve e por quê?
 
-Resposta: devolve zero, porque o `params` permite passar zero ou mais valores [@dollard-2024-csharp-13-previa]. Sem valores, o `ReadOnlySpan<int>` fica vazio e o `foreach` não soma nada.
+Resposta: devolve zero, porque o programa chama `Somar()` sem argumentos. Sem valores, o `ReadOnlySpan<int>` fica vazio e o `foreach` não soma nada.
 
 ### Exemplo 2: a atribuição que não acontece
 
@@ -266,13 +264,13 @@ Resposta: porque a classe só pode ser derivada no *assembly* que a declara, e o
 - O C# 14 trouxe os membros de extensão, o `field` e a atribuição condicional nula [@msl-csharp-14].
 - O C# 15 trouxe as uniões e as hierarquias fechadas [@msl-csharp-15].
 - As propostas em andamento no Roslyn não são promessa de versão [@roslyn-estado-recursos].
-- A convenção do capítulo é datar cada afirmação e, quando duas páginas se contradizem, mostrar o que cada uma diz [@msl-csharp-14].
+- A convenção do capítulo é datar cada afirmação e, quando duas páginas se contradizem, mostrar o que cada uma diz [@msl-csharp-14; @msl-historia-csharp].
 
 ## Exercícios
 
 1. Em que mês e ano a página de histórico dá o lançamento do C# 13, do C# 14 e do C# 15?
 2. Que tipos o `params` aceita no C# 13, além de vetores?
-3. O que o compilador faz com um `lock` cujo alvo é um objeto `System.Threading.Lock`?
+3. Dada a frase "O C# 15 trará as expressões de dicionário", ela respeita a convenção do capítulo? Reescreva-a.
 4. Que caractere a sequência `\e` representa e por que a Learn desaconselha o `\x1b`?
 5. O que a postagem de julho de 2024 disse sobre os tipos de extensão e o C# 13?
 6. Para que serve a palavra `field` no C# 14 e como desfazer a ambiguidade com um símbolo de mesmo nome?
@@ -285,7 +283,7 @@ Resposta: porque a classe só pode ser derivada no *assembly* que a declara, e o
 
 1. Novembro de 2024, novembro de 2025 e novembro de 2026 [@msl-historia-csharp].
 2. `Span<T>`, `ReadOnlySpan<T>`, tipos que implementam `IEnumerable<T>` e têm um método `Add`, e as interfaces `IEnumerable<T>`, `IReadOnlyCollection<T>`, `IReadOnlyList<T>`, `ICollection<T>` e `IList<T>` [@msl-csharp-13].
-3. Usa o método `EnterScope()` em vez da API tradicional baseada em `Monitor` [@msl-csharp-13].
+3. Não: falta a data do estado e a ressalva de que é proposta em andamento. Por exemplo: "No estado de 18 de dezembro de 2026, as expressões de dicionário estão em andamento no Roslyn, sem versão garantida" [@roslyn-estado-recursos].
 4. O caractere ESCAPE, Unicode U+001B; o `\x1b` é desaconselhado porque dígitos hexadecimais seguintes passam a fazer parte da sequência [@msl-csharp-13].
 5. Que os tipos de extensão tinham sido mostrados no Build e que o time visava ter partes-chave deles no C# 13, mas o trabalho precisaria de mais tempo; a postagem mandava procurá-los nas primeiras prévias do C# 14 [@dollard-2024-csharp-13-previa].
 6. Serve para escrever o corpo de um acessor sem declarar o campo de apoio, que o compilador cria; `@field` ou `this.field` desfazem a ambiguidade [@msl-csharp-14].

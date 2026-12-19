@@ -6,7 +6,7 @@ Ao terminar este capítulo, você será capaz de:
 
 - Reconstruir como a inferência de tipo, os tipos anônimos, os métodos de extensão, as expressões lambda e as árvores de expressão sustentam o LINQ (*Language-Integrated Query*, consulta integrada à linguagem)
 - Explicar a sintaxe de consulta e a sintaxe de método do LINQ, com um exemplo executável
-- Situar o LINQ frente às consultas em SQL (*Structured Query Language*, linguagem de consulta estruturada) e à programação funcional, dizendo o que as fontes do capítulo afirmam e o que não afirmam
+- Situar o LINQ frente às consultas em SQL (*Structured Query Language*, linguagem de consulta estruturada) e à programação funcional
 
 ## Conteúdo
 
@@ -48,7 +48,7 @@ Uma expressão de consulta é uma consulta escrita na sintaxe de consulta, com `
 
 Quais métodos o compilador chama depende do tipo consultado e dos métodos de extensão no escopo, e, como o `foreach`, a expressão de consulta é um atalho declarativo sobre código que se poderia escrever à mão [@box-hejlsberg-2007-linq]. A Learn acrescenta que algumas consultas só se escrevem na sintaxe de método [@msl-escrever-consultas].
 
-O programa mostra a equivalência: as duas formas devolvem os mesmos três nomes.
+O programa mostra a equivalência: as duas formas devolvem os mesmos três nomes. Ele também agrupa os produtos por categoria (`group ... by ... into`) e soma o preço de cada grupo com `Sum`; a saída lista as quatro categorias em ordem alfabética, e `bolsa = 92` soma a mochila e o estojo.
 
 ### Execução adiada
 
@@ -56,7 +56,7 @@ Uma consulta é uma descrição, e não um resultado. Segundo Box e Hejlsberg, e
 
 ### Delegados e árvores de expressão
 
-Uma mesma expressão lambda pode virar dois objetos diferentes. A Learn mostra que `Enumerable.Select`, usado em LINQ sobre objetos e sobre XML, recebe um delegado `Func`, enquanto `Queryable.Select`, usado em LINQ sobre bancos de dados, recebe uma árvore, `Expression<Func<...>>` [@msl-lambdas]. É a árvore que permite a um provedor de consulta traduzir o código para outra linguagem: Box e Hejlsberg descrevem que o LINQ to SQL traduz a árvore de expressão para uma expressão SQL, e a Learn diz que o provedor pode não saber traduzir um método que apareça na expressão lambda [@box-hejlsberg-2007-linq; @msl-lambdas]. O programa guarda a mesma expressão lambda `x => x * 2` em um delegado e em uma árvore: a árvore se imprime como texto, informa que o corpo é uma multiplicação e pode ser compilada e executada.
+Uma mesma expressão lambda pode virar dois objetos diferentes. A Learn mostra que `Enumerable.Select`, usado em LINQ sobre objetos e sobre XML, recebe um delegado `Func`, enquanto `Queryable.Select`, usado em LINQ sobre bancos de dados, recebe uma árvore, `Expression<Func<...>>` [@msl-lambdas]. É a árvore que permite a um provedor de consulta (o componente que executa a consulta sobre a fonte de dados) traduzir o código para outra linguagem: Box e Hejlsberg descrevem que o LINQ to SQL, a parte do LINQ que consulta bancos relacionais, traduz a árvore de expressão para uma expressão SQL, e a Learn diz que o provedor pode não saber traduzir um método que apareça na expressão lambda [@box-hejlsberg-2007-linq; @msl-lambdas]. O programa guarda a mesma expressão lambda `x => x * 2` em um delegado e em uma árvore: a árvore se imprime como texto, informa que o corpo é uma multiplicação e pode ser compilada e executada.
 
 ### O LINQ frente ao SQL e à programação funcional
 
@@ -64,7 +64,7 @@ Uma mesma expressão lambda pode virar dois objetos diferentes. A Learn mostra q
 
 O comunicado de 2005 diz que o desenvolvedor escreve a consulta na própria linguagem, sem usar outras, como o SQL [@ms-2005-pdc-anuncio]. No artigo de 2007, o LINQ to SQL traduz a árvore de expressão para uma expressão SQL [@box-hejlsberg-2007-linq]. O livro lê disso que o LINQ não elimina o SQL, mas as fontes não afirmam isso.
 
-**Frente à programação funcional.** A Learn descreve o LINQ como uma API (*application programming interface*, interface de programação) de funções de ordem superior, com a forma declarativa da consulta [@msl-linq-visao-geral], e a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp]. Um texto de Erik Meijer de 2007, citado numa postagem do blog da equipe de XML da Microsoft, diz que usar mônadas e compreensões para consultar fontes de dados foi introduzido na linguagem funcional Haskell e que a mesma ideia é a base do LINQ [@meijer-2007-xtech-linq]. Quanto às linguagens de consulta e aos depoimentos de Hejlsberg sobre as influências, o capítulo não leu fonte.
+**Frente à programação funcional.** A Learn descreve o LINQ como uma API (*application programming interface*, interface de programação) de funções de ordem superior (funções que recebem ou devolvem outras funções), com a forma declarativa da consulta [@msl-linq-visao-geral], e a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp]. Um texto de Erik Meijer de 2007, citado numa postagem do blog da equipe de XML da Microsoft, diz que consultar fontes de dados com mônadas e compreensões (construções da programação funcional) foi introduzido na linguagem Haskell e que a mesma ideia é a base do LINQ [@meijer-2007-xtech-linq]. Quanto às linguagens de consulta e aos depoimentos de Hejlsberg sobre as influências, o capítulo não leu fonte.
 
 ### O que veio depois
 
@@ -235,30 +235,30 @@ Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma lingu
 - O LINQ se apoia em recursos de uso geral: inferência de tipo, inicializadores, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 - A expressão de consulta é traduzida de forma mecânica em chamadas de métodos, e as duas sintaxes descrevem a mesma consulta [@box-hejlsberg-2007-linq; @msl-consulta-basico].
 - A consulta só é avaliada quando se percorre o resultado; a mesma expressão lambda pode virar delegado, em LINQ sobre objetos, ou árvore de expressão, em LINQ sobre bancos de dados [@box-hejlsberg-2007-linq; @msl-lambdas].
-- As fontes do capítulo não dizem que o LINQ tenha sido inspirado pela programação funcional ou pelo SQL; a ligação feita pelo livro é de tema.
+- As fontes do capítulo não dizem que o LINQ tenha sido inspirado pela programação funcional; a conclusão de que o LINQ não elimina o SQL é leitura do livro, e não afirmação das fontes.
 
 ## Exercícios
 
-1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem doze linhas. Anote a versão do SDK.
-2. Quais são os nove recursos do C# 3.0 que a página de histórico lista?
+1. Execute o programa do capítulo, se tiver o SDK do .NET, e confira que a saída tem doze linhas.
+2. Cite três recursos do C# 3.0 em que o LINQ se apoia.
 3. Quando e onde o LINQ foi anunciado, e quem fez a primeira demonstração pública?
-4. Que recursos do programa o compilador aponta no modo de linguagem do C# 2.0?
+4. Qual é a diferença entre `Func<int, int>` e `Expression<Func<int, int>>` no programa do capítulo, e o que cada uma permite fazer?
 5. Qual é a diferença entre `Enumerable.Select` e `Queryable.Select` quanto ao parâmetro que recebem?
 6. O que significa dizer que a expressão de consulta passa por uma tradução mecânica?
 7. Por que a linha "Execução adiada" mostra 2 e depois 3, e a cópia continua com 2?
 8. Escreva uma consulta que devolva os nomes dos produtos da categoria "escrita", na sintaxe de consulta e na sintaxe de método, e execute-a.
 9. Por que um tipo anônimo exige `var`?
-10. Quantos meses se passaram entre o anúncio do LINQ, em setembro de 2005, e o lançamento do C# 3.0, em novembro de 2007?
+10. Dê um exemplo, com o código do programa, de um método de extensão e diga o que o torna de extensão.
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra.
-2. Propriedades automáticas, tipos anônimos, expressões de consulta, expressões lambda, árvores de expressão, métodos de extensão, variáveis locais de tipo implícito, métodos parciais e inicializadores de objeto e de coleção [@msl-historia-csharp].
+1. A saída é a das doze linhas mostradas no capítulo.
+2. Por exemplo: inferência de tipo (`var`), tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 3. Em 13 de setembro de 2005, no PDC, em Los Angeles; a primeira demonstração pública foi de Anders Hejlsberg, na palestra de abertura de Jim Allchin [@ms-2005-pdc-anuncio; @blog-2005-linq-demo].
-4. O compilador aponta as propriedades automáticas e os métodos de extensão.
+4. O delegado `Func` só é chamado (`dobro(21)` dá 42); a árvore, além de ser compilada e executada, pode ser impressa e inspecionada (`x => (x * 2)`, com corpo `Multiply`) [@msl-lambdas].
 5. `Enumerable.Select` recebe um delegado `Func`; `Queryable.Select` recebe uma árvore de expressão, `Expression<Func<...>>` [@msl-lambdas].
 6. Que o compilador converte cada cláusula em chamadas de métodos com nomes específicos, como `Where`, `OrderBy` e `Select`, e que toda consulta tem uma forma equivalente na notação de ponto [@box-hejlsberg-2007-linq].
 7. Porque a variável guarda a consulta e a reavalia a cada percurso, enquanto `ToList` guarda um resultado já avaliado [@box-hejlsberg-2007-linq; @msl-consulta-basico].
-8. A consulta filtra `p.Categoria` igual a "escrita" e projeta `p.Nome`, na forma das consultas do programa (`from ... where ... select` e `Where(...).Select(...)`). Pelos dados do programa, o resultado é caneta e lápis.
+8. Na sintaxe de consulta: `from p in produtos where p.Categoria == "escrita" select p.Nome`. Na sintaxe de método: `produtos.Where(p => p.Categoria == "escrita").Select(p => p.Nome)`. Pelos dados do programa, o resultado é caneta e lápis.
 9. Porque o compilador gera o nome do tipo e ele não é acessível no código-fonte, e por isso a variável não pode ter um tipo escrito [@msl-var; @msl-tipos-anonimos].
-10. Cerca de 26 meses [@ms-2005-pdc-anuncio; @msl-historia-csharp].
+10. `EhPar(this int numero)`: é um método estático de uma classe estática, com `this` no primeiro parâmetro, e se chama como `10.EhPar()` [@msl-metodos-extensao].

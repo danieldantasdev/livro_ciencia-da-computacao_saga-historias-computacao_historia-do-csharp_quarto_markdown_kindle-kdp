@@ -115,19 +115,20 @@ Resposta: uma organização independente, criada para estimular o desenvolviment
 ## Resumo
 
 - O livro só registra o que há de público e de relevante sobre uma pessoa, com fonte e com o cargo na data da página, e não faz biografias.
-- Torgersen assina como C# Lead Designer em postagens de 2016 e de 2022, e Dollard, como Principal Program Manager, em postagens de 2021 e de 2024 [@torgersen-2016-csharp7-previa; @dollard-2021-csharp-10].
+- Torgersen assina como C# Lead Designer em postagens de 2016 e de 2022, e Dollard, como Principal Program Manager, em postagens de 2021 e de 2024 [@torgersen-2016-csharp7-previa; @dollard-2021-csharp-10; @dollard-2024-csharp-13-previa].
 - Parte do que se sabe do porquê dos recursos vem de blogs e artigos de quem trabalha neles ou perto deles, e a maioria é do fabricante [@lippert-variancia-1].
 - O Mono nasceu fora da Microsoft, e o relato do começo é de Icaza, mais de dois anos depois do lançamento [@icaza-2003-inicio-mono].
 - A .NET Foundation foi anunciada em 3 de abril de 2014, com 24 projetos, entre eles o Roslyn e bibliotecas da Xamarin [@somasegar-2014-fundacao-dotnet].
 - O repositório do `csharplang` diz querer que o retorno da comunidade influencie o design, e as fontes não medem essa influência [@csharplang-processo].
+- A leitura do livro é que as fontes mostram os eventos, como a conferência de 2005 e a //BUILD de 2014, como lugar de anúncio, e não de decisão de design [@ms-2005-pdc-anuncio; @green-2015-roslyn-ano-aberto].
 - Em dezembro de 2026, a .NET Conf se descreve como um evento virtual, com os números do organizador [@dotnetconf-2026].
 
 ## Exercícios
 
 1. Em que data o código do Roslyn se tornou público, e em que dia da //BUILD de 2014 foi isso?
 2. Que cargo as postagens dão a Mads Torgersen, e o que elas não dizem sobre ele?
-3. Que papel a retrospectiva do primeiro ano dá a Anders Hejlsberg na abertura do código do Roslyn?
-4. Em que datas saem as duas postagens de Kathleen Dollard que o capítulo cita, e com que cargo?
+3. Por que o livro registra o cargo de uma pessoa com a data da postagem, e não como um cargo sem data?
+4. Reescreva, respeitando a convenção do capítulo para uma página sem autor nem data cujo endereço indica o blog de uma pessoa, a frase: "Em 2014, Somasegar anunciou a .NET Foundation."
 5. O que o capítulo diz dos blogs e dos artigos como fonte do porquê dos recursos?
 6. Que caminho Miguel de Icaza diz ter seguido até escrever um compilador de C#?
 7. Que limite tem a mensagem de 13 de outubro de 2003 como fonte do início do Mono?
@@ -139,8 +140,8 @@ Resposta: uma organização independente, criada para estimular o desenvolviment
 
 1. Em 3 de abril de 2014, no segundo dia da //BUILD 2014 [@green-2015-roslyn-ano-aberto; @delatorre-2014-roslyn].
 2. *C# Lead Designer*, na assinatura das postagens de 24 de agosto de 2016 e de 8 de novembro de 2022; as páginas não dizem desde quando nem até quando ele ocupou o cargo [@torgersen-2016-csharp7-previa; @torgersen-2022-csharp-11].
-3. Ele tornou público o código, ao vivo, no palco [@green-2015-roslyn-ano-aberto].
-4. 8 de novembro de 2021 e 9 de julho de 2024, como *Principal Program Manager* [@dollard-2021-csharp-10; @dollard-2024-csharp-13-previa].
+3. Porque o cargo muda e a página não o atualiza; a fonte só prova o cargo na data em que foi escrita [@torgersen-2016-csharp7-previa; @torgersen-2022-csharp-11].
+4. Por exemplo: "Uma postagem de blog cujo endereço indica o blog de S. Somasegar, e cuja página não traz autor nem data (a data de 3 de abril de 2014 vem do endereço e do texto), anunciou a .NET Foundation"; o nome só entra porque o endereço o indica, com a ressalva, e a data é dita como vinda do endereço [@somasegar-2014-fundacao-dotnet].
 5. Que explicam o recurso pela voz de quem trabalhou nele ou perto dele, o que traz o motivo do design; a leitura do livro é que isso também limita a fonte, porque boa parte é do fabricante da linguagem.
 6. Interessou-se pela tecnologia em dezembro de 2000, começou por um interpretador de código de bytes e, enquanto esperava as informações que faltavam, passou a escrever, como exercício, um compilador de C# [@icaza-2003-inicio-mono].
 7. É o relato de um participante, feito mais de dois anos depois dos fatos, e as datas são as dele [@icaza-2003-inicio-mono].

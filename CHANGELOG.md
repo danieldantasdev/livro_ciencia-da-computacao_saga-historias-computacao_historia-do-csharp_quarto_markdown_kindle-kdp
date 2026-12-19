@@ -16,6 +16,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Revisão da didática dos 19 capítulos: o resumo passa a cobrir todos os objetivos, os exemplos respondem a todas as linhas da saída, cada capítulo tem pelo menos um exercício de aplicar, e saem os exercícios que cobravam resultado de teste, conta de datas sem relação com o conteúdo ou o que o texto não ensinou; o capítulo 18 diz que o programa em Java não espera os dez milissegundos dos outros (tarefa #114).
 - Fronteira com o volume 2: o capítulo 4 passa a dizer que a padronização da CLI fica para o volume 2, o capítulo 1 deixa de dizer como o volume 2 trata o Roslyn, e o capítulo 9 perde uma frase redundante sobre o volume 2 (tarefa #116).
 - Revisão de português e de termos dos capítulos 1 a 19, dos apêndices A a D e do glossário: a versão do C# passa a ter ".0" do C# 1 ao C# 8 e não do C# 9 em diante, as remissões a tabela levam artigo feminino, "maio" vai por extenso, o termo "linha de execução (*thread*)" vale no glossário e no apêndice C, os capítulos 2 e 3 ganham a seção "Resumo", e saem o verbete "a verificar" do apêndice C e o relato das marcas do apêndice D (tarefa #113).
 - O miolo do EPUB e do PDF passa a usar o roxo da saga (#5B3BB0) em títulos e links, e o EPUB também nas linhas das tabelas (só a cor da borda muda, sem mexer no layout); o texto corrido e o código não mudam, e a capa continua fora do EPUB (tarefa #49).

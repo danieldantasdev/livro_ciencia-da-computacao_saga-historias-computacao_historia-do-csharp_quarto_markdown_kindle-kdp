@@ -140,7 +140,7 @@ Dois casos de criação de nulos ficaram sem aviso na proposta da postagem, por 
 
 Quando se liga o recurso num projeto antigo, o compilador produz muitos avisos de uma vez. A página da Learn sobre migração diz que a tarefa é sequenciar o trabalho: escolher um contexto padrão, expor os avisos arquivo a arquivo e convergir para `<Nullable>enable</Nullable>` no projeto inteiro [@msl-anulaveis-migracao].
 
-O contexto de nulos tem dois sinalizadores independentes: as anotações, que decidem se o `?` declara um tipo de referência anulável, e os avisos, que decidem se o compilador emite diagnósticos. A propriedade `Nullable` do arquivo de projeto os ajusta juntos, com os valores `disable`, `enable`, `warnings` e `annotations`, e a diretiva `#nullable` os muda dentro do arquivo [@msl-anulaveis-migracao].
+O contexto de nulos tem dois sinalizadores independentes: as anotações, que decidem se o `?` declara um tipo de referência anulável, e os avisos, que decidem se o compilador emite diagnósticos. A propriedade `Nullable` do arquivo de projeto os ajusta juntos, com os valores `disable`, `enable`, `warnings` e `annotations`, e a diretiva `#nullable` os muda dentro do arquivo [@msl-anulaveis-migracao]. O `enable` liga as anotações e os avisos; o `warnings` liga só os avisos; o `annotations` liga só as anotações; o `disable` desliga os dois [@msl-anulaveis-migracao].
 
 A página dá quatro estratégias, conforme o valor padrão do projeto: desligado, com `#nullable enable` em cada arquivo migrado; ligado, com `#nullable disable` nos arquivos ainda não migrados; só avisos, para uma migração em duas fases; e só anotações, para anotar primeiro a API (*application programming interface*, interface de programação) pública [@msl-anulaveis-migracao]. A migração, segundo a página, termina com o projeto em `enable` e sem nenhuma diretiva `#nullable` [@msl-anulaveis-migracao].
 
@@ -313,7 +313,8 @@ Resposta: o `string` sem anotação é não nulo, e por isso o corpo do método 
 
 - O C# 8.0 foi lançado em setembro de 2019 e acrescentou, entre outros recursos, os tipos de referência anuláveis, os fluxos assíncronos, os índices e intervalos e os métodos de interface padrão [@msl-historia-csharp].
 - Nos tipos de referência anuláveis, o `string` sem anotação passa a ser não nulo, e o `string?` aceita nulo [@torgersen-2017-referencias-anulaveis].
-- A imposição é por avisos, e não por erros [@torgersen-2017-referencias-anulaveis].
+- A imposição é por avisos, e não por erros [@torgersen-2017-referencias-anulaveis]. A escolha é uma troca de rigor por adoção: o erro daria mais garantia, mas quebraria a compilação do código existente, e essa comparação é interpretação do livro.
+- O operador `!` diz ao compilador que um valor não é nulo, nos falsos positivos [@msl-anulaveis-referencia].
 - O recurso é inteiramente de tempo de compilação [@msl-anulaveis].
 - A adoção em código existente avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable` [@msl-anulaveis-migracao].
 - Os fluxos assíncronos usam `IAsyncEnumerable<T>`, `await foreach` e `yield return` num método `async` [@torgersen-2018-construindo-csharp-8].
@@ -322,8 +323,8 @@ Resposta: o `string` sem anotação é não nulo, e por isso o corpo do método 
 
 ## Exercícios
 
-1. Cite quatro novidades do C# 8.0 listadas na página de histórico.
-2. Por que o `string` sem anotação passou a significar não nulo, e não aceitar nulo?
+1. Dado `int[] v = { 10, 20, 30, 40, 50 };`, quais elementos formam `v[..^2]`?
+2. Cite uma das razões pelas quais o `string` sem anotação passou a significar não nulo.
 3. Que promessas a postagem de 2017 faz sobre os avisos de nulo, além de eles serem avisos? Cite duas.
 4. Qual é a diferença entre um falso negativo e um falso positivo na análise de nulos?
 5. Para que serve o operador `!` no fim de uma expressão?
@@ -335,8 +336,8 @@ Resposta: o `string` sem anotação é não nulo, e por isso o corpo do método 
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. Por exemplo: membros somente leitura, métodos de interface padrão, tipos de referência anuláveis e fluxos assíncronos [@msl-historia-csharp].
-2. Porque Torgersen acredita que é mais comum querer uma referência não nula, porque a linguagem já tem notação para tipos de valor anuláveis e porque ninguém deveria carregar nulos sem decidir que os quer [@torgersen-2017-referencias-anulaveis].
+1. 10, 20 e 30: o `^2` é o índice 3, o início omitido é o começo do vetor e o fim é exclusivo [@msl-indices-intervalos].
+2. Por exemplo: Torgersen acredita que é mais comum querer uma referência não nula; a linguagem já tem notação para tipos de valor anuláveis; ou ninguém deveria carregar nulos sem decidir que os quer [@torgersen-2017-referencias-anulaveis].
 3. Por exemplo: uma chave do compilador liga ou desliga os avisos, e eles reconhecem as checagens de nulo que já existem [@torgersen-2017-referencias-anulaveis].
 4. No falso negativo, um perigo passa sem aviso; no falso positivo, o aviso aparece, embora o valor não seja nulo [@torgersen-2017-referencias-anulaveis].
 5. Diz ao compilador que o valor não é nulo, apesar do que ele conclui [@torgersen-2017-referencias-anulaveis]. O operador entrou na linguagem, e a Learn o chama de operador de tolerância a nulos [@msl-anulaveis-referencia].

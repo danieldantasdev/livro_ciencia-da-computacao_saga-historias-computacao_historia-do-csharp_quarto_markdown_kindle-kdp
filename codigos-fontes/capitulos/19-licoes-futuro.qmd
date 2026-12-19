@@ -48,12 +48,6 @@ O episódio está no capítulo @sec-csharp-8. Na entrevista de 2016, Torgersen d
 
 O compilador aplica o recurso por avisos, e não por erros [@torgersen-2017-referencias-anulaveis], e a adoção em código existente avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable` [@msl-anulaveis-migracao]. A leitura do livro é que o caminho de 2016 a 2019 e a escolha por avisos mostram a mesma lição: corrigir um erro que o código existente já carrega exige um design que deixe cada projeto escolher quando entrar.
 
-### Sexta lição: abrir o compilador como plataforma deixa as ferramentas fora dele
-
-O episódio está nos capítulos @sec-roslyn-csharp-6 e @sec-ferramentas. O código do Roslyn foi aberto em 3 de abril de 2014 [@green-2015-roslyn-ano-aberto], e o SDK (*software development kit*, kit de desenvolvimento de software) do Roslyn dá a quem escreve ferramentas o que o compilador sabe do código [@msl-roslyn-sdk]. Na entrevista de 2016, Dustin Campbell, que a página apresenta como *Program Manager* da equipe do Visual Studio, disse que o Roslyn tornou muito mais fácil introduzir as mudanças pequenas, porque baixou o custo delas [@register-2016-torgersen-campbell]. O capítulo @sec-ferramentas mostra o resultado, em um analisador, uma correção de código e um gerador de código-fonte.
-
-A leitura do livro é que, a partir do Roslyn, parte do que se espera de uma linguagem passou a ser feita fora do compilador, por analisadores e geradores de código-fonte. As fontes não dizem que isso tenha sido planejado como estratégia; elas mostram a abertura e o que se construiu depois.
-
 ### Um exemplo de lição em código: compatibilidade por adesão
 
 A quinta lição tem um efeito que dá para ver em código. O programa abaixo tem um método que recebe um texto e devolve o tamanho, e um `Main` que o chama com `null` dentro de um `try`. Ele está na pasta `codigos-fontes/codigo/cap19-compatibilidade/`.
@@ -115,6 +109,12 @@ Program.cs(17,43): warning CS8625: Cannot convert null literal to non-nullable r
 
 Com `dotnet build -p:Nullable=disable`, o mesmo código compila com zero avisos. É o que a página sobre a migração descreve: o recurso se liga por contexto, e o código que não o liga continua como era [@msl-anulaveis-migracao]. O aviso não impede o programa de rodar, como diz a postagem de 2017 [@torgersen-2017-referencias-anulaveis].
 
+### Sexta lição: abrir o compilador como plataforma deixa as ferramentas fora dele
+
+O episódio está nos capítulos @sec-roslyn-csharp-6 e @sec-ferramentas. O código do Roslyn foi aberto em 3 de abril de 2014 [@green-2015-roslyn-ano-aberto], e o SDK (*software development kit*, kit de desenvolvimento de software) do Roslyn dá a quem escreve ferramentas o que o compilador sabe do código [@msl-roslyn-sdk]. Na entrevista de 2016, Dustin Campbell, que a página apresenta como *Program Manager* da equipe do Visual Studio, disse que o Roslyn tornou muito mais fácil introduzir as mudanças pequenas, porque baixou o custo delas [@register-2016-torgersen-campbell]. O capítulo @sec-ferramentas mostra o resultado, em um analisador, uma correção de código e um gerador de código-fonte.
+
+A leitura do livro é que, a partir do Roslyn, parte do que se espera de uma linguagem passou a ser feita fora do compilador, por analisadores e geradores de código-fonte. As fontes não dizem que isso tenha sido planejado como estratégia; elas mostram a abertura e o que se construiu depois.
+
 ### Desafio aberto: a compatibilidade
 
 A página da estratégia da linguagem diz que a equipe prefere melhorias que beneficiem todos ou a maioria dos desenvolvedores e mantém um alto compromisso com a compatibilidade, e que qualquer mudança incompatível é considerada com cuidado, diante da escala e do impacto da perturbação na comunidade do C# [@msl-estrategia-csharp].
@@ -133,7 +133,7 @@ Os números das páginas de novidades dão uma medida do ritmo, não da complexi
 
 ### Fechamento: o que o livro não prevê
 
-O C# 15 foi lançado em novembro de 2026, segundo a página de histórico [@msl-historia-csharp]; como o capítulo @sec-csharp-13-14-15 registra, a página de novidades do C# 14 ainda o chama de versão mais recente. Esse é o ponto em que o livro para. As propostas em andamento no repositório do Roslyn não são promessa de versão, como esse capítulo registra a partir da página de estado dos recursos [@roslyn-estado-recursos], e por isso o livro não diz quais delas chegarão ao C# 16 nem quando.
+O C# 15 foi lançado em novembro de 2026, segundo a página de histórico [@msl-historia-csharp]; como o capítulo @sec-csharp-13-14-15 registra, a página de novidades do C# 14 ainda chama o C# 14 de versão mais recente. Esse é o ponto em que o livro para. As propostas em andamento no repositório do Roslyn não são promessa de versão, como o capítulo @sec-csharp-13-14-15 registra a partir da página de estado dos recursos [@roslyn-estado-recursos], e por isso o livro não diz quais delas chegarão ao C# 16 nem quando.
 
 O que as fontes sustentam é menos do que uma previsão e mais do que um palpite: um processo aberto, com decisão final da equipe de design [@msl-estrategia-csharp], e um histórico que vai de janeiro de 2002 a novembro de 2026, em que o design mudou muitas vezes em público [@msl-historia-csharp]. Quem quiser saber o que vem depois deve ler as páginas da equipe, que mudam, e não este livro, que é um retrato de 18 de dezembro de 2026.
 
@@ -182,7 +182,9 @@ Resposta: que qualquer mudança incompatível em potencial é considerada com cu
 - Contrato publicado é difícil de mudar: as decisões de 2003 sobre métodos virtuais e exceções verificadas e os métodos de interface padrão de 2019 giram em torno disso [@artima-2003-virtual; @artima-2003-excecoes; @msl-interfaces-padrao].
 - O LINQ se apoia em recursos gerais, e Torgersen descreveu em 2016 a preferência por generalizar uma sintaxe existente [@box-hejlsberg-2007-linq; @register-2016-torgersen-campbell].
 - O design em aberto mudou o resultado em casos como o `nameof` e o `record` [@ldm-2014-10-15; @torgersen-2020-csharp-9].
-- Uma premissa pode envelhecer, como Torgersen disse do `dynamic` em 2016, e um erro antigo leva anos para ser corrigido, como o `null`, que chegou ao C# 8.0 por avisos e por adesão [@register-2016-torgersen-campbell; @msl-historia-csharp].
+- Uma premissa de design pode envelhecer: Torgersen disse em 2016 que o `dynamic` foi desenhado sob a premissa de que os computadores do ano seguinte seriam maiores [@register-2016-torgersen-campbell].
+- Corrigir um erro antigo leva anos: o `null` chegou ao C# 8.0 por avisos e por adesão [@msl-historia-csharp; @torgersen-2017-referencias-anulaveis].
+- Abrir o compilador como plataforma deixa as ferramentas fora dele; a leitura do livro é que, depois do Roslyn, analisadores, correções de código e geradores de código-fonte passaram a fazer parte do que se espera de uma linguagem, embora as fontes não digam que isso tenha sido planejado [@green-2015-roslyn-ano-aberto; @msl-roslyn-sdk].
 - A compatibilidade e a complexidade são desafios abertos: as fontes registram o cuidado da equipe e casos de mudança aceita, mas não um limite nem uma medida [@msl-estrategia-csharp; @msl-mudancas-incompativeis-net10].
 - O livro não faz previsões: as propostas em andamento não são promessa de versão [@roslyn-estado-recursos].
 
@@ -192,9 +194,9 @@ Resposta: que qualquer mudança incompatível em potencial é considerada com cu
 2. Que problema os métodos de interface padrão, do C# 8.0, resolvem?
 3. Quais recursos de uso geral sustentam o LINQ, segundo as fontes do capítulo @sec-csharp-3?
 4. Que três casos mostram o design mudando em público?
-5. O que Torgersen disse do `dynamic` em 2016?
-6. Em que ano os tipos de referência anuláveis chegaram ao C#, e como a aplicação é feita?
-7. No programa de compatibilidade, o que muda entre `-p:Nullable=enable` e `-p:Nullable=disable`?
+5. O que a abertura do Roslyn, em 3 de abril de 2014, mudou para quem escreve ferramentas, segundo o capítulo?
+6. Em que ano os tipos de referência anuláveis chegaram ao C#, e de que arrependimento de Torgersen eles vêm?
+7. Um projeto antigo, sem a propriedade `Nullable`, quer adotar os tipos de referência anuláveis aos poucos. Como o compilador permite isso?
 8. Que exemplo de mudança incompatível aceita a Learn traz para o C# 14?
 9. Que risco Torgersen e Campbell descrevem em 2016 sobre o excesso de recursos?
 10. Por que as propostas em andamento no Roslyn não bastam para dizer o que virá no C# 16?
@@ -205,9 +207,9 @@ Resposta: que qualquer mudança incompatível em potencial é considerada com cu
 2. Permitem acrescentar membros a uma interface já publicada [@msl-interfaces-padrao]. A leitura do livro é que é o mesmo problema de evoluir um contrato sem quebrar quem o usa, que Hejlsberg descreve em 2003 para as exceções verificadas [@artima-2003-excecoes].
 3. A inferência de tipo, os inicializadores, os tipos anônimos, os métodos de extensão, as expressões lambda e as árvores de expressão, como o capítulo @sec-csharp-3 conta [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 4. O `nameof`, com ao menos cinco versões de especificação até outubro de 2014; o `data class` de maio de 2020, que virou `record` em novembro; e os tipos de extensão, adiados em julho de 2024 [@ldm-2014-10-15; @torgersen-2020-csharp-9; @dollard-2024-csharp-13-previa].
-5. Que foi o último recurso desenhado sob a premissa de que os computadores do ano seguinte seriam maiores, e que ficou menos útil do que poderia ter sido [@register-2016-torgersen-campbell].
-6. Em 2019, no C# 8.0; o compilador aplica o recurso por avisos, e não por erros, e a adoção avança por contexto [@msl-historia-csharp; @torgersen-2017-referencias-anulaveis; @msl-anulaveis-migracao].
-7. O compilador emite um aviso na chamada com `null` com `enable` e nenhum com `disable`; o programa imprime as mesmas duas linhas nos dois modos.
+5. O SDK do Roslyn dá a quem escreve ferramentas o que o compilador sabe do código [@msl-roslyn-sdk]; a leitura do livro é que parte do que se espera de uma linguagem passou a ser feita fora do compilador, por analisadores e geradores de código-fonte [@green-2015-roslyn-ano-aberto].
+6. Em 2019, no C# 8.0; Torgersen disse em 2016 que o `null` era uma das coisas de que a equipe se arrependia [@msl-historia-csharp; @register-2016-torgersen-campbell].
+7. A adoção avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable`, e o compilador aplica o recurso por avisos, e não por erros; o projeto liga o recurso quando quiser e o código que não o liga continua como era [@msl-anulaveis-migracao; @torgersen-2017-referencias-anulaveis].
 8. O `scoped` passou a ser sempre tratado como modificador em parâmetros de expressões lambda, mesmo onde antes poderia ser lido como nome de tipo [@msl-mudancas-incompativeis-net10].
 9. O risco de a linguagem explodir em complexidade e o de os usuários se dividirem em grupos que usam conjuntos diferentes de recursos [@register-2016-torgersen-campbell].
 10. Porque, segundo a página de estado dos recursos, elas não são promessa de versão [@roslyn-estado-recursos].
