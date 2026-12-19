@@ -121,4 +121,10 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 
 ## Portas sem volta
 
-Mudanças que não se desfazem com um revert pedem revisão atenta e são marcadas no PR, com o rótulo `revisão: porta sem volta` e a seção "Porta sem volta". Os tipos estão na tabela da skill `github-planejar-qa`; aqui ficam só os exemplos deste repositório (preencher; por exemplo: migração de dados, publicação de uma versão ou de um livro).
+Mudanças que não se desfazem com um revert pedem revisão atenta e são marcadas no PR, com o rótulo `revisão: porta sem volta` e a seção "Porta sem volta". Os tipos estão na tabela da skill `github-planejar-qa`; aqui ficam só os exemplos deste repositório:
+
+- enviar o livro à KDP (tipo "Fora do repositório"): depois do envio, título, subtítulo e autor principal não mudam (regra da KDP em [publicacao-kdp.md](documentacoes/publicacao-kdp.md)), e uma correção do texto exige nova edição;
+- fechar uma versão no `CHANGELOG.md` e mesclar o PR (tipo "Histórico"): o merge dispara o workflow `publicar`, que cria a tag e o release, e a tag publicada não muda; o caso mais pesado é a v1.5.0, a versão da publicação em produção;
+- trocar a capa de um volume já enviado à KDP (tipo "Fora do repositório"): o arquivo no repositório volta com um revert, mas a capa publicada não;
+- renomear ou apagar a chave de uma referência já citada em um volume publicado: o texto enviado não muda, e o repositório passa a divergir dele;
+- renomear ou renumerar a milestone de uma versão que já tem tag (tipo "Histórico"): a milestone volta a ser renomeada, mas a tag e o release criados não mudam, e o `CHANGELOG.md` e a milestone passam a divergir deles.
