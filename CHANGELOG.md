@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- O CI reprova o PR quando o `quarto render` acusa uma citação que não é entrada do `referencias.bib` (`Citeproc: citation ... not found`), pelo input `citacao-nao-resolvida-reprova` que o modelo central trouxe na versão 2.10.0; cobre a citação sem colchete que o `conferir-citacoes.sh` não vê (tarefa #148).
 - O CI reprova o PR quando o `quarto render` acusa uma referência cruzada sem alvo (`Unable to resolve crossref`), pelo input `referencia-nao-resolvida-reprova` que o modelo central trouxe na versão 2.9.0 (tarefa #145).
 - Verificação semanal dos links do `referencias.bib`, pelo workflow `verificar-links` do repositório central: cada link quebrado vira uma tarefa, e os que não dá para julgar ficam só no resumo da execução (tarefa #77, primeira parte).
 - Regra no `PADROES.md`: toda normalização de um script de conferência (pontuação, zero à esquerda, espaço, maiúscula, endereço, chave de citação, `-x` da lista de capítulos com aviso) tem um teste que falha sem ela; mais de quarenta mutações nas normalizações dos oito scripts mostraram as que nenhum teste pegava, e cada uma ganhou teste nos `testar.sh` dos scripts de conferência (tarefa #138).

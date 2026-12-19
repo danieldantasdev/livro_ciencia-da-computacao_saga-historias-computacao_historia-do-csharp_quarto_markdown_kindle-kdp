@@ -15,6 +15,7 @@ jobs:
     with:
       pasta: codigos-fontes
       referencia-nao-resolvida-reprova: true
+      citacao-nao-resolvida-reprova: true
 
   # Unitários (testes/unitarios/, os testar.sh dos scripts de conferência), integração (testes/integracoes/, os
   # exemplos de código do livro) e arquitetura (regras do repositório central).
