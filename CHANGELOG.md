@@ -14,6 +14,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - Casos de entrada vazia nos testes dos scripts `conferir-aspas`, `conferir-citacoes`, `conferir-glossario`, `conferir-siglas`, `conferir-termos` e `conferir-versoes` (o `conferir-fontes` e o `renderizar-diagramas` já os tinham), e duas regras no `PADROES.md` da retrospectiva da v1.0.0: o auxiliar dos testes de integração fixa cultura e idioma e silencia a saída das ferramentas, e todo teste de script de conferência cobre a entrada vazia (tarefa #134).
 - O `conferir-fontes.sh` passa a acusar, no `referencias.bib`, a chave repetida e a entrada que nenhum texto cita, com teste unitário, e o `PADROES.md` ganha as regras da retrospectiva da v0.9.0: linha em branco antes da tabela com remissão, busca do valor antigo ao corrigir um fato, milestones iguais nos dois livros, `CHANGELOG.md` em ordem decrescente e o nome "Rascunho na KDP" da v1.2.0 (tarefa #130).
 
+### Corrigido
+
+- O link da fonte `sun-1995-java` (comunicado de imprensa da Sun de 23 de maio de 1995), que o Tech Insider tirou do ar, passa a apontar para a cópia do Internet Archive de 26 de novembro de 2024, que a nota da entrada já citava como origem da leitura (tarefa #141).
+
 ### Alterado
 
 - Versões do livro na mesma ordem e com os mesmos nomes do volume 2, com a Parte VI (0.7.0) e os apêndices (0.8.0) em versões separadas e os Testes (1.0.0) com tag e release: a Revisão geral passa a 0.9.0, os Diagramas a 1.1.0, o Rascunho na KDP a 1.2.0, a Verificação de links a 1.3.0 e a Publicação em produção a 1.4.0 (tarefa #132).
