@@ -1,0 +1,193 @@
+# Publicação na Amazon KDP
+
+Dados que vão ao painel da KDP para o volume 1, *A História do C#*. A versão 1.4.0 · Rascunho na KDP (tarefa #28) deixa o livro como **rascunho** no painel, sem enviá-lo para a revisão da Amazon; a publicação em produção é a tarefa #69, na versão 1.5.0. O documento segue o molde do [volume 2](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md), que já passou pelo painel.
+
+**O repositório é público.** Por isso este arquivo não traz preço, royalties, notas do painel nem o ASIN de um rascunho: o Daniel os decide e os anota fora do repositório. O que está aqui são os campos, o que o livro já permite preencher e o que falta decidir. Onde a tabela diz "A decidir", o valor é do Daniel.
+
+## Regras vigentes
+
+As regras abaixo foram lidas pelo volume 2 nas páginas de ajuda da KDP em 16/12/2026; não foram lidas de novo para este livro. Antes de enviar, conferir de novo no painel, porque a KDP muda as regras.
+
+- **Título e subtítulo:** juntos, menos de 200 caracteres; só o título que está na capa. Título, subtítulo e autor principal não mudam depois da publicação ([metadados](https://kdp.amazon.com/en_US/help/topic/G201097560)).
+- **Palavras-chave:** até sete, de duas a três palavras cada, segundo a recomendação da KDP; não repetir o título, o autor nem o nome de categoria; podem ser trocadas depois ([palavras-chave](https://kdp.amazon.com/en_US/help/topic/G201298500)).
+- **Categorias:** até três, conforme o conteúdo e o público; podem ser trocadas depois ([categorias](https://kdp.amazon.com/en_US/help/topic/G200652170)).
+- **Capa:** JPEG ou TIFF, 1600 x 2560 px, RGB, menos de 50 MB ([critérios da capa](https://kdp.amazon.com/en_US/help/topic/G200645690)).
+- **Conteúdo gerado por IA:** a KDP exige informar texto, imagens (incluindo a capa) e traduções "gerados por IA", isto é, criados por uma ferramenta de IA, mesmo com edição substancial depois; texto que a pessoa criou e só melhorou com IA é "assistido por IA" e não precisa ser informado ([diretrizes de conteúdo](https://kdp.amazon.com/en_US/help/topic/G200672390)).
+- **Royalties, preço e KDP Select:** o volume 2 registra as regras da KDP para o plano de 35% ou 70%, a faixa de preço na Amazon.com.br e os 90 dias de exclusividade do KDP Select. Ler lá, e conferir no painel antes de decidir.
+
+## Metadados
+
+| Campo | Valor |
+| --- | --- |
+| Título | A História do C# |
+| Subtítulo | da Origem ao Presente |
+| Série e volume | Histórias da Computação, volume 1 (detalhes na seção "Série") |
+| Autor | Daniel Dantas |
+| Idioma | Português (Brasil) |
+| Edição | 1ª edição |
+| Capa | `codigos-fontes/capa/volume-1/capa.jpg` |
+| Arquivo | EPUB gerado por `quarto render --to epub` |
+
+Título e subtítulo são os da capa ("A História do C#" e "da Origem ao Presente"), porque a KDP exige que a capa e os metadados coincidam; juntos têm 37 caracteres. O título do `_quarto.yml` ("A História do C#: da Origem ao Presente") e o subtítulo longo dele ("Origens, versões, decisões de design, ecossistema e pessoas") ficam só no livro; o subtítulo longo pode entrar na descrição. Em 19/12/2026, o campo `author` do `_quarto.yml` ainda traz o nome de usuário, e a tarefa #155 o troca por "Daniel Dantas".
+
+## Descrição da página
+
+Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem cerca de 2.470 caracteres, e o painel mostra o limite de 4.000. Os títulos das seções ("O que você vai encontrar", "O que o livro faz de diferente" e "Para quem é") vão em negrito pela barra de formatação do campo.
+
+> Quem escreve em C# usa, todo dia, decisões que alguém tomou antes: a sintaxe que parece natural, os recursos que chegaram versão após versão, o compilador que aceita ou recusa o que se digita. Poucas vezes a pessoa pergunta por que o C# é assim. Este livro faz essa pergunta e responde a ela com fontes, do mundo que existia antes da linguagem até o presente.
+>
+> O que você vai encontrar
+>
+> Parte I, Antes do C#. O mundo de C, C++, Java e Delphi, a trajetória de Anders Hejlsberg, o Visual J++ e a disputa com a Sun.
+>
+> Parte II, Nascimento. O projeto COOL, a equipe e as primeiras decisões de design, o C# 1.0, o anúncio de 2000 e a padronização na Ecma e na ISO.
+>
+> Parte III, A linguagem amadurece. O C# 2.0 a 5.0: genéricos, iteradores, tipos de valor anuláveis, LINQ, lambdas, métodos de extensão, `dynamic`, argumentos nomeados, variância e programação assíncrona (`async` e `await`).
+>
+> Parte IV, Roslyn e a abertura. O compilador como serviço, o C# 6, o design em aberto no GitHub (as reuniões de design da linguagem, o repositório `csharplang` e as propostas da comunidade) e o C# 7.x: tuplas, correspondência de padrões, `ref` e `Span<T>`.
+>
+> Parte V, C# moderno. Do C# 8 ao C# 15: tipos de referência anuláveis, fluxos assíncronos, registros, instruções de nível superior, literais de texto bruto, matemática genérica, construtores primários e o que está em discussão.
+>
+> Parte VI, Ao redor da linguagem. As ferramentas (Visual Studio, VS Code, Rider e analisadores), as pessoas e a comunidade, a comparação com Java, Kotlin, TypeScript e Rust, e as lições de design e o futuro.
+>
+> Quatro apêndices reúnem a linha do tempo, os recursos por versão, o glossário e a lista de fontes, para consulta rápida.
+>
+> O que o livro faz de diferente
+>
+> As datas, os números e as afirmações sobre o que aconteceu vêm de fontes citadas no próprio texto. Onde nenhuma fonte documenta algo, o livro diz que há uma lacuna em vez de preencher o vazio, e a interpretação vem sempre avisada. O que as pessoas pensavam ou queriam só aparece quando elas mesmas o disseram em público.
+>
+> São 19 capítulos, todos com objetivos, resumo e exercícios com gabarito, e os exemplos de código foram executados.
+>
+> Para quem é
+>
+> Para quem programa em C# e quer saber por que a linguagem é como é, e para quem estuda ou ensina computação e procura uma narrativa com fontes. Você não precisa conhecer o C# para acompanhar a história, mas ela fica mais viva se você já escreveu algumas linhas nele. O livro conta a história da linguagem; não ensina a programar.
+>
+> Este é o volume 1 da saga Histórias da Computação. O volume 2, sobre o .NET, está previsto e ainda não publicado.
+
+Envelhece com o tempo: a frase do volume 2 ("previsto e ainda não publicado"), que aparece também na descrição da série e na página do autor, e a menção ao C# 15 na Parte V. Quando o volume 2 sair, atualizar o texto no painel e aqui. A contagem de capítulos (19) confere com o `_quarto.yml`. Este texto não cita figuras: o livro ainda não as tem (tarefas #159 a #164).
+
+## Série
+
+Configuração no painel, em Biblioteca, "Criar série":
+
+| Campo | Valor |
+| --- | --- |
+| Idioma | Português (Brasil) |
+| Nome da série | Histórias da Computação |
+| Ordem de leitura | Ordenada (mostra o número junto ao título, como o "Vol. 1" da capa) |
+| Imagem da série | Automática, a partir das capas |
+| Relação do livro com a série | Conteúdo principal |
+| Número do livro | 1 |
+
+Em 19/12/2026, a série já existe no painel por causa do volume 2. Ao criar o rascunho do C#, conferir a ordem: o C# é o volume 1 e o .NET é o volume 2, e o painel pode mostrar o número que o primeiro livro criado recebeu.
+
+Descrição da série (a do volume 2, com a lista de volumes do ponto de vista do volume 1; 1.516 caracteres, e o painel mostra o limite de 4.000). Os três títulos ("O que a saga faz de diferente", "Os volumes" e "Para quem é") vão em negrito se o campo da série oferecer formatação; se não oferecer, ficam como linhas soltas.
+
+> Histórias da Computação é uma saga que conta de onde vêm as linguagens e as plataformas de que quem programa depende todo dia. Em vez de ensinar a usar uma tecnologia, a saga pergunta por que ela é como é: quem tomou as decisões, em que contexto, o que existia antes e o que mudou depois.
+>
+> O que a saga faz de diferente
+>
+> As datas, os números e as afirmações sobre o que aconteceu vêm de fontes citadas no próprio texto. Quando nenhuma fonte documenta algo, o texto diz que há uma lacuna em vez de preencher o vazio, e quando interpreta, avisa que é interpretação. O que as pessoas pensavam ou queriam só aparece quando elas mesmas o disseram em público.
+>
+> Cada capítulo abre com objetivos, fecha com um resumo e traz exercícios com gabarito, e os exemplos de código foram executados. A linha do tempo, o glossário e a lista de fontes ficam reunidos nos apêndices, para consulta rápida.
+>
+> Os volumes
+>
+> Volume 1: A História do C#, da Origem ao Presente. Conta o mundo anterior à linguagem (C, C++, Java, Delphi e a disputa com a Sun), o projeto COOL e o C# 1.0, o amadurecimento do C# 2.0 ao 5.0, o Roslyn e o design em aberto, o C# moderno até o C# 15, e as ferramentas, as pessoas e a comparação com Java, Kotlin, TypeScript e Rust.
+>
+> Volume 2: sobre o .NET. Previsto e ainda não publicado.
+>
+> Para quem é
+>
+> Para quem programa e quer entender a história por trás das ferramentas que usa, e para quem estuda ou ensina computação e precisa de uma narrativa com fontes. A saga conta a história das tecnologias; não ensina a programar.
+
+## Palavras-chave (proposta, a decidir)
+
+Sete palavras-chave propostas, na ordem sugerida para o painel; o Daniel confere e troca o que quiser:
+
+1. projeto COOL
+2. Microsoft e Sun
+3. Anders Hejlsberg
+4. compilador Roslyn
+5. recursos por versão
+6. design de linguagens
+7. evolução da linguagem
+
+Várias passam de três palavras, acima da recomendação da KDP; o volume 2 usou o mesmo critério, e o painel aceitou. Podem ser trocadas depois da publicação.
+
+## Categorias (proposta, a decidir)
+
+O painel mostra os caminhos com a loja principal escolhida; conferir lá. Candidatas, pelos caminhos que o painel mostrou ao volume 2 na Amazon.com.br:
+
+1. Livros Kindle › Computação, Informática e Mídias Digitais › Ciência da computação
+2. Livros Kindle › Computação, Informática e Mídias Digitais › Programação e desenvolvimento de software
+3. A escolher no painel, entre os caminhos de linguagens de programação
+
+Podem ser trocadas depois da publicação.
+
+## Direitos, citações e imagens (conferir antes de enviar)
+
+| Item | Situação |
+| --- | --- |
+| Texto | A `LICENSE` do repositório reserva todos os direitos a Daniel Dantas; a declaração de IA está na seção "Decisões do Daniel" |
+| Figuras e imagens no miolo | O livro ainda não tem figuras (tarefas #159 a #164); conferir de novo quando entrarem |
+| Capa | Gerada de um modelo próprio em SVG (`codigos-fontes/capa/`), sem imagem de terceiros nem logotipo da linguagem ou da plataforma; o `modelo.svg` e a `forma.svg` do volume 1 não referenciam arquivo externo |
+| Fontes da capa | Source Serif 4 e Inter, licença SIL OFL 1.1, que permite o uso comercial; as licenças estão em `codigos-fontes/capa/fontes/` |
+| Citações literais | O `conferir-aspas.sh` acusa a segunda citação literal do mesmo capítulo; a leitura de cada citação contra a fonte continua sendo revisão humana |
+| Código de exemplo | Escrito para o livro e guardado em `codigos-fontes/codigo/`, com testes; não copia trechos de terceiros |
+| Nomes de produtos e empresas | Citados pelo nome, sem uso de marca, logotipo ou aparência de produto oficial |
+
+Ficou sem conferir: o código de exemplo contra licenças de terceiros, trecho a trecho, e a leitura das citações uma a uma contra as fontes; a leitura final do livro cobre as duas.
+
+## Página do autor
+
+O texto da página do autor é um só para a saga: o da seção "Página do autor" do [documento do volume 2](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md). A biografia vem dos dados pessoais que o Daniel passou ao volume 2 e não é repetida aqui; a #28 abre o texto lá e cola no painel o que o Daniel aprovar. O que muda para o volume 1 é a parte sobre os livros: em "Por que escrevi este livro", sai o motivo do .NET e entra o do C# (o Daniel escreve ou aprova), e a frase "o volume 1, sobre o C#, será publicado depois" vira "o volume 2, sobre o .NET, está previsto e ainda não publicado". O livro tem o prefácio, e a tarefa #156 acrescenta a seção "Sobre o autor".
+
+## Roteiro de envio no painel da KDP
+
+Passos que cabem ao Daniel, na ordem; a ordem dos campos no painel não foi verificada. Os valores a colar estão nas seções acima; o que depende do painel fica marcado.
+
+**Antes de abrir o painel**
+
+1. Gerar o EPUB final (`cd codigos-fontes && quarto render --to epub`); o `ajustar-epub.sh` roda sozinho, como `post-render`, e o arquivo sai em `codigos-fontes/_book/`. O PDF não vai para o painel; o workflow `publicar` o gera e o anexa ao release.
+2. Abrir o EPUB no Kindle Previewer (o fluxo está no diagrama [do EPUB ao painel da KDP](diagramas/processos/do-epub-ao-painel-da-kdp.md)) e corrigir os avisos; no volume 2, o aviso "Cover not specified" foi o esperado, porque a capa vai à parte, e ainda não se sabe se vale neste livro.
+3. Terminar a leitura final do livro e conferir os nomes próprios dos agradecimentos, quando a tarefa #156 os incluir.
+
+**No painel (Kindle eBook)**
+
+1. Criar a série (seção "Série"), se ainda não existir. Preencher título, subtítulo, série e volume (conteúdo principal, número 1), autor, idioma, edição, descrição, direitos de publicação, palavras-chave e categorias (seções acima).
+2. Declaração de IA: responder conforme a decisão da seção "Decisões do Daniel"; a capa conta como imagem.
+3. Conteúdo: decidir o DRM (gestão de direitos digitais) e conferir na tela se a escolha pode ser desfeita depois da publicação; enviar o EPUB, que não leva a capa dentro, e a capa `codigos-fontes/capa/volume-1/capa.jpg` à parte, na etapa de capa; ISBN conforme a decisão da seção "Decisões do Daniel" (sem ISBN, a KDP atribui o ASIN).
+4. Prévia: conferir no visualizador do painel.
+5. Preço, territórios, KDP Select e royalties: decidir no painel, com a loja principal escolhida primeiro, porque o preço das outras lojas parte da principal. Os valores não entram neste arquivo.
+6. Salvar como rascunho e **não enviar** para revisão: a v1.4.0 termina com o rascunho completo.
+
+**Fechar a versão 1.4.0 (rascunho)**
+
+1. Conferir no painel que o rascunho está completo e que nada foi enviado para revisão.
+2. Abrir o PR que fecha a #28 (`Closes #28`). Antes de mesclá-lo, a skill `github-mesclar-pr` fecha a versão na branch com `changelog-versao --fechar v1.4.0 --tema "Rascunho na KDP"`; depois do merge, o workflow `publicar` cria a tag, o release e a milestone fechada.
+
+**Depois da publicação (v1.5.0, tarefa #69)**
+
+1. Conferir a página no ar e anotar o link e o ASIN.
+2. Anotar o link e o ASIN no `README.md` e no `CHANGELOG.md`, no mesmo PR que fecha a #69, para não precisar de outro depois do merge.
+3. Ao mesclar o PR que fecha a #69, a skill `github-mesclar-pr` fecha a versão com `changelog-versao --fechar v1.5.0 --tema "Publicação em produção"`; depois do merge, o workflow `publicar` cria a tag e o release.
+
+## Decisões do Daniel
+
+Os valores, quando houver, ficam fora do repositório. Esta tabela só diz o que está decidido ou o que falta.
+
+| Decisão | Situação |
+| --- | --- |
+| Título e subtítulo | Os da capa (`codigos-fontes/capa/volume-1/dados.env`): "A História do C#" e "da Origem ao Presente"; o Daniel confirma |
+| Série | Proposta, copiada do volume 2, a confirmar: "Histórias da Computação", ordenada, o volume 1 como conteúdo principal e número 1 |
+| Loja principal | A decidir (o volume 2 usou a Amazon.com.br) |
+| Territórios | A decidir |
+| Participação no KDP Select | A decidir |
+| Royalties e preço | A decidir, fora do repositório |
+| Declaração de IA | A decidir; o volume 2 declarou o texto, a capa e as figuras como gerados por IA, e o Daniel decide se vale o mesmo para este livro |
+| DRM | A decidir |
+| ISBN | A decidir; sem ISBN no e-book, a KDP atribui o ASIN |
+| Rascunho na v1.4.0 | A versão do rascunho (tarefa #28) termina com o livro completo no painel, sem enviar para revisão; a publicação em produção é a tarefa #69, na milestone `v1.5.0 · Publicação em produção` |
+| Capa no EPUB | **Decidido (tarefa #153), seguindo o volume 2:** o EPUB sai sem a capa dentro (sem `epub-cover-image` no `_quarto.yml`), porque a KDP não converteu o EPUB do volume 2 com a capa e converteu o mesmo arquivo sem ela; a capa é o `capa.jpg` enviado à parte. Ainda não testado no painel deste livro; conferir na conversão do rascunho |
+| Pré-venda e lançamento | A decidir; a data depende do fim da leitura final e do prazo de revisão da KDP |
