@@ -6,6 +6,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- O `conferir-fontes.sh` passa a acusar, no `referencias.bib`, a chave repetida e a entrada que nenhum texto cita, com teste unitário, e o `PADROES.md` ganha as regras da retrospectiva da v0.8.0: linha em branco antes da tabela com remissão, busca do valor antigo ao corrigir um fato, milestones iguais nos dois livros, `CHANGELOG.md` em ordem decrescente e o nome "Rascunho na KDP" da v1.1.0 (tarefa #130).
+
 ### Alterado
 
 - Versão 1.1.0 renomeada de Publicação KDP para Rascunho na KDP, nos dois livros, porque ela só deixa o livro como rascunho no painel; a publicação de fato é a da 1.3.0. A milestone e o título do release acompanham o nome novo, e a numeração não muda (tarefa #128).

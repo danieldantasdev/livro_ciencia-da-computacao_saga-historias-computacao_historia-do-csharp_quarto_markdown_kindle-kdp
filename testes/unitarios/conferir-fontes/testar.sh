@@ -158,6 +158,69 @@ for ruim in vazio comentado artigo-sem-autor; do contem "acusa $ruim" "$saida" "
 case "$saida" in *mesma*|*espaco*|*lixo*|*"s = "*) echo "FALHOU: acusou entrada boa ou @comment/@string"; falhas=$((falhas + 1)) ;; *) echo "ok: campos na mesma linha, @Online, espaço antes da chave, @comment e @string passam" ;; esac
 contem "campo vazio conta como ausente" "$saida" "sem data de acesso (urldate): vazio"
 
+# Chave repetida: a segunda entrada com a mesma chave é achado; @comment com a mesma palavra não conta.
+cat >"$tmp/repetida-chave.bib" <<'BIB'
+@comment{a}
+@online{igual,
+  author = {X},
+  urldate = {2026-12-18},
+  url = {https://exemplo.org/k1},
+}
+@online{unica,
+  author = {X},
+  urldate = {2026-12-18},
+  url = {https://exemplo.org/k2},
+}
+@online{igual,
+  author = {X},
+  urldate = {2026-12-18},
+  url = {https://exemplo.org/k3},
+}
+BIB
+saida=$(sh "$script" "$tmp/repetida-chave.bib"); status=$?
+verificar "chave repetida falha" 1 "$status"
+contem "nomeia a chave repetida" "$saida" "chave repetida no referencias.bib: igual"
+case "$saida" in *"repetida no referencias.bib: unica"*|*"repetida no referencias.bib: a"*) echo "FALHOU: acusou chave que não se repete"; falhas=$((falhas + 1)) ;; *) echo "ok: chave única e @comment não são acusados" ;; esac
+
+# Entrada que nenhum texto cita: só com a pasta dos textos como segundo argumento.
+mkdir "$tmp/textos"
+cat >"$tmp/textos/cap.qmd" <<'QMD'
+Uma frase com fonte [@citada] e outra [@junto; @narrada, p. 3], e @solta aparece no texto corrido.
+Uma chave que termina a frase: @fim-de-frase.
+QMD
+cat >"$tmp/citacoes.bib" <<'BIB'
+@online{citada, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/c1}}
+@online{junto, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/c2}}
+@online{narrada, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/c3}}
+@online{solta, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/c4}}
+@online{fim-de-frase, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/c5}}
+@online{orfa, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/c6}}
+BIB
+saida=$(sh "$script" "$tmp/citacoes.bib" "$tmp/textos"); status=$?
+verificar "entrada que nenhum texto cita falha" 1 "$status"
+contem "nomeia a entrada sem citação" "$saida" "entrada que nenhum texto cita: orfa"
+case "$saida" in *"cita: citada"*|*"cita: junto"*|*"cita: narrada"*|*"cita: solta"*|*"cita: fim-de-frase"*) echo "FALHOU: acusou entrada citada"; falhas=$((falhas + 1)) ;; *) echo "ok: citação entre colchetes, em lista, narrativa e no fim da frase contam" ;; esac
+sh "$script" "$tmp/boa.bib" >/dev/null; status=$?
+verificar "só com o .bib, a falta de citação não é conferida" 0 "$status"
+# Casos de borda das citações: [-@chave], chave com ponto e dois-pontos, .bib vazio e pasta sem .qmd.
+mkdir "$tmp/textos2" "$tmp/vazia"
+printf '%s\n' 'Sem o autor [-@sem-autor]. Chave com ponto @a.b:c e com dois-pontos @d:e, no texto.' >"$tmp/textos2/cap.qmd"
+cat >"$tmp/borda.bib" <<'BIB'
+@online{sem-autor, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/b1}}
+@online{a.b:c, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/b2}}
+@online{d:e, author = {X}, urldate = {2026-12-18}, url = {https://exemplo.org/b3}}
+BIB
+sh "$script" "$tmp/borda.bib" "$tmp/textos2" >/dev/null; status=$?
+verificar "[-@chave] e chaves com ponto e dois-pontos contam como citadas" 0 "$status"
+: >"$tmp/vazio.bib"
+sh "$script" "$tmp/vazio.bib" "$tmp/textos2" >/dev/null; status=$?
+verificar ".bib sem entradas não acusa nada" 0 "$status"
+saida=$(sh "$script" "$tmp/citacoes.bib" "$tmp/vazia"); status=$?
+verificar "pasta sem .qmd faz toda entrada ficar sem citação" 1 "$status"
+contem "acusa a entrada com a pasta sem texto" "$saida" "entrada que nenhum texto cita: citada"
+sh "$script" "$tmp/citacoes.bib" "$tmp/nao-existe" >/dev/null 2>&1; status=$?
+verificar "pasta de textos ausente dá status 2" 2 "$status"
+
 sh "$script" "$tmp/nao-existe.bib" >/dev/null 2>&1; status=$?
 verificar "bibliografia ausente dá status 2" 2 "$status"
 
