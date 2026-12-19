@@ -86,6 +86,11 @@ saida=$(sh "$script" "$tmp/cap" "$tmp/avisos.txt"); status=$?
 verificar "capítulo da lista com aviso não falha" 0 "$status"
 contem "marca o achado como aviso" "$saida" "[aviso]"
 
+# Nome que só está contido em outro da lista ("104.qmd" lista, "04.qmd" capítulo) não é capítulo com aviso.
+mkdir "$tmp/capx"; cp "$tmp/cap/04.qmd" "$tmp/capx/04.qmd"; echo "104.qmd" >"$tmp/avisos-x.txt"
+sh "$script" "$tmp/capx" "$tmp/avisos-x.txt" >/dev/null; status=$?
+verificar "nome contido em outro da lista não é aviso" 1 "$status"
+
 # Sem argumento, o script lê os capítulos, os apêndices e o prefácio do repositório em que roda.
 raiz="$tmp/raiz"; mkdir -p "$raiz/codigos-fontes/capitulos" "$raiz/codigos-fontes/apendices" "$raiz/codigos-fontes/scripts"
 : >"$raiz/codigos-fontes/scripts/capitulos-com-aviso.txt"
@@ -142,6 +147,24 @@ verificar "pasta sem arquivo sai com 2" 2 "$status"
 rm -r "$raiz/codigos-fontes/apendices"
 (cd "$raiz" && sh "$raizscript" >/dev/null 2>&1); status=$?
 verificar "apêndices ausentes sem argumento saem com 2" 2 "$status"
+
+# Normalização da chave de citação: o ano dentro de [@chave-2001-x] não vale como data da frase.
+mkdir "$tmp/capv"
+printf '%s\n' '# Capítulo' 'Hoje o recurso é comum [@msl-2001-acordo].' >"$tmp/capv/01.qmd"
+saida=$(sh "$script" "$tmp/capv" "$tmp/vazio.txt"); status=$?
+verificar "ano dentro da chave de citação não salva o tempo relativo" 1 "$status"
+contem "aponta a palavra de tempo relativo" "$saida" "01.qmd:2"
+
+# Normalização da caixa e do fim de frase.
+printf '%s\n' '# Capítulo' 'O exemplo Só usa recursos do C# 8.' '## Exercícios' '1. Rode o Teste Automatizado do exemplo.' >"$tmp/capv/01.qmd"
+saida=$(sh "$script" "$tmp/capv" "$tmp/vazio.txt"); status=$?
+verificar "maiúscula em \"Só usa recursos\" e em \"Teste Automatizado\" falha" 1 "$status"
+contem "acusa o só usa recursos com maiúscula" "$saida" '01.qmd:2: "só usa recursos"'
+contem "acusa o teste automatizado com maiúscula" "$saida" '01.qmd:4: "teste automatizado"'
+printf '%s\n' '# Capítulo' 'Hoje isso muda? Em 2026 sim.' >"$tmp/capv/01.qmd"
+saida=$(sh "$script" "$tmp/capv" "$tmp/vazio.txt"); status=$?
+verificar "a data de outra frase (depois de ?) não vale para a palavra" 1 "$status"
+contem "aponta a frase do hoje" "$saida" "01.qmd:2: tempo relativo sem data"
 
 # Entrada vazia: pasta sem nenhum .qmd sai com 2 e um .qmd vazio passa.
 mkdir "$tmp/sem-qmd" "$tmp/qmd-vazio"

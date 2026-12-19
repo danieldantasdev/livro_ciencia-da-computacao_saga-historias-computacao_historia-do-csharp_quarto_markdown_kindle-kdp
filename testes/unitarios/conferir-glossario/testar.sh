@@ -60,6 +60,19 @@ printf '%s\n' '**Termo técnico**' ':   X' '' '- São 1 termos.' >"$tmp/a2.qmd"
 sh "$script" "$tmp/g2.md" "$tmp/a2.qmd" >/dev/null; status=$?
 verificar "termo que começa por Termo passa" 0 "$status"
 
+# Normalização do espaço: verbete com espaços dentro do negrito vale como o mesmo termo.
+sed 's/^\*\*C#\*\*$/** C# **/' "$tmp/ok.qmd" >"$tmp/espaco.qmd"
+sh "$script" "$tmp/glossario.md" "$tmp/espaco.qmd" >/dev/null; status=$?
+verificar "espaço dentro do negrito do verbete passa" 0 "$status"
+
+# Ordem dos termos: o glossário em outra ordem que a do apêndice dá o mesmo resultado.
+printf '%s\n' '# Glossário' '' '| Termo | O que é | Evitar |' '| --- | --- | --- |' \
+  '| expressão `switch` | Expressão com braços | switch expression |' \
+  '| *COOL* (linguagem orientada a objetos tipo C) | Nome de projeto | Cool |' \
+  '| C# | A linguagem | C Sharp |' >"$tmp/glossario-ordem.md"
+sh "$script" "$tmp/glossario-ordem.md" "$tmp/ok.qmd" >/dev/null; status=$?
+verificar "glossário em ordem diferente da do apêndice passa" 0 "$status"
+
 # Entrada vazia: apêndice sem verbetes acusa os termos do glossário; glossário e apêndice vazios acusam o resumo sem contagem.
 printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' '| X | y | z |' >"$tmp/g-um.md"
 printf '%s\n' '| Termo | O que é | Evitar |' '| --- | --- | --- |' >"$tmp/g-vazio.md"

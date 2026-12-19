@@ -100,6 +100,11 @@ saida=$(sh "$script" "$tmp/cap" "$tmp/aviso.txt" "$tmp/ref.bib"); status=$?
 verificar "capítulo na lista de aviso sai com 0" 0 "$status"
 contem "marca o achado como aviso" "$saida" "[aviso]"
 
+# Nome que só está contido em outro da lista ("101.qmd" lista, "01.qmd" capítulo) não é capítulo com aviso.
+mkdir "$tmp/capx"; cp "$tmp/cap/01.qmd" "$tmp/capx/01.qmd"; echo "101.qmd" >"$tmp/avisos-x.txt"
+sh "$script" "$tmp/capx" "$tmp/avisos-x.txt" "$tmp/ref.bib" >/dev/null; status=$?
+verificar "nome contido em outro da lista não é aviso" 1 "$status"
+
 # Máximo dado como argumento.
 saida=$(sh "$script" "$tmp/cap" "$tmp/vazio.txt" "$tmp/ref.bib" 5); status=$?
 verificar "máximo maior passa" 0 "$status"
@@ -131,6 +136,20 @@ rm -r "$raiz/codigos-fontes/apendices"
 verificar "apêndices ausentes sem argumento saem com 2" 2 "$status"
 sh "$script" "$tmp/cap" "$tmp/vazio.txt" "$tmp/nao-existe.bib" >/dev/null 2>&1; status=$?
 verificar "bibliografia ausente sai com 2" 2 "$status"
+
+# Normalização do tipo: @Comment e @STRING em maiúsculas não são entradas, e a chave deles não vale como citação.
+printf '%s\n' '@online{a,' '  title = {A},' '}' '@Comment{zz}' '@STRING{ss}' >"$tmp/ref-maiuscula.bib"
+mkdir "$tmp/capm"
+printf '%s\n' '# Capítulo' '' 'Cita [@zz] e [@ss].' >"$tmp/capm/01.qmd"
+saida=$(sh "$script" "$tmp/capm" "$tmp/vazio.txt" "$tmp/ref-maiuscula.bib"); status=$?
+verificar "chave de @Comment e @STRING em maiúscula falha" 1 "$status"
+contem "acusa a chave do @Comment" "$saida" "chave fora do referencias.bib: zz"
+
+# Chave com espaço depois da chave de abertura: "@online{ e," é a entrada e.
+printf '%s\n' '@online{ e,' '  title = {E},' '}' >"$tmp/ref-espaco.bib"
+printf '%s\n' '# Capítulo' '' 'Cita [@e].' >"$tmp/capm/01.qmd"
+sh "$script" "$tmp/capm" "$tmp/vazio.txt" "$tmp/ref-espaco.bib" >/dev/null; status=$?
+verificar "entrada com espaço depois da chave de abertura vale como entrada" 0 "$status"
 
 # Entrada vazia: .bib sem entradas e pasta sem .qmd saem com 2; .qmd vazio com .bib de verdade passa.
 mkdir "$tmp/sem-qmd" "$tmp/qmd-vazio"

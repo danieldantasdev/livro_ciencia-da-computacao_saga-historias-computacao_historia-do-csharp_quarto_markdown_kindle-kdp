@@ -202,6 +202,41 @@ contem "nomeia a entrada sem citação" "$saida" "entrada que nenhum texto cita:
 case "$saida" in *"cita: citada"*|*"cita: junto"*|*"cita: narrada"*|*"cita: solta"*|*"cita: fim-de-frase"*) echo "FALHOU: acusou entrada citada"; falhas=$((falhas + 1)) ;; *) echo "ok: citação entre colchetes, em lista, narrativa e no fim da frase contam" ;; esac
 sh "$script" "$tmp/boa.bib" >/dev/null; status=$?
 verificar "só com o .bib, a falta de citação não é conferida" 0 "$status"
+# Chave que é só pedaço de outra citada, tipo em maiúscula e campo que só termina em "author".
+cat >"$tmp/prefixo.bib" <<'BIB'
+@online{a,
+  title = {A},
+  author = {Fulano},
+  urldate = {2026-12-18},
+  url = {https://exemplo.org/a},
+}
+@online{abc,
+  title = {Abc},
+  author = {Fulano},
+  urldate = {2026-12-18},
+  url = {https://exemplo.org/abc},
+}
+@Comment{zz}
+BIB
+mkdir "$tmp/textos-p"
+printf '%s\n' 'Cita [@a].' >"$tmp/textos-p/01.qmd"
+saida=$(sh "$script" "$tmp/prefixo.bib" "$tmp/textos-p"); status=$?
+verificar "só a chave inteira conta como citada" 1 "$status"
+contem "acusa abc, que só tem a como prefixo citado" "$saida" "entrada que nenhum texto cita: abc"
+if printf '%s\n' "$saida" | grep -qx 'entrada que nenhum texto cita: a'; then echo "FALHOU: acusou a, que é citada"; falhas=$((falhas + 1)); else echo "ok: a chave citada não é acusada"; fi
+case "$saida" in *zz*) echo "FALHOU: @Comment em maiúscula tratado como entrada"; falhas=$((falhas + 1)) ;; *) echo "ok: @Comment em maiúscula não é entrada" ;; esac
+cat >"$tmp/subautor.bib" <<'BIB'
+@online{s,
+  title = {S},
+  subauthor = {Fulano},
+  urldate = {2026-12-18},
+  url = {https://exemplo.org/s},
+}
+BIB
+saida=$(sh "$script" "$tmp/subautor.bib"); status=$?
+verificar "campo subauthor não vale como author" 1 "$status"
+contem "acusa a entrada sem autor" "$saida" "entrada sem autor nem organização (author, editor ou organization): s"
+
 # Entrada vazia: .bib sem entradas e pasta sem .qmd; casos de borda das citações: [-@chave], chave com ponto e dois-pontos, .bib vazio e pasta sem .qmd.
 mkdir "$tmp/textos2" "$tmp/vazia"
 printf '%s\n' 'Sem o autor [-@sem-autor]. Chave com ponto @a.b:c e com dois-pontos @d:e, no texto.' >"$tmp/textos2/cap.qmd"
