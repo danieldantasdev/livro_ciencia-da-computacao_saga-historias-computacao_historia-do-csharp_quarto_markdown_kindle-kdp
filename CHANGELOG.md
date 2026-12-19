@@ -8,13 +8,14 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
-- O `conferir-fontes.sh` passa a acusar, no `referencias.bib`, a chave repetida e a entrada que nenhum texto cita, com teste unitário, e o `PADROES.md` ganha as regras da retrospectiva da v0.8.0: linha em branco antes da tabela com remissão, busca do valor antigo ao corrigir um fato, milestones iguais nos dois livros, `CHANGELOG.md` em ordem decrescente e o nome "Rascunho na KDP" da v1.1.0 (tarefa #130).
+- O `conferir-fontes.sh` passa a acusar, no `referencias.bib`, a chave repetida e a entrada que nenhum texto cita, com teste unitário, e o `PADROES.md` ganha as regras da retrospectiva da v0.9.0: linha em branco antes da tabela com remissão, busca do valor antigo ao corrigir um fato, milestones iguais nos dois livros, `CHANGELOG.md` em ordem decrescente e o nome "Rascunho na KDP" da v1.2.0 (tarefa #130).
 
 ### Alterado
 
-- Versão 1.1.0 renomeada de Publicação KDP para Rascunho na KDP, nos dois livros, porque ela só deixa o livro como rascunho no painel; a publicação de fato é a da 1.3.0. A milestone e o título do release acompanham o nome novo, e a numeração não muda (tarefa #128).
+- Versões do livro na mesma ordem e com os mesmos nomes do volume 2, com a Parte VI (0.7.0) e os apêndices (0.8.0) em versões separadas e os Testes (1.0.0) com tag e release: a Revisão geral passa a 0.9.0, os Diagramas a 1.1.0, o Rascunho na KDP a 1.2.0, a Verificação de links a 1.3.0 e a Publicação em produção a 1.4.0 (tarefa #132).
+- Versão 1.2.0 (antes 1.1.0, Publicação KDP) renomeada para Rascunho na KDP, nos dois livros, porque ela só deixa o livro como rascunho no painel; a publicação de fato é a da 1.4.0. A milestone acompanha o nome novo (tarefa #128).
 
-## [1.0.0] · Diagramas - 2026-12-18
+## [1.1.0] · Diagramas - 2026-12-18
 
 ### Adicionado
 
@@ -28,7 +29,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
-- As milestones passam a seguir a mesma lista do volume 2: v0.7.0 · Parte VI, v1.0.0 · Testes (fechada, sem tag), v1.1.0 · Diagramas, v1.2.0 · Publicação KDP, v1.3.0 · Verificação de links e v1.4.0 · Publicação em produção. A revisão geral e os apêndices não têm milestone própria, porque o trabalho saiu na v0.7.0. A versão da publicação na Amazon KDP, antes v1.0.0, é agora a v1.2.0 (tarefas #101 e #103).
+- As milestones passam a seguir a mesma lista do volume 2, com a versão da publicação na Amazon KDP renumerada junto (tarefas #101 e #103).
 - O capítulo 2 deixa de ter marcas "a verificar", e com ele nenhum capítulo do livro as traz: o texto passa a citar o acervo do Computer History Museum e a Embarcadero para o Turbo Pascal e o Delphi, a liminar de 1998 do caso Sun contra Microsoft e o relatório da Sun à SEC sobre o acordo de 2001, e o que não foi lido fica dito como lacuna. O apêndice D passa a 213 fontes e a nenhuma marca (tarefa #91).
 - Os capítulos 5 a 8 deixam de ter marcas "a verificar": o texto passa a citar a postagem sobre a especificação do C# 2.0, o JSR 14, o artigo "The LINQ Project" de setembro de 2005, o texto de Erik Meijer sobre Haskell e o LINQ, a série de Lippert, a postagem de Burrows sobre o `dynamic`, a postagem de Toub sobre o anúncio do Async CTP e o artigo de Torgersen na MSDN Magazine, e o que não foi lido fica dito como lacuna. O apêndice D passa a 3 marcas e 209 fontes (tarefa #93).
 - Os capítulos 9 a 11 deixam de ter marcas "a verificar": o texto passa a citar as postagens de Somasegar e Lippert sobre o compilador em C++, a notícia do InfoQ sobre a licença Apache do Roslyn, o artigo da MSDN Magazine sobre a prévia do C# 6.0, a nota de design de Torgersen de janeiro de 2015, o histórico de versões do `csharplang` e o anúncio do .NET Core 2.1, e o que não foi lido fica dito como lacuna. O apêndice D passa a 12 marcas e 201 fontes (tarefa #94).
@@ -42,10 +43,22 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - O apêndice C passa a trazer só a definição e a grafia para quem lê, sem a instrução de quem escreve ("depois da primeira ocorrência", "só em remissão"), e o resumo dele conta 96 termos (tarefa #83).
 - O sumário passa a pedir, no apêndice B, a versão da linguagem, a data e a plataforma, e não a versão do compilador, e diz que os apêndices não têm exemplos nem exercícios.
 
-## [0.8.0] · Revisão geral - 2026-12-18
+## [1.0.0] · Testes - 2026-12-18
 
 ### Adicionado
 
+- Testes: o `livro.yml` roda os testes unitários, de integração e de arquitetura em cada PR, pelo `modelo-testes-livro.yml` do repositório central (SDK do .NET 10); os `testar.sh` dos scripts de conferência deixam o job `termos` e passam a rodar nos unitários.
+
+### Alterado
+
+- Os testes dos exemplos de código passam de `testes/unitarios/` para `testes/integracoes/`, e o `ExecutorDeExemplos.cs` passa a seguir o do volume 2: copia as subpastas do exemplo, desliga o servidor e o reúso de nós do MSBuild, para o teste não ficar pendurado, e roda o `dotnet` com a cultura `pt_BR` e as mensagens do compilador em inglês.
+
+## [0.9.0] · Revisão geral - 2026-12-18
+
+### Adicionado
+
+- Dois termos no glossário, "expressão `switch`" e "instrução `switch`", com as formas a evitar, e a regra do `PADROES.md` de que a documentação de uma checagem diz o que ela não pega, com os limites dos scripts de conferência registrados no `CLAUDE.md`.
+- Script `conferir-versoes.sh`, que o CI roda em cada PR, e o teste dele: acusa tempo relativo sem data, "só usa recursos do C# X" e código de erro, `LangVersion` ou "teste automatizado" em exercício e gabarito.
 - Prefácio do livro, em primeira pessoa: a pergunta que o livro responde, por que foi escrito, o que o volume cobre e a remissão ao volume 2, a regra das fontes e como ler (tarefa #118).
 - Capa do volume 1 (`codigos-fontes/capa/volume-1/`): degraus das versões do C# em âmbar sobre o fundo índigo da saga, gerada do mesmo modelo do volume 2 e exportada em JPEG de 1600 x 2560 px para enviar à parte, na etapa de capa do painel da KDP; as fontes Source Serif 4 e Inter e as licenças OFL ficam em `codigos-fontes/capa/fontes/` e não vão para a KDP (tarefa #49).
 - O `conferir-versoes.sh` passa a ler também os diagramas de `documentacoes/diagramas/`: acusa "hoje", "atual", "ainda não" e afins sem ano na mesma frase da legenda ou do texto, com o teste correspondente, e a regra do tempo relativo nos diagramas no `PADROES.md` passa a citar o script (tarefa #107).
@@ -58,7 +71,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
-- Milestones, tags e releases do livro alinhados com os do volume 2, na mesma ordem e com a versão acompanhando a milestone: a versão 1.1.0 · Diagramas passa a 1.0.0, a Publicação KDP a 1.1.0, a Verificação de links a 1.2.0 e a Publicação em produção a 1.3.0; a Revisão geral sai como 0.8.0 e os Testes ficam como 0.9.0, sem tag (tarefa #124).
+- Milestones, tags e releases do livro alinhados com os do volume 2, na mesma ordem e com a versão acompanhando a milestone: a Parte VI e os apêndices passam a versões separadas (0.7.0 e 0.8.0), a Revisão geral é a 0.9.0, os Testes a 1.0.0, os Diagramas a 1.1.0, o Rascunho na KDP a 1.2.0, a Verificação de links a 1.3.0 e a Publicação em produção a 1.4.0 (tarefa #124).
 - A frase do capítulo 7 sobre o DLR passa a dizer só o que a página da Learn diz: que ele acrescenta objetos dinâmicos ao C# e ao Visual Basic e faz parte do .NET (tarefa #124).
 - Revisão da didática dos 19 capítulos: o resumo passa a cobrir todos os objetivos, os exemplos respondem a todas as linhas da saída, cada capítulo tem pelo menos um exercício de aplicar, e saem os exercícios que cobravam resultado de teste, conta de datas sem relação com o conteúdo ou o que o texto não ensinou; o capítulo 18 diz que o programa em Java não espera os dez milissegundos dos outros (tarefa #114).
 - Fronteira com o volume 2: o capítulo 4 passa a dizer que a padronização da CLI fica para o volume 2, o capítulo 1 deixa de dizer como o volume 2 trata o Roslyn, e o capítulo 9 perde uma frase redundante sobre o volume 2 (tarefa #116).
@@ -66,13 +79,16 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - O miolo do EPUB e do PDF passa a usar o roxo da saga (#5B3BB0) em títulos e links, e o EPUB também nas linhas das tabelas (só a cor da borda muda, sem mexer no layout); o texto corrido e o código não mudam, e a capa continua fora do EPUB (tarefa #49).
 - Os diagramas `da-fonte-ao-livro` e `testes` passam de C4 para `flowchart` com `subgraph`, porque o C4 saía com setas em diagonal e rótulos sobrepostos; as legendas deixam de dizer que toda seta é horizontal ou vertical (tarefa #108).
 
-## [0.7.0] · Parte VI e apêndices - 2026-12-18
+## [0.8.0] · Apêndices - 2026-12-18
 
 ### Adicionado
 
-- Dois termos no glossário, "expressão `switch`" e "instrução `switch`", com as formas a evitar, e a regra do `PADROES.md` de que a documentação de uma checagem diz o que ela não pega, com os limites dos scripts de conferência registrados no `CLAUDE.md`.
-- Script `conferir-versoes.sh`, que o CI roda em cada PR, e o teste dele: acusa tempo relativo sem data, "só usa recursos do C# X" e código de erro, `LangVersion` ou "teste automatizado" em exercício e gabarito.
 - Apêndices A a D em `codigos-fontes/apendices/`: a linha do tempo reúne os marcos das tabelas dos capítulos, com capítulo e fonte (A); os recursos de cada versão do C#, de 1.0 a 15, com data, plataforma e fonte (B); o glossário consolida os termos de `documentacoes/glossario.md` (C); e as fontes agrupam por família as entradas do `referencias.bib`, com as marcas "a verificar" que restam por capítulo (D).
+
+## [0.7.0] · Parte VI - 2026-12-18
+
+### Adicionado
+
 - Capítulo 19 (Lições de design e o futuro): seis lições de design, cada uma ligada a um episódio já contado e a uma fonte (contrato publicado, recurso geral, design aberto, premissa que envelhece, correção do `null` por adesão e abertura das ferramentas), os desafios abertos da compatibilidade e da complexidade crescente, o fechamento sem previsões e a linha do tempo dos episódios
 - Exemplo do capítulo 19 em `codigos-fontes/codigo/cap19-compatibilidade` e testes em `Capitulo19Testes`, que mostram o aviso do compilador com a anulabilidade ligada e a ausência dele com ela desligada
 - Três fontes novas no `referencias.bib`: a página da estratégia do C#, a página de mudanças incompatíveis do Roslyn para o .NET 10 e a entrevista de 2016 com Mads Torgersen e Dustin Campbell
@@ -89,7 +105,6 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
-- Testes: o `livro.yml` roda os testes unitários, de integração e de arquitetura em cada PR, pelo `modelo-testes-livro.yml` do repositório central (SDK do .NET 10); os `testar.sh` dos scripts de conferência deixam o job `termos` e passam a rodar nos unitários.
 - Duas checagens novas no CI, com testes: `conferir-aspas.sh`, que acusa a segunda citação literal do capítulo e a tradução entre aspas, e `conferir-fontes.sh`, que acusa a mesma URL em duas chaves do `referencias.bib`.
 - Quatro regras de texto no `PADROES.md`, da retrospectiva da v0.5.0: o exercício não pergunta código de erro, `LangVersion` nem resultado de teste; o exemplo "compila no modo de linguagem do C# X" em vez de "só usa recursos do C# X"; o tempo relativo traz a data da leitura; cada objetivo corresponde a uma seção ou a um exemplo.
 - Capítulo 15 (C# 13, 14 e 15): os recursos de cada versão conforme as notas oficiais em dezembro de 2026, os tipos de extensão que viraram membros de extensão, as uniões e as hierarquias fechadas do C# 15, as propostas em andamento no Roslyn sem tratá-las como promessa e a convenção para atualizar o capítulo, com linha do tempo, três exemplos e dez exercícios com gabarito.
@@ -113,7 +128,6 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - O capítulo 13 deixa de ligar a data da postagem de 10 de novembro de 2020 ao lançamento do C# 9, que a página de histórico dá em novembro de 2020.
 - Os cabeçalhos dos scripts de conferência e os parágrafos deles no `CLAUDE.md` passam a trazer os mesmos limites, nos quatro scripts.
 - Os capítulos 2 e 8 trocam três palavras de tempo relativo sem data ("atuais" e "hoje") por "então existentes" e "em dezembro de 2026", para passar no `conferir-versoes.sh`.
-- Os testes dos exemplos de código passam de `testes/unitarios/` para `testes/integracoes/`, e o `ExecutorDeExemplos.cs` passa a seguir o do volume 2: copia as subpastas do exemplo, desliga o servidor e o reúso de nós do MSBuild, para o teste não ficar pendurado, e roda o `dotnet` com a cultura `pt_BR` e as mensagens do compilador em inglês.
 - O `conferir-termos.sh` passa a conferir os termos do glossário que levavam "(solto)" ou "(sozinho)" na coluna "Evitar" e ignora o texto em itálico; as demais condições entre parênteses (como "como sinônimo" e o "J++ (sozinho)") continuam com o revisor; a fonte repetida `msl-declaracoes` virou a chave `msl-var`.
 - Capítulos 1 a 11 ajustados às regras novas: exercícios e gabaritos sem código de erro nem resultado de teste, data ao lado de "hoje" e "atual" e "compila no modo de linguagem do C# X" no lugar de "só usa recursos".
 
