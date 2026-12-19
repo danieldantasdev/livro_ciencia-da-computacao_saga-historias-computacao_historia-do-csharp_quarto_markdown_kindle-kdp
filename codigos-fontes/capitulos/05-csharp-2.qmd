@@ -1,4 +1,4 @@
-# C# 2.0: genéricos, iteradores e tipos anuláveis {#sec-csharp-2}
+# C# 2.0: genéricos, iteradores e tipos de valor anuláveis {#sec-csharp-2}
 
 ## Objetivos
 
@@ -14,9 +14,9 @@ Ao terminar este capítulo, você será capaz de:
 
 A página de histórico de versões da Microsoft Learn dá o C# 2.0 como lançado em novembro de 2005, com o Visual Studio 2005. Ela lista seis recursos principais: genéricos, tipos parciais, métodos anônimos, tipos de valor anuláveis, iteradores e covariância e contravariância. Outros recursos da versão ampliam o que já existia: acessibilidade separada para o `get` e o `set` de uma propriedade, conversão de grupo de métodos para delegado, classes estáticas e inferência de delegado [@msl-historia-csharp].
 
-Este capítulo trata de cinco recursos: genéricos, iteradores, tipos anuláveis, métodos anônimos e classes parciais. A covariância e a contravariância, que a Learn lista no C# 2.0, são um assunto de genéricos e ficam como menção; na tabela do final do capítulo, a variância genérica de interfaces e delegados aparece como novidade do C# 4.0 [@msl-historia-csharp]. Uma postagem de blog da Microsoft, cuja página arquivada não traz data e que o blog lista entre as de 2003, diz que a especificação da linguagem C# 2.0 foi anunciada e a liga à *Professional Developers Conference* (PDC) [@danielfe-2003-spec-csharp2]. O capítulo não leu fonte que dê a data do anúncio do C# 2.0 em si nem a de uma especificação preliminar anterior.
+Este capítulo trata de cinco recursos: genéricos, iteradores, tipos de valor anuláveis, métodos anônimos e classes parciais. A covariância e a contravariância, que a Learn lista no C# 2.0, são um assunto de genéricos e ficam como menção; na tabela do final do capítulo, a variância genérica de interfaces e delegados aparece como novidade do C# 4.0 [@msl-historia-csharp]. Uma postagem de blog da Microsoft diz que a especificação da linguagem C# 2.0 foi anunciada e liga o anúncio à *Professional Developers Conference* (conferência de desenvolvedores profissionais, PDC) [@danielfe-2003-spec-csharp2]. A página arquivada não traz data, mas o blog a lista entre as postagens de 2003. O capítulo não leu fonte que dê a data do anúncio do C# 2.0 em si nem a de uma especificação preliminar anterior.
 
-A mesma página resume a mudança com uma frase: o C# começou como uma linguagem orientada a objetos de uso geral (a página escreve *generic*, no sentido de comum, e não de genérico), e a versão 2.0 mudou isso depressa, porque os genéricos deixaram tipos e métodos operarem sobre um tipo qualquer sem perder a segurança de tipos [@msl-historia-csharp]. O resto do capítulo mostra o que isso quer dizer, recurso por recurso. Os exemplos de código compilam no modo de linguagem do C# 2.0; a seção sobre o programa explica como isso foi conferido.
+A página de histórico resume a mudança com uma frase: o C# começou como uma linguagem orientada a objetos de uso geral (a página escreve *generic*, no sentido de comum, e não de genérico), e a versão 2.0 mudou isso depressa, porque os genéricos permitiram que tipos e métodos operassem sobre um tipo qualquer sem perder a segurança de tipos [@msl-historia-csharp]. O resto do capítulo mostra o que isso quer dizer, recurso por recurso. Os exemplos de código compilam no modo de linguagem do C# 2.0; a seção sobre o programa explica como isso foi conferido.
 
 ### Genéricos
 
@@ -64,17 +64,17 @@ A propriedade que o programa mostra é a execução adiada. A Learn diz que cham
 
 Um tipo de valor não pode ser `null`. O C# 2.0 resolveu isso com `T?`: segundo a Learn, um tipo de valor anulável representa todos os valores do tipo de valor subjacente mais o valor `null`, e é uma instância do *struct* genérico `System.Nullable<T>`, de modo que `int?` e `Nullable<int>` são intercambiáveis [@msl-anulaveis]. Os dois recursos da versão se encontram aqui: o tipo anulável é construído sobre um tipo genérico.
 
-A mesma página descreve o que se faz com ele: testar com `HasValue`, obter o valor com `Value`, que lança `InvalidOperationException` quando não há valor, e usar o operador `??` ou `GetValueOrDefault` para escolher um valor padrão. Os operadores comuns passam a ser *operadores elevados* (*lifted operators*): devolvem `null` se um ou os dois operandos forem `null` [@msl-anulaveis]. No programa, `idade + outra`, com `idade` nulo, não tem valor, e `outra + outra` vale 14. Sobre o empacotamento, a página diz que, havendo valor, o `boxing` empacota o valor do tipo subjacente, e, não havendo, o resultado é a referência nula [@msl-anulaveis].
+A mesma página descreve o que se faz com ele: testar com `HasValue`, obter o valor com `Value`, que lança `InvalidOperationException` quando não há valor, e usar o operador `??` ou `GetValueOrDefault` para escolher um valor padrão. Os operadores comuns passam a ser *operadores elevados* (*lifted operators*): devolvem `null` se um ou os dois operandos forem `null` [@msl-anulaveis]. No programa, `idade + outra`, com `idade` nulo, não tem valor, e `outra + outra` vale 14. Sobre o empacotamento, a página diz que, havendo valor, o empacotamento (*boxing*) coloca o valor do tipo subjacente em um objeto, e, não havendo, o resultado é a referência nula [@msl-anulaveis].
 
 ### Métodos anônimos
 
-Antes de existirem as expressões lambda, o C# 2.0 deixou escrever um bloco de código no lugar onde um delegado é esperado. A Learn descreve o operador `delegate` como o que cria um método anônimo, que se converte para um tipo de delegado [@msl-operador-delegate]. O programa o usa duas vezes: para ordenar uma lista por tamanho do texto e para contar os nomes mais curtos que um limite, variável do método que o bloco anônimo usa.
+Antes de existirem as expressões lambda, o C# 2.0 permitiu escrever um bloco de código no lugar onde um delegado é esperado. A Learn descreve o operador `delegate` como o que cria um método anônimo, que se converte para um tipo de delegado [@msl-operador-delegate]. O programa o usa duas vezes: para ordenar uma lista por tamanho do texto e para contar os nomes mais curtos que um limite (uma variável do método que o bloco anônimo usa).
 
-Em dezembro de 2026, a Learn diz que a omissão da lista de parâmetros é o único recurso dos métodos anônimos que as expressões lambda não têm, e, nos demais casos, a recomendação é usar expressão lambda [@msl-operador-delegate]. As expressões lambda entraram no C# 3.0, tema do capítulo 6 [@msl-historia-csharp]. O compilador confirma a ordem: no modo de linguagem do C# 2, o código com lambda é recusado com o erro `CS8023`, que manda usar a versão 3 ou posterior.
+Em dezembro de 2026, a Learn diz que a omissão da lista de parâmetros é o único recurso dos métodos anônimos que as expressões lambda não têm, e, nos demais casos, a recomendação é usar expressão lambda [@msl-operador-delegate]. As expressões lambda entraram no C# 3.0, tema do capítulo 6 [@msl-historia-csharp]. O compilador confirma a ordem: no modo de linguagem do C# 2.0, o código com lambda é recusado com o erro `CS8023`, que manda usar a versão 3 ou posterior.
 
 ### Classes parciais
 
-A Learn diz que a palavra `partial` deixa dividir a definição de uma classe, de um *struct*, de uma interface ou de um membro em dois ou mais arquivos, e que o compilador junta as partes. Os usos que ela cita são vários programadores trabalharem na mesma classe ao mesmo tempo e acrescentar código a classes geradas automaticamente; todas as partes precisam estar disponíveis em tempo de compilação [@msl-classes-parciais]. No programa, a classe `Conta` tem uma parte com o saldo e o depósito e outra com a descrição, cada uma em seu arquivo.
+A Learn diz que a palavra `partial` permite dividir a definição de uma classe, de um *struct*, de uma interface ou de um membro em dois ou mais arquivos, e que o compilador junta as partes. Ela cita dois usos: permitir que vários programadores trabalhem na mesma classe ao mesmo tempo e acrescentar código a classes geradas automaticamente; todas as partes precisam estar disponíveis em tempo de compilação [@msl-classes-parciais]. No programa, a classe `Conta` tem uma parte com o saldo e o depósito e outra com a descrição, cada uma em seu arquivo.
 
 ### O que veio depois
 
@@ -90,11 +90,11 @@ A @tbl-depois reúne as novidades posteriores que a página de histórico de ver
 
 : Novidades posteriores ligadas aos recursos do C# 2.0 {#tbl-depois}
 
-Os fatos da tabela vêm da página de histórico [@msl-historia-csharp]. Duas observações. Primeiro, a "matemática genérica" do C# 11 é descrita ali como o que permite escrever algoritmos numéricos uma vez para todos os tipos numéricos, com a ajuda de membros estáticos em interfaces. Essa matemática depende de operadores, e Hejlsberg descreveu em 2004 que operadores, por serem membros estáticos, não podem constar de interfaces. As fontes do capítulo não ligam uma coisa à outra; a ligação é leitura deste livro. Segundo, os tipos de referência anuláveis do C# 8.0 funcionam de outro modo: a Learn diz que, ao contrário dos tipos de valor anuláveis, eles não criam uma estrutura nova em tempo de execução [@msl-anulaveis].
+Os fatos da tabela vêm da página de histórico [@msl-historia-csharp]. Duas observações. Primeiro, a matemática genérica (*generic math*) do C# 11 é descrita ali como o que permite escrever algoritmos numéricos uma vez para todos os tipos numéricos, com a ajuda de membros estáticos em interfaces. Essa matemática depende de operadores, e Hejlsberg descreveu em 2004 que operadores, por serem membros estáticos, não podem constar de interfaces. As fontes do capítulo não ligam uma coisa à outra; a ligação é leitura deste livro. Segundo, os tipos de referência anuláveis do C# 8.0 funcionam de outro modo: a Learn diz que, ao contrário dos tipos de valor anuláveis, eles não criam uma estrutura nova em tempo de execução [@msl-anulaveis].
 
 ### O programa do capítulo
 
-O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 2.0, sem `var`, sem expressões lambda e sem interpolação de texto. O teste automatizado compila os três arquivos no modo de linguagem do C# 2 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
+O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 2.0, sem `var`, sem expressões lambda e sem interpolação de texto. O teste automatizado compila os três arquivos no modo de linguagem do C# 2.0 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
 
 Arquivo `Program.cs`:
 
@@ -286,7 +286,7 @@ Resposta: em 2004, Hejlsberg explicou que operadores são membros estáticos e n
 - Uma restrição, escrita com `where`, diz o que o argumento de tipo precisa oferecer; sem ela, só se chamam os métodos de `Object` [@artima-2004-generics].
 - Um iterador, com `yield return`, só executa quando a sequência é percorrida [@msl-iteradores].
 - `T?` é uma instância do *struct* genérico `Nullable<T>`, e os operadores elevados devolvem `null` se um operando for `null` [@msl-anulaveis].
-- As expressões lambda, do C# 3.0, passaram a ser a forma recomendada de escrever o que o método anônimo escrevia, e `partial` ganhou novos usos em versões posteriores [@msl-operador-delegate; @msl-classes-parciais; @msl-historia-csharp].
+- As expressões lambda, do C# 3.0, passaram a ser a forma recomendada de escrever o que antes se escrevia com método anônimo, e `partial` ganhou novos usos em versões posteriores [@msl-operador-delegate; @msl-classes-parciais; @msl-historia-csharp].
 
 ## Exercícios
 

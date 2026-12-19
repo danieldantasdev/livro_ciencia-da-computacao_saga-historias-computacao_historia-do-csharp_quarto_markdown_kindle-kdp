@@ -14,9 +14,9 @@ Ao terminar este capítulo, você será capaz de:
 
 O estado das páginas citadas neste capítulo é o de 18 de dezembro de 2026.
 
-Cinco regras valem para tudo o que ele compara. A primeira: o mesmo programa roda nas cinco linguagens e imprime as mesmas quatro linhas. A segunda: cada linguagem aparece com a versão indicada. A terceira: o que se diz de uma linguagem vem de uma página oficial dela (documentação, anúncio ou proposta de design). A quarta: semelhança entre duas linguagens não é influência, e o capítulo só afirma influência quando uma fonte a afirma. A quinta: o capítulo não compara desempenho.
+Cinco regras valem para tudo o que o capítulo compara. A primeira: o mesmo programa roda nas cinco linguagens e imprime as mesmas quatro linhas. A segunda: cada linguagem aparece com a versão indicada. A terceira: o que se diz de uma linguagem vem de uma página oficial dela (documentação, anúncio ou proposta de design). A quarta: semelhança entre duas linguagens não é influência, e o capítulo só afirma influência quando uma fonte a afirma. A quinta: o capítulo não compara desempenho.
 
-O @tbl-versoes mostra as versões usadas nos exemplos e como cada programa roda. As versões são as que o `Capitulo18Testes` executa. O C# roda com o SDK (*software development kit*, kit de desenvolvimento de software) do .NET. O Java, o Kotlin, o TypeScript e o Rust rodam em contêineres do Docker (ferramenta de contêineres) nos testes do livro, de modo que quem tem o Docker repete a execução sem instalar as quatro linguagens. Os comandos completos, com as opções de compilação, estão no `Capitulo18Testes` e no `Dockerfile` do exemplo em Kotlin; a coluna "Como roda" resume.
+A @tbl-versoes mostra as versões usadas nos exemplos e como cada programa roda. As versões são as que o `Capitulo18Testes` executa. O C# roda com o SDK (*software development kit*, kit de desenvolvimento de software) do .NET. O Java, o Kotlin, o TypeScript e o Rust rodam em contêineres do Docker (ferramenta de contêineres) nos testes do livro, de modo que quem tem o Docker repete a execução sem instalar as quatro linguagens. Os comandos completos, com as opções de compilação, estão no `Capitulo18Testes` e no `Dockerfile` do exemplo em Kotlin; a coluna "Como roda" resume.
 
 | Linguagem | Versão usada | Como roda |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ O @tbl-versoes mostra as versões usadas nos exemplos e como cada programa roda.
 
 ### O mesmo programa nas cinco linguagens
 
-O programa faz quatro coisas, uma por recurso comparado. Escolhe o maior de dois valores, com um tipo genérico. Busca no dicionário uma chave que não existe e imprime um texto no lugar do valor ausente. Espera, de modo assíncrono, um número que chega depois de dez milissegundos. Calcula a área de duas formas, um quadrado e um retângulo. A saída é a mesma nas cinco linguagens:
+O programa faz quatro coisas, uma por recurso comparado. Escolhe o maior de dois valores, com um tipo genérico. Busca no dicionário uma chave que não existe e imprime um texto no lugar do valor ausente. Espera, de modo assíncrono, um número que chega depois de dez milissegundos. Calcula a área de duas figuras, um quadrado e um retângulo. A saída é a mesma nas cinco linguagens:
 
 ```text
 7
@@ -245,7 +245,7 @@ Os cinco programas estão na pasta `codigos-fontes/codigo`, em `cap18-csharp`, `
 
 O C# ganhou os genéricos no C# 2.0, de novembro de 2005 [@msl-historia-csharp]. O capítulo @sec-csharp-2 conta como o tipo genérico continua existindo em tempo de execução [@msl-genericos-tempo-execucao]. Conta também como o Java fez diferente, com o apagamento de tipo (*type erasure*) [@oracle-tutorial-erasure].
 
-O anúncio do Kotlin 1.0 o apresenta como uma linguagem para a máquina virtual Java (*Java Virtual Machine*, JVM) e para o Android [@kotlin-2016-versao-1-0].
+O anúncio do Kotlin 1.0 apresenta o Kotlin como uma linguagem para a máquina virtual Java (*Java Virtual Machine*, JVM) e para o Android [@kotlin-2016-versao-1-0].
 
 Sobre os genéricos, a documentação do Kotlin diz que as verificações de tipos genéricos são feitas em tempo de compilação e que, em tempo de execução, as instâncias de tipos genéricos não guardam informação sobre os argumentos de tipo, o que a página chama de apagamento [@kotlin-genericos].
 
@@ -259,7 +259,7 @@ No C#, o recurso são os tipos de referência anuláveis, do C# 8.0, de setembro
 
 O Java trata a ausência por uma classe da biblioteca. A documentação do Java 25 descreve `Optional` como um objeto contêiner que pode ou não conter um valor não nulo, e marca a classe como presente desde a versão 1.8 [@java-optional]. No programa, `Optional.ofNullable(nomes.get(2))` envolve o resultado da busca, e `orElse` dá o texto de reserva.
 
-O Kotlin põe a ausência no sistema de tipos. A documentação diz que a linguagem suporta a anulabilidade de forma explícita no sistema de tipos e que, para variáveis declaradas como não nulas, o compilador impede que elas recebam `null` [@kotlin-nulidade]. No programa, `String?` marca o tipo anulável e `?:` escolhe o texto de reserva.
+O Kotlin põe a ausência no sistema de tipos. A documentação diz que a linguagem admite a anulabilidade de forma explícita no sistema de tipos e que, para variáveis declaradas como não nulas, o compilador impede que elas recebam `null` [@kotlin-nulidade]. No programa, `String?` marca o tipo anulável e `?:` escolhe o texto de reserva.
 
 O TypeScript chegou à anulabilidade explícita na versão 2.0. A postagem de 22 de setembro de 2016 diz que o tipo passa a ser escrito como a união `number | null`, que se lê número ou nulo, e que, por ser uma mudança que quebra programas existentes, o recurso vem em um modo à parte, o `--strictNullChecks`, que ela recomenda ligar daí em diante [@typescript-2016-versao-2-0]. No programa, `string | undefined` é o tipo do resultado de `nomes.get(2)`, e `??` escolhe o texto de reserva.
 
@@ -307,11 +307,11 @@ A documentação dos genéricos do Kotlin também cita o C#. Ao explicar as pala
 
 A proposta do Rust para a sintaxe `async`/`await`, a RFC (*Request for Comments*, pedido de comentários) 2394, de 30 de março de 2018, é mais explícita. Na seção de arte prévia, diz que há muito precedente em outras linguagens para a sintaxe de `async`/`await`, e que os exemplos notáveis são o C#, o JavaScript e o Python [@rust-rfc-2394]. Em outro ponto, diz que o Rust se diferencia do C# ao mostrar o tipo interno de retorno, e não o tipo externo, e dá as razões [@rust-rfc-2394].
 
-O anúncio da sintaxe estável, de 7 de novembro de 2019, diz algo parecido para quem lê: o leitor pode conhecer o `async`/`await` do JavaScript ou do C#, e a versão do Rust é semelhante, com algumas diferenças-chave, entre elas o modelo de consulta (*poll*) dos futuros do Rust [@rust-2019-async-await]. Estas são as afirmações mais diretas do capítulo: o Rust cita o C# como precedente e diz onde se afasta dele.
+O anúncio da sintaxe estável, de 7 de novembro de 2019, diz algo parecido: quem conhece o `async`/`await` do JavaScript ou do C# encontra no Rust uma versão semelhante, com algumas diferenças-chave, entre elas o modelo de consulta (*poll*) dos futuros do Rust [@rust-2019-async-await]. Estas são as afirmações mais diretas do capítulo: o Rust cita o C# como precedente e diz onde se afasta dele.
 
 Do lado do TypeScript e do Java, o texto das páginas do capítulo não cita o C#. Isso vale para as postagens do TypeScript 1.0, 1.7 e 2.0, para as notas de versão e o manual do TypeScript e para as quatro propostas do kit de desenvolvimento do Java (*JDK*). A ausência da menção não prova ausência de influência; prova só que as fontes do capítulo não a afirmam. Quanto ao caminho inverso, do Java para o C#, ele está nos capítulos @sec-mundo-antes e @sec-projeto-cool, com as fontes de cada afirmação.
 
-A leitura do livro é que, nas fontes consultadas, as referências escritas ao C# são as do Kotlin e as do Rust, e dizem respeito à assincronia e à variância. Para anulabilidade e padrões, as fontes mostram datas de adoção, não relações de causa.
+A leitura do livro é que, nas fontes consultadas, as referências escritas ao C# são as do Kotlin e as do Rust, e dizem respeito à programação assíncrona e à variância. Para anulabilidade e padrões, as fontes mostram datas de adoção, não relações de causa.
 
 ### Por que o livro não compara desempenho
 
@@ -323,14 +323,14 @@ O anúncio do Rust 1.0, de 15 de maio de 2015, diz que a linguagem busca facilit
 
 ### Linha do tempo do capítulo
 
-O @tbl-linha-comparacoes reúne as datas e as versões que o capítulo usou.
+A @tbl-linha-comparacoes reúne as datas e as versões que o capítulo usou.
 
 | Quando | O que as fontes dizem | Fonte |
 | --- | --- | --- |
 | nov. 2005 | C# 2.0 traz genéricos | [@msl-historia-csharp] |
 | ago. 2012 | C# 5.0 traz `async` e `await` | [@msl-historia-csharp] |
 | 2 abr. 2014 | Anúncio do TypeScript 1.0 | [@typescript-2014-versao-1-0] |
-| 15 mai. 2015 | Anúncio do Rust 1.0 | [@rust-2015-versao-1-0] |
+| 15 maio 2015 | Anúncio do Rust 1.0 | [@rust-2015-versao-1-0] |
 | 30 nov. 2015 | TypeScript 1.7 habilita `async` e `await` para alvos ECMAScript 6 | [@typescript-2015-versao-1-7] |
 | fev. 2016 | Kotlin 1.0 | [@kotlin-2016-versao-1-0] |
 | 22 set. 2016 | TypeScript 2.0 traz tipos não anuláveis, com `--strictNullChecks` | [@typescript-2016-versao-2-0] |

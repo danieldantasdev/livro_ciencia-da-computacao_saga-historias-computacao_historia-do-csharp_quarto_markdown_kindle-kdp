@@ -23,7 +23,7 @@ A coluna "Lançamento e plataforma" traz a data que a página de histórico de v
 | Versão | Lançamento e plataforma | Recursos tratados | Fonte |
 | --- | --- | --- | --- |
 | 2.0 | nov. 2005, com o Visual Studio 2005 | genéricos, classes parciais, métodos anônimos, tipos de valor anuláveis, iteradores, covariância e contravariância | [@msl-historia-csharp] |
-| 3.0 | nov. 2007, com o Visual Studio 2008 e o .NET Framework 3.5 | expressão de consulta (LINQ, *Language-Integrated Query*), expressões lambda, métodos de extensão e outros recursos de uso geral em que o LINQ se apoia | [@msl-historia-csharp] |
+| 3.0 | nov. 2007, com o Visual Studio 2008 e o .NET Framework 3.5 | expressão de consulta (LINQ, *Language-Integrated Query*, consulta integrada à linguagem), expressões lambda, métodos de extensão e outros recursos de uso geral em que o LINQ se apoia | [@msl-historia-csharp] |
 | 4.0 | abr. 2010, com o Visual Studio 2010 | ligação dinâmica (`dynamic`), argumentos nomeados e opcionais, variância genérica e tipos de interoperabilidade embutidos | [@msl-historia-csharp] |
 | 5.0 | ago. 2012, com o Visual Studio 2012 | `async` e `await` | [@msl-historia-csharp] |
 | 6.0 | jul. 2015, com o Visual Studio 2015 e o Roslyn | interpolação de cadeias de caracteres, `?.`, `nameof` | [@msl-historia-csharp] |
@@ -56,7 +56,7 @@ A plataforma do C# 13 ao C# 15 e os recursos dessas versões são os da página 
 | --- | --- | --- | --- |
 | 11 | nov. 2022, com o .NET 7 | literais de texto brutos, membros estáticos abstratos em interfaces, matemática genérica, literais de texto UTF-8 (*Unicode Transformation Format*, de 8 bits), padrões de lista | [@msl-historia-csharp] |
 | 12 | nov. 2023, com o .NET 8 | construtores primários, expressões de coleção | [@msl-historia-csharp] |
-| 13 | nov. 2024, com o .NET 9 | coleções em `params`, o novo tipo `lock` | [@msl-historia-csharp; @msl-csharp-13] |
+| 13 | nov. 2024, com o .NET 9 | `params` de coleções (*params collections*), o novo tipo `lock` | [@msl-historia-csharp; @msl-csharp-13] |
 | 14 | nov. 2025, com o .NET 10 | membros de extensão, atribuição condicional nula, propriedades com `field` | [@msl-historia-csharp; @msl-csharp-14] |
 | 15 | nov. 2026, com o .NET 11 | uniões, hierarquias fechadas, argumentos de expressões de coleção, indexadores de extensão | [@msl-historia-csharp; @msl-csharp-15] |
 : C# 11 a 15 {#tbl-apx-b5}

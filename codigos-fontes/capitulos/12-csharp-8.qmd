@@ -1,4 +1,4 @@
-# C# 8: tipos de referência anuláveis e async streams {#sec-csharp-8}
+# C# 8.0: tipos de referência anuláveis e fluxos assíncronos {#sec-csharp-8}
 
 ## Objetivos
 
@@ -113,7 +113,7 @@ O compilador não impede a compilação do método `TamanhoSemChecar`: ele emite
 
 ### Aviso e não erro
 
-A decisão de design que dá nome a esta seção está na postagem de 2017: toda a aplicação do comportamento de nulos seria feita por avisos, e não por erros, e quem quisesse podia tratar os avisos como erros [@torgersen-2017-referencias-anulaveis]. A postagem lista, ainda, as promessas que acompanham essa decisão.
+A decisão de design que dá nome a esta seção está na postagem de 2017: toda a imposição do comportamento de nulos seria feita por avisos, e não por erros, e quem quisesse podia tratar os avisos como erros [@torgersen-2017-referencias-anulaveis]. A postagem lista, ainda, as promessas que acompanham essa decisão:
 
 - Uma chave do compilador liga ou desliga os avisos novos, e quem não ligar compila o código antigo sem mudança [@torgersen-2017-referencias-anulaveis].
 - Os avisos reconhecem as formas existentes de checar nulo e não obrigam a mudar o código que já checa [@torgersen-2017-referencias-anulaveis].
@@ -122,7 +122,7 @@ A decisão de design que dá nome a esta seção está na postagem de 2017: toda
 
 O motivo é dito no mesmo texto: o recurso nasce para achar defeitos no código existente, e por isso é preciso reclamar do código antigo, mas sem exagero. Um aviso que dispararia o tempo todo em código escrito com cuidado seria desligado, e ninguém ganharia nada com ele. Em tais casos, a postagem diz que se erra pelo lado da conveniência e não da correção, para não produzir avisos em excesso [@torgersen-2017-referencias-anulaveis].
 
-Em novembro de 2018, a postagem sobre o C# 8.0 repete a decisão com outras palavras: o recurso é gentil, avisa e não dá erro, e como o código existente ganharia avisos novos, é preciso ativá-lo, no projeto, no arquivo ou até na linha [@torgersen-2018-construindo-csharp-8].
+Em novembro de 2018, a postagem sobre o C# 8.0 repete a decisão com outras palavras: o recurso é gentil, avisa e não dá erro, e, como o código existente ganharia avisos novos, é preciso ativá-lo, no projeto, no arquivo ou até na linha [@torgersen-2018-construindo-csharp-8].
 
 A leitura do livro é que essa é uma troca consciente de rigor por adoção. O erro dá mais garantia, mas um recurso que quebra a compilação do código existente teria sido, em escala, ativado por poucos. O aviso permite começar por um arquivo e avançar. A postagem de 2017 sustenta o raciocínio ao dizer que, com avisos em excesso, muita gente os desligaria; a comparação com a alternativa do erro é interpretação deste livro.
 
@@ -295,7 +295,7 @@ A @tbl-linha-csharp8 reúne os marcos do capítulo.
 
 No programa dos tipos de referência anuláveis, o método `TamanhoSemChecar` desreferencia um `string?` sem checar. Qual é o efeito disso para quem compila e para quem executa?
 
-Resposta: o compilador avisa que o valor pode ser nulo, mas não impede a compilação, porque a aplicação do recurso é por avisos [@torgersen-2017-referencias-anulaveis]. Em execução, nada mudou, e um valor nulo continua lançando `NullReferenceException` [@msl-anulaveis].
+Resposta: o compilador avisa que o valor pode ser nulo, mas não impede a compilação, porque a imposição do recurso é por avisos [@torgersen-2017-referencias-anulaveis]. Em execução, nada mudou, e um valor nulo continua lançando `NullReferenceException` [@msl-anulaveis].
 
 ### Exemplo 2: um intervalo no vetor
 
@@ -313,7 +313,7 @@ Resposta: o `string` sem anotação é não nulo, e por isso o corpo do método 
 
 - O C# 8.0 foi lançado em setembro de 2019 e acrescentou, entre outros recursos, os tipos de referência anuláveis, os fluxos assíncronos, os índices e intervalos e os métodos de interface padrão [@msl-historia-csharp].
 - Nos tipos de referência anuláveis, o `string` sem anotação passa a ser não nulo, e o `string?` aceita nulo [@torgersen-2017-referencias-anulaveis].
-- A aplicação é por avisos, e não por erros [@torgersen-2017-referencias-anulaveis].
+- A imposição é por avisos, e não por erros [@torgersen-2017-referencias-anulaveis].
 - O recurso é inteiramente de tempo de compilação [@msl-anulaveis].
 - A adoção em código existente avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable` [@msl-anulaveis-migracao].
 - Os fluxos assíncronos usam `IAsyncEnumerable<T>`, `await foreach` e `yield return` num método `async` [@torgersen-2018-construindo-csharp-8].

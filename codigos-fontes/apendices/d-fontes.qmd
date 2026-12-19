@@ -9,14 +9,14 @@ Reunir as famílias de fontes em que o livro se apoia, só com o que foi consult
 ### Regras de uso das fontes
 
 1. **Só entra o que foi consultado.** A seção "Referências" tem 213 entradas, e cada uma é citada em pelo menos um capítulo. O que não pôde ser consultado aparece no texto como lacuna, dita em uma frase.
-2. **Cada fonte tem data de acesso.** As páginas da internet mudam, e a data de acesso diz quando o livro as consultou: de 17 a 18 de dezembro de 2026.
+2. **Cada fonte tem data de acesso.** As páginas da internet mudam, e a data de acesso diz quando o livro as consultou: em 17 e 18 de dezembro de 2026.
 3. **Fonte primária primeiro.** Documentação, anúncios, propostas de design e repositórios oficiais pesam mais do que reportagens e análises de terceiros, que aparecem identificadas como tais.
 4. **Opinião é atribuída.** O que é interpretação de quem escreveu a fonte aparece no texto como fala dessa pessoa, e o que é leitura do livro começa por "A leitura do livro é que".
 5. **Sem citação longa.** O livro parafraseia e cita só trechos curtos, em respeito aos direitos autorais.
 
 ### As famílias de fontes
 
-A lista de referências tem 210 páginas da internet, 2 artigos e 1 trabalho de congresso. Os blogs de arquivo hospedados no mesmo site, como as postagens de Lippert, entram na família de blogs. O @tbl-apx-d1 reparte as 213 entradas por família.
+A lista de referências tem 210 páginas da internet, 2 artigos e 1 trabalho de congresso. Os blogs de arquivo hospedados no mesmo site, como as postagens de Lippert, entram na família de blogs. A @tbl-apx-d1 reparte as 213 entradas por família.
 
 | Família | Para que serve no livro | Entradas |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ A lista de referências tem 210 páginas da internet, 2 artigos e 1 trabalho de 
 
 ### Fontes por capítulo
 
-O @tbl-apx-d2 mostra, por capítulo, quantas entradas diferentes ele cita e quais famílias mais aparecem.
+A @tbl-apx-d2 mostra, por capítulo, quantas entradas diferentes ele cita e quais famílias mais aparecem.
 
 | Capítulo | Entradas citadas | Famílias que mais aparecem |
 | --- | --- | --- |
@@ -64,18 +64,18 @@ Para reutilizar uma data ou um número do livro, siga o caminho inverso: encontr
 
 ### Lacunas declaradas
 
-Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz isso ao leitor e não o afirma. Até a conferência de 18 de dezembro de 2026, os capítulos 2 a 15 traziam 28 marcas "a verificar" para isso; no estado dessa data, nenhum capítulo traz mais a marca. Nos capítulos 2 a 15, a conferência trocou as marcas por texto: o que as fontes confirmaram entrou com a chave de citação, e o que não pôde ser confirmado ficou dito ao leitor como lacuna. O @tbl-apx-d3 diz o que cada capítulo deixa por conferir. Quem tiver acesso a uma fonte primária para algum desses pontos pode usá-la no lugar da frase de lacuna.
+Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz isso ao leitor, em frase de lacuna, e não o afirma. A @tbl-apx-d3 diz o que cada capítulo deixa por conferir. Quem tiver acesso a uma fonte primária para algum desses pontos pode usá-la no lugar da frase de lacuna.
 
 | Capítulo | O que fica por conferir |
 | --- | --- |
 | 2 | o mês de lançamento do Turbo Pascal, uma entrevista legível de Hejlsberg sobre a saída da Borland, as decisões judiciais de 1999 e 2000 do caso Sun contra Microsoft e o texto integral do acordo de 2001, ditos no texto como não lidos |
-| 3 | a função de cada integrante da equipe nos primeiros anos, a data de início do COOL e a da troca de nome e a influência de C, C++ e Java, ditos no texto como sem fonte de época |
+| 3 | a função de cada integrante da equipe nos primeiros anos, a data de início do COOL, a da troca de nome e a influência de C, C++ e Java, ditas no texto como sem fonte de época |
 | 4 | o que mais foi distribuído na PDC de julho de 2000 e a correspondência das demais edições do ECMA-334 com as versões V1 a V7 e os números da ISO, ditos no texto como não confirmados |
 | 5 | a data do anúncio do C# 2.0 em si, a de uma especificação preliminar anterior e a documentação da Oracle que liga o JSR 14 à versão 5.0, ditas no texto como não lidas |
 | 6 | a especificação preliminar do C# 3.0 de 2005 em fonte oficial, as linguagens de consulta como influência e os depoimentos de Hejlsberg, ditos no texto como não lidos |
 | 7 | as datas das demais partes da série de Lippert e o *whitepaper* do C# 4.0, ditos no texto como não lidos |
-| 8 | os artigos de época de Lucian Wischik sobre o design do `async`, dito no texto como não lido |
-| 9 | como o Visual Studio consultava o compilador anterior, o arquivo de licença do Roslyn em 2014 e as notas de versão do C# 6.0 e as palestras da equipe, ditos no texto como não lidos |
+| 8 | os artigos de época de Lucian Wischik sobre o design do `async`, ditos no texto como não lidos |
+| 9 | como o Visual Studio consultava o compilador anterior, o arquivo de licença do Roslyn em 2014, as notas de versão do C# 6.0 e as palestras da equipe, ditos no texto como não lidos |
 | 10 | as palestras de Torgersen e o blog do .NET sobre o processo de design, ditos no texto como não lidos |
 | 11 | as propostas e as notas de versão da época do C# 7.1 ao 7.3, ditas no texto como não lidas |
 | 12 | as notas do LDM que decidiram por aviso e as propostas de cada recurso do C# 8.0, ditas no texto como não lidas |

@@ -1,4 +1,4 @@
-# Roslyn, o compilador como serviço, e o C# 6 {#sec-roslyn-csharp-6}
+# Roslyn, o compilador como serviço, e o C# 6.0 {#sec-roslyn-csharp-6}
 
 ## Objetivos
 
@@ -16,7 +16,7 @@ A página de histórico de versões da Microsoft Learn dá o C# 6.0 como lançad
 
 Segundo a documentação do SDK (*software development kit*, kit de desenvolvimento de software) do Roslyn, os compiladores constroem um modelo detalhado do código, e o SDK dá acesso a esse modelo. A missão das APIs do Roslyn, nessa página, é abrir a caixa-preta, e com isso o compilador vira uma plataforma, com APIs para tarefas ligadas ao código [@msl-roslyn-sdk].
 
-Uma postagem de blog de arquivo sobre a visão prévia do Roslyn (a página não traz data; ver a próxima seção) usa a mesma imagem de caixa-preta: os compiladores gerenciados eram, historicamente, "opaque boxes" [@somasegar-roslyn-ctp]. Outra postagem da época apresenta o Roslyn como um conjunto de APIs de análise de código que a equipe passava a expor aos desenvolvedores [@lippert-roslyn-preview].
+Uma postagem de blog arquivada sobre a visão prévia do Roslyn (a página não traz data; ver a próxima seção) usa a mesma imagem de caixa-preta: os compiladores gerenciados eram, historicamente, "opaque boxes" [@somasegar-roslyn-ctp]. Outra postagem da época apresenta o Roslyn como um conjunto de APIs de análise de código que a equipe passava a expor aos desenvolvedores [@lippert-roslyn-preview].
 
 Segundo a postagem de Somasegar, os compiladores de então eram implementados em C++ nativo [@somasegar-roslyn-ctp]. A de Lippert diz que a infraestrutura existente, em C++ não gerenciado, não atenderia às necessidades da equipe [@lippert-roslyn-preview]. Nenhuma fonte do capítulo diz como o Visual Studio consultava o compilador anterior.
 
@@ -34,7 +34,7 @@ Em 3 de abril de 2014, segundo a retrospectiva do primeiro ano de código aberto
 
 Uma postagem de Cesar De la Torre traz a data de 2 de abril de 2014, mas o texto fala em 3 de abril, o segundo dia da //BUILD 2014. Ela dá o código em `roslyn.codeplex.com` e inclui uma seção sobre a *.NET Foundation* (fundação .NET) [@delatorre-2014-roslyn]. No blog do .NET, a postagem "The Next Generation of .NET", de 3 de abril de 2014, diz que o Roslyn fornece compiladores abertos do C# e do Visual Basic e que se podem criar ferramentas de análise de código com as mesmas APIs que a Microsoft usa no Visual Studio [@dotnet-2014-proxima-geracao].
 
-Em dezembro de 2026, o repositório está em `github.com/dotnet/roslyn`. A página dele mostra a licença de código aberto MIT e diz que todo o trabalho nos compiladores acontece direto no GitHub [@github-roslyn]. As páginas de 2014 do capítulo não citam a licença. Uma notícia do InfoQ de 3 de abril de 2014 diz que a Microsoft liberou o Roslyn sob a licença Apache [@martin-2014-roslyn-oss]. Em dezembro de 2026, a página do repositório mostra a licença MIT; o capítulo não leu fonte que diga se a licença mudou depois de 2014, nem o arquivo de licença daquela data.
+Em dezembro de 2026, o repositório está em `github.com/dotnet/roslyn`. A página dele mostra a licença de código aberto MIT e diz que todo o trabalho nos compiladores acontece diretamente no GitHub [@github-roslyn]. As páginas de 2014 do capítulo não citam a licença. Uma notícia do InfoQ de 3 de abril de 2014 diz que a Microsoft liberou o Roslyn sob a licença Apache [@martin-2014-roslyn-oss]. Em dezembro de 2026, a página do repositório mostra a licença MIT; o capítulo não leu fonte que diga se a licença mudou depois de 2014, nem o arquivo de licença daquela data.
 
 ### As fases do compilador
 
@@ -59,7 +59,7 @@ Pelo SDK também se criam analisadores e correções de código, que entendem a 
 
 O tutorial de sintaxe diz que as árvores sintáticas guardam todo o texto do arquivo, ou seja, são de fidelidade total: escrever a árvore de volta em texto reproduz o texto original. Diz também que são imutáveis. Os blocos de construção são quatro tipos: `SyntaxTree`, `SyntaxNode`, `SyntaxToken` e `SyntaxTrivia` [@msl-roslyn-sintaxe].
 
-O tutorial de semântica diz que a árvore dá a estrutura do código, e o significado vem do modelo semântico. A classe `Compilation` (no exemplo, `CSharpCompilation`) representa um projeto como o compilador o vê, com os arquivos de código, as referências a *assemblies* (montagens) e as opções. No tutorial, a lista de *namespaces* mostra só os dos assemblies referenciados. Associar nomes e expressões a símbolos se chama ligação (*binding*), e o `SemanticModel` responde por ela, com métodos como `GetSymbolInfo` e `GetTypeInfo` [@msl-roslyn-semantica].
+O tutorial de semântica diz que a árvore dá a estrutura do código, e o significado vem do modelo semântico. A classe `Compilation` (no exemplo, `CSharpCompilation`) representa um projeto como o compilador o vê, com os arquivos de código, as referências a *assemblies* (montagens) e as opções. No tutorial, a lista de *namespaces* mostra só os dos *assemblies* referenciados. Associar nomes e expressões a símbolos se chama ligação (*binding*), e o `SemanticModel` responde por ela, com métodos como `GetSymbolInfo` e `GetTypeInfo` [@msl-roslyn-semantica].
 
 ### Um verificador de `async void`
 
@@ -181,13 +181,13 @@ Modo CSharp5: CS8026
 Modo CSharp6: sem erros
 ```
 
-As três primeiras linhas usam a sintaxe: a raiz, os métodos e o aviso, com o número da linha obtido do próprio nó. O método `AoClicar` não recebe aviso, porque casa com a heurística, e `Correto` devolve `Task`. A quarta linha usa a semântica: o modelo liga a chamada ao método `WriteLine` de `System.Console`, o que só é possível porque a compilação recebeu as referências aos *assemblies* de `object` e de `Console` [@msl-roslyn-semantica]. As duas últimas mostram o próprio Roslyn recusando uma interpolação de cadeias no modo C# 5 e aceitando no C# 6, tema da próxima seção.
+As três primeiras linhas usam a sintaxe: a raiz, os métodos e o aviso, com o número da linha obtido do próprio nó. O método `AoClicar` não recebe aviso, porque casa com a heurística, e `Correto` devolve `Task`. A quarta linha usa a semântica: o modelo liga a chamada ao método `WriteLine` de `System.Console`, o que só é possível porque a compilação recebeu as referências aos *assemblies* de `object` e de `Console` [@msl-roslyn-semantica]. As duas últimas mostram o próprio Roslyn recusando uma interpolação de cadeias no modo do C# 5.0 e a aceitando no do C# 6.0, tema da próxima seção.
 
 ### O C# 6.0
 
-A página de histórico lista os recursos do C# 6.0: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão, o operador de propagação de null, a interpolação de cadeias e o `nameof`, além de inicializadores de índice, `await` em blocos `catch` e `finally` e valores padrão para propriedades somente de leitura. Segundo ela, o padrão que une os recursos é eliminar código repetitivo, para o texto ficar mais curto e legível [@msl-historia-csharp].
+A página de histórico lista os recursos do C# 6.0: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão, o operador de propagação de `null`, a interpolação de cadeias e o `nameof`, além de inicializadores de índice, `await` em blocos `catch` e `finally` e valores padrão para propriedades somente de leitura. Segundo ela, o padrão que une os recursos é eliminar código repetitivo, para o texto ficar mais curto e legível [@msl-historia-csharp].
 
-Mads Torgersen declarou o objetivo de design em uma postagem de 2014 ou anterior: melhorar cenários simples do dia a dia, sem acrescentar muita bagagem conceitual. A página não traz a data, e os comentários mais antigos são de 20 de novembro de 2014. Ela descreve a versão de visualização do Visual Studio 2015 e avisa que alguns desenhos mudaram depois [@csharpfaq-csharp6]. Por isso, para a lista de recursos, o livro usa a página de histórico.
+Mads Torgersen declarou o objetivo de design em uma postagem de 2014 ou anterior: melhorar cenários simples do dia a dia, sem acrescentar muita bagagem conceitual. A página não traz a data, e os comentários mais antigos são de 20 de novembro de 2014. Ela descreve a visão prévia do Visual Studio 2015 e avisa que alguns desenhos mudaram depois [@csharpfaq-csharp6]. Por isso, para a lista de recursos, o livro usa a página de histórico.
 
 A @tbl-recursos-csharp6 mostra onde cada recurso aparece no programa abaixo e onde a documentação o descreve.
 
@@ -292,11 +292,11 @@ Filtro aceitou: fatal: disco cheio
 Filtro recusou: falha comum
 ```
 
-O programa compila no modo de linguagem do C# 6.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `6`) e confere que o modo do C# 5 o recusa. O erro é o `CS8026`, e, entre as mensagens, o compilador cita `using static`, `auto property initializer` e `readonly automatically implemented properties`.
+O programa compila no modo de linguagem do C# 6.0: o teste automatizado compila o arquivo no modo de linguagem dessa versão (`LangVersion` igual a `6`) e confere que o modo do C# 5.0 o recusa. O erro é o `CS8026`, e, entre as mensagens, o compilador cita `using static`, `auto property initializer` e `readonly automatically implemented properties`.
 
 ### O C# 6.0 e o Roslyn
 
-A página de histórico diz que a versão 6.0 saiu com o Roslyn [@msl-historia-csharp]. A postagem de Torgersen apresenta os recursos e não trata do Roslyn [@csharpfaq-csharp6]. Nenhuma fonte do capítulo diz que o Roslyn tenha tornado o C# 6.0 possível ou que os recursos tenham dependido dele. A leitura do livro é que as duas coisas chegaram juntas, e a ligação entre elas é de data. Um artigo de maio de 2014 da revista *Microsoft Developer Network Magazine* (MSDN Magazine), sobre uma prévia do C# 6.0 de março daquele ano, diz que os recursos específicos da linguagem estavam implementados inteiramente no compilador, sem depender de uma versão nova do .NET Framework [@michaelis-2014-csharp6-preview]. O capítulo não leu as notas de versão do C# 6.0 da época nem as palestras da equipe do compilador.
+A página de histórico diz que a versão 6.0 saiu com o Roslyn [@msl-historia-csharp]. A postagem de Torgersen apresenta os recursos e não trata do Roslyn [@csharpfaq-csharp6]. Nenhuma fonte do capítulo diz que o Roslyn tenha tornado o C# 6.0 possível ou que os recursos tenham dependido dele. A leitura do livro é que as duas coisas chegaram juntas, e a ligação entre elas é de data. Um artigo de maio de 2014 da revista *Microsoft Developer Network Magazine* (*MSDN Magazine*), sobre uma prévia do C# 6.0 de março daquele ano, diz que os recursos específicos da linguagem estavam implementados inteiramente no compilador, sem depender de uma versão nova do .NET Framework [@michaelis-2014-csharp6-preview]. O capítulo não leu as notas de versão do C# 6.0 da época nem as palestras da equipe do compilador.
 
 O volume 2 (previsto e ainda não publicado) fica fora deste livro; o Roslyn é tratado neste capítulo.
 
@@ -309,7 +309,7 @@ A @tbl-linha-roslyn reúne os marcos. As datas de outubro de 2011 e de novembro 
 | até out. 2011 | Visão prévia (CTP) do Roslyn | [@somasegar-roslyn-ctp; @lippert-roslyn-preview] |
 | 3 abr. 2014 | Hejlsberg abre o código do Roslyn | [@green-2015-roslyn-ano-aberto] |
 | 3 abr. 2014 | Postagem "The Next Generation of .NET" | [@dotnet-2014-proxima-geracao] |
-| até nov. 2014 | Postagem de Torgersen sobre o C# 6 | [@csharpfaq-csharp6] |
+| até nov. 2014 | Postagem de Torgersen sobre o C# 6.0 | [@csharpfaq-csharp6] |
 | 6 abr. 2015 | Retrospectiva do primeiro ano de código aberto | [@green-2015-roslyn-ano-aberto] |
 | jul. 2015 | C# 6.0, com o Visual Studio 2015 | [@msl-historia-csharp] |
 
@@ -327,7 +327,7 @@ Resposta: porque o filtro `when` do `catch` de dentro só aceita mensagens que c
 
 No verificador, a compilação recebe referências aos *assemblies* de `object` e de `Console`. O que mudaria sem a referência a `Console`?
 
-Resposta: a compilação não teria o assembly em que `Console` está definido, e o modelo semântico não teria como ligar a chamada `Console.WriteLine` ao símbolo do método. Como o tutorial mostra, a lista de *namespaces* da compilação traz só os dos assemblies referenciados [@msl-roslyn-semantica].
+Resposta: a compilação não teria o *assembly* em que `Console` está definido, e o modelo semântico não teria como ligar a chamada `Console.WriteLine` ao símbolo do método. Como o tutorial mostra, a lista de *namespaces* da compilação traz só os dos *assemblies* referenciados [@msl-roslyn-semantica].
 
 ### Exemplo 3: separar fato de interpretação
 
@@ -345,7 +345,7 @@ Resposta: a página de histórico diz que o C# 6.0 saiu em julho de 2015 e que o
 
 ## Exercícios
 
-1. Execute os dois programas do capítulo, se tiver o SDK do .NET, e confira que o verificador mostra seis linhas e o programa dos recursos do C# 6, oito. Anote a versão do SDK.
+1. Execute os dois programas do capítulo, se tiver o SDK do .NET, e confira que o verificador mostra seis linhas e o programa dos recursos do C# 6.0, oito. Anote a versão do SDK.
 2. Qual é a missão das APIs do Roslyn, segundo a documentação do SDK?
 3. Cite as quatro fases do compilador que o Roslyn expõe e o modelo de objetos de cada uma.
 4. Que duas propriedades o texto atribui às árvores sintáticas, e o que significa a primeira?
@@ -353,12 +353,12 @@ Resposta: a página de histórico diz que o C# 6.0 saiu em julho de 2015 e que o
 6. Quando o código do Roslyn foi aberto, e onde foi publicado primeiro e depois?
 7. Cite duas limitações da visão prévia do Roslyn de 2011.
 8. Que aviso o verificador do capítulo emite, e por que o método `AoClicar` não recebe aviso?
-9. Que recursos do programa dos recursos do C# 6.0 o compilador recusa no modo do C# 5?
+9. Que recursos do programa dos recursos do C# 6.0 o compilador recusa no modo do C# 5.0?
 10. Cite cinco recursos do C# 6.0 que a página de histórico lista.
 
 ## Gabarito dos exercícios {.unnumbered}
 
-1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra para o verificador e para o programa dos recursos do C# 6.
+1. A resposta depende da versão instalada; a saída esperada é a que o capítulo mostra para o verificador e para o programa dos recursos do C# 6.0.
 2. Abrir a caixa-preta dos compiladores; com o Roslyn, o compilador vira uma plataforma, com APIs para tarefas ligadas ao código [@msl-roslyn-sdk].
 3. Análise, com a árvore sintática; declaração, com a tabela de símbolos; ligação, com o resultado da análise semântica; e emissão, com a API que produz IL [@msl-roslyn-modelo].
 4. São de fidelidade total, pois escrever a árvore em texto reproduz o texto original, e imutáveis [@msl-roslyn-sintaxe].
@@ -366,5 +366,5 @@ Resposta: a página de histórico diz que o C# 6.0 saiu em julho de 2015 e que o
 6. Em 3 de abril de 2014; primeiro no CodePlex e depois no GitHub [@green-2015-roslyn-ano-aberto].
 7. Por exemplo: o CTP aceitava só um subconjunto de cada linguagem [@somasegar-roslyn-ctp]; a análise semântica estava longe de pronta, e a versão era de qualidade anterior à beta [@lippert-roslyn-preview].
 8. O aviso é "Exemplo.Dispara é async void e não parece tratador de evento"; o `AoClicar` tem dois parâmetros, `object` e um tipo terminado em `EventArgs`, e por isso a heurística o trata como tratador de evento.
-9. O `using static`, o inicializador de propriedade automática e a propriedade automática somente leitura.
+9. O `using static`, o inicializador de propriedade automática e a propriedade automática somente de leitura.
 10. Por exemplo: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão e interpolação de cadeias [@msl-historia-csharp].

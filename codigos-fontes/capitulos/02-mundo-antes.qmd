@@ -58,7 +58,7 @@ foreach (int valor in valores)
 Console.WriteLine($"soma={soma}");
 ```
 
-Os três foram executados e imprimiram `soma=14`. O C foi compilado com o Apple clang 21.0.0 no modo `-std=c11`, o C++ com o mesmo compilador em `-std=c++17`, e o C# com o *SDK* (*software development kit*, kit de desenvolvimento de software) 10.0.202 (C# 14, alvo `net10.0`). O código completo está em `codigos-fontes/codigo/cap02-mesmo-programa-em-tres-linguagens/`. Não incluímos a versão em Java porque a máquina em que o livro foi escrito não tinha um JDK (*Java Development Kit*, kit de desenvolvimento Java) instalado, e a regra do livro é que só entra código que foi executado.
+Os três foram executados e imprimiram `soma=14`. O C foi compilado com o Apple clang 21.0.0 no modo `-std=c11`, o C++ com o mesmo compilador em `-std=c++17`, e o C# com o *SDK* (*software development kit*, kit de desenvolvimento de software) 10.0.202 (C# 14, alvo `net10.0`). O código completo está em `codigos-fontes/codigo/cap02-mesmo-programa-em-tres-linguagens/`. Não incluímos a versão em Java porque a máquina em que o livro foi escrito não tinha um *JDK* (*Java Development Kit*, kit de desenvolvimento Java) instalado, e a regra do livro é que só entra código que foi executado.
 
 Repare no que se repete: as chaves delimitando blocos, o ponto e vírgula no fim de cada instrução, o `for`, o `int`, o `+=`, as aspas dos textos. Repare também no que muda: o C# dispensa o cabeçalho, a função `main` e o `return`, e tem um `foreach` que o C não tem. Essa semelhança de família é o ponto de partida do capítulo. Ela mostra que o C# não nasceu do nada, mas não diz, por si só, quem copiou de quem; para isso é preciso ler as fontes, e é o que fazemos nas próximas seções.
 
@@ -74,7 +74,7 @@ Mais tarde vieram a descrição e a padronização. Em 1978, Brian Kernighan e R
 
 ### C++: as classes do Simula sobre a eficiência do C
 
-Bjarne Stroustrup, autor do C++, também escreveu a história da sua linguagem para o HOPL-II. O artigo cobre de 1979 a 1991 e é a fonte primária que usamos aqui [@stroustrup-1993-cpp]. Stroustrup, então nos laboratórios Bell da AT&T em Murray Hill, resume a ideia no início do texto: o C++ foi desenhado para oferecer as facilidades de organização de programas do Simula junto com a eficiência e a flexibilidade do C para a programação de sistemas [@stroustrup-1993-cpp].
+Bjarne Stroustrup, autor do C++, também escreveu a história da sua linguagem para a HOPL-II. O artigo cobre de 1979 a 1991 e é a fonte primária que usamos aqui [@stroustrup-1993-cpp]. Stroustrup, então no Bell Labs, da AT&T, em Murray Hill, resume a ideia no início do texto: o C++ foi desenhado para oferecer as facilidades de organização de programas do Simula junto com a eficiência e a flexibilidade do C para a programação de sistemas [@stroustrup-1993-cpp].
 
 A origem, segundo o autor, está em um problema prático de programação e nos critérios que ele formou durante o doutorado em Cambridge, na Inglaterra. Em outubro de 1979 já funcionava um pré-processador, chamado Cpre, que acrescentava ao C classes inspiradas no Simula, e em março de 1980 ele estava refinado a ponto de apoiar um projeto real e vários experimentos, em uso em 16 sistemas, pelos registros do autor [@stroustrup-1993-cpp]. Essa primeira fase tem nome: "C with Classes" (C com classes), de 1979 a 1983 [@stroustrup-1993-cpp].
 
@@ -86,7 +86,7 @@ O Java tem uma origem diferente das duas anteriores. A própria Sun contou, em u
 
 O anúncio público veio em 23 de maio de 1995. Segundo o artigo, John Gage, da Sun, e Marc Andreessen, da Netscape, subiram ao palco do SunWorld e anunciaram que o Java era real e seria incorporado ao Netscape Navigator; a equipe do Java, que ainda não era uma divisão, tinha menos de 30 pessoas [@sun-1998-java-inicio]. O comunicado de imprensa da Sun da mesma data apresenta o Java como um novo ambiente de programação orientado a objetos para a Internet, junto com o navegador HotJava, e o descreve como resultado de vários anos de pesquisa [@sun-1995-java]. O comunicado destaca os atributos de portabilidade, segurança, rede avançada e robustez, e informa uma versão alfa para SunOS, Solaris e Windows NT, com versões para Windows 95 e MacOS 7.5 previstas para o fim do verão [@sun-1995-java].
 
-A versão 1.0 do ambiente de programação veio em 23 de janeiro de 1996, quando a JavaSoft, empresa operacional recém-criada da Sun, anunciou que o Java 1.0 estava disponível para download, com o Java Applet Viewer, o compilador, um depurador protótipo, a máquina virtual e bibliotecas para gráficos, áudio, animação e rede [@javasoft-1996-java10]. No comunicado, o presidente recém-nomeado da JavaSoft, Alan Baratz, fala da capacidade de escrever uma vez e rodar em toda parte (*write-once-run-everywhere*) como uma das razões da adoção do Java [@javasoft-1996-java10].
+A versão 1.0 do ambiente de programação veio em 23 de janeiro de 1996, quando a JavaSoft, empresa operacional recém-criada da Sun, anunciou que o Java 1.0 estava disponível para baixar, com o Java Applet Viewer, o compilador, um depurador protótipo, a máquina virtual e bibliotecas para gráficos, áudio, animação e rede [@javasoft-1996-java10]. No comunicado, o presidente recém-nomeado da JavaSoft, Alan Baratz, fala da capacidade de escrever uma vez e rodar em toda parte (*write-once-run-everywhere*) como uma das razões da adoção do Java [@javasoft-1996-java10].
 
 Para este livro, importa o que o Java passou a ser a partir daí: uma linguagem orientada a objetos, com um ambiente de execução que roda sobre uma máquina virtual, apresentada ao mercado como solução para programar para a Internet [@sun-1995-java]. O C# vai nascer, poucos anos depois, em concorrência direta com ela, e a documentação da Microsoft, em dezembro de 2026, afirma que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]. O capítulo 3 volta a esse ponto.
 
@@ -94,7 +94,7 @@ Para este livro, importa o que o Java passou a ser a partir daí: uma linguagem 
 
 O nome que liga as linguagens deste capítulo ao C# é o de Anders Hejlsberg. O que a Microsoft publica sobre ele, em duas páginas diferentes, é coerente. Hejlsberg foi um dos primeiros funcionários da Borland International; como engenheiro principal, foi o autor original do Turbo Pascal, um ambiente integrado de desenvolvimento, e o arquiteto-chefe do seu sucessor, o Delphi [@msl-hejlsberg-perfil]. Ele estudou engenharia na Universidade Técnica da Dinamarca [@msl-hejlsberg-perfil].
 
-Em 1996, Hejlsberg deixou a Borland e entrou na Microsoft, onde foi arquiteto do sistema de desenvolvimento Visual J++ e das *Windows Foundation Classes* (WFC, classes de fundação do Windows) [@msr-2005-hejlsberg; @msl-hejlsberg-perfil].
+Em 1996, Hejlsberg deixou a Borland e entrou na Microsoft, onde foi arquiteto do ferramenta de desenvolvimento Visual J++ e das *Windows Foundation Classes* (WFC, classes de fundação do Windows) [@msr-2005-hejlsberg; @msl-hejlsberg-perfil].
 
 Mais tarde, segundo as mesmas páginas, ele foi promovido a *Distinguished Engineer* (engenheiro distinto) em 2000, tornou-se o projetista-chefe da linguagem C# e participou do desenvolvimento do .NET Framework, e em 2001 recebeu o prêmio Dr. Dobb's de excelência em programação [@msr-2005-hejlsberg; @msl-hejlsberg-perfil]. Essas páginas são resumos biográficos de uma empresa sobre o seu funcionário: servem para datar cargos e funções, mas não contêm falas de Hejlsberg e não explicam por que ele trocou de empresa.
 
@@ -110,11 +110,11 @@ Os termos, na versão da Microsoft, são estes. O contrato de licença é encerr
 
 A Sun resumiu o mesmo acordo no relatório trimestral que entregou à SEC (*Securities and Exchange Commission*, comissão de valores mobiliários dos Estados Unidos). Na versão da Sun, a Microsoft pagaria 20 milhões de dólares, encerraria a licença da tecnologia Java e ficaria impedida, por determinação judicial, de usar a marca "Java Compatible", com uma licença limitada de sete anos para os produtos que já continham a versão 1.1.4 do Java e para as versões sucessoras desses produtos [@sun-2001-10q-acordo]. O relatório não menciona o Visual J++ nem o .NET.
 
-Nem o comunicado nem o relatório mencionam o Visual J++, e é por isso que ele aparece aqui pelo lado de Hejlsberg: ele foi o arquiteto desse produto, e o produto era a ferramenta de desenvolvimento Java da Microsoft [@msl-hejlsberg-perfil]. Os detalhes jurídicos da disputa (o que a Sun alegou, o que as decisões judiciais determinaram sobre as extensões da Microsoft à linguagem, e como o acordo tratou o Visual J++ e o futuro .NET) são fatos que dependem de fonte primária, como as decisões do tribunal, das quais o livro leu só a liminar de 1998.
+O comunicado também não menciona o Visual J++, e é por isso que ele aparece aqui pelo lado de Hejlsberg: ele foi o arquiteto desse produto, e o produto era a ferramenta de desenvolvimento Java da Microsoft [@msl-hejlsberg-perfil]. Os detalhes jurídicos da disputa (o que a Sun alegou, o que as decisões judiciais determinaram sobre as extensões da Microsoft à linguagem, e como o acordo tratou o Visual J++ e o futuro .NET) são fatos que dependem de fonte primária, como as decisões do tribunal, das quais o livro leu só a liminar de 1998.
 
 A liminar de 17 de novembro de 1998, lida em cópia do texto num site de terceiros, diz que a Sun mostrou probabilidade razoável de provar que o contrato de licença não autorizava as extensões da Microsoft à linguagem Java, que o contrato exigia conformidade com a tecnologia Java conforme razoavelmente atualizada pela Sun [@sun-v-microsoft-1998-liminar]. A ordem não obrigava a Microsoft a recolher produto algum, e o Visual J++ 6.0 está entre os produtos em disputa [@sun-v-microsoft-1998-liminar]. Era uma decisão provisória [@sun-v-microsoft-1998-liminar]. O capítulo não leu as decisões posteriores nem o texto integral do acordo de 2001, e por isso não diz o que ele prevê sobre o Visual J++ e o futuro .NET.
 
-O que o comunicado permite dizer com segurança é o seguinte, e é suficiente para o argumento do capítulo. Em janeiro de 2001, o C# já existia: a página da Microsoft sobre Hejlsberg fala em um lançamento inicial da linguagem em 2000 [@msl-hejlsberg-perfil], data que difere do janeiro de 2002 da página de histórico de versões, e o capítulo 4 trata dessa diferença. A disputa com a Sun foi, portanto, contemporânea do surgimento do C#. A relação de causa entre as duas coisas é uma hipótese frequente, mas não é um fato documentado nas fontes do capítulo, e o capítulo 3 a tratará com as falas dos envolvidos.
+O que o comunicado permite dizer com segurança é o seguinte, e é suficiente para o argumento do capítulo. Em janeiro de 2001, o C# já existia: a página da Microsoft sobre Hejlsberg fala em um lançamento inicial da linguagem em 2000 [@msl-hejlsberg-perfil], data que difere da de janeiro de 2002 da página de histórico de versões, e o capítulo 4 trata dessa diferença. A disputa com a Sun foi, portanto, contemporânea do surgimento do C#. A relação de causa entre as duas coisas é uma hipótese frequente, mas não é um fato documentado nas fontes do capítulo, e o capítulo 3 a tratará com as falas dos envolvidos.
 
 ### O que cada linguagem resolvia e o que deixava em aberto
 
@@ -128,7 +128,7 @@ Podemos agora resumir, em uma tabela, o que as fontes do capítulo dizem que cad
 
 : O que cada linguagem anterior se propunha a resolver {#tbl-propostas}
 
-A tabela registra as intenções declaradas pelos autores. Quanto ao que cada linguagem deixava em aberto, tratamos como interpretação, porque as fontes primárias lidas não discutem as falhas das suas próprias linguagens do ponto de vista de quem faria o C# depois. Duas leituras, apresentadas como nossas, ajudam a organizar o resto do livro. A primeira: o C era propositalmente pequeno e voltado a sistemas, de modo que não oferecia, na própria linguagem, os recursos de organização de programas que o C++ foi buscar no Simula. A segunda: o C++ preservou a eficiência do C e, por isso mesmo, manteve o modelo de compilação e de execução do C; o Java, por contraste, foi apresentado pela Sun com um ambiente de execução próprio, a máquina virtual, e voltado à rede. O que o C# fez com cada uma dessas heranças é a pergunta do capítulo 3.
+A tabela registra as intenções declaradas pelos autores. Quanto ao que cada linguagem deixava em aberto, tratamos como interpretação, porque as fontes primárias do capítulo não discutem as falhas das suas próprias linguagens do ponto de vista de quem faria o C# depois. Duas leituras, apresentadas como nossas, ajudam a organizar o resto do livro. A primeira: o C era propositalmente pequeno e voltado a sistemas, de modo que não oferecia, na própria linguagem, os recursos de organização de programas que o C++ foi buscar no Simula. A segunda: o C++ preservou a eficiência do C e, por isso mesmo, manteve o modelo de compilação e de execução do C; o Java, por contraste, foi apresentado pela Sun com um ambiente de execução próprio, a máquina virtual, e voltado à rede. O que o C# fez com cada uma dessas heranças é a pergunta do capítulo 3.
 
 ### Da família ao C#
 
@@ -150,7 +150,7 @@ A @tbl-linha reúne as datas deste capítulo. Todas vêm das fontes citadas, e a
 | out. 1985 | Primeira versão comercial do C++ e o livro que o define | [@stroustrup-1993-cpp] |
 | fim de 1989 | O comitê ANSI conclui o relatório do padrão do C | [@ritchie-1993-c] |
 | 1991 | Início do projeto que daria origem ao Java | [@sun-1998-java-inicio] |
-| 23 mai. 1995 | A Sun anuncia o Java no SunWorld | [@sun-1995-java; @sun-1998-java-inicio] |
+| 23 maio 1995 | A Sun anuncia o Java no SunWorld | [@sun-1995-java; @sun-1998-java-inicio] |
 | 23 jan. 1996 | A JavaSoft disponibiliza o Java 1.0 | [@javasoft-1996-java10] |
 | mar. 1996 | A Microsoft e a Sun assinam o contrato de licença do Java | [@ms-2001-acordo-sun] |
 | 1996 | Hejlsberg deixa a Borland e entra na Microsoft | [@msr-2005-hejlsberg] |
@@ -179,6 +179,8 @@ Considere a frase "O processo da Sun levou a Microsoft a criar o C#". Separe a p
 
 Resposta: a Sun processou a Microsoft em outubro de 1997 por causa da licença do Java, e o acordo de 23 de janeiro de 2001 encerrou a disputa; a Microsoft fala em lançamento inicial do C# em 2000. As fontes do capítulo não dizem que uma coisa causou a outra [@ms-2001-acordo-sun; @msl-hejlsberg-perfil].
 
+## Resumo
+
 - O C foi criado no Bell Labs entre 1969 e 1973, a partir do BCPL e do B, para implementar o Unix; foi descrito por Kernighan e Ritchie em 1978 e padronizado pelo comitê ANSI X3J11 até o fim de 1989.
 - O C++ nasceu como "C with Classes", a partir de 1979, com classes inspiradas no Simula sobre o C; o nome C++, sugerido por Rick Mascitti, entrou em um texto de Stroustrup em dezembro de 1983.
 - O Java nasceu em 1991 de um projeto fechado da Sun, foi anunciado em 23 de maio de 1995 e teve a versão 1.0 em 23 de janeiro de 1996.
@@ -188,7 +190,7 @@ Resposta: a Sun processou a Microsoft em outubro de 1997 por causa da licença d
 
 ## Exercícios
 
-1. Execute os programas em C e em C++ da abertura, se tiver um compilador, e o em C#, e confira que os três imprimem `soma=14`. Anote as versões dos compiladores.
+1. Execute os programas em C e em C++ da abertura, se tiver um compilador, e o programa em C#, e confira que os três imprimem `soma=14`. Anote as versões dos compiladores.
 2. Segundo Ritchie, de que linguagem o C descende e em que período surgiu?
 3. Que dois recursos o C++ combinou, segundo Stroustrup?
 4. Quem sugeriu o nome C++ e quando o nome apareceu na versão final de um texto de Stroustrup?

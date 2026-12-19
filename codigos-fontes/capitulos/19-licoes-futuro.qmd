@@ -12,7 +12,7 @@ Ao terminar este capítulo, você será capaz de:
 
 ### Como o capítulo extrai lições
 
-Um capítulo de lições corre um risco maior: transformar o que aconteceu em regra que ninguém escreveu. Por isso o capítulo segue três regras. A primeira: cada lição parte de um episódio que um capítulo anterior já contou, com a fonte dele. A segunda: o que a fonte diz e o que o livro conclui ficam em frases separadas, e a conclusão começa por "A leitura do livro é que". A terceira: o estado das páginas citadas é o de 18 de dezembro de 2026.
+Um capítulo de lições corre um risco: transformar o que aconteceu em regra que ninguém escreveu. Por isso o capítulo segue três regras. A primeira: cada lição parte de um episódio que um capítulo anterior já contou, com a fonte dele. A segunda: o que a fonte diz e o que o livro conclui ficam em frases separadas, e a conclusão começa por "A leitura do livro é que". A terceira: o estado das páginas citadas é o de 18 de dezembro de 2026.
 
 As lições são seis. O capítulo escolheu as que têm, no livro, um episódio com fonte pública que as sustente. Outras leituras da mesma história são possíveis, e nenhuma das seis é apresentada como a posição oficial da equipe de design.
 
@@ -20,7 +20,7 @@ As lições são seis. O capítulo escolheu as que têm, no livro, um episódio 
 
 O episódio está no capítulo @sec-csharp-1. Anders Hejlsberg explicou em 2003 que o C# não torna os métodos virtuais por padrão, em parte por uma razão de versionamento: declarar um método virtual em uma interface de programação (API) é prometer um contrato de saída, e não só de entrada [@artima-2003-virtual]. Sobre as exceções verificadas, ele apontou o mesmo tipo de problema: acrescentar uma exceção à declaração de um método já publicado quebra quem o chama, do mesmo modo que acrescentar um método a uma interface publicada [@artima-2003-excecoes].
 
-O mesmo problema reaparece no capítulo @sec-csharp-8. Os métodos de interface padrão, do C# 8, existem para acrescentar membros a uma interface já publicada [@msl-interfaces-padrao]. A leitura do livro é que a lição é a mesma nos três casos: o que a linguagem ou a biblioteca promete para fora é custoso de mudar depois, e por isso as decisões de 2003 e o recurso de 2019 giram em torno de como evoluir um contrato sem quebrar quem já o usa.
+O mesmo problema reaparece no capítulo @sec-csharp-8. Os métodos de interface padrão, do C# 8.0, existem para acrescentar membros a uma interface já publicada [@msl-interfaces-padrao]. A leitura do livro é que a lição é a mesma nos três casos: o que a linguagem ou a biblioteca promete para fora é custoso de mudar depois, e por isso as decisões de 2003 e o recurso de 2019 giram em torno de como evoluir um contrato sem quebrar quem já o usa.
 
 ### Segunda lição: um recurso geral vale mais que um recurso especial
 
@@ -40,13 +40,13 @@ Na mesma entrevista, Torgersen disse que a equipe praticamente abriu o código d
 
 O episódio está no capítulo @sec-csharp-4. A documentação da Microsoft Learn apresenta o `dynamic` como um tipo estático cujos objetos contornam a verificação estática, e parte da motivação foi o acesso ao COM (*Component Object Model*, modelo de objetos de componentes) e ao Office [@msl-tipo-dynamic; @msl-interop-office].
 
-Em 2016, Torgersen disse que o `dynamic` foi o último recurso desenhado ainda sob a premissa de que os computadores do ano seguinte seriam maiores, e que, por ser um recurso pesado, ficou menos útil do que poderia ter sido, porque pouco depois a revolução dos dispositivos móveis fez os aparelhos ficarem menores [@register-2016-torgersen-campbell]. Ele resumiu que não se prevê o futuro certo todas as vezes. É a avaliação de quem desenhou, sobre um recurso do próprio time, e não uma medição de uso. A leitura do livro é que a lição é a humildade de datar a premissa junto com a decisão.
+Em 2016, Torgersen disse que o `dynamic` foi o último recurso desenhado ainda sob a premissa de que os computadores do ano seguinte seriam maiores. Disse também que, por ser um recurso pesado, ficou menos útil do que poderia ter sido, porque pouco depois a revolução dos dispositivos móveis fez os aparelhos ficarem menores [@register-2016-torgersen-campbell]. Ele resumiu que não se prevê o futuro certo todas as vezes. É a avaliação de quem desenhou, sobre um recurso da própria equipe, e não uma medição de uso. A leitura do livro é que a lição é a humildade de datar a premissa junto com a decisão.
 
 ### Quinta lição: corrigir um erro antigo leva anos e passa por avisos
 
-O episódio está no capítulo @sec-csharp-8. Na entrevista de 2016, Torgersen disse que o `null` era uma das coisas de que a equipe se arrependia, lembrou a fala de Tony Hoare sobre o próprio erro e descreveu a ideia de marcar com um ponto de interrogação o tipo que aceita nulo e de usar análise de fluxo para checar o uso; disse também que o recurso não estaria na versão seguinte, mas na posterior [@register-2016-torgersen-campbell]. Os tipos de referência anuláveis chegaram ao C# 8.0, de setembro de 2019 [@msl-historia-csharp].
+O episódio está no capítulo @sec-csharp-8. Na entrevista de 2016, Torgersen disse que o `null` era uma das coisas de que a equipe se arrependia e lembrou a fala de Tony Hoare sobre o próprio erro. Descreveu a ideia de marcar com um ponto de interrogação o tipo que aceita nulo e de usar análise de fluxo para checar o uso. Disse também que o recurso não estaria na versão seguinte, mas na posterior [@register-2016-torgersen-campbell]. Os tipos de referência anuláveis chegaram ao C# 8.0, de setembro de 2019 [@msl-historia-csharp].
 
-A aplicação é por avisos, e não por erros [@torgersen-2017-referencias-anulaveis], e a adoção em código existente avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable` [@msl-anulaveis-migracao]. A leitura do livro é que o caminho de 2016 a 2019 e a escolha por avisos mostram a mesma lição: corrigir um erro que o código existente já carrega exige um design que deixe cada projeto escolher quando entrar.
+O compilador aplica o recurso por avisos, e não por erros [@torgersen-2017-referencias-anulaveis], e a adoção em código existente avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable` [@msl-anulaveis-migracao]. A leitura do livro é que o caminho de 2016 a 2019 e a escolha por avisos mostram a mesma lição: corrigir um erro que o código existente já carrega exige um design que deixe cada projeto escolher quando entrar.
 
 ### Sexta lição: abrir o compilador como plataforma deixa as ferramentas fora dele
 
@@ -100,7 +100,7 @@ namespace Compatibilidade
 }
 ```
 
-O programa roda nos dois modos e imprime as mesmas duas linhas:
+O programa roda com o recurso ligado ou desligado e imprime as mesmas duas linhas:
 
 ```text
 5
@@ -119,7 +119,7 @@ Com `dotnet build -p:Nullable=disable`, o mesmo código compila com zero avisos.
 
 A página da estratégia da linguagem diz que a equipe prefere melhorias que beneficiem todos ou a maioria dos desenvolvedores e mantém um alto compromisso com a compatibilidade, e que qualquer mudança incompatível é considerada com cuidado, diante da escala e do impacto da perturbação na comunidade do C# [@msl-estrategia-csharp].
 
-O compromisso não quer dizer que nada mude. A Learn mantém uma página de mudanças incompatíveis do Roslyn entre o .NET 9 e o .NET 10, e ela traz, por exemplo, uma mudança que a página diz ter sido aceita ao introduzir os modificadores em parâmetros de expressões lambda do C# 14: o `scoped` passa a ser sempre tratado como modificador, mesmo onde antes poderia ser lido como nome de tipo [@msl-mudancas-incompativeis-net10]. O capítulo @sec-csharp-13-14-15 traz outro caso, o `field`, que a Learn avisa poder mudar a leitura do código que já tem um símbolo com esse nome [@msl-csharp-14].
+O compromisso não quer dizer que nada mude. A Learn mantém uma página de mudanças incompatíveis do Roslyn entre o .NET 9 e o .NET 10. Ela traz, por exemplo, uma mudança que a página diz ter sido aceita ao introduzir os modificadores em parâmetros de expressões lambda do C# 14: o `scoped` passa a ser sempre tratado como modificador, mesmo onde antes poderia ser lido como nome de tipo [@msl-mudancas-incompativeis-net10]. O capítulo @sec-csharp-13-14-15 traz outro caso, o `field`, que a Learn avisa poder mudar a leitura do código que já tem um símbolo com esse nome [@msl-csharp-14].
 
 A leitura do livro é que o desafio aberto não é "mudar ou não mudar", e sim quanta quebra a comunidade aceita em troca de cada recurso novo. As fontes registram que a equipe pesa cada caso e que existem casos aceitos; elas não trazem uma conta de quantos nem um limite.
 
@@ -133,13 +133,13 @@ Os números das páginas de novidades dão uma medida do ritmo, não da complexi
 
 ### Fechamento: o que o livro não prevê
 
-O C# 15 foi lançado em novembro de 2026, segundo a página de histórico [@msl-historia-csharp]; como o capítulo @sec-csharp-13-14-15 registra, a página de novidades do C# 14 ainda o chama de versão mais recente. Esse é o ponto em que o livro para. As propostas em andamento no repositório do Roslyn não são promessa de versão, como o capítulo @sec-csharp-13-14-15 registra a partir da página de estado dos recursos [@roslyn-estado-recursos], e por isso o livro não diz quais delas chegarão ao C# 16 nem quando.
+O C# 15 foi lançado em novembro de 2026, segundo a página de histórico [@msl-historia-csharp]; como o capítulo @sec-csharp-13-14-15 registra, a página de novidades do C# 14 ainda o chama de versão mais recente. Esse é o ponto em que o livro para. As propostas em andamento no repositório do Roslyn não são promessa de versão, como esse capítulo registra a partir da página de estado dos recursos [@roslyn-estado-recursos], e por isso o livro não diz quais delas chegarão ao C# 16 nem quando.
 
 O que as fontes sustentam é menos do que uma previsão e mais do que um palpite: um processo aberto, com decisão final da equipe de design [@msl-estrategia-csharp], e um histórico que vai de janeiro de 2002 a novembro de 2026, em que o design mudou muitas vezes em público [@msl-historia-csharp]. Quem quiser saber o que vem depois deve ler as páginas da equipe, que mudam, e não este livro, que é um retrato de 18 de dezembro de 2026.
 
 ### Linha do tempo do capítulo
 
-O @tbl-linha-licoes reúne os episódios em que as lições se apoiam.
+A @tbl-linha-licoes reúne os episódios em que as lições se apoiam.
 
 | Quando | Episódio | Fonte |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ O @tbl-linha-licoes reúne os episódios em que as lições se apoiam.
 | 13 set. 2005 | LINQ anunciado na *Professional Developers Conference* | [@ms-2005-pdc-anuncio] |
 | 3 abr. 2014 | Código do Roslyn aberto | [@green-2015-roslyn-ano-aberto] |
 | out. 2014 | `nameof` com ao menos cinco versões de especificação | [@ldm-2014-10-15] |
-| 19 mai. 2016 | Entrevista de Torgersen e Campbell a Tim Anderson, do *The Register* | [@register-2016-torgersen-campbell] |
+| 19 maio 2016 | Entrevista de Torgersen e Campbell a Tim Anderson, do *The Register* | [@register-2016-torgersen-campbell] |
 | set. 2019 | C# 8.0 traz os tipos de referência anuláveis | [@msl-historia-csharp] |
 | nov. 2020 | Postagem do C# 9 com `record` no lugar de `data class` | [@torgersen-2020-csharp-9] |
 | 9 jul. 2024 | Tipos de extensão adiados para as prévias do C# 14 | [@dollard-2024-csharp-13-previa] |
@@ -162,7 +162,7 @@ O @tbl-linha-licoes reúne os episódios em que as lições se apoiam.
 
 No programa de compatibilidade, o que acontece com `dotnet build -p:Nullable=enable`, e o programa deixa de rodar?
 
-Resposta: o compilador emite um aviso na chamada com `null` e termina sem erros, e o programa roda e imprime as mesmas duas linhas que imprime com `-p:Nullable=disable`. A aplicação do recurso é por avisos, e não por erros [@torgersen-2017-referencias-anulaveis].
+Resposta: o compilador emite um aviso na chamada com `null` e termina sem erros, e o programa roda e imprime as mesmas duas linhas que imprime com `-p:Nullable=disable`. O compilador aplica o recurso por avisos, e não por erros [@torgersen-2017-referencias-anulaveis].
 
 ### Exemplo 2: o que a entrevista de 2016 diz do `dynamic`
 
@@ -189,7 +189,7 @@ Resposta: que qualquer mudança incompatível em potencial é considerada com cu
 ## Exercícios
 
 1. Que razão Hejlsberg deu, em 2003, para o C# não tornar os métodos virtuais por padrão?
-2. Que problema os métodos de interface padrão, do C# 8, resolvem?
+2. Que problema os métodos de interface padrão, do C# 8.0, resolvem?
 3. Quais recursos de uso geral sustentam o LINQ, segundo as fontes do capítulo @sec-csharp-3?
 4. Que três casos mostram o design mudando em público?
 5. O que Torgersen disse do `dynamic` em 2016?
@@ -206,8 +206,8 @@ Resposta: que qualquer mudança incompatível em potencial é considerada com cu
 3. A inferência de tipo, os inicializadores, os tipos anônimos, os métodos de extensão, as expressões lambda e as árvores de expressão, como o capítulo @sec-csharp-3 conta [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 4. O `nameof`, com ao menos cinco versões de especificação até outubro de 2014; o `data class` de maio de 2020, que virou `record` em novembro; e os tipos de extensão, adiados em julho de 2024 [@ldm-2014-10-15; @torgersen-2020-csharp-9; @dollard-2024-csharp-13-previa].
 5. Que foi o último recurso desenhado sob a premissa de que os computadores do ano seguinte seriam maiores, e que ficou menos útil do que poderia ter sido [@register-2016-torgersen-campbell].
-6. Em 2019, no C# 8.0; a aplicação é por avisos, e não por erros, e a adoção avança por contexto [@msl-historia-csharp; @torgersen-2017-referencias-anulaveis; @msl-anulaveis-migracao].
+6. Em 2019, no C# 8.0; o compilador aplica o recurso por avisos, e não por erros, e a adoção avança por contexto [@msl-historia-csharp; @torgersen-2017-referencias-anulaveis; @msl-anulaveis-migracao].
 7. O compilador emite um aviso na chamada com `null` com `enable` e nenhum com `disable`; o programa imprime as mesmas duas linhas nos dois modos.
 8. O `scoped` passou a ser sempre tratado como modificador em parâmetros de expressões lambda, mesmo onde antes poderia ser lido como nome de tipo [@msl-mudancas-incompativeis-net10].
-9. O de a linguagem explodir em complexidade, e o de os usuários se dividirem em grupos que usam conjuntos diferentes de recursos [@register-2016-torgersen-campbell].
+9. O risco de a linguagem explodir em complexidade e o de os usuários se dividirem em grupos que usam conjuntos diferentes de recursos [@register-2016-torgersen-campbell].
 10. Porque, segundo a página de estado dos recursos, elas não são promessa de versão [@roslyn-estado-recursos].
