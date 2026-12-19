@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [0.8.0] · Revisão geral - 2026-12-18
+
 ### Adicionado
 
 - Prefácio do livro, em primeira pessoa: a pergunta que o livro responde, por que foi escrito, o que o volume cobre e a remissão ao volume 2, a regra das fontes e como ler (tarefa #118).
@@ -20,13 +22,15 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Milestones, tags e releases do livro alinhados com os do volume 2, na mesma ordem e com a versão acompanhando a milestone: a versão 1.1.0 · Diagramas passa a 1.0.0, a Publicação KDP a 1.1.0, a Verificação de links a 1.2.0 e a Publicação em produção a 1.3.0; a Revisão geral sai como 0.8.0 e os Testes ficam como 0.9.0, sem tag (tarefa #124).
+- A frase do capítulo 7 sobre o DLR passa a dizer só o que a página da Learn diz: que ele acrescenta objetos dinâmicos ao C# e ao Visual Basic e faz parte do .NET (tarefa #124).
 - Revisão da didática dos 19 capítulos: o resumo passa a cobrir todos os objetivos, os exemplos respondem a todas as linhas da saída, cada capítulo tem pelo menos um exercício de aplicar, e saem os exercícios que cobravam resultado de teste, conta de datas sem relação com o conteúdo ou o que o texto não ensinou; o capítulo 18 diz que o programa em Java não espera os dez milissegundos dos outros (tarefa #114).
 - Fronteira com o volume 2: o capítulo 4 passa a dizer que a padronização da CLI fica para o volume 2, o capítulo 1 deixa de dizer como o volume 2 trata o Roslyn, e o capítulo 9 perde uma frase redundante sobre o volume 2 (tarefa #116).
 - Revisão de português e de termos dos capítulos 1 a 19, dos apêndices A a D e do glossário: a versão do C# passa a ter ".0" do C# 1 ao C# 8 e não do C# 9 em diante, as remissões a tabela levam artigo feminino, "maio" vai por extenso, o termo "linha de execução (*thread*)" vale no glossário e no apêndice C, os capítulos 2 e 3 ganham a seção "Resumo", e saem o verbete "a verificar" do apêndice C e o relato das marcas do apêndice D (tarefa #113).
 - O miolo do EPUB e do PDF passa a usar o roxo da saga (#5B3BB0) em títulos e links, e o EPUB também nas linhas das tabelas (só a cor da borda muda, sem mexer no layout); o texto corrido e o código não mudam, e a capa continua fora do EPUB (tarefa #49).
 - Os diagramas `da-fonte-ao-livro` e `testes` passam de C4 para `flowchart` com `subgraph`, porque o C4 saía com setas em diagonal e rótulos sobrepostos; as legendas deixam de dizer que toda seta é horizontal ou vertical (tarefa #108).
 
-## [1.1.0] · Diagramas - 2026-12-18
+## [1.0.0] · Diagramas - 2026-12-18
 
 ### Adicionado
 

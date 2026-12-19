@@ -20,7 +20,7 @@ A mesma página faz um julgamento: nenhum desses recursos muda o paradigma da li
 
 A página da Learn sobre o acesso a objetos do Office, que usa a interoperabilidade com o COM, diz que o C# tem recursos que simplificam esse acesso: argumentos nomeados e opcionais, o tipo `dynamic` e a passagem de valores diretamente a parâmetros `ref` de métodos do COM [@msl-interop-office]. A página sobre argumentos nomeados e opcionais diz que eles facilitam muito as chamadas a interfaces do COM [@msl-argumentos-nomeados]. A página sobre o tipo `dynamic` acrescenta que o programador não precisa saber se o valor vem do COM, do IronPython, do DOM (*Document Object Model*, modelo de objetos do documento) do HTML (*HyperText Markup Language*, linguagem de marcação de hipertexto) ou de reflexão [@msl-tipo-dynamic].
 
-O DLR (*Dynamic Language Runtime*, ambiente de execução de linguagens dinâmicas) fica para o volume 2 (previsto e ainda não publicado); aqui basta saber que a documentação o aponta como a infraestrutura por trás do `dynamic` [@msl-dlr].
+O DLR (*Dynamic Language Runtime*, ambiente de execução de linguagens dinâmicas) fica para o volume 2 (previsto e ainda não publicado); aqui basta saber o que a documentação diz. O DLR acrescenta objetos dinâmicos ao C# e ao Visual Basic, para dar suporte a comportamento dinâmico nessas linguagens e permitir que elas interajam com linguagens dinâmicas. Como o *Common Language Runtime* (CLR, ambiente de execução comum de linguagens), ele é parte do .NET [@msl-dlr].
 
 ### Argumentos nomeados e opcionais
 
@@ -46,7 +46,7 @@ Variância é a regra sobre quando um tipo genérico construído com um tipo pod
 
 **A variância de interfaces e delegados.** Na mesma série, a variância das interfaces genéricas aparece como uma proposta para uma versão futura do C#. Um parâmetro de tipo que só aparece em posição de saída, como o `T` de `IEnumerable<T>`, poderia ser covariante, e um que só aparece em posição de entrada, como o de `IComparer<T>`, contravariante. Sem isso, passar uma sequência de girafas a um método que recebe uma sequência de animais exigiria uma conversão cara e sem sentido [@lippert-variancia-6]. Ler é seguro; os *arrays*, que também permitem escrever, não são [@lippert-variancia-6].
 
-Na oitava parte, o autor lista as opções de sintaxe consideradas: a convenção `+` e `-` do *Common Language Runtime* (CLR, ambiente de execução comum de linguagens), que até membros do comitê de design têm dificuldade de lembrar qual é qual, notações com `:`, a restrição `where`, atributos e as palavras `out` e `in`; dessa última opção ele diz que gosta muito [@lippert-variancia-8].
+Na oitava parte, o autor lista as opções de sintaxe consideradas: a convenção `+` e `-` do CLR, que até membros do comitê de design têm dificuldade de lembrar qual é qual, notações com `:`, a restrição `where`, atributos e as palavras `out` e `in`; dessa última opção ele diz que gosta muito [@lippert-variancia-8].
 
 A página não diz qual opção foi escolhida; quem diz é o FAQ (*frequently asked questions*, perguntas frequentes) do C#: `out` marca o parâmetro covariante e `in` o contravariante [@csharpfaq-variancia]. O FAQ também diz que a variância dos parâmetros de tipo de interfaces e delegados é um recurso do C# 4.0, que a dos *arrays* vem do C# 1.0 e que a conversão de grupos de métodos para delegados já tinha variância desde o C# 2.0; o recurso foi projetado para o C# 4.0 por Eric Lippert, segundo o texto, que aponta para o blog dele [@csharpfaq-variancia].
 
