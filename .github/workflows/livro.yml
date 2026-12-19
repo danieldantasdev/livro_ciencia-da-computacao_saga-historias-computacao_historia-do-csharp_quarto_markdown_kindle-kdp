@@ -14,6 +14,7 @@ jobs:
     uses: danieldantasdev/claude-code-vertical_marketplace-skills-agents-hooks_personal-toolkit_github-actions_posix-sh-2024/.github/workflows/modelo-livro-quarto.yml@v2
     with:
       pasta: codigos-fontes
+      referencia-nao-resolvida-reprova: true
 
   # Unitários (testes/unitarios/, os testar.sh dos scripts de conferência), integração (testes/integracoes/, os
   # exemplos de código do livro) e arquitetura (regras do repositório central).
