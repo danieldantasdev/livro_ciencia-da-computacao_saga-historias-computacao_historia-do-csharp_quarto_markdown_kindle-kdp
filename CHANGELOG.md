@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- O CI do livro cancela a execução anterior do mesmo PR quando um commit novo chega (`concurrency` no `livro.yml`), para não gastar a cota de GitHub Actions; a publicação no merge não é cancelada (tarefa #191).
 - Regras de figura no `PADROES.md` e no plano das figuras: o nome do arquivo não leva termo da coluna "Evitar" do glossário, o `fig-alt` descreve só o que o SVG desenha e a figura não traz a data que uma tabela vizinha mantém (tarefa #185).
 - Conferência da tabela de status do `README.md`: o `conferir-status.sh` reprova a versão "lançada" sem seção no `CHANGELOG.md`, a versão fechada que o README ainda dá como em andamento ou a fazer, a seção do CHANGELOG sem linha no README e a versão em andamento que o `ROADMAP.md` não lista em "Agora" (tarefa #186).
 
