@@ -4,7 +4,7 @@
 - **Tipo:** sequência
 - **Assunto:** publicação
 - **Descreve:** `.github/workflows/publicar.yml`
-- **Última conferência:** 2026-12-18
+- **Última conferência:** 2026-12-20
 
 ```mermaid
 sequenceDiagram
@@ -35,7 +35,7 @@ sequenceDiagram
             construir->>construir: quarto render
         end
         construir->>construir: Confere os arquivos e valida o EPUB, só avisando
-        construir->>gh: Anexa o EPUB e o PDF ao release da tag
+        construir->>gh: Anexa o EPUB, o EPUB com capa (-com-capa no nome) e o PDF ao release da tag
     end
 ```
 

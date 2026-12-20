@@ -1,10 +1,10 @@
 # Da tarefa ao release do livro
 
-- **Pergunta que responde:** o que o livro acrescenta ao processo do repositório central, do PR ao release com o EPUB e o PDF?
+- **Pergunta que responde:** o que o livro acrescenta ao processo do repositório central, do PR ao release com o EPUB, o EPUB com capa e o PDF?
 - **Tipo:** processo
 - **Assunto:** fluxo de trabalho
 - **Descreve:** `.github/workflows/livro.yml`, `.github/workflows/changelog.yml`, `.github/workflows/publicar.yml`
-- **Última conferência:** 2026-12-18
+- **Última conferência:** 2026-12-20
 
 Os passos da ideia até o commit são os do [diagrama do repositório central](https://github.com/danieldantasdev/claude-code-vertical_marketplace-skills-agents-hooks_personal-toolkit_github-actions_posix-sh-2024/blob/main/documentacoes/diagramas/processos/da-tarefa-ao-release.md), e não se repetem aqui. Este desenho começa na branch com a mudança pronta e mostra o que é próprio do livro.
 
@@ -23,8 +23,8 @@ flowchart TD
     merge --> publicar{"Job publicar:<br/>há versão fechada sem tag?"}
     publicar -->|não| fim(["Tarefa concluída"])
     publicar -->|sim| release["Tag, release e milestone fechada"]
-    release --> construir["Job construir:<br/>gera o EPUB e o PDF"]
-    construir --> anexa["EPUB e PDF anexados ao release"]
+    release --> construir["Job construir:<br/>gera o EPUB, o EPUB com capa e o PDF"]
+    construir --> anexa["EPUB, EPUB com capa e PDF anexados ao release"]
     anexa --> fim
 
     classDef humano stroke-dasharray: 5 5

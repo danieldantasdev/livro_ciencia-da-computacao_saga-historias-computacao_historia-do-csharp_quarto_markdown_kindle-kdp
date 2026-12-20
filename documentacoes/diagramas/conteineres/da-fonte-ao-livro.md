@@ -17,7 +17,7 @@ flowchart TD
         capa["<b>Capa</b><br/>capa/<br/>Modelo, fontes, volume-1/ (dados, bloco de código e capa.jpg) e alternativas/ (prévias das capas alternativas), gerados por gerar-capa.sh; a capa vai à parte para o painel da KDP"]
         quarto["<b>Quarto</b><br/>_quarto.yml<br/>Ordem dos capítulos e os formatos EPUB e PDF"]
         conferencia["<b>Conferência do texto</b><br/>scripts/, em sh<br/>Termos, aspas, fontes, versões, citações, siglas e glossário (a pasta traz também o renderizar-diagramas.sh, de apoio)"]
-        livro["<b>Livro gerado</b><br/>_book/<br/>O EPUB e o PDF; o EPUB com capa, só para leitura, sai à parte em com-capa/"]
+        livro["<b>Livro gerado</b><br/>_book/<br/>O EPUB e o PDF; o EPUB com capa, só para leitura, sai em com-capa/ no comando local e com -com-capa no nome na release"]
     end
 
     exemplos -.->|"citados no texto"| texto
@@ -31,4 +31,4 @@ flowchart TD
     quarto -->|"gera o EPUB e o PDF"| livro
 ```
 
-**Legenda:** cada caixa é uma pasta ou um arquivo de `codigos-fontes/`, com o caminho na segunda linha. A seta cheia é o que o Quarto lê para gerar o livro. A tracejada é o que não entra no livro: os exemplos, que o texto cita e o EPUB não inclui; as figuras, que só terão arquivo quando houver a primeira; a capa, cujo `capa.jpg` (e as prévias de `alternativas/`) fica fora do EPUB da KDP (o `_quarto.yml` não tem `epub-cover-image`) e é enviado à parte, na etapa de capa do painel da KDP, e só entra no EPUB de leitura gerado pela linha de comando com `epub-cover-image`, em `_book/com-capa/`; e a conferência do texto, que roda no CI e não faz parte do livro. O `post-render` do `_quarto.yml` roda o `ajustar-epub.sh` depois de cada geração do EPUB (marco do começo da leitura, para a KDP). Fica de fora quem testa os exemplos (`testes/integracoes/`, em `conteineres/testes.md`) e quem roda a geração no CI (em `sequencias/publicar-depois-do-merge.md`).
+**Legenda:** cada caixa é uma pasta ou um arquivo de `codigos-fontes/`, com o caminho na segunda linha. A seta cheia é o que o Quarto lê para gerar o livro. A tracejada é o que não entra no livro: os exemplos, que o texto cita e o EPUB não inclui; as figuras, que só terão arquivo quando houver a primeira; a capa, cujo `capa.jpg` (e as prévias de `alternativas/`) fica fora do EPUB da KDP (o `_quarto.yml` não tem `epub-cover-image`) e é enviado à parte, na etapa de capa do painel da KDP, e só entra no EPUB de leitura gerado pela linha de comando com `epub-cover-image` (em `_book/com-capa/`) e, na release, pela entrada `capa-do-epub` do modelo central; e a conferência do texto, que roda no CI e não faz parte do livro. O `post-render` do `_quarto.yml` roda o `ajustar-epub.sh` depois de cada geração do EPUB (marco do começo da leitura, para a KDP). Fica de fora quem testa os exemplos (`testes/integracoes/`, em `conteineres/testes.md`) e quem roda a geração no CI (em `sequencias/publicar-depois-do-merge.md`).

@@ -1,6 +1,7 @@
 # Publica a versão do livro depois de cada merge na main (CD): quando o CHANGELOG.md tem uma
-# versão fechada sem tag, cria a tag vX.Y.Z e o release, gera o EPUB e o PDF e anexa os dois ao
-# release. O conteúdo fica no repositório central e chega aqui pela tag v2.
+# versão fechada sem tag, cria a tag vX.Y.Z e o release, gera o EPUB, o EPUB com capa
+# (capa-do-epub, com -com-capa no nome) e o PDF e anexa os três ao release.
+# O conteúdo fica no repositório central e chega aqui pela tag v2.
 name: publicar
 
 on:
@@ -25,5 +26,6 @@ jobs:
     uses: danieldantasdev/claude-code-vertical_marketplace-skills-agents-hooks_personal-toolkit_github-actions_posix-sh-2024/.github/workflows/modelo-livro-quarto.yml@v2
     with:
       pasta: codigos-fontes
+      capa-do-epub: capa/volume-1/capa.jpg
       publicar-release: true
       tag: ${{ needs.publicar.outputs.tag }}
