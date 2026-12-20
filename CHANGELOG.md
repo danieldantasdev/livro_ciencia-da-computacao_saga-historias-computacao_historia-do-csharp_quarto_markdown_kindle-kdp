@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [1.4.0] · Rascunho na KDP - 2026-12-20
+
 ### Adicionado
 
 - Capas alternativas do volume 1 em `codigos-fontes/capa/alternativas/`, lado a lado para a escolha: o "Olá, C#" em código real (clara e em índigo e lilás), o mesmo programa em C# 1.0 e C# 9, o trocadilho com `C`, `C++` e `C++++` (os quatro sinais de mais formam o sustenido; a escolhida é o programa que imprime os três, em índigo e lilás), o desenho técnico do código à execução (clara e escura) e a capa atual guardada; o `gerar-capa.sh` passa a gerar a prévia de uma alternativa (`sh gerar-capa.sh alternativas/NOME`), com a fonte JetBrains Mono (licença OFL 1.1) em `capa/fontes/`; a capa em uso não muda (tarefa #199).
@@ -19,6 +21,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- Documento da publicação na KDP (`documentacoes/publicacao-kdp.md`) atualizado para o rascunho: as regras de palavras-chave e de conteúdo gerado por IA foram relidas na página da KDP, as palavras-chave "Microsoft e Sun" e "compilador Roslyn" saíram (a KDP manda evitar marca que o autor não possui), os trechos desatualizados (autor, figuras, agradecimentos, tamanho da descrição) foram corrigidos e as decisões foram registradas: Amazon.com.br, todos os territórios, KDP Select, DRM, sem ISBN e declaração de texto, capa e figuras como gerados por IA (tarefa #28).
 - A capa do volume 1 passa a ser o trocadilho em forma de programa, em índigo e lilás (ADR003, tarefa #200): um `for` em C# que imprime `C`, `C++` e `C++++`, com os quatro sinais de mais da última saída em destaque, no lugar dos degraus das versões; o `modelo.svg` e o `gerar-capa.sh` passam a ter o mesmo código do volume 2 (só o exemplo de uso do script é do volume 1), a `forma.svg` dá lugar ao `codigo.svg` e o `dados.env` ganha as cores; a capa anterior fica guardada como alternativa `d-degraus-das-versoes`; o PDF abre com a nova capa, o EPUB segue sem a capa dentro e o glossário ganha "Faixa da saga" e "Cor do volume".
 - A fonte "Java Technology: The Early Years" (`sun-1998-java-inicio`), da Sun, passa a apontar para a cópia de agosto de 2003 do Internet Archive, a que a nota já dizia ter sido lida; o endereço original saiu do ar (tarefa #189).
 - No plano das figuras, a figura opcional `nullable-por-adesao` passa a `anulaveis-por-adesao`, porque o `conferir-termos.sh` acusa "nullable" até no nome do arquivo e na referência (tarefa #185).
