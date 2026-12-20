@@ -222,19 +222,9 @@ A proposta das uniões, no `csharplang`, define os tipos de união como estrutur
 
 ### Linha do tempo do capítulo
 
-A @tbl-linha-csharp13-15 reúne os marcos do capítulo.
+A @fig-linha-do-tempo-do-csharp-13-a-15 reúne os marcos do capítulo, com o .NET de cada versão do C# [@csharplang-versoes].
 
-| Data | Marco | Fonte |
-| --- | --- | --- |
-| 9 jul. 2024 | Postagem do C# 13 em prévia, com a atualização sobre os tipos de extensão | [@dollard-2024-csharp-13-previa] |
-| nov. 2024 | C# 13 | [@msl-historia-csharp] |
-| 17 nov. 2025 | Postagem de lançamento do C# 14 | [@wagner-2025-csharp-14] |
-| nov. 2025 | C# 14 | [@msl-historia-csharp] |
-| 2 abr. 2026 | Postagem sobre as uniões em prévia | [@wagner-2026-unioes-csharp-15] |
-| nov. 2026 | C# 15 | [@msl-historia-csharp] |
-| 18 dez. 2026 | Estado do trabalho em andamento no Roslyn | [@roslyn-estado-recursos] |
-
-: Marcos do C# 13, 14 e 15 {#tbl-linha-csharp13-15}
+![Marcos do C# 13, 14 e 15, em ordem de data e sem escala entre os marcos, no estado de 18 de dezembro de 2026. Fonte: elaborada a partir de [@dollard-2024-csharp-13-previa], [@wagner-2025-csharp-14] e [@wagner-2026-unioes-csharp-15] (as postagens), [@roslyn-estado-recursos] (o estado do Roslyn), [@msl-historia-csharp] (as versões e os meses) e [@csharplang-versoes] (os rótulos do .NET).](../figuras/linha-do-tempo-do-csharp-13-a-15.png){#fig-linha-do-tempo-do-csharp-13-a-15 width=70% fig-alt="Linha do tempo vertical com sete marcos, em ordem de data e sem escala: 9 jul. 2024, Postagem do C# 13 em prévia; nov. 2024, C# 13 (.NET 9); 17 nov. 2025, Postagem de lançamento do C# 14; nov. 2025, C# 14 (.NET 10); 2 abr. 2026, Postagem sobre as uniões em prévia; nov. 2026, C# 15 (.NET 11); 18 dez. 2026, Estado do trabalho em andamento no Roslyn."}
 
 ## Exemplos
 

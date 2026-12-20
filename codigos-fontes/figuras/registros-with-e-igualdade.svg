@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1024" width="1000" height="1024">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Registros, with e igualdade por valor</title>
+<desc>Fluxo vertical de três caixas. A caixa ana guarda Ana e Silva. Uma seta, com o rótulo with que troca o Sobrenome por Souza, leva à caixa outra, que guarda Ana e Souza. Outra seta, com o rótulo with que troca o Sobrenome por Silva, leva à caixa igual, que guarda Ana e Silva. Abaixo, a comparação de ana com igual: o operador de igualdade dá True, e os dois são iguais por valor; ReferenceEquals dá False, e são objetos distintos.</desc>
+<rect width="1000" height="1024" fill="#FFFFFF"/>
+<rect x="40" y="40" width="400" height="152" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">ana</text>
+<text x="70" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">(Ana, Silva)</text>
+<rect x="40" y="292" width="400" height="152" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="354" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">outra</text>
+<text x="70" y="410" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">(Ana, Souza)</text>
+<rect x="40" y="544" width="400" height="152" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="606" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">igual</text>
+<text x="70" y="662" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">(Ana, Silva)</text>
+<line x1="240" y1="192" x2="240" y2="266" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="224,262 256,262 240,290" fill="#5B3BB0"/>
+<text x="300" y="254.0" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">with { Sobrenome = &quot;Souza&quot; }</text>
+<line x1="240" y1="444" x2="240" y2="518" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="224,514 256,514 240,542" fill="#5B3BB0"/>
+<text x="300" y="506.0" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">with { Sobrenome = &quot;Silva&quot; }</text>
+<rect x="40" y="744" width="920" height="240" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="806" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Comparando ana e igual</text>
+<text x="70" y="862" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">ana == igual dá True: iguais por valor</text>
+<text x="70" y="906" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">ReferenceEquals(ana, igual) dá False:</text>
+<text x="70" y="950" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">objetos distintos</text>
+</svg>

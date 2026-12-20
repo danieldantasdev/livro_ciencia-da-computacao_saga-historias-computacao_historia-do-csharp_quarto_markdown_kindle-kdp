@@ -104,6 +104,10 @@ No estado de 17 de dezembro de 2026, a Learn diz que o .NET 7 trouxe para a bibl
 
 O efeito prático é descrito pela mesma página. Antes, somar dois números exigia uma sobrecarga do método para cada tipo, como `Add(int, int)` e `Add(float, float)`; agora um único método genérico, restrito a `INumber<T>`, serve aos tipos numéricos reais [@msl-matematica-generica]. A postagem do C# 11 acrescenta que todos os tipos numéricos do .NET implementam as novas interfaces do *namespace* `System.Numerics`, e que os tipos do próprio programa também podem implementá-las [@torgersen-2022-csharp-11].
 
+A @fig-matematica-generica-antes-e-depois mostra o antes e o depois.
+
+![Somar números de tipos diferentes, antes e depois da matemática genérica. Fonte: elaborada a partir de [@msl-matematica-generica; @torgersen-2022-csharp-11] e da saída do programa do capítulo.](../figuras/matematica-generica-antes-e-depois.png){#fig-matematica-generica-antes-e-depois width=85% fig-alt="Duas caixas empilhadas, ligadas por uma seta para baixo, e uma nota. Antes: uma sobrecarga por tipo, Add(int, int), Add(float, float) e uma sobrecarga para cada outro tipo. Depois, em destaque: um método genérico restrito a INumber<T>, que serve a int, a double e a outros tipos numéricos. Nota tracejada: os tipos numéricos do .NET implementam as interfaces de System.Numerics."}
+
 ### O programa da matemática genérica
 
 O programa abaixo tem duas partes. A primeira é uma adaptação do `IMonoid<TSelf>` da postagem, com o nome `IMonoide<TSelf>`, um tipo `Inteiro` que o implementa e um método `SomarTudo` restrito a ele. A segunda é um método `Somar` restrito a `INumber<T>`, chamado com `int` e com `double`. O programa está na pasta `codigos-fontes/codigo/cap14-matematica-generica/`.
@@ -271,20 +275,9 @@ O LDM concluiu também que o compilador pode reordenar a enumeração das coleç
 
 ### Linha do tempo do capítulo
 
-A @tbl-linha-csharp11-12 reúne os marcos do capítulo.
+A @fig-linha-do-tempo-do-csharp-11-e-12 reúne os marcos do capítulo, em escala proporcional ao tempo.
 
-| Data | Marco | Fonte |
-| --- | --- | --- |
-| 4 maio 2020 | Nota do LDM sobre construtores primários e registros posicionais | [@ldm-2020-05-04] |
-| 10 ago. 2021 | Postagem sobre a prévia da matemática genérica no .NET 6 | [@gooding-2021-matematica-generica] |
-| 18 abr. 2022 | Postagem de prévia do C# 11 | [@dollard-2022-csharp-11-previa] |
-| 8 nov. 2022 | Postagem do lançamento do C# 11 | [@torgersen-2022-csharp-11] |
-| 22 fev. 2023 | Nota do LDM que segue com a prévia dos construtores primários | [@ldm-2023-02-22] |
-| 11 abr. 2023 | Postagem de prévia do C# 12 | [@dollard-2023-csharp-12-previa] |
-| 25 set. 2023 | Nota do LDM sobre construtores primários e expressões de coleção | [@ldm-2023-09-25] |
-| 14 nov. 2023 | Postagem do lançamento do C# 12 | [@dollard-2023-csharp-12] |
-
-: Marcos do C# 11 e 12 {#tbl-linha-csharp11-12}
+![Marcos do C# 11 e 12, em escala proporcional ao tempo; o círculo cheio marca uma nota do LDM, e o vazio, uma postagem. Fonte: elaborada a partir de [@ldm-2020-05-04; @ldm-2023-02-22; @ldm-2023-09-25] (as notas do LDM), [@gooding-2021-matematica-generica; @dollard-2022-csharp-11-previa; @torgersen-2022-csharp-11] (as postagens do C# 11) e [@dollard-2023-csharp-12-previa; @dollard-2023-csharp-12] (as postagens do C# 12).](../figuras/linha-do-tempo-do-csharp-11-e-12.png){#fig-linha-do-tempo-do-csharp-11-e-12 width=70% fig-alt="Linha do tempo vertical com oito marcos, em escala proporcional ao tempo, com os textos alternando à esquerda e à direita do eixo. Círculo cheio marca nota do LDM, e círculo vazio marca postagem: 4 maio 2020, Nota do LDM sobre construtores primários; 10 ago. 2021, Postagem sobre a prévia da matemática genérica no .NET 6; 18 abr. 2022, Postagem de prévia do C# 11; 8 nov. 2022, Postagem do lançamento do C# 11; 22 fev. 2023, Nota do LDM sobre a prévia dos construtores primários; 11 abr. 2023, Postagem de prévia do C# 12; 25 set. 2023, Nota do LDM sobre construtores primários e expressões de coleção; 14 nov. 2023, Postagem do lançamento do C# 12."}
 
 ## Exemplos
 

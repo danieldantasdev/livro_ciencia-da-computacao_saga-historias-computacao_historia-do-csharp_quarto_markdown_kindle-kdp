@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 644" width="1000" height="644">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Marcos do C# 7.x</title>
+<desc>Linha do tempo vertical com seis marcos, em ordem de data e sem escala: 24 ago. 2016, Postagem preliminar sobre o C# 7.0; 9 mar. 2017, Postagem final sobre o C# 7.0; mar. 2017, C# 7.0, com o Visual Studio 2017; ago. 2017, C# 7.1; nov. 2017, C# 7.2; maio 2018, C# 7.3.</desc>
+<rect width="1000" height="644" fill="#FFFFFF"/>
+<line x1="340" y1="62" x2="340" y2="584" stroke="#5B3BB0" stroke-width="6"/>
+<circle cx="340" cy="62" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="73" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">24 ago. 2016</text>
+<text x="386" y="73" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem preliminar</text>
+<text x="386" y="117" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">sobre o C# 7.0</text>
+<circle cx="340" cy="184" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="195" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">9 mar. 2017</text>
+<text x="386" y="195" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem final</text>
+<text x="386" y="239" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">sobre o C# 7.0</text>
+<circle cx="340" cy="306" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="317" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">mar. 2017</text>
+<text x="386" y="317" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 7.0, com o</text>
+<text x="386" y="361" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Visual Studio 2017</text>
+<circle cx="340" cy="428" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="439" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">ago. 2017</text>
+<text x="386" y="439" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 7.1</text>
+<circle cx="340" cy="506" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="517" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">nov. 2017</text>
+<text x="386" y="517" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 7.2</text>
+<circle cx="340" cy="584" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="595" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">maio 2018</text>
+<text x="386" y="595" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 7.3</text>
+</svg>

@@ -97,6 +97,10 @@ Rui rui@exemplo.com
 
 O texto das duas primeiras linhas é o que o compilador gera para o registro: a Learn diz que, em tipos de registro, o compilador sintetiza um método `ToString` [@msl-registros]. O programa compila no modo de linguagem do C# 9. No modo do C# 8.0, o compilador o recusa, e entre os erros está o `CS8400`, com a mensagem de que os *setters* somente de inicialização não estão disponíveis no C# 8.0.
 
+A @fig-registros-with-e-igualdade mostra o que o programa faz com `ana`, `outra` e `igual`.
+
+![O que o programa dos registros faz com `ana`, `outra` e `igual`. Fonte: elaborada a partir de [@torgersen-2020-csharp-9] e da saída do programa do capítulo.](../figuras/registros-with-e-igualdade.png){#fig-registros-with-e-igualdade width=70% fig-alt="Fluxo vertical de três caixas. A caixa ana guarda Ana e Silva. Uma seta, com o rótulo with que troca o Sobrenome por Souza, leva à caixa outra, que guarda Ana e Souza. Outra seta, com o rótulo with que troca o Sobrenome por Silva, leva à caixa igual, que guarda Ana e Silva. Abaixo, a comparação de ana com igual: o operador de igualdade dá True, e os dois são iguais por valor; ReferenceEquals dá False, e são objetos distintos."}
+
 ### De `data class` a `record`
 
 A postagem de maio de 2020 mostra como o recurso estava no meio do caminho. O exemplo dela declara `public data class Person`, e o texto diz que a palavra `data` na declaração da classe a marca como registro [@torgersen-2020-csharp-9-previa]. Na postagem de novembro, o mesmo exemplo usa `public record Person` [@torgersen-2020-csharp-9]. A leitura do livro é que a palavra mudou entre o plano e o lançamento, como já aconteceu com os curingas do C# 7 no capítulo 11. A postagem de novembro não diz por que a palavra mudou, e este capítulo não afirma o motivo.
@@ -221,21 +225,15 @@ O programa compila no modo de linguagem do C# 10. No modo do C# 9, o compilador 
 
 A leitura do livro é que a tendência é reduzir a cerimônia: cada passo tira do programa uma parte que não diz o que ele faz. A página de histórico sustenta o sentido geral ao listar a remoção da cerimônia como tema do C# 9 e do C# 10 [@msl-historia-csharp].
 
-A medida da redução, neste exemplo: o antes tem 32 linhas em dois arquivos, 20 no `Program.cs` e 12 no `Mensagens.cs`; o depois tem 19 em três, 8 no `Program.cs`, 2 no `GlobalUsings.cs` e 9 no `Mensagens.cs`.
+A @fig-antes-e-depois-em-linhas mede a redução neste exemplo, arquivo por arquivo.
+
+![Linhas dos programas do capítulo, antes e depois dos recursos do C# 9 e 10, por arquivo. Fonte: elaborada a partir da contagem de linhas dos programas do capítulo; o tema da remoção da cerimônia vem de [@msl-historia-csharp].](../figuras/antes-e-depois-em-linhas.png){#fig-antes-e-depois-em-linhas width=85% fig-alt="Gráfico de barras horizontais agrupadas, com o antes em barra cheia e o depois em barra só com contorno. Program.cs: 20 linhas antes e 8 depois. Mensagens.cs: 12 e 9. GlobalUsings.cs: 0 e 2. Total: 32 e 19."}
 
 ### Linha do tempo do capítulo
 
-A @tbl-linha-csharp9-10 reúne os marcos do capítulo.
+A @fig-linha-do-tempo-do-csharp-9-e-10 reúne os marcos do capítulo.
 
-| Data | Marco | Fonte |
-| --- | --- | --- |
-| 20 maio 2020 | Postagem sobre os planos do C# 9, ainda com `data class` | [@torgersen-2020-csharp-9-previa] |
-| 10 nov. 2020 | Postagem do lançamento do C# 9, já com `record` | [@torgersen-2020-csharp-9] |
-| nov. 2020 | C# 9 | [@msl-historia-csharp] |
-| 8 nov. 2021 | Postagem do lançamento do C# 10 | [@dollard-2021-csharp-10] |
-| nov. 2021 | C# 10 | [@msl-historia-csharp] |
-
-: Marcos do C# 9 e 10 {#tbl-linha-csharp9-10}
+![Marcos do C# 9 e 10, em ordem de data e sem escala entre os marcos. Fonte: elaborada a partir de [@torgersen-2020-csharp-9-previa] (a postagem dos planos), [@torgersen-2020-csharp-9] (a postagem do lançamento do C# 9), [@dollard-2021-csharp-10] (a postagem do C# 10) e [@msl-historia-csharp] (as versões e os meses).](../figuras/linha-do-tempo-do-csharp-9-e-10.png){#fig-linha-do-tempo-do-csharp-9-e-10 width=70% fig-alt="Linha do tempo vertical com cinco marcos, em ordem de data e sem escala: 20 maio 2020, Postagem dos planos do C# 9, ainda com data class; 10 nov. 2020, Postagem do lançamento do C# 9, já com record; nov. 2020, C# 9; 8 nov. 2021, Postagem do lançamento do C# 10; nov. 2021, C# 10."}
 
 ## Exemplos
 

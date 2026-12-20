@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1554" width="1000" height="1554">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Marcos do C# 11 e 12, em escala de tempo</title>
+<desc>Linha do tempo vertical com oito marcos, em escala proporcional ao tempo, com os textos alternando à esquerda e à direita do eixo. Círculo cheio marca nota do LDM, e círculo vazio marca postagem: 4 maio 2020, Nota do LDM sobre construtores primários; 10 ago. 2021, Postagem sobre a prévia da matemática genérica no .NET 6; 18 abr. 2022, Postagem de prévia do C# 11; 8 nov. 2022, Postagem do lançamento do C# 11; 22 fev. 2023, Nota do LDM sobre a prévia dos construtores primários; 11 abr. 2023, Postagem de prévia do C# 12; 25 set. 2023, Nota do LDM sobre construtores primários e expressões de coleção; 14 nov. 2023, Postagem do lançamento do C# 12.</desc>
+<rect width="1000" height="1554" fill="#FFFFFF"/>
+<line x1="500" y1="62.0" x2="500" y2="1415.4500000000003" stroke="#5B3BB0" stroke-width="6"/>
+<circle cx="500" cy="62" r="16" fill="#5B3BB0" stroke="#5B3BB0" stroke-width="6"/>
+<text x="460" y="73" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">4 maio 2020</text>
+<text x="460" y="117" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">Nota do LDM sobre</text>
+<text x="460" y="161" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">construtores primários</text>
+<circle cx="500" cy="548" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="540" y="559" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">10 ago. 2021</text>
+<text x="540" y="603" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem sobre a prévia</text>
+<text x="540" y="647" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">da matemática genérica</text>
+<text x="540" y="691" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">no .NET 6</text>
+<circle cx="500" cy="812" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="460" y="823" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">18 abr. 2022</text>
+<text x="460" y="867" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">Postagem de prévia</text>
+<text x="460" y="911" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">do C# 11</text>
+<circle cx="500" cy="1026" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="540" y="1037" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">8 nov. 2022</text>
+<text x="540" y="1081" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem do lançamento</text>
+<text x="540" y="1125" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do C# 11</text>
+<circle cx="500" cy="1137" r="16" fill="#5B3BB0" stroke="#5B3BB0" stroke-width="6"/>
+<text x="460" y="1148" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">22 fev. 2023</text>
+<text x="460" y="1192" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">Nota do LDM sobre a</text>
+<text x="460" y="1236" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">prévia dos construtores</text>
+<text x="460" y="1280" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">primários</text>
+<circle cx="500" cy="1188" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="540" y="1199" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">11 abr. 2023</text>
+<text x="540" y="1243" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem de prévia</text>
+<text x="540" y="1287" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do C# 12</text>
+<circle cx="500" cy="1363" r="16" fill="#5B3BB0" stroke="#5B3BB0" stroke-width="6"/>
+<text x="460" y="1374" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">25 set. 2023</text>
+<text x="460" y="1418" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">Nota do LDM sobre</text>
+<text x="460" y="1462" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">construtores primários</text>
+<text x="460" y="1506" text-anchor="end" font-size="34" font-weight="400" fill="#1F1535">e expressões de coleção</text>
+<circle cx="500" cy="1415" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="540" y="1426" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">14 nov. 2023</text>
+<text x="540" y="1470" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem do lançamento</text>
+<text x="540" y="1514" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do C# 12</text>
+</svg>
