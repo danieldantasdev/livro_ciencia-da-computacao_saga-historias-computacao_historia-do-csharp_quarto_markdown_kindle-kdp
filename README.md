@@ -37,8 +37,8 @@ As versões depois do texto escrito, até a publicação:
 | v1.1.0 | Diagramas | lançada |
 | v1.2.0 | Verificação de links | lançada |
 | v1.3.0 | Alinhamento com o .NET | lançada |
-| v1.4.0 | Rascunho na KDP | em andamento |
-| v1.5.0 | Publicação em produção | a fazer |
+| v1.4.0 | Rascunho na KDP | lançada |
+| v1.5.0 | Publicação em produção | em andamento |
 
 A v1.4.0 só deixa o livro como rascunho no painel da Amazon KDP, sem publicar; a única publicação de fato é a v1.5.0. Os apêndices são a linha do tempo, os recursos por versão, o glossário e as fontes. A situação "lançada" é a das versões com tag e seção no [CHANGELOG](CHANGELOG.md); "em andamento" é a versão que está em "Agora" no [ROADMAP](ROADMAP.md), onde está o plano completo.
 
