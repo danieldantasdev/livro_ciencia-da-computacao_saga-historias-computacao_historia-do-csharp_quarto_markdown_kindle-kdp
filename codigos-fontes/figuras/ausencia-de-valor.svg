@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1314" width="1000" height="1314">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Como cada linguagem trata a ausência de valor</title>
+<desc>Cinco caixas empilhadas. C#: Tipo de referência anulável (string?) e ?? para o texto de reserva, no C# 8.0, em set. 2019. Java: Optional, classe da biblioteca, presente desde a versão 1.8. Kotlin: String? no sistema de tipos e ?: para o texto de reserva. TypeScript: Versão 2.0, em 22 set. 2016: união com null, no modo --strictNullChecks; no programa, a união é com undefined. Rust: Sem null: o enum Option&lt;T&gt;, com as variantes None e Some(T).</desc>
+<rect width="1000" height="1314" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">C#</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Tipo de referência anulável (string?) e ?? para</text>
+<text x="80" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">o texto de reserva, no C# 8.0, em set. 2019</text>
+<rect x="40" y="286" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="348" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Java</text>
+<text x="80" y="404" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Optional, classe da biblioteca, presente</text>
+<text x="80" y="448" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">desde a versão 1.8</text>
+<rect x="40" y="532" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="594" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Kotlin</text>
+<text x="80" y="650" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">String? no sistema de tipos e ?: para o</text>
+<text x="80" y="694" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">texto de reserva</text>
+<rect x="40" y="778" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="840" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">TypeScript</text>
+<text x="80" y="896" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Versão 2.0, em 22 set. 2016: união com null,</text>
+<text x="80" y="940" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">no modo --strictNullChecks; no programa, a</text>
+<text x="80" y="984" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">união é com undefined</text>
+<rect x="40" y="1068" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="1130" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Rust</text>
+<text x="80" y="1186" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Sem null: o enum Option&lt;T&gt;, com as variantes</text>
+<text x="80" y="1230" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">None e Some(T)</text>
+</svg>

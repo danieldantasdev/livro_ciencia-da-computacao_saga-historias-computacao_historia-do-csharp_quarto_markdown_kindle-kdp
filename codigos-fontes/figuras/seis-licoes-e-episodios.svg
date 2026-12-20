@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1246" width="1000" height="1246">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>As seis lições e o episódio de cada uma</title>
+<desc>Seis caixas empilhadas, uma por lição, com o episódio. 1. Um contrato publicado é difícil de mudar: Episódio: métodos virtuais, exceções e interfaces padrão. 2. Um recurso geral vale mais que um recurso especial: Episódio: o LINQ. 3. O design em aberto muda o resultado: Episódio: nameof, record e tipos de extensão. 4. Uma premissa de design pode envelhecer: Episódio: o dynamic. 5. Corrigir um erro antigo leva anos e passa por avisos: Episódio: o null e o C# 8.0. 6. Abrir o compilador como plataforma deixa as ferramentas fora dele: Episódio: o Roslyn aberto.</desc>
+<rect width="1000" height="1246" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">1. Um contrato publicado é difícil de mudar</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Episódio: métodos virtuais, exceções e interfaces padrão</text>
+<rect x="40" y="232" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="294" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">2. Um recurso geral vale mais que um recurso especial</text>
+<text x="80" y="350" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Episódio: o LINQ</text>
+<rect x="40" y="424" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="486" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">3. O design em aberto muda o resultado</text>
+<text x="80" y="542" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Episódio: nameof, record e tipos de extensão</text>
+<rect x="40" y="616" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="678" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">4. Uma premissa de design pode envelhecer</text>
+<text x="80" y="734" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Episódio: o dynamic</text>
+<rect x="40" y="808" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="870" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">5. Corrigir um erro antigo leva anos e passa por avisos</text>
+<text x="80" y="926" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Episódio: o null e o C# 8.0</text>
+<rect x="40" y="1000" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="1062" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">6. Abrir o compilador como plataforma</text>
+<text x="80" y="1106" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">deixa as ferramentas fora dele</text>
+<text x="80" y="1162" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Episódio: o Roslyn aberto</text>
+</svg>

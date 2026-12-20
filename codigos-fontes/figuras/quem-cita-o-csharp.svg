@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1210" width="1000" height="1210">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Quem cita o C# nas fontes do capítulo</title>
+<desc>Quatro caixas à esquerda, cada uma com uma seta para a caixa do C# à direita, que diz citado nas fontes: a proposta das corrotinas do Kotlin, sobre async/await e yield; a documentação dos genéricos do Kotlin, sobre in e out; a RFC 2394 do Rust, de 30 de março de 2018, sobre async/await; e o anúncio do Rust de 7 de novembro de 2019, sobre async/await estável. Uma quinta caixa tracejada, sem seta, diz que as fontes do capítulo sobre TypeScript e Java não citam o C#.</desc>
+<rect width="1000" height="1210" fill="#FFFFFF"/>
+<rect x="740" y="40" width="220" height="898" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="850" y="483" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">C#</text>
+<text x="850" y="529" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">citado</text>
+<text x="850" y="573" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">nas fontes</text>
+<rect x="40" y="40" width="540" height="202" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Kotlin</text>
+<text x="70" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Proposta das corrotinas:</text>
+<text x="70" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">async/await e yield</text>
+<line x1="580" y1="141" x2="706" y2="141" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="702,125 702,157 734,141" fill="#5B3BB0"/>
+<rect x="40" y="272" width="540" height="202" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="334" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Kotlin</text>
+<text x="70" y="390" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Documentação dos genéricos:</text>
+<text x="70" y="434" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">in e out (variância)</text>
+<line x1="580" y1="373" x2="706" y2="373" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="702,357 702,389 734,373" fill="#5B3BB0"/>
+<rect x="40" y="504" width="540" height="202" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="566" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Rust</text>
+<text x="70" y="622" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">RFC 2394, de 30 mar. 2018:</text>
+<text x="70" y="666" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">sintaxe async/await</text>
+<line x1="580" y1="605" x2="706" y2="605" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="702,589 702,621 734,605" fill="#5B3BB0"/>
+<rect x="40" y="736" width="540" height="202" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="798" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Rust</text>
+<text x="70" y="854" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Anúncio de 7 nov. 2019:</text>
+<text x="70" y="898" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">async/await estável</text>
+<line x1="580" y1="837" x2="706" y2="837" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="702,821 702,853 734,837" fill="#5B3BB0"/>
+<rect x="40" y="968" width="540" height="202" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5" stroke-dasharray="14 12"/>
+<text x="70" y="1030" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">TypeScript e Java</text>
+<text x="70" y="1086" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">As fontes do capítulo</text>
+<text x="70" y="1130" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">não citam o C#</text>
+</svg>

@@ -18,6 +18,10 @@ O que o Roslyn mudou para as ferramentas está na página do SDK (*software deve
 
 Para o Visual Studio, o tutorial de analisadores da Learn descreve a divisão de trabalho assim: a plataforma de compiladores fornece o arcabouço que roda a análise enquanto a pessoa escreve o código, e fornece também os recursos de interface do Visual Studio para corrigi-lo, como os sublinhados no editor, a lista de erros, as sugestões da lâmpada e a prévia das correções [@msl-tutorial-analisador]. A leitura do livro é que essas duas páginas sugerem que parte da inteligência do editor passou a vir do próprio compilador, e que por isso analisadores e geradores são extensões do compilador. As fontes do capítulo não descrevem as ferramentas anteriores ao Roslyn.
 
+A @fig-roslyn-e-as-ferramentas mostra o que o Roslyn oferece às ferramentas e onde ficam as extensões do compilador.
+
+![Do Roslyn às ferramentas e às extensões do compilador; a caixa tracejada das extensões, analisadores e geradores, é leitura do livro. Fonte: elaborada a partir de [@msl-historia-csharp] (o Roslyn e o C# 6.0) e [@msl-roslyn-sdk] (o modelo de código e os recursos do ambiente).](../figuras/roslyn-e-as-ferramentas.png){#fig-roslyn-e-as-ferramentas width=70% fig-alt="Quatro caixas: o Roslyn, lançado com o C# 6.0 em julho de 2015, uma seta para o modelo de código que só o compilador constrói, uma seta para os recursos do ambiente (IntelliSense, refatoração, renomeação inteligente, busca de referências e navegação até a definição); e, separada e tracejada, as extensões do compilador, que são leitura do livro: analisadores e geradores."}
+
 ### Analisadores e correções de código
 
 Segundo a página do SDK, um analisador entende a sintaxe e a semântica do código e detecta práticas que merecem correção; uma correção de código (*code fix*) oferece uma ou mais correções para os erros que os analisadores ou o compilador apontam. As duas peças costumam vir juntas, num só projeto, e usam análise estática: não executam o código nem oferecem os benefícios de um teste [@msl-roslyn-sdk].
@@ -239,6 +243,10 @@ A página do SDK da Learn resume a ideia como metaprogramação em tempo de comp
 
 A primeira forma dos geradores foi depois substituída. O documento do repositório do Roslyn sobre geradores incrementais diz, no resumo e no estado de 18 de dezembro de 2026, que a nova interface substitui a primeira, a dos geradores da versão 1, e que as metas são um desenho em etapas mais finas, escala para projetos de grande porte, como o Roslyn e o CoreCLR (o ambiente de execução do .NET), no Visual Studio e reaproveitamento de resultados entre as etapas [@github-geradores-incrementais]. A página da Learn sobre a interface `IIncrementalGenerator` acrescenta que o compilador controla o tempo de vida do gerador, e que por isso o estado não deve ficar guardado nele [@msl-iincrementalgenerator].
 
+A @fig-analisador-correcao-e-gerador compara as três peças.
+
+![O analisador, a correção de código e o gerador de código-fonte. Fonte: elaborada a partir de [@msl-roslyn-sdk] (o analisador e a correção de código) e [@carter-2020-geradores] (o gerador).](../figuras/analisador-correcao-e-gerador.png){#fig-analisador-correcao-e-gerador width=85% fig-alt="Três caixas empilhadas. Analisador: Entende a sintaxe e a semântica e detecta práticas que merecem correção; análise estática, sem executar o código. Correção de código: Oferece correções para os erros que os analisadores ou o compilador apontam. Gerador de código-fonte: Roda durante a compilação: recebe um objeto Compilation e gera arquivos de código C# que entram nessa compilação."}
+
 ### O programa do gerador
 
 O programa abaixo escreve um gerador incremental que, para cada classe marcada com um atributo, gera um membro estático com o nome da classe e de suas propriedades. O `Main` roda o gerador sobre um trecho de código. O exemplo está na pasta `codigos-fontes/codigo/cap16-gerador/`.
@@ -371,15 +379,9 @@ O programa compila no modo de linguagem do C# 14. O gerador guarda só constante
 
 ### Três ambientes
 
-A @tbl-ambientes reúne, para cada ambiente, o fabricante e o marco que a fonte dá.
+A @fig-tres-ambientes mostra, para cada ambiente, o fabricante e o marco que a fonte dá.
 
-| Ambiente | Fabricante | Marco dado pela fonte | Fonte |
-| --- | --- | --- | --- |
-| Visual Studio | Microsoft | C# 1.0 com o Visual Studio .NET 2002, em jan. 2002; C# 6.0 com o Visual Studio 2015, em jul. 2015 | [@msl-historia-csharp] |
-| Visual Studio Code com o C# Dev Kit | Microsoft | prévia em 6 jun. 2023; disponibilidade geral em 4 out. 2023 | [@heuer-2023-csharp-dev-kit; @breiding-2023-csharp-dev-kit] |
-| Rider | JetBrains | Rider 2017.1 em disponibilidade geral (RTM, *release to manufacturing*, liberação para fabricação) em 3 ago. 2017 | [@jetbrains-2017-rider] |
-
-: Os três ambientes comparados {#tbl-ambientes}
+![Os três ambientes de desenvolvimento, com o fabricante e o marco que a fonte dá; o marco do Visual Studio é o do C#. Fonte: elaborada a partir de [@msl-historia-csharp] (o Visual Studio), [@heuer-2023-csharp-dev-kit; @breiding-2023-csharp-dev-kit] (o C# Dev Kit) e [@jetbrains-2017-rider] (o Rider).](../figuras/tres-ambientes.png){#fig-tres-ambientes width=85% fig-alt="Três caixas com o mesmo peso. Visual Studio: Fabricante: Microsoft C# 1.0 com o Visual Studio .NET 2002, em jan. 2002 C# 6.0 com o Visual Studio 2015, em jul. 2015. Visual Studio Code com o C# Dev Kit: Fabricante: Microsoft Prévia em 6 jun. 2023; disponibilidade geral em 4 out. 2023. Rider: Fabricante: JetBrains Rider 2017.1 em disponibilidade geral, em 3 ago. 2017."}
 
 O marco do Visual Studio é o do C#, porque as fontes do capítulo não dão a data de lançamento do Visual Studio como produto, só as versões com que o C# saiu; os marcos dos outros dois são os do próprio produto.
 
@@ -391,28 +393,13 @@ A página da Learn sobre o C# Dev Kit diz que ele se compõe da extensão de C#,
 
 Quanto à licença, a mesma página diz que ela segue o modelo do Visual Studio: gratuita para pessoas físicas, para o meio acadêmico e para código aberto, e, para organizações, incluída nas assinaturas Professional e Enterprise do Visual Studio e no GitHub Codespaces, no estado de 18 de dezembro de 2026 [@msl-csharp-dev-kit].
 
-O Rider é da JetBrains. A postagem de 3 de agosto de 2017, assinada com o apelido `gorohoroh`, anunciou o Rider 2017.1 em disponibilidade geral e o descreve como um ambiente .NET multiplataforma, para Windows, macOS e Linux, que combina o ReSharper com a base do IntelliJ IDEA, com mais de duas mil inspeções de código ao vivo, somadas todas as linguagens que ele cobre, e mais de quinhentas refatorações, números de 2017 [@jetbrains-2017-rider]. Em 2017, a licença era por assinatura, e a postagem listava grupos que a recebiam gratuitamente, como estudantes e projetos de código aberto sem fins comerciais [@jetbrains-2017-rider]. Por ser a descrição do próprio fabricante, os números são os que ele divulgou. As fontes do capítulo não dizem qual é o papel do Roslyn no Rider nem no Visual Studio Code.
+O Rider é da JetBrains. A postagem de 3 de agosto de 2017, assinada com o apelido `gorohoroh`, anunciou o Rider 2017.1 em disponibilidade geral (RTM, *release to manufacturing*, liberação para fabricação) e o descreve como um ambiente .NET multiplataforma, para Windows, macOS e Linux, que combina o ReSharper com a base do IntelliJ IDEA, com mais de duas mil inspeções de código ao vivo, somadas todas as linguagens que ele cobre, e mais de quinhentas refatorações, números de 2017 [@jetbrains-2017-rider]. Em 2017, a licença era por assinatura, e a postagem listava grupos que a recebiam gratuitamente, como estudantes e projetos de código aberto sem fins comerciais [@jetbrains-2017-rider]. Por ser a descrição do próprio fabricante, os números são os que ele divulgou. As fontes do capítulo não dizem qual é o papel do Roslyn no Rider nem no Visual Studio Code.
 
 As fontes dos três ambientes são do fabricante de cada um, e cada uma descreve o produto pelo que ele quer destacar. Por isso a comparação lista o que cada fonte afirma, não ordena os três e não diz qual é o melhor. A escolha de um ambiente depende do sistema operacional, da licença, do tipo de projeto e do hábito de quem programa, e o capítulo não decide isso por ninguém.
 
 ### O que fica no volume 2
 
 O SDK do .NET e a CLI (*command-line interface*, interface de linha de comando) `dotnet`, que os exemplos deste capítulo usam para compilar e rodar, ficam para o volume 2 da saga, previsto e ainda não publicado. Neste capítulo, o `dotnet run` aparece só como o comando que roda cada exemplo.
-
-### Linha do tempo do capítulo
-
-A @tbl-linha-ferramentas reúne os marcos, na ordem das datas das fontes.
-
-| Data | Marco | Fonte |
-| --- | --- | --- |
-| jan. 2002 | C# 1.0, com o Visual Studio .NET 2002 | [@msl-historia-csharp] |
-| jul. 2015 | C# 6.0, com o Visual Studio 2015 e o lançamento do Roslyn | [@msl-historia-csharp] |
-| 3 ago. 2017 | Rider 2017.1 em disponibilidade geral | [@jetbrains-2017-rider] |
-| 29 abr. 2020 | Primeira prévia dos geradores de código-fonte | [@carter-2020-geradores] |
-| 6 jun. 2023 | Prévia do C# Dev Kit | [@heuer-2023-csharp-dev-kit] |
-| 4 out. 2023 | C# Dev Kit em disponibilidade geral | [@breiding-2023-csharp-dev-kit] |
-
-: Marcos das ferramentas de C# {#tbl-linha-ferramentas}
 
 ## Exemplos
 
