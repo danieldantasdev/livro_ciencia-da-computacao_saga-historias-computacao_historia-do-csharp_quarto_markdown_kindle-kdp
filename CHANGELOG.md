@@ -27,6 +27,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- O teste do Kotlin do capítulo 18, que falhava de vez em quando no CI, mostra agora o código de saída e as últimas linhas da saída do `docker` quando falha, e o `Dockerfile` do exemplo tenta de novo cada download, porque a causa mais provável, não confirmada, é uma queda de rede na construção da imagem (tarefa #169).
 - O verbete Delphi do apêndice C passa a dar o lançamento de 14 de fevereiro de 1995, segundo a Embarcadero, como o capítulo 2 e o glossário; antes dizia que não havia data confirmada (tarefa #166).
 - A frase do capítulo 1 sobre a plataforma deixa de pôr a expansão do CLR dentro de outro parêntese (tarefa #166).
 
