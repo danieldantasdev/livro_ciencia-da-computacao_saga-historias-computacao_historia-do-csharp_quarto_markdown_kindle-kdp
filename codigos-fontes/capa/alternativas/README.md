@@ -1,6 +1,6 @@
 # Capas alternativas do volume 1
 
-Para a troca da capa, as variantes ficam lado a lado, para o Daniel escolher. A escolhida é a **B, o trocadilho**, na versão em índigo e lilás, ajustada a pedido do Daniel: o `C` grande com os quatro sinais de mais saiu, e a capa ficou só com o código, um programinha que executa `C`, `C++` e `C++++` e dá o foco na última saída (`b4-trocadilho-programa-roxa`). A capa em uso continua sendo a dos degraus das versões do C# (`d-degraus-atual`), gerada pelo `modelo.svg` e pelo `volume-1/`; trocar uma variante pela capa de verdade é uma tarefa à parte (#200), que passa o desenho escolhido para o modelo e registra a decisão.
+Na troca da capa, o Daniel pediu as variantes lado a lado para escolher. A escolhida é a **B, o trocadilho**, na versão em índigo e lilás, ajustada a pedido dele: o `C` grande com os quatro sinais de mais saiu, e a capa ficou só com o código, um programa que executa `C`, `C++` e `C++++` e dá o foco na última saída (`b4-trocadilho-programa-roxa`). Ela virou a capa do volume 1 (ADR003) e é gerada pelo `modelo.svg`; as outras, inclusive a versão clara (`b5`) e a capa anterior (`d`), ficam aqui, versionadas, para uma troca futura sem refazer o trabalho. Todas têm 1600 x 2560 px.
 
 | Arquivo | O que mostra | Fundo | Situação |
 | --- | --- | --- | --- |
@@ -10,11 +10,11 @@ Para a troca da capa, as variantes ficam lado a lado, para o Daniel escolher. A 
 | `b-trocadilho-clara` | `C`, `C++` e `C++++`; quatro sinais de mais encostados formam o sustenido de `C#` ao lado de um `C` grande | off-white `#F7F4EC` | Descartada: o `C` grande com os quatro sinais de mais saiu da capa |
 | `b2-trocadilho-roxa` | A mesma ideia, em índigo e lilás | índigo `#1A0F3D` | Descartada: o `C` grande com os quatro sinais de mais saiu da capa |
 | `b3-trocadilho-solto-roxa` | O mesmo trocadilho com os quatro sinais de mais separados, em grade de dois por dois | índigo `#1A0F3D` | Descartada: o `C` grande com os quatro sinais de mais saiu da capa |
-| `b4-trocadilho-programa-roxa` | Um programa em C# de oito linhas, tipado, com `const string maisMais = "++";` e `string nome = "C";`, que imprime `nome` e acrescenta `maisMais` a cada volta; o `dotnet run` mostra `C`, `C++` e `C++++`, com a última saída em destaque e o comentário "quatro + formam o sustenido" | índigo `#1A0F3D` | Escolhida (será a capa; a troca é da tarefa seguinte) |
+| `b4-trocadilho-programa-roxa` | Um programa em C# de oito linhas, tipado, com `const string maisMais = "++";` e `string nome = "C";`, que imprime `nome` e acrescenta `maisMais` a cada volta; o `dotnet run` mostra `C`, `C++` e `C++++`, com a última saída em destaque e o comentário "quatro + formam o sustenido" | índigo `#1A0F3D` | Escolhida (é a capa em uso; o modelo gera a mesma imagem, byte a byte) |
 | `b5-trocadilho-programa-clara` | A mesma capa, em off-white e roxo | off-white `#F7F4EC` | Alternativa: a versão clara da escolhida |
 | `c-desenho-tecnico` | Cinco faixas empilhadas (código-fonte C#, árvore sintática, Roslyn, IL e execução no .NET), com as chaves de compilação e de execução | índigo `#1A0F3D` | Alternativa |
 | `c2-desenho-tecnico-clara` | O mesmo desenho, em off-white e roxo | off-white `#F7F4EC` | Alternativa |
-| `d-degraus-atual` | Os degraus das versões do C# (1.0 a 15), a capa em uso | degradê índigo | Capa em uso |
+| `d-degraus-das-versoes` | A capa anterior: os degraus das versões do C# (1.0 a 15), em âmbar, com tipografia sobre degradê índigo (ADR001) | degradê índigo `#2B1660`, `#1A0F3D` e `#0F0826` | Alternativa; foi a capa em uso até 20/12/2026 |
 
 Cada variante tem o SVG (`NOME.svg`) e a prévia (`NOME.jpg`, 1600 x 2560 px). Não há imagem de terceiros: tudo é desenhado em SVG, com as fontes da pasta `../fontes/` (Source Serif 4, Inter e JetBrains Mono, todas OFL 1.1), e por isso a pasta não tem arquivo de créditos. O roxo do miolo `#5B3BB0` é a cor de família nas capas claras; nas escuras o destaque é o lilás `#B794F6`.
 
@@ -28,6 +28,10 @@ sh gerar-capa.sh alternativas/b-trocadilho-clara
 ```
 
 O script exige macOS (`qlmanage` e `sips`). Os SVG apontam para as fontes de `../fontes/` por caminho relativo, e o script as embute antes de exportar; aberto direto no navegador, o SVG só mostra a fonte certa se o navegador achar `../fontes/`.
+
+## Para trocar a capa em uso
+
+Uma alternativa vira a capa de verdade passando o conteúdo dela para o `codigo.svg` e as cores para o `dados.env` do volume, por uma tarefa própria e um ADR que substitua o [ADR003](../../../documentacoes/registros-de-decisao-de-arquitetura/ADR003-capa-de-codigo-real.md). Trocar a capa já enviada à KDP é porta sem volta (veja `documentacoes/publicacao-kdp.md`).
 
 ## O programa das variantes de código
 
