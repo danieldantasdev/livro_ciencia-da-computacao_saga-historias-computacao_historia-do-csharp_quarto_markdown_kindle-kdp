@@ -82,7 +82,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Tipo que representa uma referência a um método com uma assinatura. Base dos eventos no C#. Grafia `delegado`, do inglês *delegate*
 
 **Delphi**
-:   Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Sem data de lançamento confirmada nas fontes do livro
+:   Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Lançado em 14 de fevereiro de 1995, segundo a Embarcadero, que é fonte interessada; detalhado no capítulo 2
 
 **diretiva `global using`**
 :   Diretiva `using` que vale para o projeto inteiro, do C# 10
