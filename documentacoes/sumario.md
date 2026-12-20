@@ -15,7 +15,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | 3 | O projeto COOL, a equipe e as decisões de design iniciais | Parte II | ~25 | 01/02/2027 | 05/02/2027 | v0.3.0 · Parte II |
 | 4 | C# 1.0, o anúncio de 2000 e a padronização ECMA/ISO | Parte II | ~25 | 08/02/2027 | 12/02/2027 | v0.3.0 · Parte II |
 | 5 | C# 2.0: generics, iteradores, tipos anuláveis | Parte III | ~30 | 22/02/2027 | 05/03/2027 | v0.4.0 · Parte III |
-| 6 | C# 3.0: LINQ, lambdas, métodos de extensão | Parte III | ~35 | 08/03/2027 | 19/03/2027 | v0.4.0 · Parte III |
+| 6 | C# 3.0: LINQ, expressões lambda, métodos de extensão | Parte III | ~35 | 08/03/2027 | 19/03/2027 | v0.4.0 · Parte III |
 | 7 | C# 4.0: dynamic, argumentos nomeados, variância | Parte III | ~25 | 22/03/2027 | 26/03/2027 | v0.4.0 · Parte III |
 | 8 | C# 5.0: async/await | Parte III | ~30 | 29/03/2027 | 09/04/2027 | v0.4.0 · Parte III |
 | 9 | Roslyn, o compilador como serviço, e o C# 6 | Parte IV | ~30 | 03/05/2027 | 14/05/2027 | v0.5.0 · Parte IV |
@@ -23,7 +23,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | 11 | C# 7.x: tuplas, pattern matching, ref e Span | Parte IV | ~30 | 24/05/2027 | 04/06/2027 | v0.5.0 · Parte IV |
 | 12 | C# 8: tipos de referência anuláveis e async streams | Parte V | ~30 | 07/06/2027 | 18/06/2027 | v0.6.0 · Parte V |
 | 13 | C# 9 e 10: records, top-level statements, global usings | Parte V | ~30 | 21/06/2027 | 02/07/2027 | v0.6.0 · Parte V |
-| 14 | C# 11 e 12: raw strings, generic math, primary constructors | Parte V | ~30 | 05/07/2027 | 16/07/2027 | v0.6.0 · Parte V |
+| 14 | C# 11 e 12: raw strings, matemática genérica, primary constructors | Parte V | ~30 | 05/07/2027 | 16/07/2027 | v0.6.0 · Parte V |
 | 15 | C# 13, 14 e 15: o presente e o que está em discussão | Parte V | ~25 | 19/07/2027 | 23/07/2027 | v0.6.0 · Parte V |
 | 16 | Ferramentas: Visual Studio, VS Code, Rider, analyzers | Parte VI | ~25 | 26/07/2027 | 30/07/2027 | v0.7.0 · Parte VI |
 | 17 | Pessoas e comunidade | Parte VI | ~20 | 02/08/2027 | 06/08/2027 | v0.7.0 · Parte VI |
@@ -114,12 +114,12 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 - Fontes a pesquisar: Notas de versão do C# 2.0, especificação do C# 2.0, artigos do time de design, dotnet/csharplang (histórico).
 - Fronteira: Mudanças do CLR para generics ficam no volume 2.
 
-### Capítulo 6. C# 3.0: LINQ, lambdas, métodos de extensão
+### Capítulo 6. C# 3.0: LINQ, expressões lambda, métodos de extensão
 
 - Páginas: ~35. Cronograma: 08/03/2027 a 19/03/2027.
 - Arquivo: `codigos-fontes/capitulos/06-csharp-3.qmd`
 - Objetivos de aprendizagem:
-  - Reconstruir como lambdas, métodos de extensão, inferência de tipo (`var`) e árvores de expressão levaram ao LINQ.
+  - Reconstruir como expressões lambda, métodos de extensão, inferência de tipo (`var`) e árvores de expressão levaram ao LINQ.
   - Explicar a sintaxe de consulta e a sintaxe de método do LINQ, com exemplos executáveis.
   - Situar o LINQ frente à programação funcional e às consultas em SQL.
 - Fontes a pesquisar: Notas de versão do C# 3.0, especificação do C# 3.0, artigos e palestras de Hejlsberg e Mads Torgersen sobre o LINQ.
@@ -189,7 +189,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Explicar os tipos de referência anuláveis (*nullable reference types*), o problema que resolvem e como se adota em código existente.
   - Descrever `IAsyncEnumerable<T>` e `await foreach`, além de índices, intervalos e métodos de interface padrão.
   - Discutir a decisão de design de tornar a anulabilidade um aviso e não um erro.
-- Fontes a pesquisar: Notas de versão do C# 8.0, propostas e notas do LDM, documentação de nullable reference types.
+- Fontes a pesquisar: Notas de versão do C# 8.0, propostas e notas do LDM, documentação de *nullable reference types*.
 
 ### Capítulo 13. C# 9 e 10: records, top-level statements, global usings
 
@@ -201,7 +201,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Discutir a tendência de reduzir a cerimônia do código, com exemplos antes e depois.
 - Fontes a pesquisar: Notas de versão do C# 9.0 e 10, propostas em dotnet/csharplang, notas do LDM.
 
-### Capítulo 14. C# 11 e 12: raw strings, generic math, primary constructors
+### Capítulo 14. C# 11 e 12: raw strings, matemática genérica, primary constructors
 
 - Páginas: ~30. Cronograma: 05/07/2027 a 16/07/2027.
 - Arquivo: `codigos-fontes/capitulos/14-csharp-11-12.qmd`
