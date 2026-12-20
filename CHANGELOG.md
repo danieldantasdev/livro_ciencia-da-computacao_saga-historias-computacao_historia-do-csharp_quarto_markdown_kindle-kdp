@@ -6,6 +6,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+### Adicionado
+
+- EPUB com a capa dentro, só para ler em qualquer leitor: `quarto render --to epub --profile com-capa` gera `A-História-do-C---da-Origem-ao-Presente-com-capa.epub` em `_book/com-capa/`. O EPUB que vai à KDP continua sem a capa dentro, e o `publicacao-kdp.md` diz qual dos dois enviar; o EPUB com capa não vai na release (tarefa #204).
+
 ## [1.4.0] · Rascunho na KDP - 2026-12-20
 
 ### Adicionado
