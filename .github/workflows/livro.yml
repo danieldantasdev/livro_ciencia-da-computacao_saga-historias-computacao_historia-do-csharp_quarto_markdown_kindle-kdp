@@ -5,6 +5,13 @@ name: livro
 on:
   pull_request:
 
+# Um commit novo no PR cancela a execução anterior do mesmo PR, para não gastar a cota de Actions. Este
+# workflow só roda em pull_request, e por isso o cancelamento nunca atinge uma execução da main (a publicação
+# é do publicar.yml, que não cancela).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 # O modelo pede contents: write para poder anexar ao release; aqui ele só gera o artefato.
 permissions:
   contents: write
