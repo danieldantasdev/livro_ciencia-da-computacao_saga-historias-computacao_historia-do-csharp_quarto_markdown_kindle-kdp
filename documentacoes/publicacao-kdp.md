@@ -32,7 +32,7 @@ Título e subtítulo são os da capa ("A História do C#" e "da Origem ao Presen
 
 ## Descrição da página
 
-Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem cerca de 2.610 caracteres (conferido em 20/12/2026), e o painel mostra o limite de 4.000. Os títulos das seções ("O que você vai encontrar", "O que o livro faz de diferente" e "Para quem é") vão em negrito pela barra de formatação do campo.
+Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem cerca de 2.620 caracteres (conferido em 20/12/2026), e o painel mostra o limite de 4.000. Os títulos das seções ("O que você vai encontrar", "O que o livro faz de diferente" e "Para quem é") vão em negrito pela barra de formatação do campo.
 
 > Quem escreve em C# usa, todo dia, decisões que alguém tomou antes: a sintaxe que parece natural, os recursos que chegaram versão após versão, o compilador que aceita ou recusa o que se digita. Poucas vezes a pessoa pergunta por que o C# é assim. Este livro faz essa pergunta e responde a ela com fontes, do mundo que existia antes da linguagem até o presente.
 >
@@ -42,7 +42,7 @@ Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem ce
 >
 > Parte II, Nascimento. O projeto COOL, a equipe e as primeiras decisões de design, o C# 1.0, o anúncio de 2000 e a padronização na Ecma e na ISO.
 >
-> Parte III, A linguagem amadurece. O C# 2.0 a 5.0: genéricos, iteradores, tipos de valor anuláveis, LINQ, lambdas, métodos de extensão, `dynamic`, argumentos nomeados, variância e programação assíncrona (`async` e `await`).
+> Parte III, A linguagem amadurece. O C# 2.0 a 5.0: genéricos, iteradores, tipos de valor anuláveis, LINQ, expressões lambda, métodos de extensão, `dynamic`, argumentos nomeados, variância e programação assíncrona (`async` e `await`).
 >
 > Parte IV, Roslyn e a abertura. O compilador como serviço, o C# 6, o design em aberto no GitHub (as reuniões de design da linguagem, o repositório `csharplang` e as propostas da comunidade) e o C# 7.x: tuplas, correspondência de padrões, `ref` e `Span<T>`.
 >

@@ -20,7 +20,7 @@ Regras: citar fonte primária sempre que existir; afirmação sobre pessoas só 
 | --- | --- | --- | --- |
 | "What's new in C#" (uma página por versão) | Microsoft Learn | 4 a 15, apêndice B | a verificar |
 | "C# version history" (histórico de versões) | Microsoft Learn | 1, apêndices A e B | a verificar |
-| Documentação de nullable reference types, records, pattern matching, async/await | Microsoft Learn | 11 a 14 | a verificar |
+| Documentação de *nullable reference types*, records, pattern matching, async/await | Microsoft Learn | 11 a 14 | a verificar |
 | Blog do .NET | devblogs.microsoft.com/dotnet | 8 a 15 | a verificar |
 | Documentação do Roslyn e das APIs de compilador | Microsoft Learn; repositório dotnet/roslyn | 9, 16 | a verificar |
 
