@@ -16,18 +16,20 @@ A página de histórico de versões da Microsoft Learn dá o C# 7.0 como lançad
 
 Segundo Mads Torgersen, o C# 7.0 trouxe foco em consumo de dados, simplificação do código e desempenho, e talvez os maiores recursos fossem as tuplas e a correspondência de padrões [@torgersen-2017-csharp7]. A página de histórico lista os recursos da versão 7.0: variáveis `out`, tuplas e desconstrução, correspondência de padrões, funções locais, mais membros com corpo de expressão, `ref` locais e `ref` de retorno, além de descartes (*discards*), literais binários, separadores de dígitos e expressões `throw` [@msl-historia-csharp].
 
-O C# 7.1 foi a primeira versão pontual (*point release*) da linguagem, segundo a página, e trouxe um elemento de configuração para escolher a versão da linguagem [@msl-historia-csharp]. A leitura do livro é que esse elemento corresponde à propriedade `LangVersion` do arquivo de projeto. A @tbl-versoes-7 resume as quatro versões.
+O C# 7.1 foi a primeira versão pontual (*point release*) da linguagem, segundo a página, e trouxe um elemento de configuração para escolher a versão da linguagem [@msl-historia-csharp]. A leitura do livro é que esse elemento corresponde à propriedade `LangVersion` do arquivo de projeto. A @fig-linha-do-tempo-do-csharp-7 reúne as datas, e a @tbl-versoes-7 resume as quatro versões, com a versão do Visual Studio e algumas novidades.
 
-| Versão | Lançamento | Novidades listadas na página de histórico |
+![Marcos do C# 7.x, em ordem de data e sem escala entre os marcos. Fonte: elaborada a partir de [@torgersen-2016-csharp7-previa] (a postagem preliminar), [@torgersen-2017-csharp7] (a postagem final) e [@msl-historia-csharp] (as versões e os meses).](../figuras/linha-do-tempo-do-csharp-7.png){#fig-linha-do-tempo-do-csharp-7 width=70% fig-alt="Linha do tempo vertical com seis marcos, em ordem de data e sem escala: 24 ago. 2016, Postagem preliminar sobre o C# 7.0; 9 mar. 2017, Postagem final sobre o C# 7.0; mar. 2017, C# 7.0, com o Visual Studio 2017; ago. 2017, C# 7.1; nov. 2017, C# 7.2; maio 2018, C# 7.3."}
+
+| Versão | Visual Studio | Novidades listadas na página de histórico |
 | --- | --- | --- |
-| 7.0 | Março de 2017 | Tuplas, correspondência de padrões, funções locais, `ref` locais |
-| 7.1 | Agosto de 2017 | `Main` assíncrono, literal `default`, nomes de tuplas inferidos |
-| 7.2 | Novembro de 2017 | `readonly struct`, `in`, `ref readonly`, `ref struct` |
-| 7.3 | Maio de 2018 | Desempenho de código seguro, `==` e `!=` em tuplas |
+| 7.0 | Visual Studio 2017 | Tuplas, correspondência de padrões, funções locais, `ref` locais |
+| 7.1 | Visual Studio 2017, versão 15.3 | `Main` assíncrono, literal `default`, nomes de tuplas inferidos |
+| 7.2 | Visual Studio 2017, versão 15.5 | `readonly struct`, `in`, `ref readonly`, `ref struct` |
+| 7.3 | Visual Studio 2017, versão 15.7 | Desempenho de código seguro, `==` e `!=` em tuplas |
 
 : Versões 7.x do C# e algumas novidades {#tbl-versoes-7}
 
-Fonte da tabela: [@msl-historia-csharp]. A coluna de novidades é uma seleção do livro, e a página lista mais itens em cada versão. O arquivo de histórico de versões do `csharplang` associa o C# 7.1 ao Visual Studio 2017 versão 15.3, o 7.2 à 15.5 e o 7.3 à 15.7, e lista os recursos de cada uma, sem datas de calendário [@csharplang-versoes]. O capítulo não consultou as propostas de cada recurso nem as notas de versão da época.
+Fonte da tabela: [@msl-historia-csharp] para o C# 7.0 e as novidades, e [@csharplang-versoes] para a versão do Visual Studio do C# 7.1, 7.2 e 7.3. A coluna de novidades é uma seleção do livro, e a página lista mais itens em cada versão. O arquivo de histórico de versões do `csharplang` lista os recursos de cada uma, sem datas de calendário [@csharplang-versoes]. O capítulo não consultou as propostas de cada recurso nem as notas de versão da época.
 
 ### Variáveis `out` declaradas na chamada
 
@@ -284,6 +286,10 @@ Soma da pilha: 24
 Ano: 2017
 ```
 
+A @fig-visao-sobre-um-vetor mostra o vetor depois de `Dobrar` e a visão que o `Span<int>` abre sobre ele.
+
+![O vetor `numeros` depois de `Dobrar` e o `Span<int>` sobre as posições 2 a 4. Fonte: elaborada a partir de [@msl-memoria-spans] e da saída do programa do capítulo.](../figuras/visao-sobre-um-vetor.png){#fig-visao-sobre-um-vetor width=85% fig-alt="Vetor de seis caixas, depois de Dobrar, com os valores 1, 2, 6, 8, 10 e 6. Uma moldura grossa cobre as caixas das posições 2 a 4, de valores 6, 8 e 10. Abaixo dela, o rótulo: Span<int> sobre as posições 2 a 4, new Span<int>(numeros, 2, 3), visão, sem cópia do buffer."}
+
 A alteração do trecho aparece no vetor original, o que mostra que o `Span<int>` é uma visão, e não uma cópia. O programa compila no modo do C# 7.2 e é recusado nos modos do C# 7.1, do C# 7.0 e do C# 6.0, com a mensagem de que o recurso `ref structs` (estruturas `ref`) não está disponível; os códigos de erro são `CS8302`, `CS8107` e `CS8059`. Se um campo `Span<int>` for declarado em uma classe, o compilador o recusa com o erro `CS8345`.
 
 ### O ganho de desempenho
@@ -295,21 +301,6 @@ A versão 7.3 reuniu dois temas: segundo a página de histórico, um deles foi d
 ### O que veio depois
 
 O C# 7.1 também permitiu um ponto de entrada assíncrono (`async Main`) [@msl-historia-csharp]. Segundo o capítulo 8, o `Main` não podia ser assíncrono na época do C# 5.0. O próximo capítulo abre a Parte V com o C# 8.0.
-
-### Linha do tempo do capítulo
-
-A @tbl-linha-csharp7 reúne os marcos do capítulo.
-
-| Data | Marco | Fonte |
-| --- | --- | --- |
-| 24 ago. 2016 | Postagem preliminar sobre o C# 7.0 | [@torgersen-2016-csharp7-previa] |
-| 9 mar. 2017 | Postagem final sobre o C# 7.0 | [@torgersen-2017-csharp7] |
-| mar. 2017 | C# 7.0, com o Visual Studio 2017 | [@msl-historia-csharp] |
-| ago. 2017 | C# 7.1 | [@msl-historia-csharp] |
-| nov. 2017 | C# 7.2, com o `ref struct` | [@msl-historia-csharp] |
-| maio 2018 | C# 7.3 | [@msl-historia-csharp] |
-
-: Marcos do C# 7.x {#tbl-linha-csharp7}
 
 ## Exemplos
 

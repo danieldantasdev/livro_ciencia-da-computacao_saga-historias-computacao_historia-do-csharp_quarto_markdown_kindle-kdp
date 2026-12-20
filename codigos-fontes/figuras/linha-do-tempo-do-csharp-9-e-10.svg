@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 566" width="1000" height="566">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Marcos do C# 9 e 10</title>
+<desc>Linha do tempo vertical com cinco marcos, em ordem de data e sem escala: 20 maio 2020, Postagem dos planos do C# 9, ainda com data class; 10 nov. 2020, Postagem do lançamento do C# 9, já com record; nov. 2020, C# 9; 8 nov. 2021, Postagem do lançamento do C# 10; nov. 2021, C# 10.</desc>
+<rect width="1000" height="566" fill="#FFFFFF"/>
+<line x1="340" y1="62" x2="340" y2="506" stroke="#5B3BB0" stroke-width="6"/>
+<circle cx="340" cy="62" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="73" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">20 maio 2020</text>
+<text x="386" y="73" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem dos planos do C# 9,</text>
+<text x="386" y="117" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">ainda com data class</text>
+<circle cx="340" cy="184" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="195" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">10 nov. 2020</text>
+<text x="386" y="195" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem do lançamento</text>
+<text x="386" y="239" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do C# 9, já com record</text>
+<circle cx="340" cy="306" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="317" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">nov. 2020</text>
+<text x="386" y="317" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 9</text>
+<circle cx="340" cy="384" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="395" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">8 nov. 2021</text>
+<text x="386" y="395" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem do lançamento</text>
+<text x="386" y="439" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do C# 10</text>
+<circle cx="340" cy="506" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="517" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">nov. 2021</text>
+<text x="386" y="517" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 10</text>
+</svg>

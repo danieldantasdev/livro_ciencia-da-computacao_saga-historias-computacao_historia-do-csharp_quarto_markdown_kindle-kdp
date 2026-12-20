@@ -6,8 +6,11 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [1.3.0] · Alinhamento com o .NET - 2026-12-19
+
 ### Adicionado
 
+- Figuras das versões 7 a 15 da linguagem: a linha do tempo do C# 7.x e a visão do `Span<int>` sobre um vetor (capítulo 11), o que cada valor de `Nullable` liga e os índices e intervalos (capítulo 12), o gráfico de linhas antes e depois, os registros com `with` e a linha do tempo do C# 9 e 10 (capítulo 13), a matemática genérica e a linha do tempo do C# 11 e 12, esta em escala proporcional ao tempo (capítulo 14), e a linha do tempo do C# 13, 14 e 15 (capítulo 15); as quatro tabelas de marcos dos capítulos 11, 13, 14 e 15 saem, no lugar das figuras, e a figura opcional das extensões não entrou (tarefa #163).
 - Figuras das versões 1 a 5 da linguagem: do anúncio ao lançamento do C# 1.0 (capítulo 4, no lugar da tabela de marcos), os três modelos de genéricos (capítulo 5), as peças do LINQ e os dois destinos da expressão lambda (capítulo 6), onde o C# aceita variância (capítulo 7) e o bloqueio de contexto e os três padrões assíncronos (capítulo 8, estes no lugar da tabela dos padrões); as três figuras opcionais do plano das figuras não entraram (tarefa #161).
 - Regras de texto do volume 2 no `PADROES.md`: o bloco que mostra parte do arquivo vem anunciado como "trecho", o texto de apresentação só afirma o que está nos capítulos, o apêndice C traz a mesma definição do glossário e a sigla não leva expansão em nome de produto nem dentro de parênteses (tarefa #166).
 - Tabela de status no `README.md`, como no volume 2: as partes do livro com a versão e a situação, e as versões de v0.9.0 a v1.5.0 até a publicação (tarefa #167).
@@ -23,6 +26,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- A tabela das versões 7.x do C# (capítulo 11) troca a coluna de datas, que a linha do tempo traz, pela versão do Visual Studio de cada versão do C# (tarefa #163).
 - A lacuna de fonte e a data da consulta seguem o texto do volume 2: o livro diz "Nenhuma fonte do capítulo documenta X", "O capítulo não consultou X" e "consultada em", e não mais "O capítulo não leu X", "fonte lida" ou "lido em"; o glossário ganha o termo "fonte consultada" (e o apêndice C, o verbete), e o `conferir-termos.sh` passa a acusar a forma antiga (tarefa #158).
 - Os conferidores de siglas, de chaves de citação, de apêndices e de glossário seguem os do volume 2: a sigla em negrito com a expansão entre parênteses vale, a legenda de figura não entra na contagem de chaves por parágrafo, a coluna "Entradas" do apêndice D é achada pelo nome, e o glossário aceita uma lista de termos só do projeto (`glossario-so-do-projeto.txt`, vazia por enquanto); cada mudança tem um caso de teste que falha sem ela (tarefa #165).
 

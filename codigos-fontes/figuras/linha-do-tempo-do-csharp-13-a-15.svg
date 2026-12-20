@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 766" width="1000" height="766">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Marcos do C# 13, 14 e 15</title>
+<desc>Linha do tempo vertical com sete marcos, em ordem de data e sem escala: 9 jul. 2024, Postagem do C# 13 em prévia; nov. 2024, C# 13 (.NET 9); 17 nov. 2025, Postagem de lançamento do C# 14; nov. 2025, C# 14 (.NET 10); 2 abr. 2026, Postagem sobre as uniões em prévia; nov. 2026, C# 15 (.NET 11); 18 dez. 2026, Estado do trabalho em andamento no Roslyn.</desc>
+<rect width="1000" height="766" fill="#FFFFFF"/>
+<line x1="340" y1="62" x2="340" y2="662" stroke="#5B3BB0" stroke-width="6"/>
+<circle cx="340" cy="62" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="73" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">9 jul. 2024</text>
+<text x="386" y="73" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem do C# 13</text>
+<text x="386" y="117" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">em prévia</text>
+<circle cx="340" cy="184" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="195" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">nov. 2024</text>
+<text x="386" y="195" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 13 (.NET 9)</text>
+<circle cx="340" cy="262" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="273" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">17 nov. 2025</text>
+<text x="386" y="273" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem de lançamento</text>
+<text x="386" y="317" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">do C# 14</text>
+<circle cx="340" cy="384" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="395" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">nov. 2025</text>
+<text x="386" y="395" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 14 (.NET 10)</text>
+<circle cx="340" cy="462" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="473" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">2 abr. 2026</text>
+<text x="386" y="473" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Postagem sobre as uniões</text>
+<text x="386" y="517" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">em prévia</text>
+<circle cx="340" cy="584" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="595" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">nov. 2026</text>
+<text x="386" y="595" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 15 (.NET 11)</text>
+<circle cx="340" cy="662" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="673" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">18 dez. 2026</text>
+<text x="386" y="673" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Estado do trabalho em</text>
+<text x="386" y="717" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">andamento no Roslyn</text>
+</svg>

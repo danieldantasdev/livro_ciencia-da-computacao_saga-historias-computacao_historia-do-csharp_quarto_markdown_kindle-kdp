@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Índice e intervalo num vetor de dez posições</title>
+<desc>Uma faixa de dez caixas, sem valores escritos. Só as posições 3 a 6 têm rótulo: em cima, os índices 3, 4, 5 e 6; embaixo, ^7, ^6, ^5 e ^4. A caixa 3 leva o rótulo inicio igual a 3, e a caixa 6, o rótulo fim igual a ^4. Uma moldura grossa cobre as caixas 3, 4 e 5, que formam o trecho, e a caixa 6 fica em linha tracejada, fora do trecho: o início é inclusivo e o fim é exclusivo.</desc>
+<rect width="1000" height="480" fill="#FFFFFF"/>
+<rect x="50" y="180" width="900" height="90" rx="10" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<line x1="140" y1="180" x2="140" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<line x1="230" y1="180" x2="230" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<line x1="320" y1="180" x2="320" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<line x1="410" y1="180" x2="410" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<line x1="500" y1="180" x2="500" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<line x1="590" y1="180" x2="590" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<line x1="680" y1="180" x2="680" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<line x1="770" y1="180" x2="770" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<line x1="860" y1="180" x2="860" y2="270" stroke="#5B3BB0" stroke-width="3"/>
+<rect x="320" y="180" width="270" height="90" rx="10" fill="none" stroke="#5B3BB0" stroke-width="10"/>
+<rect x="595" y="185" width="80" height="80" rx="8" fill="none" stroke="#5B3BB0" stroke-width="6" stroke-dasharray="12 10"/>
+<text x="365.0" y="160" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">3</text>
+<text x="365.0" y="322" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">^7</text>
+<text x="455.0" y="160" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">4</text>
+<text x="455.0" y="322" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">^6</text>
+<text x="545.0" y="160" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">5</text>
+<text x="545.0" y="322" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">^5</text>
+<text x="635.0" y="160" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">6</text>
+<text x="635.0" y="322" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">^4</text>
+<text x="365.0" y="80" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">inicio = 3</text>
+<line x1="365.0" y1="96" x2="365.0" y2="126" stroke="#5B3BB0" stroke-width="6"/>
+<text x="635.0" y="80" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">fim = ^4</text>
+<line x1="635.0" y1="96" x2="635.0" y2="126" stroke="#5B3BB0" stroke-width="6"/>
+<text x="455.0" y="392" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Trecho: posições 3, 4 e 5</text>
+<text x="455.0" y="436" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">início inclusivo, fim exclusivo</text>
+</svg>

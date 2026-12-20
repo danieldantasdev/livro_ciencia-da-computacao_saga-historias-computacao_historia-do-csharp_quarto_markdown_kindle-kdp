@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 438" width="1000" height="438">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Um Span&lt;int&gt; sobre um vetor</title>
+<desc>Vetor de seis caixas, depois de Dobrar, com os valores 1, 2, 6, 8, 10 e 6. Uma moldura grossa cobre as caixas das posições 2 a 4, de valores 6, 8 e 10. Abaixo dela, o rótulo: Span&lt;int&gt; sobre as posições 2 a 4, new Span&lt;int&gt;(numeros, 2, 3), visão, sem cópia do buffer.</desc>
+<rect width="1000" height="438" fill="#FFFFFF"/>
+<text x="500" y="70" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">O vetor numeros depois de Dobrar</text>
+<rect x="90" y="140" width="120" height="90" rx="10" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="150.0" y="197.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">1</text>
+<rect x="230" y="140" width="120" height="90" rx="10" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="290.0" y="197.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">2</text>
+<rect x="370" y="140" width="120" height="90" rx="10" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="430.0" y="197.0" text-anchor="middle" font-size="34" font-weight="700" fill="#1F1535">6</text>
+<rect x="510" y="140" width="120" height="90" rx="10" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="570.0" y="197.0" text-anchor="middle" font-size="34" font-weight="700" fill="#1F1535">8</text>
+<rect x="650" y="140" width="120" height="90" rx="10" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="710.0" y="197.0" text-anchor="middle" font-size="34" font-weight="700" fill="#1F1535">10</text>
+<rect x="790" y="140" width="120" height="90" rx="10" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="850.0" y="197.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">6</text>
+<rect x="356" y="126" width="428" height="118" rx="16" fill="none" stroke="#5B3BB0" stroke-width="10"/>
+<line x1="570.0" y1="244" x2="570.0" y2="262" stroke="#5B3BB0" stroke-width="6"/>
+<text x="570.0" y="312" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Span&lt;int&gt; sobre as posições 2 a 4</text>
+<text x="570.0" y="356" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">new Span&lt;int&gt;(numeros, 2, 3)</text>
+<text x="570.0" y="400" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">visão, sem cópia do buffer</text>
+</svg>

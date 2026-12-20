@@ -140,7 +140,9 @@ Dois casos de criação de nulos ficaram sem aviso na proposta da postagem, por 
 
 Quando se liga o recurso num projeto antigo, o compilador produz muitos avisos de uma vez. A página da Learn sobre migração diz que a tarefa é sequenciar o trabalho: escolher um contexto padrão, expor os avisos arquivo a arquivo e convergir para `<Nullable>enable</Nullable>` no projeto inteiro [@msl-anulaveis-migracao].
 
-O contexto de nulos tem dois sinalizadores independentes: as anotações, que decidem se o `?` declara um tipo de referência anulável, e os avisos, que decidem se o compilador emite diagnósticos. A propriedade `Nullable` do arquivo de projeto os ajusta juntos, com os valores `disable`, `enable`, `warnings` e `annotations`, e a diretiva `#nullable` os muda dentro do arquivo [@msl-anulaveis-migracao]. O `enable` liga as anotações e os avisos; o `warnings` liga só os avisos; o `annotations` liga só as anotações; o `disable` desliga os dois [@msl-anulaveis-migracao].
+A propriedade `Nullable` do arquivo de projeto ajusta de uma vez os dois sinalizadores do contexto de nulos, as anotações e os avisos, que são independentes entre si, com os valores `disable`, `enable`, `warnings` e `annotations`, e a diretiva `#nullable` os muda dentro do arquivo [@msl-anulaveis-migracao]. A @fig-contexto-de-nulos mostra o que cada valor liga: as anotações decidem se o `?` declara um tipo de referência anulável, e os avisos decidem se o compilador emite diagnósticos.
+
+![Os quatro valores da propriedade `Nullable` e o que cada um liga. Fonte: elaborada a partir de [@msl-anulaveis-migracao].](../figuras/contexto-de-nulos.png){#fig-contexto-de-nulos width=85% fig-alt="Grade de dois por dois. As colunas dizem se as anotações estão ligadas ou desligadas, e as linhas dizem se os avisos estão ligados ou desligados. Anotações e avisos ligados: enable. Só avisos ligados: warnings. Só anotações ligadas: annotations. Nenhum dos dois ligado: disable."}
 
 A página dá quatro estratégias, conforme o valor padrão do projeto: desligado, com `#nullable enable` em cada arquivo migrado; ligado, com `#nullable disable` nos arquivos ainda não migrados; só avisos, para uma migração em duas fases; e só anotações, para anotar primeiro a API (*application programming interface*, interface de programação) pública [@msl-anulaveis-migracao]. A migração, segundo a página, termina com o projeto em `enable` e sem nenhuma diretiva `#nullable` [@msl-anulaveis-migracao].
 
@@ -209,7 +211,9 @@ O programa compila com `LangVersion` 8, mas usa também o `Main` assíncrono, do
 
 A postagem de 2018 apresenta o tipo `Index`, que se cria a partir de um inteiro que conta do início ou com o prefixo `^`, que conta do fim, e o tipo `Range`, escrito como `x..y`, que forma uma fatia quando usado como índice [@torgersen-2018-construindo-csharp-8].
 
-A Learn detalha as regras. O índice `^n` equivale a `comprimento - n`, de modo que `^1` é o último elemento e `sequencia[^0]` lança exceção, como `sequencia[sequencia.Length]`. Num intervalo, o início é inclusivo e o fim é exclusivo [@msl-indices-intervalos].
+A Learn detalha as regras. O índice `^n` equivale a `comprimento - n`, de modo que `^1` é o último elemento e `sequencia[^0]` lança exceção, como `sequencia[sequencia.Length]`. Num intervalo, o início é inclusivo e o fim é exclusivo [@msl-indices-intervalos]. A @fig-indices-e-intervalos mostra essas regras num vetor de dez posições, como o do programa adiante, em que só as posições do trecho levam rótulo.
+
+![Um vetor de dez posições, com o índice contado do início e do fim e o trecho que `inicio..fim` seleciona. Fonte: elaborada a partir de [@msl-indices-intervalos; @torgersen-2018-construindo-csharp-8] e da saída do programa do capítulo.](../figuras/indices-e-intervalos.png){#fig-indices-e-intervalos width=85% fig-alt="Uma faixa de dez caixas, sem valores escritos. Só as posições 3 a 6 têm rótulo: em cima, os índices 3, 4, 5 e 6; embaixo, ^7, ^6, ^5 e ^4. A caixa 3 leva o rótulo inicio igual a 3, e a caixa 6, o rótulo fim igual a ^4. Uma moldura grossa cobre as caixas 3, 4 e 5, que formam o trecho, e a caixa 6 fica em linha tracejada, fora do trecho: o início é inclusivo e o fim é exclusivo."}
 
 Índices e intervalos valem também para texto (`string`), `Span<T>` e `ReadOnlySpan<T>`, segundo a Learn [@msl-indices-intervalos]. O `Span<T>` é o tipo do capítulo 11.
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 864" width="1000" height="864">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Somar números, antes e depois da matemática genérica</title>
+<desc>Duas caixas empilhadas, ligadas por uma seta para baixo, e uma nota. Antes: uma sobrecarga por tipo, Add(int, int), Add(float, float) e uma sobrecarga para cada outro tipo. Depois, em destaque: um método genérico restrito a INumber&lt;T&gt;, que serve a int, a double e a outros tipos numéricos. Nota tracejada: os tipos numéricos do .NET implementam as interfaces de System.Numerics.</desc>
+<rect width="1000" height="864" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Antes: uma sobrecarga por tipo</text>
+<text x="70" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Add(int, int)</text>
+<text x="70" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Add(float, float)</text>
+<text x="70" y="246" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">e uma sobrecarga para cada outro tipo</text>
+<line x1="500" y1="290" x2="500" y2="364" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="484,360 516,360 500,388" fill="#5B3BB0"/>
+<rect x="40" y="390" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="70" y="452" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Depois: um método genérico</text>
+<text x="70" y="508" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">restrito a INumber&lt;T&gt;</text>
+<text x="70" y="552" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">serve a int e a double,</text>
+<text x="70" y="596" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">entre outros tipos numéricos</text>
+<rect x="40" y="684" width="920" height="140" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5" stroke-dasharray="14 12"/>
+<text x="70" y="746" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Os tipos numéricos do .NET implementam</text>
+<text x="70" y="790" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">as interfaces de System.Numerics</text>
+</svg>

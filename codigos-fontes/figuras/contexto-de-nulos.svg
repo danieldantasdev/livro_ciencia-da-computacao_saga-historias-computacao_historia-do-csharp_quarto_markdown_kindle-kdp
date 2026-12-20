@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>O que cada valor de Nullable liga</title>
+<desc>Grade de dois por dois. As colunas dizem se as anotações estão ligadas ou desligadas, e as linhas dizem se os avisos estão ligados ou desligados. Anotações e avisos ligados: enable. Só avisos ligados: warnings. Só anotações ligadas: annotations. Nenhum dos dois ligado: disable.</desc>
+<rect width="1000" height="460" fill="#FFFFFF"/>
+<text x="465.0" y="84" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Anotações</text>
+<text x="465.0" y="128" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">ligadas</text>
+<text x="805.0" y="84" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Anotações</text>
+<text x="805.0" y="128" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">desligadas</text>
+<text x="165" y="214.0" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Avisos</text>
+<text x="165" y="258.0" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">ligados</text>
+<text x="165" y="354.0" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Avisos</text>
+<text x="165" y="398.0" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">desligados</text>
+<rect x="310" y="160" width="310" height="120" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="465.0" y="232.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">enable</text>
+<rect x="650" y="160" width="310" height="120" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="805.0" y="232.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">warnings</text>
+<rect x="310" y="300" width="310" height="120" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="465.0" y="372.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">annotations</text>
+<rect x="650" y="300" width="310" height="120" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="805.0" y="372.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">disable</text>
+</svg>
