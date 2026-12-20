@@ -2,7 +2,7 @@
 
 Dados que vão ao painel da KDP para o volume 1, *A História do C#*. A versão 1.4.0 · Rascunho na KDP (tarefa #28) deixa o livro como **rascunho** no painel, sem enviá-lo para a revisão da Amazon; a publicação em produção é a tarefa #69, na versão 1.5.0. O documento segue o molde do [volume 2](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md), que já passou pelo painel.
 
-**O repositório é público.** Por isso este arquivo não traz preço, royalties, notas do painel nem o ASIN de um rascunho: o Daniel os decide e os anota fora do repositório. O que está aqui são os campos, o que o livro já permite preencher e o que falta decidir. Onde a tabela diz "A decidir", o valor é do Daniel.
+**O repositório é público hoje (20/12/2026)**, por causa da cota do GitHub Actions, e voltará a ser privado. Por decisão do Daniel de 20/12/2026, o preço e o plano de royalties ficam registrados aqui, como no volume 2, mesmo com o repositório público. Continuam fora do arquivo as notas do painel e o ASIN de um rascunho: o Daniel os anota fora do repositório. O que está aqui são os campos, o que o livro já permite preencher e o que falta decidir. Onde a tabela diz "A decidir", o valor é do Daniel.
 
 ## Regras vigentes
 
@@ -159,7 +159,7 @@ Passos que cabem ao Daniel, na ordem; a ordem dos campos no painel não foi veri
 2. Declaração de IA: responder conforme a decisão da seção "Decisões do Daniel" (texto, capa e figuras como gerados por IA); a capa conta como imagem.
 3. Conteúdo: marcar o DRM (gestão de direitos digitais) conforme a decisão da seção "Decisões do Daniel" (com DRM) e conferir na tela se a escolha pode ser desfeita depois da publicação; enviar o EPUB, que não leva a capa dentro, e a capa `codigos-fontes/capa/volume-1/capa.jpg` à parte, na etapa de capa; ISBN conforme a decisão da seção "Decisões do Daniel" (sem ISBN, a KDP atribui o ASIN).
 4. Prévia: conferir no visualizador do painel.
-5. Loja principal, territórios e KDP Select: marcar conforme a seção "Decisões do Daniel", com a loja principal escolhida primeiro, porque o preço das outras lojas parte da principal. Preço e royalties: decidir no painel; os valores não entram neste arquivo.
+5. Loja principal, territórios e KDP Select: marcar conforme a seção "Decisões do Daniel", com a loja principal escolhida primeiro, porque o preço das outras lojas parte da principal. Preço (R$ 31,99) e plano de royalties: conforme a seção "Decisões do Daniel".
 6. Salvar como rascunho e **não enviar** para revisão: a v1.4.0 termina com o rascunho completo.
 
 **Fechar a versão 1.4.0 (rascunho)**
@@ -175,7 +175,7 @@ Passos que cabem ao Daniel, na ordem; a ordem dos campos no painel não foi veri
 
 ## Decisões do Daniel
 
-Os valores, quando houver, ficam fora do repositório. Esta tabela só diz o que está decidido ou o que falta.
+O preço e o plano de royalties entram aqui por decisão de 20/12/2026; as notas do painel e o ASIN de um rascunho ficam fora do repositório. Esta tabela diz o que está decidido ou o que falta.
 
 | Decisão | Situação |
 | --- | --- |
@@ -184,7 +184,8 @@ Os valores, quando houver, ficam fora do repositório. Esta tabela só diz o que
 | Loja principal | **Decidido (20/12/2026): Amazon.com.br**, a mesma do volume 2 |
 | Territórios | **Decidido (20/12/2026): todos os territórios** (direitos mundiais); o preço das outras lojas parte da loja principal e se confere no painel |
 | Participação no KDP Select | **Decidido (20/12/2026): participar.** O livro fica exclusivo da Amazon por 90 dias, a cada período de inscrição, e entra no Kindle Unlimited (regra como o volume 2 a leu, não relida para este livro); a renovação automática e a data de fim da exclusividade se conferem no painel |
-| Royalties e preço | A decidir, fora do repositório |
+| Royalties | **A confirmar pelo Daniel: plano de 70%, como no volume 2.** O 70% nas vendas a clientes do Brasil exige o KDP Select, que está decidido, e o preço dentro da faixa do plano (no volume 2, até R$ 31,99, conferido lá em 18/12/2026); a entrega custa R$ 0,30 por MB (cerca de R$ 1,04 com os 3,46 MB do EPUB convertido, tamanho que o painel mostrou em 20/12/2026) |
+| Preço | **Decidido (20/12/2026): R$ 31,99** na Amazon.com.br, o mesmo do volume 2, onde esse valor é o teto do plano de 70% e a coluna "Taxa" do painel mostrou 70% em 18/12/2026. Neste livro, conferir a coluna "Taxa" depois de salvar o rascunho; o preço pode ser trocado depois no painel |
 | Declaração de IA | **Decidido (20/12/2026): declarar texto, capa e figuras do miolo como gerados por IA**, como no volume 2, porque foram criados com uma ferramenta de IA sob a direção do autor (a KDP chama de "gerado por IA" o que uma ferramenta de IA criou, mesmo com edição depois). Traduções: nenhuma. As respostas dadas no painel ficam fora deste arquivo |
 | DRM | **Decidido (20/12/2026): com DRM.** Conferir na tela do painel se a escolha pode ser desfeita depois da publicação; essa regra não foi relida e se confere no painel |
 | ISBN | **Decidido (20/12/2026): sem ISBN no e-book**; a KDP atribui o ASIN |
