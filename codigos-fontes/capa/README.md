@@ -19,6 +19,8 @@ O script embute as fontes no SVG e exporta pelo Quick Look do macOS (`qlmanage` 
 
 **A capa não entra no EPUB.** O `_quarto.yml` não tem `epub-cover-image`, porque a Amazon KDP não converteu o EPUB com a capa dentro (decisão "Capa no EPUB" em `documentacoes/publicacao-kdp.md` do volume 2). O `capa.jpg` é enviado à parte, na etapa de capa do painel da KDP.
 
+**A capa abre o PDF.** O `include-in-header` do `pdf` no `_quarto.yml` põe o `volume-1/capa.jpg` em página inteira, antes da folha de rosto, centrado pela altura da página sobre o fundo `#1A0F3D` (as faixas laterais saem dessa cor, porque o A5 é mais largo que a capa). Se o caminho ou o fundo da capa mudar, o bloco muda junto (decisão "Capa no PDF" em `documentacoes/publicacao-kdp.md`).
+
 ## Novo volume
 
 Copie `volume-1/` para `volume-N/`, mude os textos e a cor de destaque em `dados.env`, desenhe a forma em `forma.svg` (um fragmento SVG, só com os elementos, sem a marca `<svg>`, no sistema de coordenadas de 1600 x 2560 px e na área entre y 330 e 1400) e rode o script. O `dados.env` é lido como script de shell: use aspas nos valores e não ponha `$` nem crases neles.
