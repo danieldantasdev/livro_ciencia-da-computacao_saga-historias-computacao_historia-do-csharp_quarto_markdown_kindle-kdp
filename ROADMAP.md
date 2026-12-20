@@ -4,7 +4,7 @@ O planejamento vivo fica no GitHub Project do repositório (visualizações Tabe
 
 ## Agora
 
-- v1.3.0 · Alinhamento com o .NET (out/2027): o que for definido com o volume 2, sem tarefas por ora.
+- v1.3.0 · Alinhamento com o .NET (out/2027): as figuras do miolo (o plano está em [documentacoes/plano-das-figuras.md](documentacoes/plano-das-figuras.md)), as regras de texto que valem para os dois volumes a tabela de status do README e a falha intermitente do teste de Kotlin no CI.
 
 ## Próximo
 
