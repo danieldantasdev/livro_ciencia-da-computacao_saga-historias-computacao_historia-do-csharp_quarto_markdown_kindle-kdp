@@ -8,7 +8,12 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Regras de figura no `PADROES.md` e no plano das figuras: o nome do arquivo não leva termo da coluna "Evitar" do glossário, o `fig-alt` descreve só o que o SVG desenha e a figura não traz a data que uma tabela vizinha mantém (tarefa #185).
 - Conferência da tabela de status do `README.md`: o `conferir-status.sh` reprova a versão "lançada" sem seção no `CHANGELOG.md`, a versão fechada que o README ainda dá como em andamento ou a fazer, a seção do CHANGELOG sem linha no README e a versão em andamento que o `ROADMAP.md` não lista em "Agora" (tarefa #186).
+
+### Alterado
+
+- No plano das figuras, a figura opcional `nullable-por-adesao` passa a `anulaveis-por-adesao`, porque o `conferir-termos.sh` acusa "nullable" até no nome do arquivo e na referência (tarefa #185).
 
 ## [1.3.0] · Alinhamento com o .NET - 2026-12-19
 
