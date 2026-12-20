@@ -18,7 +18,7 @@ sh gerar-capa.sh volume-1
 
 O script embute as três fontes no SVG e exporta pelo Quick Look do macOS (`qlmanage` e `sips`); em outro sistema, troque essa etapa por outra ferramenta de rasterização. Para refazer a prévia de uma alternativa, `sh gerar-capa.sh alternativas/NOME`.
 
-**A capa não entra no EPUB da KDP.** O `_quarto.yml` não tem `epub-cover-image`, porque a Amazon KDP não converteu o EPUB com a capa dentro no volume 2 (decisão "Capa no EPUB" em `documentacoes/publicacao-kdp.md`). O `capa.jpg` é enviado à parte, na etapa de capa do painel da KDP. O EPUB só para leitura, com a capa dentro, sai pelo perfil `com-capa` (`quarto render --to epub --profile com-capa`, em `_book/com-capa/`) e nunca é enviado ao painel.
+**A capa não entra no EPUB da KDP.** O `_quarto.yml` não tem `epub-cover-image`, porque a Amazon KDP não converteu o EPUB com a capa dentro no volume 2 (decisão "Capa no EPUB" em `documentacoes/publicacao-kdp.md`). O `capa.jpg` é enviado à parte, na etapa de capa do painel da KDP. O EPUB só para leitura, com a capa dentro, sai pela linha de comando (`quarto render --to epub -M epub-cover-image:capa/volume-1/capa.jpg --output-dir _book/com-capa`, dentro de `codigos-fontes/`), com o mesmo nome do EPUB da KDP, só em `_book/com-capa/`; só o de `_book/` vai ao painel.
 
 **A capa abre o PDF.** O `include-in-header` do `pdf` no `_quarto.yml` põe o `volume-1/capa.jpg` em página inteira, antes da folha de rosto, centrado pela altura da página sobre o fundo `#1A0F3D`, que é o fundo liso da capa (as faixas laterais saem dessa cor, porque o A5 é mais largo que a capa). Se o caminho ou o fundo da capa mudar, o bloco muda junto (decisão "Capa no PDF" em `documentacoes/publicacao-kdp.md`).
 
