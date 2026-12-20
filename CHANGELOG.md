@@ -6,6 +6,8 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ## [Não lançado]
 
+## [1.3.0] · Alinhamento com o .NET - 2026-12-19
+
 ### Adicionado
 
 - Figuras das versões 7 a 15 da linguagem: a linha do tempo do C# 7.x e a visão do `Span<int>` sobre um vetor (capítulo 11), o que cada valor de `Nullable` liga e os índices e intervalos (capítulo 12), o gráfico de linhas antes e depois, os registros com `with` e a linha do tempo do C# 9 e 10 (capítulo 13), a matemática genérica e a linha do tempo do C# 11 e 12, esta em escala proporcional ao tempo (capítulo 14), e a linha do tempo do C# 13, 14 e 15 (capítulo 15); as quatro tabelas de marcos dos capítulos 11, 13, 14 e 15 saem, no lugar das figuras, e a figura opcional das extensões não entrou (tarefa #163).
