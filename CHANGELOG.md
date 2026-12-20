@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Conferência do sumário: o `conferir-status.sh` reprova a milestone do `documentacoes/sumario.md` que o README não lista (e o contrário), com tema diferente ou em outra ordem, para a versão e o tema não ficarem desencontrados entre os documentos (tarefa #190).
 - Regra no `PADROES.md` para o PR que só faz parte de uma tarefa: ele usa `Refs` ou `Relacionado a` e sai de uma branch não ligada à tarefa, porque a branch ligada por `gh issue develop` fecha a tarefa no merge; só o PR que a conclui leva `Closes` (tarefa #192).
 - Conferência do `url` das fontes lidas por cópia: o `conferir-fontes.sh` reprova a entrada cuja nota diz que a leitura foi numa cópia do Internet Archive e cujo `url` aponta para o site original (tarefa #189).
 - O CI do livro cancela a execução anterior do mesmo PR quando um commit novo chega (`concurrency` no `livro.yml`), para não gastar a cota de GitHub Actions; a publicação no merge não é cancelada (tarefa #191).
