@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2560" width="1600" height="2560">
+<defs>
+<style>
+@font-face{font-family:"Source Serif 4";src:url(../fontes/SourceSerif4.ttf);font-weight:200 900}
+@font-face{font-family:"Inter";src:url(../fontes/Inter.ttf);font-weight:100 900}
+.serif{font-family:"Source Serif 4",serif;font-weight:700;fill:#1A0F3D}
+.sans{font-family:"Inter",sans-serif;fill:#1A0F3D}
+.rot{font-family:"Inter",sans-serif;font-size:36px;font-weight:600;letter-spacing:6px;fill:#5B3BB0;text-anchor:middle}
+.faixa{font-family:"Inter",sans-serif;font-size:35px;font-weight:600;letter-spacing:4px;fill:#1A0F3D;text-anchor:middle}
+.linha{stroke:#5B3BB0;stroke-width:3;fill:none}
+</style>
+<pattern id="grade" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#5B3BB0" stroke-width="1" opacity="0.10"/></pattern>
+</defs>
+<title>A História do C#</title>
+<rect width="1600" height="2560" fill="#F7F4EC"/>
+<rect x="100" y="940" width="1400" height="1310" fill="url(#grade)"/>
+<text x="150" y="140" class="sans" style="font-size:34px;font-weight:500;letter-spacing:5px;fill:#5B3BB0">BIBLIOTECA DE COMPUTAÇÃO · CIÊNCIA DA COMPUTAÇÃO</text>
+<line x1="150" y1="190" x2="1450" y2="190" stroke="#1A0F3D" stroke-width="3" opacity="1"/>
+<text x="150" y="470" class="serif" style="font-size:270px">A História</text>
+<text x="150" y="720" class="serif" style="font-size:270px">do C#</text>
+<text x="150" y="840" class="sans" style="font-size:80px;font-weight:400">da Origem ao Presente</text>
+
+<path class="linha" d="M100 975V940H135M1465 940H1500V975M1500 2215V2250H1465M135 2250H100V2215" opacity="0.7"/>
+
+<line class="linha" x1="175" y1="1010" x2="175" y2="2170" opacity="0.6"/>
+<rect class="linha" x="270" y="1010" width="890" height="200"/>
+<rect class="linha" x="270" y="1250" width="890" height="200"/>
+<rect class="linha" x="270" y="1490" width="890" height="200"/>
+<rect class="linha" x="270" y="1730" width="890" height="200"/>
+<rect class="linha" x="270" y="1970" width="890" height="200"/>
+<rect x="270" y="1010" width="890" height="200" fill="#5B3BB0" opacity="0.10"/>
+<rect x="270" y="1730" width="890" height="200" fill="#5B3BB0" opacity="0.10"/>
+<text class="faixa" x="715" y="1122">CÓDIGO-FONTE · C#</text>
+<text class="faixa" x="715" y="1362">ÁRVORE SINTÁTICA</text>
+<text class="faixa" x="715" y="1602">ROSLYN · COMPILADOR</text>
+<text class="faixa" x="715" y="1842">IL · LINGUAGEM INTERMEDIÁRIA</text>
+<text class="faixa" x="715" y="2082">EXECUÇÃO · .NET</text>
+<path class="linha" d="M715 1210V1250M705 1238L715 1250L725 1238M715 1450V1490M705 1478L715 1490L725 1478M715 1690V1730M705 1718L715 1730L725 1718M715 1930V1970M705 1958L715 1970L725 1958"/>
+<path class="linha" d="M1190 1010H1220V1930H1190"/>
+<path class="linha" d="M1190 1970H1220V2170H1190"/>
+<text class="rot" transform="translate(1285 1470) rotate(-90)">COMPILAÇÃO</text>
+<text class="rot" transform="translate(1285 2070) rotate(-90)">EXECUÇÃO</text>
+
+<line x1="150" y1="2290" x2="1450" y2="2290" stroke="#5B3BB0" stroke-width="3" opacity="0.8"/>
+<text x="150" y="2362" class="sans" style="font-size:42px;font-weight:600;letter-spacing:8px;fill:#5B3BB0">HISTÓRIAS DA COMPUTAÇÃO</text>
+<text x="1450" y="2362" text-anchor="end" class="sans" style="font-size:42px;font-weight:600;letter-spacing:8px;fill:#5B3BB0">VOL. 1</text>
+<text x="150" y="2470" class="sans" style="font-size:66px;font-weight:600;letter-spacing:6px">DANIEL DANTAS</text>
+</svg>

@@ -1,0 +1,38 @@
+# Capas alternativas do volume 1
+
+Para a troca da capa, as variantes ficam lado a lado, para o Daniel escolher. A escolhida é a **B, o trocadilho**, na versão em índigo e lilás, ajustada a pedido do Daniel: o `C` grande com os quatro sinais de mais saiu, e a capa ficou só com o código, um programinha que executa `C`, `C++` e `C++++` e dá o foco na última saída (`b4-trocadilho-programa-roxa`). A capa em uso continua sendo a dos degraus das versões do C# (`d-degraus-atual`), gerada pelo `modelo.svg` e pelo `volume-1/`; trocar uma variante pela capa de verdade é uma tarefa à parte (#200), que passa o desenho escolhido para o modelo e registra a decisão.
+
+| Arquivo | O que mostra | Fundo | Situação |
+| --- | --- | --- | --- |
+| `a-codigo-real` | O "Olá, C#" em C# 1.0 (`using`, `class`, `Main`), com números de linha, o `Main` em destaque e o `dotnet run` com a saída | off-white `#F7F4EC` | Alternativa |
+| `a2-codigo-real-roxa` | A mesma capa, em índigo e lilás, com as cores da saga | índigo `#1A0F3D` | Alternativa |
+| `a3-antes-e-depois` | O mesmo programa em C# 1.0 (2002), em tom discreto, e em C# 9 (2020), em duas linhas, com o `dotnet run` | índigo `#1A0F3D` | Alternativa |
+| `b-trocadilho-clara` | `C`, `C++` e `C++++`; quatro sinais de mais encostados formam o sustenido de `C#` ao lado de um `C` grande | off-white `#F7F4EC` | Descartada: o `C` grande com os quatro sinais de mais saiu da capa |
+| `b2-trocadilho-roxa` | A mesma ideia, em índigo e lilás | índigo `#1A0F3D` | Descartada: o `C` grande com os quatro sinais de mais saiu da capa |
+| `b3-trocadilho-solto-roxa` | O mesmo trocadilho com os quatro sinais de mais separados, em grade de dois por dois | índigo `#1A0F3D` | Descartada: o `C` grande com os quatro sinais de mais saiu da capa |
+| `b4-trocadilho-programa-roxa` | Um programa em C# de oito linhas, tipado, com `const string maisMais = "++";` e `string nome = "C";`, que imprime `nome` e acrescenta `maisMais` a cada volta; o `dotnet run` mostra `C`, `C++` e `C++++`, com a última saída em destaque e o comentário "quatro + formam o sustenido" | índigo `#1A0F3D` | Escolhida (será a capa; a troca é da tarefa seguinte) |
+| `b5-trocadilho-programa-clara` | A mesma capa, em off-white e roxo | off-white `#F7F4EC` | Alternativa: a versão clara da escolhida |
+| `c-desenho-tecnico` | Cinco faixas empilhadas (código-fonte C#, árvore sintática, Roslyn, IL e execução no .NET), com as chaves de compilação e de execução | índigo `#1A0F3D` | Alternativa |
+| `c2-desenho-tecnico-clara` | O mesmo desenho, em off-white e roxo | off-white `#F7F4EC` | Alternativa |
+| `d-degraus-atual` | Os degraus das versões do C# (1.0 a 15), a capa em uso | degradê índigo | Capa em uso |
+
+Cada variante tem o SVG (`NOME.svg`) e a prévia (`NOME.jpg`, 1600 x 2560 px). Não há imagem de terceiros: tudo é desenhado em SVG, com as fontes da pasta `../fontes/` (Source Serif 4, Inter e JetBrains Mono, todas OFL 1.1), e por isso a pasta não tem arquivo de créditos. O roxo do miolo `#5B3BB0` é a cor de família nas capas claras; nas escuras o destaque é o lilás `#B794F6`.
+
+A gravura de domínio público, que o volume 2 usou, não foi feita: nenhuma imagem com fonte e licença conferidas foi escolhida para o C#.
+
+## Como refazer a prévia
+
+```sh
+cd codigos-fontes/capa
+sh gerar-capa.sh alternativas/b-trocadilho-clara
+```
+
+O script exige macOS (`qlmanage` e `sips`). Os SVG apontam para as fontes de `../fontes/` por caminho relativo, e o script as embute antes de exportar; aberto direto no navegador, o SVG só mostra a fonte certa se o navegador achar `../fontes/`.
+
+## O programa das variantes de código
+
+O programa é o "Olá" mínimo do C#, na forma que a linguagem tinha na versão 1.0 (2002): `using System;`, uma classe e o método `Main`, que é o ponto de entrada. A variante `a3-antes-e-depois` mostra ao lado a forma de C# 9 (2020), em que as instruções de nível superior dispensam a classe e o `Main`. O "Olá, C#" é um texto de exemplo, e não um trecho de um capítulo.
+
+## O trocadilho
+
+`C`, `C++` e `C++++` são a sequência; quatro sinais de mais, em grade de dois por dois, desenham o sustenido do nome `C#` (o `#` é o sinal musical sustenido). É uma brincadeira de capa, e nenhuma data nem afirmação histórica depende dela. Na escolhida (`b4`), o programa é um laço de três voltas, com `using System;`, `const string maisMais = "++";`, `string nome = "C";`, `Console.WriteLine(nome);` e `nome += maisMais;` (o `const` fica no `"++"` porque uma constante não aceita reatribuição, e o `nome` muda a cada volta; sem `var`, com os tipos escritos). Foi compilado e executado no .NET 10 para conferir a saída: a primeira volta imprime `C`, a segunda `C++` e a terceira `C++++`, que fica em destaque. As ligaduras da fonte JetBrains Mono estão desligadas no SVG, para os sinais de mais não virarem um glifo só.
