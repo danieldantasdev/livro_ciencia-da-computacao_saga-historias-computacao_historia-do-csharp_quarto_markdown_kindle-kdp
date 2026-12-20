@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Os três padrões assíncronos do .NET antes do C# 5.0</title>
+<desc>Três caixas empilhadas, em ordem de versão do .NET Framework, com uma seta no eixo da esquerda. APM, .NET Framework 1.0: BeginRead e EndRead, com IAsyncResult Legado; não recomendado para código novo. EAP, .NET Framework 2.0: ReadAsync e o evento ReadCompleted Legado; não recomendado para código novo. TAP, : ReadAsync, que devolve Task&lt;int&gt; Recomendado para código novo O tipo Task chega no .NET Framework 4.0.</desc>
+<rect width="1000" height="800" fill="#FFFFFF"/>
+<line x1="30" y1="138.0" x2="30" y2="632.0" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="14,610.0 46,610.0 30,644.0" fill="#5B3BB0"/>
+<rect x="70" y="40" width="890" height="196" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="100" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">APM</text>
+<text x="930" y="102" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">.NET Framework 1.0</text>
+<text x="100" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">BeginRead e EndRead, com IAsyncResult</text>
+<text x="100" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Legado; não recomendado para código novo</text>
+<rect x="70" y="280" width="890" height="196" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="100" y="342" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">EAP</text>
+<text x="930" y="342" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">.NET Framework 2.0</text>
+<text x="100" y="398" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">ReadAsync e o evento ReadCompleted</text>
+<text x="100" y="442" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Legado; não recomendado para código novo</text>
+<rect x="70" y="520" width="890" height="240" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="100" y="582" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">TAP</text>
+<text x="100" y="638" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">ReadAsync, que devolve Task&lt;int&gt;</text>
+<text x="100" y="682" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">Recomendado para código novo</text>
+<text x="100" y="726" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O tipo Task chega no .NET Framework 4.0</text>
+</svg>

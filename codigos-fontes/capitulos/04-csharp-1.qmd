@@ -209,19 +209,9 @@ Um dado de 2026 completa o quadro. A página da Microsoft Learn sobre a especifi
 
 ### Linha do tempo do capítulo
 
-| Data | Marco | Fonte |
-| --- | --- | --- |
-| 26 jun. 2000 | A Microsoft apresenta o C# em comunicado de imprensa | [@ms-2000-anuncio-csharp] |
-| jul. 2000 | Primeira implementação amplamente distribuída | [@msl-especificacao-introducao] |
-| set. 2000 | A Ecma forma, no comitê TC39 (depois TC49), os grupos TG2 (C#) e TG3 (CLI) | [@msl-especificacao-introducao] |
-| dez. 2001 | A Ecma publica a 1ª edição do ECMA-334 | [@ecma-334-pagina; @msl-padroes-ecma] |
-| jan. 2002 | Versão final do Visual Studio .NET disponível para assinantes do MSDN; a Learn dá o C# 1.0 nesse mês | [@ms-2002-lancamento-vsnet; @msl-historia-csharp] |
-| 13 fev. 2002 | Lançamento oficial do Visual Studio .NET e do .NET Framework | [@ms-2002-lancamento-vsnet] |
-| dez. 2002 | A Ecma publica a 2ª edição do ECMA-334 | [@ecma-334-pagina] |
-| abr. 2003 | C# 1.2, com o Visual Studio .NET 2003 | [@msl-historia-csharp] |
-| 2003 | ISO/IEC 23270:2003, na tabela de correspondência da Ecma | [@ecma-334-pagina] |
+A @fig-anuncio-ao-lancamento-do-csharp-1 reúne as datas do anúncio ao lançamento. As edições do ECMA-334 estão na @tbl-edicoes, e duas datas ficaram de fora do desenho: o C# 1.2, de abril de 2003, com o Visual Studio .NET 2003 [@msl-historia-csharp], e o ISO/IEC 23270:2003, que a tabela de correspondência da Ecma traz [@ecma-334-pagina].
 
-: Marcos do C# 1.0 e da padronização {#tbl-linha-csharp1}
+![Marcos do anúncio ao lançamento do C# 1.0, em ordem de data e sem escala entre os marcos. Fonte: elaborada a partir de [@ms-2000-anuncio-csharp] (o anúncio), [@msl-especificacao-introducao] (a primeira implementação e os grupos da Ecma), [@ms-2000-pdc-ferramentas] (a PDC), [@ms-2002-lancamento-vsnet; @msl-historia-csharp] (a versão final para assinantes do MSDN e o mês que a Learn dá) e [@ms-2002-lancamento-vsnet] (o lançamento).](../figuras/anuncio-ao-lancamento-do-csharp-1.png){#fig-anuncio-ao-lancamento-do-csharp-1 width=70% fig-alt="Linha do tempo vertical com seis marcos, em ordem de data e sem escala: 26 de junho de 2000, a Microsoft apresenta o C# em comunicado de imprensa; julho de 2000, primeira implementação amplamente distribuída; 11 de julho de 2000, Visual Studio .NET, com o C#, para os participantes da PDC; setembro de 2000, a Ecma forma os grupos TG2 (C#) e TG3 (CLI); janeiro de 2002, versão final do Visual Studio .NET para assinantes do MSDN, e a Learn dá o C# 1.0 nesse mês; 13 de fevereiro de 2002, lançamento oficial do Visual Studio .NET e do .NET Framework."}
 
 ## Exemplos
 

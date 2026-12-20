@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Figuras das versões 1 a 5 da linguagem: do anúncio ao lançamento do C# 1.0 (capítulo 4, no lugar da tabela de marcos), os três modelos de genéricos (capítulo 5), as peças do LINQ e os dois destinos da expressão lambda (capítulo 6), onde o C# aceita variância (capítulo 7) e o bloqueio de contexto e os três padrões assíncronos (capítulo 8, estes no lugar da tabela dos padrões); as três figuras opcionais do plano das figuras não entraram (tarefa #161).
 - Regras de texto do volume 2 no `PADROES.md`: o bloco que mostra parte do arquivo vem anunciado como "trecho", o texto de apresentação só afirma o que está nos capítulos, o apêndice C traz a mesma definição do glossário e a sigla não leva expansão em nome de produto nem dentro de parênteses (tarefa #166).
 - Tabela de status no `README.md`, como no volume 2: as partes do livro com a versão e a situação, e as versões de v0.9.0 a v1.5.0 até a publicação (tarefa #167).
 - Figuras de ferramentas, pessoas e futuro: do Roslyn às ferramentas, o analisador, a correção e o gerador, e os três ambientes (capítulo 16, no lugar de duas tabelas); a exaustividade nos padrões, a ausência de valor, quem cita o C# e as formas de genéricos (capítulo 18); e as seis lições (capítulo 19), em SVG e PNG, com legenda, fonte e texto alternativo (tarefa #164); o capítulo 17 segue sem figura.

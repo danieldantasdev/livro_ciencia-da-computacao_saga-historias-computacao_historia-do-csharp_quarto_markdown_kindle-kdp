@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 910" width="1000" height="910">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Três modelos de genéricos: quando o tipo é resolvido</title>
+<desc>Três caixas empilhadas, uma por linguagem. C++ (templates): O template é instanciado em compilação ou, talvez, em ligação, antes de o programa rodar. Java (generics): Apagamento de tipo: o compilador troca o parâmetro de tipo por seu limite ou por Object e insere as conversões necessárias. C# (genéricos): O tipo genérico compila para linguagem intermediária e metadados; a instanciação acontece em execução, sob demanda, com uma versão especializada por tipo de valor.</desc>
+<rect width="1000" height="910" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">C++ (templates)</text>
+<text x="70" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O template é instanciado em compilação ou,</text>
+<text x="70" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">talvez, em ligação, antes de o programa rodar</text>
+<rect x="40" y="286" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="70" y="348" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Java (generics)</text>
+<text x="70" y="404" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Apagamento de tipo: o compilador troca o</text>
+<text x="70" y="448" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">parâmetro de tipo por seu limite ou por Object</text>
+<text x="70" y="492" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">e insere as conversões necessárias</text>
+<rect x="40" y="576" width="920" height="294" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="70" y="638" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">C# (genéricos)</text>
+<text x="70" y="694" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">O tipo genérico compila para linguagem</text>
+<text x="70" y="738" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">intermediária e metadados; a instanciação</text>
+<text x="70" y="782" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">acontece em execução, sob demanda, com</text>
+<text x="70" y="826" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">uma versão especializada por tipo de valor</text>
+</svg>

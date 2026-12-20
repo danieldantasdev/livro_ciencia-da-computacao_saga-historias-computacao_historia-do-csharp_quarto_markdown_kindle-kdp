@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" width="1000" height="820">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Do anúncio ao lançamento do C# 1.0</title>
+<desc>Linha do tempo com seis marcos, em ordem de data e sem escala: 26 jun. 2000, A Microsoft apresenta o C# em comunicado de imprensa; jul. 2000, Primeira implementação amplamente distribuída; 11 jul. 2000, Visual Studio .NET, com o C#, para os participantes da PDC; set. 2000, A Ecma forma os grupos TG2 (C#) e TG3 (CLI); jan. 2002, Versão final do Visual Studio .NET para assinantes do MSDN; a Learn dá o C# 1.0 nesse mês; 13 fev. 2002, Lançamento oficial do Visual Studio .NET e do .NET Framework.</desc>
+<rect width="1000" height="820" fill="#FFFFFF"/>
+<line x1="340" y1="62" x2="340" y2="716" stroke="#5B3BB0" stroke-width="6"/>
+<circle cx="340" cy="62" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="73" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">26 jun. 2000</text>
+<text x="386" y="73" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">A Microsoft apresenta o C#</text>
+<text x="386" y="117" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">em comunicado de imprensa</text>
+<circle cx="340" cy="184" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="195" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">jul. 2000</text>
+<text x="386" y="195" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Primeira implementação</text>
+<text x="386" y="239" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">amplamente distribuída</text>
+<circle cx="340" cy="306" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="317" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">11 jul. 2000</text>
+<text x="386" y="317" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Visual Studio .NET, com o C#,</text>
+<text x="386" y="361" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">para os participantes da PDC</text>
+<circle cx="340" cy="428" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="439" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">set. 2000</text>
+<text x="386" y="439" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">A Ecma forma os grupos</text>
+<text x="386" y="483" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">TG2 (C#) e TG3 (CLI)</text>
+<circle cx="340" cy="550" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="561" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">jan. 2002</text>
+<text x="386" y="561" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Versão final do Visual Studio .NET</text>
+<text x="386" y="605" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">para assinantes do MSDN; a Learn</text>
+<text x="386" y="649" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">dá o C# 1.0 nesse mês</text>
+<circle cx="340" cy="716" r="16" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="6"/>
+<text x="300" y="727" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">13 fev. 2002</text>
+<text x="386" y="727" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Lançamento oficial do Visual</text>
+<text x="386" y="771" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Studio .NET e do .NET Framework</text>
+</svg>
