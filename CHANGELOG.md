@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Regras de texto do volume 2 no `PADROES.md`: o bloco que mostra parte do arquivo vem anunciado como "trecho", o texto de apresentação só afirma o que está nos capítulos, o apêndice C traz a mesma definição do glossário e a sigla não leva expansão em nome de produto nem dentro de parênteses (tarefa #166).
 - Tabela de status no `README.md`, como no volume 2: as partes do livro com a versão e a situação, e as versões de v0.9.0 a v1.5.0 até a publicação (tarefa #167).
 - Figuras de ferramentas, pessoas e futuro: do Roslyn às ferramentas, o analisador, a correção e o gerador, e os três ambientes (capítulo 16, no lugar de duas tabelas); a exaustividade nos padrões, a ausência de valor, quem cita o C# e as formas de genéricos (capítulo 18); e as seis lições (capítulo 19), em SVG e PNG, com legenda, fonte e texto alternativo (tarefa #164); o capítulo 17 segue sem figura.
 - Figuras do Roslyn e do design aberto: as fases do compilador e a linha do tempo do Roslyn (capítulo 9), o ciclo de uma proposta e a linha do tempo do `nameof` (capítulo 10), no lugar de quatro tabelas, em SVG e PNG, com legenda, fonte e texto alternativo (tarefa #162).
@@ -24,6 +25,10 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 - A lacuna de fonte e a data da consulta seguem o texto do volume 2: o livro diz "Nenhuma fonte do capítulo documenta X", "O capítulo não consultou X" e "consultada em", e não mais "O capítulo não leu X", "fonte lida" ou "lido em"; o glossário ganha o termo "fonte consultada" (e o apêndice C, o verbete), e o `conferir-termos.sh` passa a acusar a forma antiga (tarefa #158).
 - Os conferidores de siglas, de chaves de citação, de apêndices e de glossário seguem os do volume 2: a sigla em negrito com a expansão entre parênteses vale, a legenda de figura não entra na contagem de chaves por parágrafo, a coluna "Entradas" do apêndice D é achada pelo nome, e o glossário aceita uma lista de termos só do projeto (`glossario-so-do-projeto.txt`, vazia por enquanto); cada mudança tem um caso de teste que falha sem ela (tarefa #165).
 
+### Corrigido
+
+- O verbete Delphi do apêndice C passa a dar o lançamento de 14 de fevereiro de 1995, segundo a Embarcadero, como o capítulo 2 e o glossário; antes dizia que não havia data confirmada (tarefa #166).
+- A frase do capítulo 1 sobre a plataforma deixa de pôr a expansão do CLR dentro de outro parêntese (tarefa #166).
 
 ## [1.2.0] · Verificação de links - 2026-12-19
 

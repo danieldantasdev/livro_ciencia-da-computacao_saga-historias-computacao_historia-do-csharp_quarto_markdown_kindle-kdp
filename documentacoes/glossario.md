@@ -23,7 +23,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | Java | A linguagem e o ambiente de execução da Sun, anunciados em 1995. Grafia `Java` | JAVA |
 | Visual J++ | A ferramenta de desenvolvimento Java da Microsoft, da qual Hejlsberg foi arquiteto. Grafia `Visual J++` | VJ++, J++ (sozinho) |
 | Turbo Pascal | Ambiente integrado de desenvolvimento da Borland, de que Hejlsberg foi o autor original. Só o ano de 1983 consta em fonte consultada, o do disquete do Computer History Museum (capítulo 2) | Turbo-Pascal |
-| Delphi | Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Lançado em 14 de fevereiro de 1995, segundo a Embarcadero (capítulo 2) | Delphi Pascal (como nome do Delphi) |
+| Delphi | Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Lançado em 14 de fevereiro de 1995, segundo a Embarcadero, que é fonte interessada (capítulo 2) | Delphi Pascal (como nome do Delphi) |
 | *generics* (genéricos) | Parâmetros de tipo em classes, métodos e interfaces (`List<T>`). No texto, "genéricos" depois da primeira ocorrência | templates (só ao comparar com C++) |
 | *LINQ* (*Language-Integrated Query*, consulta integrada à linguagem) | Conjunto de recursos para consultar coleções na própria linguagem. Sigla LINQ depois da primeira ocorrência | Linq, linq |
 | expressão lambda | Função anônima escrita com `=>`. Plural: expressões lambda | lambdas |
