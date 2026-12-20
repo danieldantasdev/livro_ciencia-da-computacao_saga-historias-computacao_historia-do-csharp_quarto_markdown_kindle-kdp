@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Figuras do Roslyn e do design aberto: as fases do compilador e a linha do tempo do Roslyn (capítulo 9), o ciclo de uma proposta e a linha do tempo do `nameof` (capítulo 10), no lugar de quatro tabelas, em SVG e PNG, com legenda, fonte e texto alternativo (tarefa #162).
 - Figuras da Parte I: os três números de versão (capítulo 1), a linha do tempo do mundo antes do C# (capítulo 2, no lugar da tabela de marcos) e os três caminhos do sistema de tipos (capítulo 3), em SVG e PNG, com legenda, fonte e texto alternativo (tarefa #160).
 - Plano das figuras (`documentacoes/plano-das-figuras.md`): o que vira figura em cada um dos 19 capítulos (32 a fazer, 7 opcionais), de que tipo, com que fonte, que tabela sai e o que fica de fora; as tarefas #160 a #164 desenham (tarefa #159).
 - Exemplos de porta sem volta do livro no `PADROES.md` (enviar à KDP, fechar uma versão, trocar a capa já enviada, renomear a chave de uma referência citada e renumerar uma milestone com tag), no lugar do marcador "preencher" (tarefa #157).
