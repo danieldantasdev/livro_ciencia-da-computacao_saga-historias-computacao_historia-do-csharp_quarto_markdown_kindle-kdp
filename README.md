@@ -14,6 +14,34 @@ Livro 1 da saga Histórias da Computação: a história completa e detalhada da 
 Livro em português do Brasil, escrito em Quarto (Markdown) e publicado como e-book Kindle (Amazon KDP). A série tem identidade própria e não reproduz a marca nem a identidade visual de nenhuma editora.
 
 
+## Status
+
+As partes do livro, na ordem das versões:
+
+| Parte | Capítulos | Versão | Situação |
+| --- | --- | --- | --- |
+| I. Antes do C# | 1 e 2 | v0.2.0 | escrita |
+| II. Nascimento | 3 e 4 | v0.3.0 | escrita |
+| III. A linguagem amadurece | 5 a 8 | v0.4.0 | escrita |
+| IV. Roslyn e a abertura | 9 a 11 | v0.5.0 | escrita |
+| V. C# moderno | 12 a 15 | v0.6.0 | escrita |
+| VI. Ao redor da linguagem | 16 a 19 | v0.7.0 | escrita |
+| Apêndices | A a D | v0.8.0 | escrita |
+
+As versões depois do texto escrito, até a publicação:
+
+| Versão | Tema | Situação |
+| --- | --- | --- |
+| v0.9.0 | Revisão geral | lançada |
+| v1.0.0 | Testes | lançada |
+| v1.1.0 | Diagramas | lançada |
+| v1.2.0 | Verificação de links | lançada |
+| v1.3.0 | Alinhamento com o .NET | em andamento |
+| v1.4.0 | Rascunho na KDP | a fazer |
+| v1.5.0 | Publicação em produção | a fazer |
+
+A v1.4.0 só deixa o livro como rascunho no painel da Amazon KDP, sem publicar; a única publicação de fato é a v1.5.0. Os apêndices são a linha do tempo, os recursos por versão, o glossário e as fontes. A situação "lançada" é a das versões com tag e seção no [CHANGELOG](CHANGELOG.md); "em andamento" é a versão que está em "Agora" no [ROADMAP](ROADMAP.md), onde está o plano completo.
+
 ## Fluxo de trabalho
 
 1. Toda mudança começa por uma tarefa (issue) no GitHub Project deste repositório.

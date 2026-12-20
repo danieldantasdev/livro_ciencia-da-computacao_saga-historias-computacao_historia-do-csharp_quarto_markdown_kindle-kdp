@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Tabela de status no `README.md`, como no volume 2: as partes do livro com a versão e a situação, e as versões de v0.9.0 a v1.5.0 até a publicação (tarefa #167).
 - Figuras de ferramentas, pessoas e futuro: do Roslyn às ferramentas, o analisador, a correção e o gerador, e os três ambientes (capítulo 16, no lugar de duas tabelas); a exaustividade nos padrões, a ausência de valor, quem cita o C# e as formas de genéricos (capítulo 18); e as seis lições (capítulo 19), em SVG e PNG, com legenda, fonte e texto alternativo (tarefa #164); o capítulo 17 segue sem figura.
 - Figuras do Roslyn e do design aberto: as fases do compilador e a linha do tempo do Roslyn (capítulo 9), o ciclo de uma proposta e a linha do tempo do `nameof` (capítulo 10), no lugar de quatro tabelas, em SVG e PNG, com legenda, fonte e texto alternativo (tarefa #162).
 - Figuras da Parte I: os três números de versão (capítulo 1), a linha do tempo do mundo antes do C# (capítulo 2, no lugar da tabela de marcos) e os três caminhos do sistema de tipos (capítulo 3), em SVG e PNG, com legenda, fonte e texto alternativo (tarefa #160).

@@ -107,6 +107,7 @@ Cada regra vale para os capítulos, os apêndices e o prefácio, e o `revisor-de
 | --- | --- |
 | Os temas e a ordem das milestones e versões são os mesmos nos dois livros da saga, e a versão acompanha a milestone; mudar a lista, o tema ou a ordem pede o mesmo PR no outro livro, e a partir da Parte VI o C# fica um número acima do .NET, porque tem a Parte VI e os apêndices em versões separadas | `gh api "repos/:owner/:repo/milestones?state=all" --jq '.[].title'` nos dois repositórios dá os mesmos temas na mesma ordem, com o número do C# um acima do .NET da Parte VI em diante |
 | As seções do `CHANGELOG.md` ficam da maior para a menor versão, com "Não lançado" no topo, porque o `publicar` lê a primeira seção | `grep -n "^## \[" CHANGELOG.md` mostra as versões em ordem decrescente |
+| A tabela de status do `README.md` muda no PR que fecha uma versão, junto com o `CHANGELOG.md`: a versão fechada passa a "lançada" e a seguinte, a "em andamento" | `grep -n "^| v1" README.md` mostra as versões, e cada "lançada" tem seção `## [X.Y.Z]` no `CHANGELOG.md` |
 | Versão que só deixa o livro como rascunho no painel da KDP chama-se "Rascunho na KDP" (v1.4.0); só a "Publicação em produção" (v1.5.0) publica de fato | `grep -rn "Publicação KDP" ROADMAP.md documentacoes` volta vazio |
 
 ## Diagramas

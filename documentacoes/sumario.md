@@ -48,7 +48,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | v1.0.0 · Testes | Testes dos exemplos de código e dos scripts de conferência, rodando no CI. | 15/09/2027 |
 | v1.1.0 · Diagramas | Diagramas do projeto em `documentacoes/diagramas/`. | 20/09/2027 |
 | v1.2.0 · Verificação de links | Conferência semanal dos links do `referencias.bib`. | 30/09/2027 |
-| v1.3.0 · Alinhamento com o .NET | Alinhamento do livro com o volume 2 da saga, a definir. | 31/10/2027 |
+| v1.3.0 · Alinhamento com o .NET | Figuras do miolo, regras de texto que valem para os dois volumes e tabela de status do README. | 31/10/2027 |
 | v1.4.0 · Rascunho na KDP | Capa, metadados, validação do EPUB no Kindle Previewer e rascunho completo na Amazon KDP, sem publicar. | 15/11/2027 |
 | v1.5.0 · Publicação em produção | Publicação do livro em produção na Amazon KDP e registro do lançamento. | 30/11/2027 |
 
