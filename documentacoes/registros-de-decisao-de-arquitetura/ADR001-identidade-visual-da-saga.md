@@ -2,7 +2,7 @@
 
 > Cópia do ADR001 do volume 2 da saga, adotada neste repositório na tarefa #46. A decisão vale para a saga: o texto abaixo fica como no volume 2, e "este" e "tarefa #80" se referem a ele.
 
-- **Situação:** Proposto
+- **Situação:** Substituído por ADR003 (a capa; o que o ADR fixou para o miolo continua valendo)
 - **Data:** 2026-12-16
 - **Tarefa:** #80
 

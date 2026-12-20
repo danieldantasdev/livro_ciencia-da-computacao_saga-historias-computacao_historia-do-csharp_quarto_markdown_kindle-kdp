@@ -12,8 +12,8 @@
 </defs>
 <title>A História do C#</title>
 <rect width="1600" height="2560" fill="#1A0F3D"/>
-<text x="150" y="140" class="sans" style="font-size:34px;font-weight:500;letter-spacing:5px;fill:#B9A9E0">BIBLIOTECA DE COMPUTAÇÃO · CIÊNCIA DA COMPUTAÇÃO</text>
-<line x1="150" y1="190" x2="1450" y2="190" stroke="#F4EFFF" stroke-width="3" opacity="0.6"/>
+<text x="150" y="140" class="sans" style="font-size:34px;font-weight:500;letter-spacing:5px;fill:#B794F6">BIBLIOTECA DE COMPUTAÇÃO · CIÊNCIA DA COMPUTAÇÃO</text>
+<line x1="150" y1="190" x2="1450" y2="190" stroke="#9C8FC4" stroke-width="3" opacity="1"/>
 <text x="150" y="470" class="serif" style="font-size:270px">A História</text>
 <text x="150" y="720" class="serif" style="font-size:270px">do C#</text>
 <text x="150" y="840" class="sans" style="font-size:80px;font-weight:400">da Origem ao Presente</text>
@@ -43,7 +43,7 @@
 <text class="mono" xml:space="preserve" x="150" y="2200">C<tspan style="fill:#B794F6;font-weight:700">++++</tspan></text>
 <text class="mono" xml:space="preserve" x="520" y="2200" style="font-size:40px;fill:#9C8FC4">// quatro + formam o sustenido</text>
 
-<line x1="150" y1="2290" x2="1450" y2="2290" stroke="#B794F6" stroke-width="3" opacity="0.8"/>
+<line x1="150" y1="2290" x2="1450" y2="2290" stroke="#B794F6" stroke-width="3" opacity="1"/>
 <text x="150" y="2362" class="sans" style="font-size:42px;font-weight:600;letter-spacing:8px;fill:#B794F6">HISTÓRIAS DA COMPUTAÇÃO</text>
 <text x="1450" y="2362" text-anchor="end" class="sans" style="font-size:42px;font-weight:600;letter-spacing:8px;fill:#B794F6">VOL. 1</text>
 <text x="150" y="2470" class="sans" style="font-size:66px;font-weight:600;letter-spacing:6px">DANIEL DANTAS</text>
