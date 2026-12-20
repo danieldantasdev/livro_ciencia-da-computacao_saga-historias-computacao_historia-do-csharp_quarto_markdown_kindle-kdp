@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 736" width="1000" height="736">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>As peças em que o LINQ se apoia</title>
+<desc>No alto, a caixa LINQ; uma seta com o rótulo se apoia em leva às peças, sem hierarquia entre elas, em duas colunas de três caixas: inferência de tipo (var), inicializadores e propriedades automáticas, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão.</desc>
+<rect width="1000" height="736" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="110" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="500.0" y="110" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">LINQ</text>
+<line x1="260" y1="150" x2="260" y2="220" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="244,216 276,216 260,244" fill="#5B3BB0"/>
+<line x1="740" y1="150" x2="740" y2="220" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="724,216 756,216 740,244" fill="#5B3BB0"/>
+<text x="500" y="210.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">se apoia em</text>
+<rect x="40" y="246" width="440" height="130" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="260.0" y="323.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Inferência de tipo (var)</text>
+<rect x="520" y="246" width="440" height="130" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="740.0" y="301.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Inicializadores e</text>
+<text x="740.0" y="345.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">propriedades automáticas</text>
+<rect x="40" y="406" width="440" height="130" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="260.0" y="483.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Tipos anônimos</text>
+<rect x="520" y="406" width="440" height="130" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="740.0" y="483.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Métodos de extensão</text>
+<rect x="40" y="566" width="440" height="130" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="260.0" y="643.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Expressões lambda</text>
+<rect x="520" y="566" width="440" height="130" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="740.0" y="643.0" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Árvores de expressão</text>
+</svg>

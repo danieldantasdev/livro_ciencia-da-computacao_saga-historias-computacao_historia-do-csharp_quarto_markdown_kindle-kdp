@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 712" width="1000" height="712">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Onde o C# aceita variância, por versão da linguagem</title>
+<desc>Três caixas empilhadas, em ordem de versão da linguagem, com uma seta no eixo da esquerda. Arrays de tipo de referência, C# 1.0: Covariantes; cada atribuição é verificada em execução, com exceção se o tipo não couber. Conversão de grupo de métodos, C# 2.0: A conversão para delegado já tem variância. Interfaces e delegados genéricos, C# 4.0: out marca o parâmetro covariante e in, o contravariante; só tipos de referência.</desc>
+<rect width="1000" height="712" fill="#FFFFFF"/>
+<line x1="30" y1="138.0" x2="30" y2="566.0" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="14,544.0 46,544.0 30,578.0" fill="#5B3BB0"/>
+<rect x="70" y="40" width="890" height="196" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="100" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Arrays de tipo de referência</text>
+<text x="930" y="102" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">C# 1.0</text>
+<text x="100" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Covariantes; cada atribuição é verificada</text>
+<text x="100" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">em execução, com exceção se o tipo não couber</text>
+<rect x="70" y="280" width="890" height="152" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="100" y="342" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Conversão de grupo de métodos</text>
+<text x="930" y="342" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">C# 2.0</text>
+<text x="100" y="398" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">A conversão para delegado já tem variância</text>
+<rect x="70" y="476" width="890" height="196" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="100" y="538" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Interfaces e delegados genéricos</text>
+<text x="930" y="538" text-anchor="end" font-size="34" font-weight="700" fill="#5B3BB0">C# 4.0</text>
+<text x="100" y="594" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">out marca o parâmetro covariante e in,</text>
+<text x="100" y="638" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">o contravariante; só tipos de referência</text>
+</svg>

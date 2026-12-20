@@ -54,6 +54,10 @@ As restrições estão na Learn e no FAQ: só interfaces e delegados genéricos 
 
 No programa, `List<string>` é passado a um método que recebe `IEnumerable<object>` (covariância do `T` de `IEnumerable<out T>`), e um `Action<object>` é atribuído a um `Action<string>` (contravariância do `T` de `Action<in T>`).
 
+A @fig-variancia-onde-vale resume onde o C# aceita variância e em que versão ela entrou.
+
+![Onde o C# aceita variância, em ordem de versão da linguagem e sem escala. Fonte: elaborada a partir de [@lippert-variancia-2; @msl-variancia-csharp] (os arrays), [@csharpfaq-variancia] (a conversão de grupo de métodos e as versões) e [@msl-variancia-genericos; @csharpfaq-variancia] (as interfaces e os delegados genéricos).](../figuras/variancia-onde-vale.png){#fig-variancia-onde-vale width=85% fig-alt="Três caixas empilhadas, em ordem de versão da linguagem, com uma seta no eixo da esquerda. Arrays de tipo de referência, C# 1.0: covariantes; cada atribuição é verificada em execução, com exceção se o tipo não couber. Conversão de grupo de métodos, C# 2.0: a conversão para delegado já tem variância. Interfaces e delegados genéricos, C# 4.0, em destaque: out marca o parâmetro covariante e in, o contravariante; só tipos de referência."}
+
 **O que a variância podia quebrar.** Na nona parte, Lippert examina as mudanças que quebram a compatibilidade. Para ele, só acrescentar variância às regras de conversão nunca deveria quebrar nada, mas combiná-la com parâmetros de tipo variantes pode: um teste com `is` passa a dar verdadeiro para outro tipo, e a resolução de sobrecarga pode ficar ambígua. A intuição dele era que a variância habilitaria mais cenários interessantes do que quebraria [@lippert-variancia-9].
 
 ### O que o `dynamic` mudou na identidade estática da linguagem

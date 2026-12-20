@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 906" width="1000" height="906">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Uma expressão lambda, dois destinos</title>
+<desc>No alto, a expressão lambda x =&gt; x * 2. Dela saem dois caminhos. À esquerda, um delegado Func, usado por Enumerable.Select, no LINQ sobre objetos e sobre XML. À direita, uma árvore de expressão, Expression&lt;Func&lt;...&gt;&gt;, usada por Queryable.Select, no LINQ sobre bancos de dados, em que o LINQ to SQL traduz a árvore para SQL.</desc>
+<rect width="1000" height="906" fill="#FFFFFF"/>
+<rect x="250" y="40" width="500" height="160" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="500.0" y="102" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Expressão lambda</text>
+<text x="500.0" y="158" text-anchor="middle" font-size="34" font-weight="700" fill="#1F1535">x =&gt; x * 2</text>
+<line x1="400" y1="200" x2="260" y2="234" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="244,230 276,230 260,258" fill="#5B3BB0"/>
+<line x1="600" y1="200" x2="740" y2="234" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="724,230 756,230 740,258" fill="#5B3BB0"/>
+<rect x="40" y="260" width="440" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="260.0" y="322" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Delegado Func</text>
+<text x="260.0" y="378" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Enumerable.Select</text>
+<rect x="520" y="260" width="440" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="740.0" y="322" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Expression&lt;Func&lt;...&gt;&gt;</text>
+<text x="740.0" y="378" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Queryable.Select</text>
+<line x1="260" y1="422" x2="260" y2="456" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="244,452 276,452 260,480" fill="#5B3BB0"/>
+<line x1="740" y1="422" x2="740" y2="456" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="724,452 756,452 740,480" fill="#5B3BB0"/>
+<rect x="40" y="482" width="440" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="260.0" y="544" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">LINQ sobre</text>
+<text x="260.0" y="600" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">objetos e sobre XML</text>
+<rect x="520" y="482" width="440" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="740.0" y="544" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">LINQ sobre</text>
+<text x="740.0" y="600" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">bancos de dados</text>
+<line x1="740" y1="644" x2="740" y2="678" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="724,674 756,674 740,702" fill="#5B3BB0"/>
+<rect x="520" y="704" width="440" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="740.0" y="766" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">O LINQ to SQL traduz</text>
+<text x="740.0" y="822" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">a árvore para SQL</text>
+</svg>

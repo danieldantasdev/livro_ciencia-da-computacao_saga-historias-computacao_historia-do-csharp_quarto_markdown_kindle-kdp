@@ -32,6 +32,10 @@ Hejlsberg descreve as restrições possíveis como uma classe, zero ou mais inte
 
 #### Genéricos em C# e *templates* de C++
 
+A @fig-genericos-em-tres-modelos compara os três modelos quanto ao momento em que o tipo é resolvido; o texto adiante trata de cada comparação.
+
+![Três modelos de genéricos: C++, Java e C#. Fonte: elaborada a partir de [@artima-2004-generics] (o C++ e o C#), [@oracle-tutorial-erasure] (o Java) e [@msl-genericos-tempo-execucao] (a versão especializada por tipo de valor).](../figuras/genericos-em-tres-modelos.png){#fig-genericos-em-tres-modelos width=85% fig-alt="Três caixas empilhadas, uma por linguagem. C++ (templates): o template é instanciado em compilação ou, talvez, em ligação, antes de o programa rodar. Java (generics): apagamento de tipo, em que o compilador troca o parâmetro de tipo por seu limite ou por Object e insere as conversões necessárias. C# (genéricos), em destaque: o tipo genérico compila para linguagem intermediária e metadados, e a instanciação acontece em execução, sob demanda, com uma versão especializada por tipo de valor."}
+
 Para o C++, Hejlsberg usa uma comparação direta: "C++ templates are really just like macros, except they look like classes." [@artima-2004-generics]. A diferença prática que ele descreve é de momento. O C++ faz a instanciação do *template* em tempo de compilação ou, talvez, de ligação, antes de o programa rodar. No C#, o tipo genérico compila para linguagem intermediária e metadados como qualquer outro tipo, e a instanciação acontece em tempo de execução, sob demanda [@artima-2004-generics].
 
 A página da Learn que compara os dois sistemas acrescenta diferenças de projeto [@msl-genericos-cpp]:

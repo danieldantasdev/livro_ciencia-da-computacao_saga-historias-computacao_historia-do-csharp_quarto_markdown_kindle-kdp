@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 764" width="1000" height="764">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>O bloqueio de contexto</title>
+<desc>No alto, o contexto de sincronização, de uma interface gráfica ou do ASP.NET, que roda um trecho por vez. Abaixo, duas caixas ligadas por duas setas em sentidos opostos: o chamador, que espera a tarefa com Wait ou Result e ocupa o contexto, e o método com await, que tenta retomar no contexto, que está ocupado. Entre as duas, o texto: cada lado espera o outro. Em uma caixa tracejada, no fim: em console, o contexto é o thread pool, e não há travamento.</desc>
+<rect width="1000" height="764" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
+<text x="500.0" y="102" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Contexto de sincronização</text>
+<text x="500.0" y="158" text-anchor="middle" font-size="34" font-weight="700" fill="#1F1535">Interface gráfica ou ASP.NET: um trecho por vez</text>
+<line x1="250" y1="202" x2="250" y2="236" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="234,232 266,232 250,260" fill="#5B3BB0"/>
+<line x1="750" y1="202" x2="750" y2="236" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="734,232 766,232 750,260" fill="#5B3BB0"/>
+<rect x="40" y="262" width="420" height="240" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="250.0" y="324" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Chamador</text>
+<text x="250.0" y="380" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Espera a tarefa com</text>
+<text x="250.0" y="424" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Wait ou Result e</text>
+<text x="250.0" y="468" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">ocupa o contexto</text>
+<rect x="540" y="262" width="420" height="240" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="750.0" y="324" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Método com await</text>
+<text x="750.0" y="380" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">Tenta retomar no</text>
+<text x="750.0" y="424" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">contexto, que está</text>
+<text x="750.0" y="468" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">ocupado</text>
+<line x1="470" y1="352.0" x2="522" y2="352.0" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="520,336.0 520,368.0 534,352.0" fill="#5B3BB0"/>
+<line x1="530" y1="412.0" x2="478" y2="412.0" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="480,396.0 480,428.0 466,412.0" fill="#5B3BB0"/>
+<text x="500" y="542" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Cada lado espera o outro: o código trava</text>
+<rect x="40" y="582" width="920" height="142" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5" stroke-dasharray="14 12"/>
+<text x="500.0" y="644" text-anchor="middle" font-size="34" font-weight="700" fill="#5B3BB0">Em console</text>
+<text x="500.0" y="700" text-anchor="middle" font-size="34" font-weight="400" fill="#1F1535">o contexto é o thread pool, e não há travamento</text>
+</svg>
