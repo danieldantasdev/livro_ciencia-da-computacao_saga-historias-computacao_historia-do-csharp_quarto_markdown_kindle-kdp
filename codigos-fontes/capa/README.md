@@ -5,7 +5,8 @@ A capa de cada volume é um SVG gerado a partir de um modelo comum, exportado em
 ## Pastas
 
 - `modelo.svg` e `gerar-capa.sh`: a estrutura fixa da capa, com marcas `@@...@@` no lugar do que muda por volume, e o script que a gera; são os mesmos do volume 2
-- `fontes/`: Source Serif 4 (só a capa usa) e Inter, com as licenças OFL 1.1
+- `fontes/`: Source Serif 4 (só a capa usa), Inter e JetBrains Mono (só as variantes de código usam), com as licenças OFL 1.1
+- `alternativas/`: as capas alternativas do volume 1, cada uma com o SVG e a prévia em JPEG, e o `README.md` que as descreve
 - `volume-1/`: `dados.env` (textos e cores), `forma.svg` (os degraus das versões do C#, 1.0 a 15) e `capa.jpg` (o resultado)
 
 ## Gerar a capa
@@ -15,7 +16,7 @@ cd codigos-fontes/capa
 sh gerar-capa.sh volume-1
 ```
 
-O script embute as fontes no SVG e exporta pelo Quick Look do macOS (`qlmanage` e `sips`); em outro sistema, troque essa etapa por outra ferramenta de rasterização.
+O script embute as fontes no SVG e exporta pelo Quick Look do macOS (`qlmanage` e `sips`); em outro sistema, troque essa etapa por outra ferramenta de rasterização. Para refazer a prévia de uma alternativa, `sh gerar-capa.sh alternativas/NOME`.
 
 **A capa não entra no EPUB.** O `_quarto.yml` não tem `epub-cover-image`, porque a Amazon KDP não converteu o EPUB com a capa dentro (decisão "Capa no EPUB" em `documentacoes/publicacao-kdp.md` do volume 2). O `capa.jpg` é enviado à parte, na etapa de capa do painel da KDP.
 

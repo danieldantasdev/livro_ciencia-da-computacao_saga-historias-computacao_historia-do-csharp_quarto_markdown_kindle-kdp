@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Capas alternativas do volume 1 em `codigos-fontes/capa/alternativas/`, lado a lado para a escolha: o "Olá, C#" em código real (clara e em índigo e lilás), o mesmo programa em C# 1.0 e C# 9, o trocadilho com `C`, `C++` e `C++++` (os quatro sinais de mais formam o sustenido; a escolhida é o programa que imprime os três, em índigo e lilás), o desenho técnico do código à execução (clara e escura) e a capa atual guardada; o `gerar-capa.sh` passa a gerar a prévia de uma alternativa (`sh gerar-capa.sh alternativas/NOME`), com a fonte JetBrains Mono (licença OFL 1.1) em `capa/fontes/`; a capa em uso não muda (tarefa #199).
 - PDF: o arquivo passa a abrir com a capa do volume em página inteira, antes da folha de rosto, e fica com uma página a mais; as demais páginas, a numeração e o sumário não mudam, e o EPUB continua sem a capa dentro (tarefa #197).
 - Conferência do sumário: o `conferir-status.sh` reprova a milestone do `documentacoes/sumario.md` que o README não lista (e o contrário), com tema diferente ou em outra ordem, para a versão e o tema não ficarem desencontrados entre os documentos (tarefa #190).
 - Regra no `PADROES.md` para o PR que só faz parte de uma tarefa: ele usa `Refs` ou `Relacionado a` e sai de uma branch não ligada à tarefa, porque a branch ligada por `gh issue develop` fecha a tarefa no merge; só o PR que a conclui leva `Closes` (tarefa #192).
