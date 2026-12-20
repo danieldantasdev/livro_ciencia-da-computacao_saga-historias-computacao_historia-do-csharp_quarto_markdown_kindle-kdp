@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 982" width="1000" height="982">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Do Roslyn às ferramentas e às extensões do compilador</title>
+<desc>Quatro caixas: o Roslyn, lançado com o C# 6.0 em julho de 2015, uma seta para o modelo de código que só o compilador constrói, uma seta para os recursos do ambiente (IntelliSense, refatoração, renomeação inteligente, busca de referências e navegação até a definição); e, separada e tracejada, as extensões do compilador, que são leitura do livro: analisadores e geradores.</desc>
+<rect width="1000" height="982" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Roslyn</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Lançado com o C# 6.0, em jul. 2015</text>
+<line x1="500" y1="202" x2="500" y2="246" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="484,242 516,242 500,270" fill="#5B3BB0"/>
+<rect x="40" y="272" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="334" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Modelo de código</text>
+<text x="80" y="390" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O que só o compilador constrói</text>
+<line x1="500" y1="434" x2="500" y2="478" stroke="#5B3BB0" stroke-width="6"/>
+<polygon points="484,474 516,474 500,502" fill="#5B3BB0"/>
+<rect x="40" y="504" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="566" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Recursos do ambiente</text>
+<text x="80" y="622" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">IntelliSense, refatoração, renomeação inteligente,</text>
+<text x="80" y="666" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">busca de referências e navegação até a definição</text>
+<rect x="40" y="780" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5" stroke-dasharray="14 12"/>
+<text x="80" y="842" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Extensões do compilador (leitura do livro)</text>
+<text x="80" y="898" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Analisadores e geradores</text>
+</svg>

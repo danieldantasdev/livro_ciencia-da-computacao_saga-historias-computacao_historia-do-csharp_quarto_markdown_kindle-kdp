@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 910" width="1000" height="910">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Os três ambientes de desenvolvimento</title>
+<desc>Três caixas com o mesmo peso. Visual Studio: Fabricante: Microsoft C# 1.0 com o Visual Studio .NET 2002, em jan. 2002 C# 6.0 com o Visual Studio 2015, em jul. 2015. Visual Studio Code com o C# Dev Kit: Fabricante: Microsoft Prévia em 6 jun. 2023; disponibilidade geral em 4 out. 2023. Rider: Fabricante: JetBrains Rider 2017.1 em disponibilidade geral, em 3 ago. 2017.</desc>
+<rect width="1000" height="910" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Visual Studio</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Fabricante: Microsoft</text>
+<text x="80" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 1.0 com o Visual Studio .NET 2002, em jan. 2002</text>
+<text x="80" y="246" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">C# 6.0 com o Visual Studio 2015, em jul. 2015</text>
+<rect x="40" y="330" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="392" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Visual Studio Code com o C# Dev Kit</text>
+<text x="80" y="448" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Fabricante: Microsoft</text>
+<text x="80" y="492" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Prévia em 6 jun. 2023;</text>
+<text x="80" y="536" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">disponibilidade geral em 4 out. 2023</text>
+<rect x="40" y="620" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="682" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Rider</text>
+<text x="80" y="738" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Fabricante: JetBrains</text>
+<text x="80" y="782" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Rider 2017.1 em disponibilidade geral,</text>
+<text x="80" y="826" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">em 3 ago. 2017</text>
+</svg>

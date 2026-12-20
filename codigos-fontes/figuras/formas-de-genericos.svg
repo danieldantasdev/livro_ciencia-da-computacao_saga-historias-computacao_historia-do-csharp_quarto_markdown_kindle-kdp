@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 980" width="1000" height="980">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Como cada linguagem trata os genéricos</title>
+<desc>Quatro caixas empilhadas. C#: O tipo genérico continua existindo em tempo de execução. Java: Apagamento de tipo. Kotlin: Verificação em compilação; em execução, as instâncias não guardam os argumentos de tipo. Rust: Monomorfização, em compilação: código específico para os tipos concretos que o programa usa.</desc>
+<rect width="1000" height="980" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">C#</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">O tipo genérico continua existindo</text>
+<text x="80" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">em tempo de execução</text>
+<rect x="40" y="286" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="348" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Java</text>
+<text x="80" y="404" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Apagamento de tipo</text>
+<rect x="40" y="488" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="550" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Kotlin</text>
+<text x="80" y="606" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Verificação em compilação; em execução, as</text>
+<text x="80" y="650" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">instâncias não guardam os argumentos de tipo</text>
+<rect x="40" y="734" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="796" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Rust</text>
+<text x="80" y="852" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Monomorfização, em compilação: código específico</text>
+<text x="80" y="896" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">para os tipos concretos que o programa usa</text>
+</svg>

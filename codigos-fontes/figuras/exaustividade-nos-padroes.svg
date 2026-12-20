@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1226" width="1000" height="1226">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Como cada linguagem fecha os casos de um padrão</title>
+<desc>Cinco caixas empilhadas. C#: Record abstrato e braço _ no final; no C# 15, a classe closed dispensa o braço. Java: Classes seladas (sealed e permits) e switch com padrões, sem braço final. Kotlin: sealed interface e when, sem braço final. TypeScript: União discriminada; o tipo never serve para a verificação de exaustividade no switch. Rust: enum e match: os braços precisam cobrir todas as possibilidades.</desc>
+<rect width="1000" height="1226" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">C#</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Record abstrato e braço _ no final;</text>
+<text x="80" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">no C# 15, a classe closed dispensa o braço</text>
+<rect x="40" y="286" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="348" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Java</text>
+<text x="80" y="404" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Classes seladas (sealed e permits) e switch</text>
+<text x="80" y="448" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">com padrões, sem braço final</text>
+<rect x="40" y="532" width="920" height="162" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="594" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Kotlin</text>
+<text x="80" y="650" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">sealed interface e when, sem braço final</text>
+<rect x="40" y="734" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="796" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">TypeScript</text>
+<text x="80" y="852" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">União discriminada; o tipo never serve para</text>
+<text x="80" y="896" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">a verificação de exaustividade no switch</text>
+<rect x="40" y="980" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="1042" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Rust</text>
+<text x="80" y="1098" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">enum e match: os braços precisam cobrir</text>
+<text x="80" y="1142" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">todas as possibilidades</text>
+</svg>

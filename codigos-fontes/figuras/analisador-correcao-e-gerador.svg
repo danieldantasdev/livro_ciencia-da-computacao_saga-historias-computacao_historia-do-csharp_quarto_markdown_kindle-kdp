@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 866" width="1000" height="866">
+<defs>
+<style>
+@font-face{font-family:"Inter";src:url(data:font/ttf;base64,@@FONTE_SANS@@);font-weight:100 900}
+text{font-family:"Inter",sans-serif}
+</style>
+</defs>
+<title>Analisador, correção de código e gerador de código-fonte</title>
+<desc>Três caixas empilhadas. Analisador: Entende a sintaxe e a semântica e detecta práticas que merecem correção; análise estática, sem executar o código. Correção de código: Oferece correções para os erros que os analisadores ou o compilador apontam. Gerador de código-fonte: Roda durante a compilação: recebe um objeto Compilation e gera arquivos de código C# que entram nessa compilação.</desc>
+<rect width="1000" height="866" fill="#FFFFFF"/>
+<rect x="40" y="40" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Analisador</text>
+<text x="80" y="158" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Entende a sintaxe e a semântica e detecta práticas</text>
+<text x="80" y="202" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">que merecem correção; análise estática, sem</text>
+<text x="80" y="246" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">executar o código</text>
+<rect x="40" y="330" width="920" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="392" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Correção de código</text>
+<text x="80" y="448" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Oferece correções para os erros que os</text>
+<text x="80" y="492" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">analisadores ou o compilador apontam</text>
+<rect x="40" y="576" width="920" height="250" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
+<text x="80" y="638" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Gerador de código-fonte</text>
+<text x="80" y="694" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Roda durante a compilação: recebe um objeto</text>
+<text x="80" y="738" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">Compilation e gera arquivos de código C# que</text>
+<text x="80" y="782" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">entram nessa compilação</text>
+</svg>

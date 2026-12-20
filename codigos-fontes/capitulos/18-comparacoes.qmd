@@ -249,7 +249,9 @@ O anúncio do Kotlin 1.0 apresenta o Kotlin como uma linguagem para a máquina v
 
 Sobre os genéricos, a documentação do Kotlin diz que as verificações de tipos genéricos são feitas em tempo de compilação e que, em tempo de execução, as instâncias de tipos genéricos não guardam informação sobre os argumentos de tipo, o que a página chama de apagamento [@kotlin-genericos].
 
-O Rust segue outro caminho. O livro oficial diz que o compilador faz a monomorfização (*monomorphization*) do código genérico em tempo de compilação, isto é, troca o código genérico por código específico, com os tipos concretos que o programa usa [@rust-livro-genericos].
+O Rust segue outro caminho. O livro oficial diz que o compilador faz a monomorfização (*monomorphization*) do código genérico em tempo de compilação, isto é, troca o código genérico por código específico, com os tipos concretos que o programa usa [@rust-livro-genericos]. A @fig-formas-de-genericos compara as quatro formas.
+
+![As formas de tratar os genéricos no C#, no Java, no Kotlin e no Rust. Fonte: elaborada a partir de [@msl-genericos-tempo-execucao] (o C#), [@oracle-tutorial-erasure] (o Java), [@kotlin-genericos] (o Kotlin) e [@rust-livro-genericos] (o Rust).](../figuras/formas-de-genericos.png){#fig-formas-de-genericos width=85% fig-alt="Quatro caixas empilhadas. C#: O tipo genérico continua existindo em tempo de execução. Java: Apagamento de tipo. Kotlin: Verificação em compilação; em execução, as instâncias não guardam os argumentos de tipo. Rust: Monomorfização, em compilação: código específico para os tipos concretos que o programa usa."}
 
 Nos programas, a função `maior` mostra a diferença de forma. O C# escreve `where T : IComparable<T>`, o Java escreve `T extends Comparable<T>`, o Kotlin escreve `T : Comparable<T>` e o Rust escreve `T: PartialOrd`. O TypeScript limita o tipo a `number | string`, uma união de tipos do TypeScript (que não é a `union` do C# 15), porque o operador `>` é aplicado ao valor. A leitura do livro é que as cinco linguagens resolvem o mesmo problema, pedir ao tipo que saiba se comparar, com cinco mecanismos diferentes: três interfaces, um traço (*trait*, conjunto de comportamentos que um tipo implementa) do Rust e uma união de tipos.
 
@@ -266,6 +268,10 @@ O TypeScript chegou à anulabilidade explícita na versão 2.0. A postagem de 22
 O Rust não tem `null`. O livro oficial diz que a linguagem não tem valores nulos e traz, no lugar, o tipo enumerado (*enum*) `Option<T>`, com as variantes `None` e `Some(T)` [@rust-livro-enum]. No programa, `nomes.get(&2)` devolve um `Option`, e `unwrap_or` dá o texto de reserva.
 
 A leitura do livro é que as cinco linguagens chegam ao mesmo resultado impresso por caminhos distintos: uma marca no tipo de referência (C# e Kotlin), uma classe da biblioteca (Java), uma união com `undefined` (TypeScript) e um enum (Rust). As fontes dizem em que momento cada uma adotou o seu caminho; elas não dizem que uma tenha copiado a outra.
+
+A @fig-ausencia-de-valor reúne os cinco mecanismos.
+
+![Como cada linguagem trata a ausência de valor; as datas do C# e do TypeScript são as das fontes, e no programa o TypeScript usa a união com `undefined`. Fonte: elaborada a partir de [@msl-historia-csharp] (o C#), [@java-optional] (o Java), [@kotlin-nulidade] (o Kotlin), [@typescript-2016-versao-2-0] (o TypeScript) e [@rust-livro-enum] (o Rust).](../figuras/ausencia-de-valor.png){#fig-ausencia-de-valor width=85% fig-alt="Cinco caixas empilhadas. C#: Tipo de referência anulável (string?) e ?? para o texto de reserva, no C# 8.0, em set. 2019. Java: Optional, classe da biblioteca, presente desde a versão 1.8. Kotlin: String? no sistema de tipos e ?: para o texto de reserva. TypeScript: Versão 2.0, em 22 set. 2016: união com null, no modo --strictNullChecks; no programa, a união é com undefined. Rust: Sem null: o enum Option<T>, com as variantes None e Some(T)."}
 
 ### Programação assíncrona
 
@@ -297,6 +303,10 @@ No Rust, os braços de um `match` precisam cobrir todas as possibilidades, e uma
 
 O programa em C# é o único dos cinco que termina com o braço `_`. A leitura do livro é que o braço existe porque `Forma` é um `record` abstrato que qualquer tipo pode estender, e por isso o `switch` não conhece todos os casos. O capítulo @sec-csharp-13-14-15 mostra que, no C# 15, uma classe `closed` torna o `switch` exaustivo sem `default` [@msl-csharp-15]. O programa roda em C# 14, o modo de linguagem que o `Comparacao.csproj` usa, e por isso mantém o braço.
 
+A @fig-exaustividade-nos-padroes compara como as cinco linguagens fecham os casos.
+
+![Como cada linguagem fecha os casos de um padrão. Fonte: elaborada a partir de [@msl-csharp-15] (o C#), [@jep-409-seladas; @jep-441-padroes-no-switch] (o Java), [@kotlin-classes-seladas] (o Kotlin), [@typescript-estreitamento] (o TypeScript) e [@rust-livro-match] (o Rust).](../figuras/exaustividade-nos-padroes.png){#fig-exaustividade-nos-padroes width=85% fig-alt="Cinco caixas empilhadas. C#: Record abstrato e braço _ no final; no C# 15, a classe closed dispensa o braço. Java: Classes seladas (sealed e permits) e switch com padrões, sem braço final. Kotlin: sealed interface e when, sem braço final. TypeScript: União discriminada; o tipo never serve para a verificação de exaustividade no switch. Rust: enum e match: os braços precisam cobrir todas as possibilidades."}
+
 ### Quem influenciou quem
 
 O que as fontes citadas dizem de influência cabe em poucas frases. O capítulo separa o que elas afirmam do que ele interpreta.
@@ -310,6 +320,10 @@ A proposta do Rust para a sintaxe `async`/`await`, a RFC (*Request for Comments*
 O anúncio da sintaxe estável, de 7 de novembro de 2019, diz algo parecido: quem conhece o `async`/`await` do JavaScript ou do C# encontra no Rust uma versão semelhante, com algumas diferenças-chave, entre elas o modelo de consulta (*poll*) dos futuros do Rust [@rust-2019-async-await]. Estas são as afirmações mais diretas do capítulo: o Rust cita o C# como precedente e diz onde se afasta dele.
 
 Do lado do TypeScript e do Java, o texto das páginas do capítulo não cita o C#. Isso vale para as postagens do TypeScript 1.0, 1.7 e 2.0, para as notas de versão e o manual do TypeScript e para as quatro propostas do kit de desenvolvimento do Java (*JDK*). A ausência da menção não prova ausência de influência; prova só que as fontes do capítulo não a afirmam. Quanto ao caminho inverso, do Java para o C#, ele está nos capítulos @sec-mundo-antes e @sec-projeto-cool, com as fontes de cada afirmação.
+
+A @fig-quem-cita-o-csharp mostra o que as fontes do capítulo citam.
+
+![O que as fontes do capítulo citam do C#: as setas dizem que a fonte cita o C#, e não que ele a influenciou. Fonte: elaborada a partir de [@kotlin-keep-corrotinas] e [@kotlin-genericos] (o Kotlin) e de [@rust-rfc-2394; @rust-2019-async-await] (o Rust).](../figuras/quem-cita-o-csharp.png){#fig-quem-cita-o-csharp width=85% fig-alt="Quatro caixas à esquerda, cada uma com uma seta para a caixa do C# à direita, que diz citado nas fontes: a proposta das corrotinas do Kotlin, sobre async/await e yield; a documentação dos genéricos do Kotlin, sobre in e out; a RFC 2394 do Rust, de 30 de março de 2018, sobre async/await; e o anúncio do Rust de 7 de novembro de 2019, sobre async/await estável. Uma quinta caixa tracejada, sem seta, diz que as fontes do capítulo sobre TypeScript e Java não citam o C#."}
 
 A leitura do livro é que, nas fontes consultadas, as referências escritas ao C# são as do Kotlin e as do Rust, e dizem respeito à programação assíncrona e à variância. Para anulabilidade e padrões, as fontes mostram datas de adoção, não relações de causa.
 
