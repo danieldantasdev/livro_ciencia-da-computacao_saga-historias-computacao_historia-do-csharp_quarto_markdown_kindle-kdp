@@ -35,7 +35,7 @@ public class Capitulo18Testes
 
         var resultado = ExecutorDeContainers.Executar(pasta, "eclipse-temurin:25-jdk", "java Main.java");
 
-        Assert.Equal(0, resultado.CodigoDeSaida);
+        ExecutorDeContainers.ExigirSucesso(resultado, "execução do Java");
         Assert.Equal(Esperadas, Linhas(resultado.Saida));
     }
 
@@ -45,15 +45,15 @@ public class Capitulo18Testes
         var pasta = ExecutorDeExemplos.CopiarExemplo("cap18-kotlin");
         var imagem = "livro-cap18-kotlin:2.5.0";
 
-        var construcao = ExecutorDeContainers.Docker("build", "-q", "-t", imagem, pasta);
-        Assert.Equal(0, construcao.CodigoDeSaida);
+        var construcao = ExecutorDeContainers.Docker("build", "-t", imagem, pasta);
+        ExecutorDeContainers.ExigirSucesso(construcao, "construção da imagem do Kotlin");
 
         var resultado = ExecutorDeContainers.Executar(
             pasta,
             imagem,
             "kotlinc Main.kt -cp /opt/coroutines.jar -include-runtime -d /tmp/app.jar && java -cp /tmp/app.jar:/opt/coroutines.jar MainKt");
 
-        Assert.Equal(0, resultado.CodigoDeSaida);
+        ExecutorDeContainers.ExigirSucesso(resultado, "execução do Kotlin");
         Assert.Equal(Esperadas, Linhas(resultado.Saida));
     }
 
@@ -67,7 +67,7 @@ public class Capitulo18Testes
             "node:26",
             "npm install --no-save --no-package-lock typescript@7.1.2 >/dev/null 2>&1 && npx tsc --strict --target es2022 --module nodenext --lib es2022,dom principal.ts && node principal.js");
 
-        Assert.Equal(0, resultado.CodigoDeSaida);
+        ExecutorDeContainers.ExigirSucesso(resultado, "execução do TypeScript");
         Assert.Equal(Esperadas, Linhas(resultado.Saida));
     }
 
@@ -78,7 +78,7 @@ public class Capitulo18Testes
 
         var resultado = ExecutorDeContainers.Executar(pasta, "rust:1.100.1", "cargo run -q");
 
-        Assert.Equal(0, resultado.CodigoDeSaida);
+        ExecutorDeContainers.ExigirSucesso(resultado, "execução do Rust");
         Assert.Equal(Esperadas, Linhas(resultado.Saida));
     }
 }
