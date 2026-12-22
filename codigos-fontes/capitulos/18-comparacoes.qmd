@@ -243,7 +243,7 @@ Os cinco programas estão na pasta `codigos-fontes/codigo`, em `cap18-csharp`, `
 
 ### Genéricos
 
-O C# ganhou os genéricos no C# 2.0, de novembro de 2005 [@msl-historia-csharp]. O capítulo @sec-csharp-2 conta como o tipo genérico continua existindo em tempo de execução [@msl-genericos-tempo-execucao]. Conta também como o Java fez diferente, com o apagamento de tipo (*type erasure*) [@oracle-tutorial-erasure].
+O C# ganhou os genéricos no C# 2.0, de novembro de 2005 [@msl-historia-csharp]. O capítulo [-@sec-csharp-2] conta como o tipo genérico continua existindo em tempo de execução [@msl-genericos-tempo-execucao]. Conta também como o Java fez diferente, com o apagamento de tipo (*type erasure*) [@oracle-tutorial-erasure].
 
 O anúncio do Kotlin 1.0 apresenta o Kotlin como uma linguagem para a máquina virtual Java (*Java Virtual Machine*, JVM) e para o Android [@kotlin-2016-versao-1-0].
 
@@ -257,7 +257,7 @@ Nos programas, a função `maior` mostra a diferença de forma. O C# escreve `wh
 
 ### Anulabilidade
 
-No C#, o recurso são os tipos de referência anuláveis, do C# 8.0, de setembro de 2019 [@msl-historia-csharp]. O capítulo @sec-csharp-8 conta o recurso. No programa, `string? nome` diz ao compilador que o valor pode faltar, e o operador `??` escolhe o texto de reserva.
+No C#, o recurso são os tipos de referência anuláveis, do C# 8.0, de setembro de 2019 [@msl-historia-csharp]. O capítulo [-@sec-csharp-8] conta o recurso. No programa, `string? nome` diz ao compilador que o valor pode faltar, e o operador `??` escolhe o texto de reserva.
 
 O Java trata a ausência por uma classe da biblioteca. A documentação do Java 25 descreve `Optional` como um objeto contêiner que pode ou não conter um valor não nulo, e marca a classe como presente desde a versão 1.8 [@java-optional]. No programa, `Optional.ofNullable(nomes.get(2))` envolve o resultado da busca, e `orElse` dá o texto de reserva.
 
@@ -275,7 +275,7 @@ A @fig-ausencia-de-valor reúne os cinco mecanismos.
 
 ### Programação assíncrona
 
-O `async` e o `await` entraram no C# 5.0, de agosto de 2012 [@msl-historia-csharp]; o capítulo @sec-csharp-5 conta como eles funcionam. No programa, `ObterAsync` espera dez milissegundos com `await Task.Delay(10)` e devolve 42.
+O `async` e o `await` entraram no C# 5.0, de agosto de 2012 [@msl-historia-csharp]; o capítulo [-@sec-csharp-5] conta como eles funcionam. No programa, `ObterAsync` espera dez milissegundos com `await Task.Delay(10)` e devolve 42.
 
 O TypeScript trouxe o `async` e o `await` na versão 1.7. A postagem de 30 de novembro de 2015 diz que a versão os habilita por padrão para alvos ECMAScript 6 (o padrão do JavaScript) [@typescript-2015-versao-1-7]. As notas de versão dizem que as funções assíncronas valem para motores com suporte nativo a geradores do ECMAScript 6, como o Node a partir da versão 4 [@typescript-notas-1-7]. No programa, a função `obter` devolve uma `Promise<number>` e o `await` a espera.
 
@@ -289,7 +289,7 @@ A leitura do livro é que, no estado de 18 de dezembro de 2026, o C#, o TypeScri
 
 ### Correspondência de padrões
 
-A correspondência de padrões (*pattern matching*) chegou ao C# 7.0, de março de 2017 [@msl-historia-csharp], e os registros vieram no C# 9, de novembro de 2020 [@msl-historia-csharp]. Os capítulos @sec-csharp-7 e @sec-csharp-9-10 contam as duas coisas. No programa, a expressão `switch` testa o tipo da forma e lê o `Quadrado` ou o `Retangulo`; ela termina com um braço `_`, que lança uma exceção.
+A correspondência de padrões (*pattern matching*) chegou ao C# 7.0, de março de 2017 [@msl-historia-csharp], e os registros vieram no C# 9, de novembro de 2020 [@msl-historia-csharp]. Os capítulos [-@sec-csharp-7] e [-@sec-csharp-9-10] contam as duas coisas. No programa, a expressão `switch` testa o tipo da forma e lê o `Quadrado` ou o `Retangulo`; ela termina com um braço `_`, que lança uma exceção.
 
 O Java chegou ao mesmo ponto em etapas, e cada etapa tem uma proposta pública de melhoria do kit de desenvolvimento do Java (*JDK Enhancement Proposal*, JEP). Os registros (*records*) foram entregues no Java 16 [@jep-395-registros], e as classes e interfaces seladas, no Java 17 [@jep-409-seladas].
 
@@ -301,7 +301,7 @@ O TypeScript faz o mesmo com uniões discriminadas. O manual diz que, quando tod
 
 No Rust, os braços de um `match` precisam cobrir todas as possibilidades, e uma versão que deixa um caso de fora não compila, segundo o livro oficial [@rust-livro-match]. No programa, `Forma` é um `enum` com duas variantes e o `match` as cobre.
 
-O programa em C# é o único dos cinco que termina com o braço `_`. A leitura do livro é que o braço existe porque `Forma` é um `record` abstrato que qualquer tipo pode estender, e por isso o `switch` não conhece todos os casos. O capítulo @sec-csharp-13-14-15 mostra que, no C# 15, uma classe `closed` torna o `switch` exaustivo sem `default` [@msl-csharp-15]. O programa roda em C# 14, o modo de linguagem que o `Comparacao.csproj` usa, e por isso mantém o braço.
+O programa em C# é o único dos cinco que termina com o braço `_`. A leitura do livro é que o braço existe porque `Forma` é um `record` abstrato que qualquer tipo pode estender, e por isso o `switch` não conhece todos os casos. O capítulo [-@sec-csharp-13-14-15] mostra que, no C# 15, uma classe `closed` torna o `switch` exaustivo sem `default` [@msl-csharp-15]. O programa roda em C# 14, o modo de linguagem que o `Comparacao.csproj` usa, e por isso mantém o braço.
 
 A @fig-exaustividade-nos-padroes compara como as cinco linguagens fecham os casos.
 
@@ -313,13 +313,13 @@ O que as fontes citadas dizem de influência cabe em poucas frases. O capítulo 
 
 A proposta de design das corrotinas do Kotlin, escrita por Andrey Breslav e Roman Elizarov, cita o C# em mais de um ponto: como a linguagem em que o `async`/`await` trata o caso das computações assíncronas e como a linguagem em que o `yield` trata as sequências calculadas sob demanda [@kotlin-keep-corrotinas]. A proposta usa o C# como exemplo do que já existia; ela não diz que o desenho do Kotlin deriva do C#.
 
-A documentação dos genéricos do Kotlin também cita o C#. Ao explicar as palavras `in` e `out`, que marcam a variância, diz que elas parecem autoexplicativas porque já foram usadas com sucesso no C# por bastante tempo [@kotlin-genericos]. O capítulo @sec-csharp-4 conta a variância no C# 4.0.
+A documentação dos genéricos do Kotlin também cita o C#. Ao explicar as palavras `in` e `out`, que marcam a variância, diz que elas parecem autoexplicativas porque já foram usadas com sucesso no C# por bastante tempo [@kotlin-genericos]. O capítulo [-@sec-csharp-4] conta a variância no C# 4.0.
 
 A proposta do Rust para a sintaxe `async`/`await`, a RFC (*Request for Comments*, pedido de comentários) 2394, de 30 de março de 2018, é mais explícita. Na seção de arte prévia, diz que há muito precedente em outras linguagens para a sintaxe de `async`/`await`, e que os exemplos notáveis são o C#, o JavaScript e o Python [@rust-rfc-2394]. Em outro ponto, diz que o Rust se diferencia do C# ao mostrar o tipo interno de retorno, e não o tipo externo, e dá as razões [@rust-rfc-2394].
 
 O anúncio da sintaxe estável, de 7 de novembro de 2019, diz algo parecido: quem conhece o `async`/`await` do JavaScript ou do C# encontra no Rust uma versão semelhante, com algumas diferenças-chave, entre elas o modelo de consulta (*poll*) dos futuros do Rust [@rust-2019-async-await]. Estas são as afirmações mais diretas do capítulo: o Rust cita o C# como precedente e diz onde se afasta dele.
 
-Do lado do TypeScript e do Java, o texto das páginas do capítulo não cita o C#. Isso vale para as postagens do TypeScript 1.0, 1.7 e 2.0, para as notas de versão e o manual do TypeScript e para as quatro propostas do kit de desenvolvimento do Java (*JDK*). A ausência da menção não prova ausência de influência; prova só que as fontes do capítulo não a afirmam. Quanto ao caminho inverso, do Java para o C#, ele está nos capítulos @sec-mundo-antes e @sec-projeto-cool, com as fontes de cada afirmação.
+Do lado do TypeScript e do Java, o texto das páginas do capítulo não cita o C#. Isso vale para as postagens do TypeScript 1.0, 1.7 e 2.0, para as notas de versão e o manual do TypeScript e para as quatro propostas do kit de desenvolvimento do Java (*JDK*). A ausência da menção não prova ausência de influência; prova só que as fontes do capítulo não a afirmam. Quanto ao caminho inverso, do Java para o C#, ele está nos capítulos [-@sec-mundo-antes] e [-@sec-projeto-cool], com as fontes de cada afirmação.
 
 A @fig-quem-cita-o-csharp mostra o que as fontes do capítulo citam.
 

@@ -20,6 +20,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- O texto deixa de repetir a palavra antes das referências a capítulos e tabelas ("capítulo Capítulo 6" passa a ser "capítulo 6") (tarefa #224).
 - A grafia do nome da esposa do autor na seção de agradecimentos: o certo é Evellin (tarefa #216).
 
 ## [1.4.0] · Rascunho na KDP - 2026-12-20
