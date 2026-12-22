@@ -4,7 +4,7 @@
 - **Tipo:** contêineres
 - **Assunto:** testes
 - **Descreve:** `.github/workflows/livro.yml`, `testes/`, `codigos-fontes/codigo/`, `codigos-fontes/scripts/`
-- **Última conferência:** 2026-12-18
+- **Última conferência:** 2026-12-22
 
 ```mermaid
 flowchart TD
@@ -12,14 +12,14 @@ flowchart TD
 
     subgraph central["Repositório central"]
         modelo["<b>Modelo de testes</b><br/>modelo-testes-livro.yml@v2<br/>Três jobs: unitários, integração e arquitetura"]
-        regras["<b>Regras de arquitetura</b><br/>regra-01 a regra-08, em sh"]
+        regras["<b>Regras de arquitetura</b><br/>regra-01 a regra-09, em sh"]
     end
 
     subgraph livro["Este livro"]
         unitarios["<b>Testes unitários</b><br/>testes/unitarios/, em sh<br/>Um testar.sh para cada script"]
         arquitetura["<b>Job de arquitetura</b><br/>testes/arquiteturas/ está vazio<br/>Roda as regras do central sobre este livro"]
         integracao["<b>Testes de integração</b><br/>testes/integracoes/, em xUnit<br/>Copia cada exemplo, roda o dotnet e confere a saída do capítulo"]
-        scripts["<b>Scripts de conferência</b><br/>codigos-fontes/scripts/, em sh<br/>Sete scripts que leem o texto e o referencias.bib"]
+        scripts["<b>Scripts de conferência</b><br/>codigos-fontes/scripts/, em sh<br/>Nove scripts que leem o texto e o referencias.bib"]
         exemplos["<b>Exemplos de código</b><br/>codigo/<br/>32 pastas: 28 projetos .NET e 4 em outras linguagens"]
         docker["<b>Contêineres do Docker</b><br/>ExecutorDeContainers.cs<br/>Java, Kotlin, TypeScript e Rust do capítulo 18"]
     end
@@ -37,4 +37,4 @@ flowchart TD
     class modelo,regras externo
 ```
 
-**Legenda:** as caixas cinzas são do repositório central, e as demais são deste livro. O `testes/arquiteturas/` do livro está vazio, porque as regras de arquitetura vêm todas do central. O job `termos` do `livro.yml` roda os próprios scripts de conferência sobre o texto, ao lado do modelo, porque o modelo central não os conhece; já o teste de cada script é o job unitário. Os exemplos do capítulo 18 em Java, Kotlin, TypeScript e Rust só rodam com o Docker, e por isso o CI os roda em contêineres. Fica de fora a ordem das chamadas, que está em `sequencias/job-de-integracao-no-ci.md`.
+**Legenda:** as caixas cinzas são do repositório central, e as demais são deste livro. A regra 09 confere que a cópia do `gerar-capa.sh` é igual à do central e liga com `regra-capa: true` no `livro.yml`. O `testes/arquiteturas/` do livro está vazio, porque as regras de arquitetura vêm todas do central. O job `termos` do `livro.yml` roda os próprios scripts de conferência sobre o texto, ao lado do modelo, porque o modelo central não os conhece; já o teste de cada script é o job unitário. Os exemplos do capítulo 18 em Java, Kotlin, TypeScript e Rust só rodam com o Docker, e por isso o CI os roda em contêineres. Fica de fora a ordem das chamadas, que está em `sequencias/job-de-integracao-no-ci.md`.
