@@ -24,7 +24,7 @@ A gravura de domínio público, que o volume 2 usou, não foi feita: nenhuma ima
 
 ```sh
 cd codigos-fontes/capa
-sh gerar-capa.sh . alternativas/b-trocadilho-clara
+sh gerar-capa.sh alternativas/b-trocadilho-clara
 ```
 
 O script exige macOS (`qlmanage` e `sips`). Os SVG apontam para as fontes de `../fontes/` por caminho relativo, e o script as embute antes de exportar; aberto direto no navegador, o SVG só mostra a fonte certa se o navegador achar `../fontes/`.

@@ -13,10 +13,10 @@ A capa de cada volume é um SVG gerado a partir de um modelo comum, exportado em
 
 ```sh
 cd codigos-fontes/capa
-sh gerar-capa.sh . volume-1
+sh gerar-capa.sh volume-1
 ```
 
-O script embute as três fontes no SVG e exporta pelo Quick Look do macOS (`qlmanage` e `sips`); em outro sistema, troque essa etapa por outra ferramenta de rasterização. Para refazer a prévia de uma alternativa, `sh gerar-capa.sh . alternativas/NOME`. O `.` é a pasta da capa. É um contorno temporário: a cópia atual do script recusa, de dentro de `capa/`, um argumento só que seja uma pasta do diretório atual, e o repositório central já corrige isso; quando a correção sair, o script é recopiado e o comando volta a ser `sh gerar-capa.sh volume-1`. De outra pasta, `sh codigos-fontes/capa/gerar-capa.sh volume-1` vale.
+O script embute as três fontes no SVG e exporta pelo Quick Look do macOS (`qlmanage` e `sips`); em outro sistema, troque essa etapa por outra ferramenta de rasterização. Para refazer a prévia de uma alternativa, `sh gerar-capa.sh alternativas/NOME`. Com um argumento só, ele é sempre o alvo e a pasta da capa é a do script; de outra pasta, `sh codigos-fontes/capa/gerar-capa.sh volume-1` vale, e com dois argumentos o primeiro é a pasta da capa.
 
 O `gerar-capa.sh` é uma cópia igual à do repositório central, que é a fonte única (ADR013); não se edita aqui. Ele não executa o `dados.env`: lê uma linha `CHAVE="valor"` por vez, com o valor entre aspas duplas, e para na linha fora desse formato, na chave que não conhece e no valor com aspas duplas, barra invertida ou `@@`. Comentário só em linha própria, começada por `#`.
 
