@@ -172,7 +172,9 @@ Modo CSharp5: CS8026
 Modo CSharp6: sem erros
 ```
 
-As três primeiras linhas usam a sintaxe: a raiz, os métodos e o aviso, com o número da linha obtido do próprio nó. O método `AoClicar` não recebe aviso, porque casa com a heurística, e `Correto` devolve `Task`. A quarta linha usa a semântica: o modelo liga a chamada ao método `WriteLine` de `System.Console`, o que só é possível porque a compilação recebeu as referências aos *assemblies* de `object` e de `Console` [@msl-roslyn-semantica]. As duas últimas mostram o próprio Roslyn recusando uma interpolação de cadeias no modo do C# 5.0 e a aceitando no do C# 6.0, tema da próxima seção. ### O C# 6.0
+As três primeiras linhas usam a sintaxe: a raiz, os métodos e o aviso, com o número da linha obtido do próprio nó. O método `AoClicar` não recebe aviso, porque casa com a heurística, e `Correto` devolve `Task`. A quarta linha usa a semântica: o modelo liga a chamada ao método `WriteLine` de `System.Console`, o que só é possível porque a compilação recebeu as referências aos *assemblies* de `object` e de `Console` [@msl-roslyn-semantica]. As duas últimas mostram o próprio Roslyn recusando uma interpolação de cadeias no modo do C# 5.0 e a aceitando no do C# 6.0, tema da próxima seção.
+
+### O C# 6.0
 
 A página de histórico lista os recursos do C# 6.0: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão, o operador de propagação de `null`, a interpolação de cadeias e o `nameof`, além de inicializadores de índice, `await` em blocos `catch` e `finally` e valores padrão para propriedades somente de leitura. Segundo ela, o padrão que une os recursos é eliminar código repetitivo, para o texto ficar mais curto e legível [@msl-historia-csharp].
 

@@ -220,6 +220,6 @@ Resposta: as fontes dizem que o `dynamic` é um tipo estático cujos objetos con
 5. Por exemplo: os parâmetros opcionais ficam no fim da lista; o valor padrão tem de ser uma constante, `new` de um tipo de valor ou `default`; não há lacunas com vírgulas na chamada [@msl-argumentos-nomeados].
 6. O compilador não confere a chamada e o código compila; o erro aparece só na execução [@msl-tipo-dynamic].
 7. `out` marca o parâmetro covariante e `in` o contravariante [@csharpfaq-variancia; @msl-variancia-genericos].
-8. Porque a variância só vale para tipos de referência: `string` é um, e o parâmetro de `List<string>` varia; com um tipo de valor como `int`, o parâmetro é invariante [@msl-variancia-genericos].
+8. Porque a variância só vale para tipos de referência: `string` é um, e por isso `List<string>`, que implementa `IEnumerable<string>`, pode ser usada como `IEnumerable<object>`, graças ao `out T` da interface (a própria `List<T>` é invariante). Com um tipo de valor, como `int`, a conversão não existe [@msl-variancia-genericos].
 9. Que existe desde o C# 1.0 e que o autor a considera quebrada, porque transfere para a execução um erro que o compilador poderia pegar [@lippert-variancia-2].
 10. A partir do C# 9; é outro recurso, aplicado a sobrescritas, e não a variância dos parâmetros de tipo de interfaces e delegados [@msl-variancia-genericos].

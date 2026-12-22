@@ -52,7 +52,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | v1.4.0 · Rascunho na KDP | Capa, metadados, validação do EPUB no Kindle Previewer e rascunho completo na Amazon KDP, sem publicar. | 15/11/2027 |
 | v1.5.0 · Publicação em produção | Publicação do livro em produção na Amazon KDP e registro do lançamento. | 30/11/2027 |
 
-## Parte I. Antes do C# (1990–1999)
+## Parte I. Antes do C# (1969–2001)
 
 ### Capítulo 1. Introdução
 
@@ -77,7 +77,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 - Fontes a pesquisar: Entrevistas e palestras de Hejlsberg, documentos do processo Sun vs. Microsoft, especificações do Java e do C++ da época, histórico do Delphi e do Turbo Pascal.
 - Fronteira: Não entrar no .NET Framework; só o contexto que levou à linguagem.
 
-## Parte II. Nascimento (1998–2002)
+## Parte II. Nascimento (2000–2002)
 
 ### Capítulo 3. O projeto COOL, a equipe e as decisões de design iniciais
 

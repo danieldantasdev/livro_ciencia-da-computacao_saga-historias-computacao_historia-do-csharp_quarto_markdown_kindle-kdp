@@ -8,15 +8,15 @@ Reunir as famílias de fontes em que o livro se apoia, só com o que foi consult
 
 ### Regras de uso das fontes
 
-1. **Só entra o que foi consultado.** A seção "Referências" tem 213 entradas, e cada uma é citada em pelo menos um capítulo. O que não pôde ser consultado aparece no texto como lacuna, dita em uma frase.
-2. **Cada fonte tem data de acesso.** As páginas da internet mudam, e a data de acesso diz quando o livro as consultou: em 17 e 18 de dezembro de 2026.
+1. **Só entra o que foi consultado.** A seção "Referências" tem 214 entradas, e cada uma é citada em pelo menos um capítulo. O que não pôde ser consultado aparece no texto como lacuna, dita em uma frase.
+2. **Cada fonte tem data de acesso.** As páginas da internet mudam, e a data de acesso diz quando o livro as consultou: em 17, 18 e 22 de dezembro de 2026.
 3. **Fonte primária primeiro.** Documentação, anúncios, propostas de design e repositórios oficiais pesam mais do que reportagens e análises de terceiros, que aparecem identificadas como tais.
 4. **Opinião é atribuída.** O que é interpretação de quem escreveu a fonte aparece no texto como fala dessa pessoa, e o que é leitura do livro começa por "A leitura do livro é que".
 5. **Sem citação longa.** O livro parafraseia e cita só trechos curtos, em respeito aos direitos autorais.
 
 ### As famílias de fontes
 
-A lista de referências tem 210 páginas da internet, 2 artigos e 1 trabalho de congresso. Os blogs de arquivo hospedados no mesmo site, como as postagens de Lippert, entram na família de blogs. A @tbl-apx-d1 reparte as 213 entradas por família.
+A lista de referências tem 211 páginas da internet, 2 artigos e 1 trabalho de congresso. Os blogs de arquivo hospedados no mesmo site, como as postagens de Lippert, entram na família de blogs. A @tbl-apx-d1 reparte as 214 entradas por família.
 
 | Família | Para que serve no livro | Entradas |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ A lista de referências tem 210 páginas da internet, 2 artigos e 1 trabalho de 
 | Entrevistas e artigos de Hejlsberg e da equipe original | O projeto COOL, as decisões de 2003 e 2004 e o LINQ | 13 |
 | Postagens de blog da equipe da linguagem e do .NET | Datas e razões de lançamentos e de decisões, versão a versão | 44 |
 | Artigos e entrevistas de terceiros | Relatos e explicações de quem não é a equipe da linguagem, sempre identificados como tais | 8 |
-| Padrões, comunicados e arquivos históricos | O mundo antes do C#, o anúncio de 2000, a padronização e o lançamento de 2002 | 17 |
+| Padrões, comunicados e arquivos históricos | O mundo antes do C#, o anúncio de 2000, a padronização e o lançamento de 2002 | 18 |
 | Documentação das outras linguagens | A comparação com Java, Kotlin, TypeScript e Rust | 25 |
 
 : Famílias de fontes {#tbl-apx-d1}
@@ -36,21 +36,21 @@ A @tbl-apx-d2 mostra, por capítulo, quantas entradas diferentes ele cita e quai
 
 | Capítulo | Entradas citadas | Famílias que mais aparecem |
 | --- | --- | --- |
-| 1 | 6 | Microsoft Learn; Padrões, comunicados e arquivos históricos |
+| 1 | 8 | Microsoft Learn; Padrões, comunicados e arquivos históricos |
 | 2 | 13 | Padrões, comunicados e arquivos históricos; Microsoft Learn |
 | 3 | 8 | Entrevistas e artigos de Hejlsberg e da equipe original; Microsoft Learn |
-| 4 | 13 | Microsoft Learn; Padrões, comunicados e arquivos históricos |
+| 4 | 14 | Microsoft Learn; Padrões, comunicados e arquivos históricos |
 | 5 | 14 | Microsoft Learn; Entrevistas e artigos de Hejlsberg e da equipe original |
 | 6 | 19 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
-| 7 | 17 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
+| 7 | 16 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | 8 | 16 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | 9 | 20 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | 10 | 13 | Repositórios do GitHub e notas de design; Microsoft Learn |
 | 11 | 13 | Microsoft Learn; Repositórios do GitHub e notas de design |
 | 12 | 11 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | 13 | 9 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
-| 14 | 13 | Postagens de blog da equipe da linguagem e do .NET; Repositórios do GitHub e notas de design |
-| 15 | 13 | Repositórios do GitHub e notas de design; Microsoft Learn |
+| 14 | 14 | Postagens de blog da equipe da linguagem e do .NET; Repositórios do GitHub e notas de design |
+| 15 | 14 | Repositórios do GitHub e notas de design; Microsoft Learn |
 | 16 | 16 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | 17 | 22 | Postagens de blog da equipe da linguagem e do .NET; Artigos e entrevistas de terceiros |
 | 18 | 26 | Documentação das outras linguagens; Microsoft Learn |
@@ -87,6 +87,6 @@ Quando um fato não pôde ser confirmado nas fontes do livro, o capítulo diz is
 
 ## Resumo
 
-- Só entram fontes conferidas, cada uma com data de acesso; são 213 entradas, de 17 e 18 de dezembro de 2026.
+- Só entram fontes conferidas, cada uma com data de acesso; são 214 entradas, de 17, 18 e 22 de dezembro de 2026.
 - A lista formatada fica nas "Referências"; este apêndice descreve as famílias de fontes e o caminho para conferi-las.
 - O que não pôde ser confirmado é dito como lacuna no próprio capítulo, numa frase que diz o que falta, e não é afirmado.

@@ -12,7 +12,7 @@ Ao terminar este capítulo, você será capaz de:
 
 ### Como o capítulo compara
 
-O estado das páginas citadas neste capítulo é o de 18 de dezembro de 2026.
+O estado das páginas citadas neste capítulo é o de 17 e 18 de dezembro de 2026.
 
 Cinco regras valem para tudo o que o capítulo compara. A primeira: o mesmo programa roda nas cinco linguagens e imprime as mesmas quatro linhas. A segunda: cada linguagem aparece com a versão indicada. A terceira: o que se diz de uma linguagem vem de uma página oficial dela (documentação, anúncio ou proposta de design). A quarta: semelhança entre duas linguagens não é influência, e o capítulo só afirma influência quando uma fonte a afirma. A quinta: o capítulo não compara desempenho.
 

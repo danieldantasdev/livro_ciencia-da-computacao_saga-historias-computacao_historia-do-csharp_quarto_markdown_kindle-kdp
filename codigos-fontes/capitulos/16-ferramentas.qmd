@@ -12,7 +12,7 @@ Ao terminar este capítulo, você será capaz de:
 
 ### As ferramentas e o Roslyn
 
-O estado das fontes neste capítulo é o de 18 de dezembro de 2026. A página de histórico de versões da Microsoft Learn dá o C# 1.0 como lançado em janeiro de 2002, com o Visual Studio .NET 2002, e o C# 6.0 como lançado em julho de 2015, com o Visual Studio 2015 [@msl-historia-csharp]. A mesma página diz que, junto do C# 6.0, a Microsoft lançou o Roslyn, o compilador como serviço, e que o compilador do C# passou a ser escrito em C# [@msl-historia-csharp]. O capítulo [-@sec-roslyn-csharp-6] conta como o Roslyn chegou até aí.
+O estado das fontes neste capítulo é o de 18 de dezembro de 2026, salvo onde o texto traz outra data. A página de histórico de versões da Microsoft Learn dá o C# 1.0 como lançado em janeiro de 2002, com o Visual Studio .NET 2002, e o C# 6.0 como lançado em julho de 2015, com o Visual Studio 2015 [@msl-historia-csharp]. A mesma página diz que, junto do C# 6.0, a Microsoft lançou o Roslyn, o compilador como serviço, e que o compilador do C# passou a ser escrito em C# [@msl-historia-csharp]. O capítulo [-@sec-roslyn-csharp-6] conta como o Roslyn chegou até aí.
 
 O que o Roslyn mudou para as ferramentas está na página do SDK (*software development kit*, kit de desenvolvimento de software) da plataforma de compiladores. Ela lista recursos do ambiente de desenvolvimento integrado que dependem do modelo de código que só o compilador constrói, como o IntelliSense (a sugestão de código enquanto se digita), a refatoração, a renomeação inteligente, a busca de todas as referências e a navegação até a definição, e diz que abrir essa caixa-preta para as ferramentas é a missão central das APIs (*application programming interface*, interface de programação) do Roslyn [@msl-roslyn-sdk].
 
@@ -30,7 +30,7 @@ A mesma página aponta três cenários para escrevê-los: impor as regras de có
 
 Os analisadores da própria Microsoft também chegam pelo SDK do .NET. A página da Learn sobre análise de código diz que, no estado de 18 de dezembro de 2026, eles vêm com o SDK, que a análise vem ligada por padrão nos projetos para o .NET 5 ou posterior e que as violações aparecem com o prefixo `CA` ou `IDE`, para não se confundirem com os erros do compilador, sendo `CA` o prefixo das regras de qualidade de código [@msl-analise-dotnet]. Aqui `IDE` é um prefixo de regra, sem relação com a sigla IDE, de ambiente de desenvolvimento integrado. A página do Visual Studio sobre a instalação dos analisadores data a inclusão no SDK: a partir do Visual Studio 2019 16.8 e do .NET 5.0 [@msl-vs-analisadores-instalar].
 
-Quanto ao código-fonte, o repositório `dotnet/roslyn-analyzers` traz, no estado de 18 de dezembro de 2026, um aviso de consolidação: o pacote `Microsoft.CodeAnalysis.NetAnalyzers` foi para o repositório `dotnet/sdk`, e os demais analisadores foram para o repositório `dotnet/roslyn` [@github-roslyn-analyzers].
+Quanto ao código-fonte, o repositório `dotnet/roslyn-analyzers` traz, no estado de 18 de dezembro de 2026, um aviso de consolidação: o pacote `Microsoft.CodeAnalysis.NetAnalyzers` foi para o repositório `dotnet/sdk`, e os demais analisadores foram para o repositório `dotnet/roslyn` [@github-roslyn-analyzers]. Desde 12 de novembro de 2026, o repositório está arquivado, somente para leitura (consultado em 22 de dezembro de 2026) [@github-roslyn-analyzers].
 
 ### O programa do analisador
 

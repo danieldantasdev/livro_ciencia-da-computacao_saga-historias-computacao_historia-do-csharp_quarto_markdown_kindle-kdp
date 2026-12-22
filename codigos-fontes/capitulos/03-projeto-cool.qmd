@@ -13,7 +13,7 @@ Ao terminar este capítulo, você será capaz de:
 
 ### Quem projetou o C#
 
-Nem todo capítulo de história tem a sorte de contar com o depoimento do protagonista. Este tem. Entre julho de 2003 e fevereiro de 2004, Bill Venners e Bruce Eckel, da Artima, publicaram uma série de entrevistas com Anders Hejlsberg, feita em Redmond em 30 de julho de 2003. A primeira parte, "The C# Design Process", é a fonte principal desta seção [@artima-2003-processo].
+Nem todo capítulo de história tem a sorte de contar com o depoimento do protagonista. Este tem. Entre agosto de 2003 e fevereiro de 2004, Bill Venners e Bruce Eckel, da Artima, publicaram uma série de entrevistas com Anders Hejlsberg, feita em Redmond em 30 de julho de 2003. A primeira parte, "The C# Design Process", é a fonte principal desta seção [@artima-2003-processo].
 
 Hejlsberg enumera a equipe original de design do C#: Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e ele mesmo [@artima-2003-processo]. Na mesma entrevista, ele lista a equipe do C# 2.0, formada por Peter Hallam, Shon Katzenberger e Todd Proebsting, além dele, e dá o crédito principal dos *generics* (genéricos) a Don Syme e Andrew Kennedy, da Microsoft Research [@artima-2003-processo]. Os genéricos são assunto do capítulo 5.
 

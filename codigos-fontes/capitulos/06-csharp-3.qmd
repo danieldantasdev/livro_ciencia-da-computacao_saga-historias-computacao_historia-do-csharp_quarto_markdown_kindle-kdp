@@ -207,7 +207,7 @@ A @tbl-linha-csharp3 reúne os marcos do capítulo.
 
 | Data | Marco | Fonte |
 | --- | --- | --- |
-| 13 set. 2005 | O LINQ é anunciado no PDC, em Los Angeles, com a primeira demonstração pública de Hejlsberg | [@ms-2005-pdc-anuncio; @blog-2005-linq-demo] |
+| 13 set. 2005 | O LINQ é anunciado na PDC, em Los Angeles, com a primeira demonstração pública de Hejlsberg | [@ms-2005-pdc-anuncio; @blog-2005-linq-demo] |
 | nov. 2005 | C# 2.0, com o Visual Studio 2005 | [@msl-historia-csharp] |
 | fev. 2007 | Box e Hejlsberg publicam o artigo "LINQ: .NET Language-Integrated Query" | [@box-hejlsberg-2007-linq] |
 | nov. 2007 | C# 3.0, com o Visual Studio 2008 e o .NET Framework 3.5 | [@msl-historia-csharp] |
@@ -237,7 +237,7 @@ Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma lingu
 ## Resumo
 
 - O C# 3.0, de novembro de 2007, com o Visual Studio 2008 e o .NET Framework 3.5, trouxe nove recursos, entre eles a expressão de consulta, que a página de histórico chama também de LINQ [@msl-historia-csharp].
-- O LINQ foi anunciado em 13 de setembro de 2005, no PDC, como extensões das linguagens C# e Visual Basic para consultar objetos, bancos de dados e XML na própria linguagem [@ms-2005-pdc-anuncio].
+- O LINQ foi anunciado em 13 de setembro de 2005, na PDC, como extensões das linguagens C# e Visual Basic para consultar objetos, bancos de dados e XML na própria linguagem [@ms-2005-pdc-anuncio].
 - O LINQ se apoia em recursos de uso geral: inferência de tipo, inicializadores, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 - A expressão de consulta é traduzida de forma mecânica em chamadas de métodos, e as duas sintaxes descrevem a mesma consulta [@box-hejlsberg-2007-linq; @msl-consulta-basico].
 - A consulta só é avaliada quando se percorre o resultado; a mesma expressão lambda pode virar delegado, em LINQ sobre objetos, ou árvore de expressão, em LINQ sobre bancos de dados [@box-hejlsberg-2007-linq; @msl-lambdas].
@@ -260,7 +260,7 @@ Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma lingu
 
 1. A saída é a das doze linhas mostradas no capítulo.
 2. Por exemplo: inferência de tipo (`var`), tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
-3. Em 13 de setembro de 2005, no PDC, em Los Angeles; a primeira demonstração pública foi de Anders Hejlsberg, na palestra de abertura de Jim Allchin [@ms-2005-pdc-anuncio; @blog-2005-linq-demo].
+3. Em 13 de setembro de 2005, na PDC, em Los Angeles; a primeira demonstração pública foi de Anders Hejlsberg, na palestra de abertura de Jim Allchin [@ms-2005-pdc-anuncio; @blog-2005-linq-demo].
 4. O delegado `Func` só é chamado (`dobro(21)` dá 42); a árvore, além de ser compilada e executada, pode ser impressa e inspecionada (`x => (x * 2)`, com corpo `Multiply`) [@msl-lambdas].
 5. `Enumerable.Select` recebe um delegado `Func`; `Queryable.Select` recebe uma árvore de expressão, `Expression<Func<...>>` [@msl-lambdas].
 6. Que o compilador converte cada cláusula em chamadas de métodos com nomes específicos, como `Where`, `OrderBy` e `Select`, e que toda consulta tem uma forma equivalente na notação de ponto [@box-hejlsberg-2007-linq].

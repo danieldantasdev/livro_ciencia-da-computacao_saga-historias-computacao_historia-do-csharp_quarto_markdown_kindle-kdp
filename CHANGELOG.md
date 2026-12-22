@@ -24,6 +24,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- Revisão final do livro: título de seção do capítulo 9, gabarito sobre variância no capítulo 7, datas, contagens do apêndice D, a retirada da ISO/IEC 23270:2018, o arquivamento do repositório `roslyn-analyzers` e correções de redação (tarefa #243).
 - No painel de marcadores do PDF, Prefácio, Agradecimentos, Sobre o autor e Referências passam a abrir a página de cada um; antes abriam o item anterior (tarefa #239).
 - O Exemplo 2 do capítulo 10 volta a mostrar os resultados da pauta de 7 de outubro de 2013, que sumiam no PDF e deixavam o EPUB inválido; o erro do EPUBCheck passa a reprovar o PR (tarefa #235).
 - O índice do EPUB passa a mostrar as seis partes do livro, com os capítulos dentro, como o sumário do PDF (tarefa #231).
