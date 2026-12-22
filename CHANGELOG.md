@@ -21,6 +21,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- No painel de marcadores do PDF, Prefácio, Agradecimentos, Sobre o autor e Referências passam a abrir a página de cada um; antes abriam o item anterior (tarefa #239).
 - O Exemplo 2 do capítulo 10 volta a mostrar os resultados da pauta de 7 de outubro de 2013, que sumiam no PDF e deixavam o EPUB inválido; o erro do EPUBCheck passa a reprovar o PR (tarefa #235).
 - O índice do EPUB passa a mostrar as seis partes do livro, com os capítulos dentro, como o sumário do PDF (tarefa #231).
 - No índice do PDF, Prefácio, Agradecimentos e Sobre o autor passam a abrir a página de cada um (antes levavam à capa), e Referências deixa de abrir o trecho anterior (tarefa #230).
