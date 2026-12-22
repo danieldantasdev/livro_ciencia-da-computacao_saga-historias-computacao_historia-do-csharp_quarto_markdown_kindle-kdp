@@ -197,6 +197,14 @@ repetida "linha de tabela também é conferida" 1 '| ver capítulo @sec-um |'
 for palavra in capítulo Capítulo capítulos Capítulos apêndice Apêndice apêndices seção Seção seções tabela Tabela tabelas figura Figura figuras; do
   repetida "acusa $palavra" 1 "Ver $palavra @sec-um."
 done
+repetida "palavra no singular: a referência seguinte é outra frase" 0 'Como mostra o capítulo [-@sec-um], @tbl-um resume os dados.'
+repetida "singular com e antes de outra frase passa" 0 'Volte ao capítulo [-@sec-um] e @fig-um mostra o fluxo.'
+repetida "singular com a preposição passa" 0 'Aplique a tabela [-@tbl-um] a @sec-um.'
+repetida "singular com ou passa" 0 'Veja a figura [-@fig-um] ou @sec-um.'
+repetida "seções no plural continua lista" 1 'As seções [-@sec-um] e @sec-dois.'
+repetida "plural com til abre a lista" 1 'Os capítulos~[-@sec-um] e @sec-dois.'
+repetida "lista sem hífen na primeira" 1 'Os capítulos @sec-um e @sec-dois.'
+contem "acusa também a segunda" "$saida" "antes de @sec-dois"
 repetida "conector ou" 1 'Os capítulos [-@sec-um] ou @sec-dois.'
 repetida "til entre a palavra e a referência" 1 'Ver o capítulo~@sec-um.'
 repetida "mais de um espaço" 1 'Ver o capítulo   @sec-um.'

@@ -9,9 +9,11 @@
 #    inclusive em tabela, lista, exemplos, exercícios e gabarito);
 #  - palavra repetida antes de referência cruzada: "capítulo @sec-x" sai no livro como "capítulo Capítulo 6"; depois de
 #    capítulo, apêndice, seção, tabela ou figura (e dos plurais) a referência leva "-" ("capítulo [-@sec-x]"), também as
-#    seguintes da mesma lista (", ", " e ", " a ", " ou "). A palavra e a referência têm de estar na mesma linha.
+#    seguintes da mesma lista (", ", " e ", " a ", " ou "), quando a palavra está no plural. A palavra e a referência têm de estar na mesma linha.
 #    Não vê outro ligador na lista (" e o ", "; ", " até "), o grupo [-@a; @b], a palavra em negrito ou toda em
-#    maiúsculas, nem a palavra no fim de uma linha com a referência na seguinte. Vale em tabela, lista e exercícios.
+#    maiúsculas, nem a palavra no fim de uma linha com a referência na seguinte. Só confere @sec-, @tbl- e @fig-,
+#    e não vê a palavra em itálico.
+#    Vale em tabela, lista e exercícios.
 # A contagem por parágrafo não vê tabela, lista, legenda de figura (a linha que começa por "![", cuja fonte lista as chaves de cada item, como o PADROES.md manda) nem as seções Exemplos, Exercícios e Gabarito (parágrafo = linhas seguidas
 # sem linha em branco, título, cerca de código ou linha de bloco ":::").
 # Sem a pasta como argumento, lê os capítulos, os apêndices e o prefácio (index.qmd).
@@ -65,12 +67,13 @@ for arquivo in "$@"; do
       if (contar && total > maximo) print nome ":" inicio ": parágrafo com " total " chaves, máximo " maximo " [" nivel "]"
       texto = ""
     }
-    function repetida(linha,   resto, item) {
+    function repetida(linha,   resto, item, plural) {
       resto = linha
       while (match(resto, "(^|[^A-Za-z])" palavra "[ ~]+" ref)) {
         item = substr(resto, RSTART, RLENGTH); resto = substr(resto, RSTART + RLENGTH)
         sem_hifen(item)
-        while (match(resto, "^(, | e | a | ou )" ref)) {
+        plural = (item ~ /s[ ~]+[[]?-?@/)
+        while (plural && match(resto, "^(, | e | a | ou )" ref)) {
           item = substr(resto, 1, RLENGTH); resto = substr(resto, RLENGTH + 1)
           sem_hifen(item)
         }

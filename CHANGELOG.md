@@ -20,6 +20,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- A conferência da palavra repetida antes de referência deixa de acusar, depois de uma palavra no singular, a referência seguinte, que é de outra frase; a lista de referências só continua com a palavra no plural, como no repositório central (tarefa #227).
 - As tabelas dos apêndices passam a ser numeradas pela letra de cada um (A.1, B.1, D.1); antes o EPUB as numerava como se fossem do capítulo 19, e o PDF recomeçava do 1 em cada apêndice. As seções dos apêndices também ganham a letra (A.1, A.2), e o PDF deixa de pôr um ponto depois do número de tabelas, figuras e seções (tarefa #226).
 - O texto deixa de repetir a palavra antes das referências a capítulos e tabelas ("capítulo Capítulo 6" passa a ser "capítulo 6") (tarefa #224).
 - A grafia do nome da esposa do autor na seção de agradecimentos: o certo é Evellin (tarefa #216).
