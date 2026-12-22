@@ -13,6 +13,7 @@ As regras abaixo foram lidas pelo volume 2 nas páginas de ajuda da KDP em 16/12
 - **Categorias:** até três, conforme o conteúdo e o público; podem ser trocadas depois ([categorias](https://kdp.amazon.com/en_US/help/topic/G200652170)).
 - **Capa:** JPEG ou TIFF, 1600 x 2560 px, RGB, menos de 50 MB ([critérios da capa](https://kdp.amazon.com/en_US/help/topic/G200645690)).
 - **Conteúdo gerado por IA (relida em 20/12/2026, sem mudança):** a KDP exige informar texto, imagens (incluindo a capa) e traduções "gerados por IA", isto é, criados por uma ferramenta de IA, mesmo com edição substancial depois; texto que a pessoa criou e só melhorou com IA é "assistido por IA" e não precisa ser informado ([diretrizes de conteúdo](https://kdp.amazon.com/en_US/help/topic/G200672390)).
+- **Links dentro do livro (lida em 22/12/2026):** link externo só quando melhora a experiência do leitor, e a página cita como exemplo a rede social do livro ou do autor; são proibidos, entre outros, lojas de e-book que não sejam a Amazon e formulários que peçam dados do cliente. A seção "Onde me encontrar", em "Sobre o autor", traz o e-mail, o LinkedIn, o GitHub e o Medium do autor (tarefa #251); a Amazon pode remover links ([diretrizes de hiperlinks](https://kdp.amazon.com/en_US/help/topic/GQ6JQ7FM6C72HE4X)).
 - **Royalties, preço e KDP Select:** o volume 2 registra as regras da KDP para o plano de 35% ou 70%, a faixa de preço na Amazon.com.br e os 90 dias de exclusividade do KDP Select. Ler lá, e conferir no painel antes de decidir.
 
 ## Metadados
