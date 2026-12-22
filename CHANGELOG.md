@@ -8,10 +8,12 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Dois diagramas: o mapa do fluxo de ponta a ponta e a verificação semanal de links (tarefa #241).
 - EPUB com a capa dentro, só para ler em qualquer leitor: `quarto render --to epub -M epub-cover-image:capa/volume-1/capa.jpg --output-dir _book/com-capa` (dentro de `codigos-fontes/`) o gera, com o mesmo nome do EPUB da KDP, só em `_book/com-capa/`. O EPUB que vai à KDP continua sem a capa dentro, e o `publicacao-kdp.md` diz qual dos dois enviar. A CI e a release geram o mesmo arquivo pela entrada `capa-do-epub` do modelo central, com `-com-capa` no nome, e o anexam à release ao lado do EPUB e do PDF (tarefas #204, #206 e #208).
 
 ### Alterado
 
+- Diagramas do livro conferidos contra o repositório: sete corrigidos ou completados (tarefa #241).
 - A publicação passa a reprovar quando o EPUBCheck aponta erro num dos EPUBs, como já acontece nos PRs (tarefa #237).
 - O sumário do PDF agrupa os capítulos nas seis partes do livro, como no volume 2, e cada parte ganha uma página de abertura; o índice do EPUB ganha as partes pela tarefa #231 (tarefa #222).
 - O CI passa a renderizar com o `mmdc` cada diagrama Mermaid de `documentacoes/diagramas/` e reprova o PR em que um diagrama tem sintaxe que o Mermaid não aceita (tarefa #220).

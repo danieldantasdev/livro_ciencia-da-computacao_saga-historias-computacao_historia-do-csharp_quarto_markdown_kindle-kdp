@@ -34,6 +34,7 @@ sequenceDiagram
         loop epub e pdf
             construir->>construir: quarto render
         end
+        construir->>construir: Gera à parte o EPUB com a capa, em _book/com-capa
         construir->>construir: Confere os arquivos e valida os EPUBs no EPUBCheck
         alt EPUBCheck sem erro
             construir->>gh: Anexa o EPUB, o EPUB com capa (-com-capa no nome) e o PDF ao release da tag
@@ -43,4 +44,4 @@ sequenceDiagram
     end
 ```
 
-**Legenda:** cada seta cheia é uma chamada, e a tracejada é uma resposta. Sem versão fechada sem tag no `CHANGELOG.md`, o job `publicar` termina sem fazer nada e o `construir` nem roda: é o que acontece em todo merge que não fecha uma versão. O `publicar.yml` não move a tag `v2`, porque essa opção é só do repositório central. O erro do EPUBCheck reprova o job (`epubcheck-reprova: true`), e a tag, o release e a milestone fechada continuam como estão; o que fazer está no `CLAUDE.md`, em "Quando a publicação reprova". O release de uma versão não significa livro à venda: o envio à KDP é manual (em `processos/do-epub-ao-painel-da-kdp.md`). O passo do PR, que gera os mesmos arquivos para conferir, está em `processos/da-tarefa-ao-release.md`.
+**Legenda:** cada seta cheia é uma chamada, e a tracejada é uma resposta. Depois de cada EPUB, o `post-render` roda o `ajustar-epub.sh`. Sem versão fechada sem tag no `CHANGELOG.md`, o job `publicar` termina sem fazer nada e o `construir` nem roda: é o que acontece em todo merge que não fecha uma versão. O `publicar.yml` não move a tag `v2`, porque essa opção é só do repositório central. O erro do EPUBCheck reprova o job (`epubcheck-reprova: true`), e a tag, o release e a milestone fechada continuam como estão; o que fazer está no `CLAUDE.md`, em "Quando a publicação reprova". O release de uma versão não significa livro à venda: o envio à KDP é manual (em `processos/do-epub-ao-painel-da-kdp.md`). O passo do PR, que gera os mesmos arquivos para conferir, está em `processos/da-tarefa-ao-release.md`.
