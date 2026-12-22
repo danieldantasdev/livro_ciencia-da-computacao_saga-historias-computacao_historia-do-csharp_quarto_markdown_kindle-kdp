@@ -56,7 +56,7 @@ A etapa de triagem guarda a maior parte da vida de um recurso aprovado, segundo 
 
 Fonte da tabela: [@csharplang-processo].
 
-Quando um recurso é lançado, a proposta ganha uma especificação completa em uma pasta da versão, como `proposals/csharp-<versão>`; o documento ressalva que recursos mais antigos, do C# 7.x para trás, nem sempre seguiram essa regra e têm especificações incompletas ou inexistentes. O documento diz também que o comitê do ECMA-334, o padrão da linguagem C# da Ecma, estava vários anos atrás da implementação na data da leitura [@csharplang-processo].
+Quando um recurso é lançado, a proposta ganha uma especificação completa em uma pasta da versão, como `proposals/csharp-<versão>`; o documento ressalva que recursos mais antigos, do C# 7.x para trás, nem sempre seguiram essa regra e têm especificações incompletas ou inexistentes. O documento diz também que o comitê do ECMA-334, o padrão da linguagem C# da Ecma, estava, em dezembro de 2026, vários anos atrás da implementação [@csharplang-processo].
 
 O processo também muda. O documento cita, entre as notas de 5 de outubro de 2026, a decisão de adotar, em caráter experimental, um processo de decisões simples por consentimento: a pergunta vai a um canal da equipe, espera ao menos 24 horas e se aprova com o apoio de dois terços dos membros do LDM e nenhuma objeção. Questões que exigem discussão de design continuam indo a um LDM completo [@csharplang-processo].
 

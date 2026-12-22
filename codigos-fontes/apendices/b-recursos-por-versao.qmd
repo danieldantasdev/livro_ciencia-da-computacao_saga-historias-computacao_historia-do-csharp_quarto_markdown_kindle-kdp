@@ -54,7 +54,7 @@ A plataforma do C# 13 ao C# 15 e os recursos dessas versões são os da página 
 
 | Versão | Lançamento e plataforma | Recursos tratados | Fonte |
 | --- | --- | --- | --- |
-| 11 | nov. 2022, com o .NET 7 | literais de texto brutos, membros estáticos abstratos em interfaces, matemática genérica, literais de texto UTF-8 (*Unicode Transformation Format*, de 8 bits), padrões de lista | [@msl-historia-csharp] |
+| 11 | nov. 2022, com o .NET 7 | literais de texto bruto, membros estáticos abstratos em interfaces, matemática genérica, literais de texto UTF-8 (*Unicode Transformation Format*, de 8 bits), padrões de lista | [@msl-historia-csharp] |
 | 12 | nov. 2023, com o .NET 8 | construtores primários, expressões de coleção | [@msl-historia-csharp] |
 | 13 | nov. 2024, com o .NET 9 | `params` de coleções (*params collections*), o novo tipo `lock` | [@msl-historia-csharp; @msl-csharp-13] |
 | 14 | nov. 2025, com o .NET 10 | membros de extensão, atribuição condicional nula, propriedades com `field` | [@msl-historia-csharp; @msl-csharp-14] |

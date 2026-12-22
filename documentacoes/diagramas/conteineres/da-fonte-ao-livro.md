@@ -12,7 +12,7 @@ flowchart TD
         exemplos["<b>Exemplos de código</b><br/>codigo/<br/>32 pastas: 28 projetos .NET e 4 em outras linguagens (capítulo 18); o EPUB não as inclui"]
         figuras["<b>Figuras</b><br/>figuras/<br/>32 figuras em SVG e PNG; o gerar-figura.sh exporta o PNG"]
         texto["<b>Texto</b><br/>capitulos/, apendices/ e .qmd da raiz<br/>19 capítulos, 4 apêndices, prefácio, agradecimentos, sobre o autor e referências"]
-        refs["<b>Referências</b><br/>referencias.bib<br/>213 entradas, citadas com [@chave]"]
+        refs["<b>Referências</b><br/>referencias.bib<br/>214 entradas, citadas com [@chave]"]
         estilo["<b>Estilo do EPUB</b><br/>templates/epub.css<br/>Roxo da saga em títulos, links e tabelas; figuras centralizadas"]
         capa["<b>Capa</b><br/>capa/<br/>Modelo, fontes, volume-1/ (dados, bloco de código e capa.jpg) e alternativas/ (prévias das capas alternativas), gerados por gerar-capa.sh (cópia do script do repositório central); a capa vai à parte para o painel da KDP"]
         quarto["<b>Quarto</b><br/>_quarto.yml<br/>Partes, ordem dos capítulos e os formatos EPUB e PDF"]

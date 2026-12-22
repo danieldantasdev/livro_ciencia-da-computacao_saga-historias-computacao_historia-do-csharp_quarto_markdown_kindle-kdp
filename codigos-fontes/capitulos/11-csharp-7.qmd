@@ -71,7 +71,7 @@ Duas construções existentes ganharam padrões: a expressão `is`, que passa a 
 
 A postagem lista o que muda na instrução `switch`: a ordem das cláusulas passa a importar, porque vale a primeira que casar; a cláusula `default` é sempre avaliada por último; e a cláusula `null` no fim não é inalcançável, porque o padrão de tipo não casa com `null` [@torgersen-2017-csharp7].
 
-Em dezembro de 2026, a Learn lista muitos outros padrões, entre eles os relacionais, os de propriedade, os de lista e os combinadores `and`, `or` e `not`, e diz que a correspondência vale na expressão `is`, na instrução `switch` e na expressão `switch` [@msl-padroes]. A página não diz em que versão cada padrão surgiu, e o livro os trata nos capítulos das versões seguintes. A página de histórico lista, no C# 7.1, a correspondência de padrões em parâmetros de tipo genéricos [@msl-historia-csharp].
+Em dezembro de 2026, a Learn lista muitos outros padrões, entre eles os relacionais, os de propriedade, os de lista e os combinadores `and`, `or` e `not`, e diz que a correspondência vale na expressão `is`, na instrução `switch` e na expressão `switch` [@msl-padroes]. A página não diz em que versão cada padrão surgiu, e o livro não detalha esses padrões. A página de histórico lista, no C# 7.1, a correspondência de padrões em parâmetros de tipo genéricos [@msl-historia-csharp].
 
 ### `ref` locais e `ref` de retorno
 
