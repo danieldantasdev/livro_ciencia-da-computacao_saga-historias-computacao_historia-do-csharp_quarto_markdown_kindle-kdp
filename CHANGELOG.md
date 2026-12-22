@@ -12,6 +12,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- O sumário do PDF agrupa os capítulos nas seis partes do livro, como no volume 2, e cada parte ganha uma página de abertura; no EPUB, o índice segue listando os capítulos direto (tarefa #222).
 - O CI passa a renderizar com o `mmdc` cada diagrama Mermaid de `documentacoes/diagramas/` e reprova o PR em que um diagrama tem sintaxe que o Mermaid não aceita (tarefa #220).
 - O CI passa a reprovar o PR em que o `gerar-capa.sh` do livro difere do script do repositório central, que é a fonte única da capa (ADR013; tarefa #218).
 - O `gerar-capa.sh` passa a ser a cópia do script do repositório central (ADR013): o `dados.env` deixa de ser executado e passa a ser validado, e a capa gerada é a mesma. De dentro de `capa/`, o comando é `sh gerar-capa.sh volume-1` (tarefas #212 e #214).

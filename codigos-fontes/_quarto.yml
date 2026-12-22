@@ -19,25 +19,37 @@ book:
     - index.qmd
     - agradecimentos.qmd
     - sobre-o-autor.qmd
-    - capitulos/01-introducao.qmd
-    - capitulos/02-mundo-antes.qmd
-    - capitulos/03-projeto-cool.qmd
-    - capitulos/04-csharp-1.qmd
-    - capitulos/05-csharp-2.qmd
-    - capitulos/06-csharp-3.qmd
-    - capitulos/07-csharp-4.qmd
-    - capitulos/08-csharp-5.qmd
-    - capitulos/09-roslyn-csharp-6.qmd
-    - capitulos/10-design-em-aberto.qmd
-    - capitulos/11-csharp-7.qmd
-    - capitulos/12-csharp-8.qmd
-    - capitulos/13-csharp-9-10.qmd
-    - capitulos/14-csharp-11-12.qmd
-    - capitulos/15-csharp-13-14-15.qmd
-    - capitulos/16-ferramentas.qmd
-    - capitulos/17-pessoas-comunidade.qmd
-    - capitulos/18-comparacoes.qmd
-    - capitulos/19-licoes-futuro.qmd
+    - part: "Parte I · Antes do C\\#"
+      chapters:
+        - capitulos/01-introducao.qmd
+        - capitulos/02-mundo-antes.qmd
+    - part: "Parte II · Nascimento"
+      chapters:
+        - capitulos/03-projeto-cool.qmd
+        - capitulos/04-csharp-1.qmd
+    - part: "Parte III · A linguagem amadurece"
+      chapters:
+        - capitulos/05-csharp-2.qmd
+        - capitulos/06-csharp-3.qmd
+        - capitulos/07-csharp-4.qmd
+        - capitulos/08-csharp-5.qmd
+    - part: "Parte IV · Roslyn e a abertura"
+      chapters:
+        - capitulos/09-roslyn-csharp-6.qmd
+        - capitulos/10-design-em-aberto.qmd
+        - capitulos/11-csharp-7.qmd
+    - part: "Parte V · C# moderno"
+      chapters:
+        - capitulos/12-csharp-8.qmd
+        - capitulos/13-csharp-9-10.qmd
+        - capitulos/14-csharp-11-12.qmd
+        - capitulos/15-csharp-13-14-15.qmd
+    - part: "Parte VI · Ao redor da linguagem"
+      chapters:
+        - capitulos/16-ferramentas.qmd
+        - capitulos/17-pessoas-comunidade.qmd
+        - capitulos/18-comparacoes.qmd
+        - capitulos/19-licoes-futuro.qmd
     - referencias.qmd
   appendices:
     - apendices/a-linha-do-tempo.qmd
