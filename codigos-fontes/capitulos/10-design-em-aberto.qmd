@@ -160,7 +160,7 @@ Resposta: está na etapa de proposta. Para avançar, um membro da LDT precisa de
 
 ### Exemplo 2: ler o resultado de uma pauta
 
-A pauta de 7 de outubro de 2013 traz "Local functions <not enough scenarios>" e "nameof operator <yes>". O que cada resultado diz sobre o futuro dos recursos, e o que o histórico de versões mostra depois?
+A pauta de 7 de outubro de 2013 traz "Local functions \<not enough scenarios\>" e "nameof operator \<yes\>". O que cada resultado diz sobre o futuro dos recursos, e o que o histórico de versões mostra depois?
 
 Resposta: as notas dizem que as funções locais não teriam cenários suficientes naquele dia, e que o `nameof` recebeu um sim [@ldm-2013-10-07]. O histórico lista o `nameof` no C# 6.0 e as funções locais no C# 7.0, portanto um "não" de um dia não foi definitivo [@csharplang-versoes].
 
