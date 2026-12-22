@@ -12,6 +12,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- O `gerar-capa.sh` passa a ser a cópia do script do repositório central (ADR013): o `dados.env` deixa de ser executado e passa a ser validado, e a capa gerada é a mesma. De dentro de `capa/`, o comando é `sh gerar-capa.sh . volume-1` (tarefa #212).
 - A conferência de termos a evitar passa a ler também os documentos de `documentacoes/` e os arquivos de `codigos-fontes/capa/`, e não só os capítulos, os apêndices e o prefácio; os termos achados lá foram corrigidos (tarefa #210).
 
 ## [1.4.0] · Rascunho na KDP - 2026-12-20
