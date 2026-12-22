@@ -11,7 +11,7 @@ flowchart TD
     ci["<b>CI do livro</b><br/>livro.yml, jobs testes e termos<br/>O job testes usa o SDK do .NET 10; o job termos roda os scripts de conferência"]
 
     subgraph central["Repositório central"]
-        modelo["<b>Modelo de testes</b><br/>modelo-testes-livro.yml@v2<br/>Três jobs: unitários, integração e arquitetura"]
+        modelo["<b>Modelo de testes</b><br/>modelo-testes-livro.yml@v2<br/>Jobs: unitários, integração, arquitetura e diagramas"]
         regras["<b>Regras de arquitetura</b><br/>regra-01 a regra-09, em sh"]
     end
 
@@ -37,4 +37,4 @@ flowchart TD
     class modelo,regras externo
 ```
 
-**Legenda:** as caixas cinzas são do repositório central, e as demais são deste livro. A regra 09 confere que a cópia do `gerar-capa.sh` é igual à do central e liga com `regra-capa: true` no `livro.yml`. O `testes/arquiteturas/` do livro está vazio, porque as regras de arquitetura vêm todas do central. O job `termos` do `livro.yml` roda os próprios scripts de conferência sobre o texto, ao lado do modelo, porque o modelo central não os conhece; já o teste de cada script é o job unitário. Os exemplos do capítulo 18 em Java, Kotlin, TypeScript e Rust só rodam com o Docker, e por isso o CI os roda em contêineres. Fica de fora a ordem das chamadas, que está em `sequencias/job-de-integracao-no-ci.md`.
+**Legenda:** as caixas cinzas são do repositório central, e as demais são deste livro. A regra 09 confere que a cópia do `gerar-capa.sh` é igual à do central e liga com `regra-capa: true` no `livro.yml`; o job de diagramas renderiza com o `mmdc` cada diagrama de `documentacoes/diagramas/` e liga com `diagramas: true`. O `testes/arquiteturas/` do livro está vazio, porque as regras de arquitetura vêm todas do central. O job `termos` do `livro.yml` roda os próprios scripts de conferência sobre o texto, ao lado do modelo, porque o modelo central não os conhece; já o teste de cada script é o job unitário. Os exemplos do capítulo 18 em Java, Kotlin, TypeScript e Rust só rodam com o Docker, e por isso o CI os roda em contêineres. Fica de fora a ordem das chamadas, que está em `sequencias/job-de-integracao-no-ci.md`.
