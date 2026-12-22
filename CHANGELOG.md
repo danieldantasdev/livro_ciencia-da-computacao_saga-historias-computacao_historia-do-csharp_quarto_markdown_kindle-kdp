@@ -12,7 +12,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
-- O sumário do PDF agrupa os capítulos nas seis partes do livro, como no volume 2, e cada parte ganha uma página de abertura; no EPUB, o índice segue listando os capítulos direto (tarefa #222).
+- O sumário do PDF agrupa os capítulos nas seis partes do livro, como no volume 2, e cada parte ganha uma página de abertura; o índice do EPUB ganha as partes pela tarefa #231 (tarefa #222).
 - O CI passa a renderizar com o `mmdc` cada diagrama Mermaid de `documentacoes/diagramas/` e reprova o PR em que um diagrama tem sintaxe que o Mermaid não aceita (tarefa #220).
 - O CI passa a reprovar o PR em que o `gerar-capa.sh` do livro difere do script do repositório central, que é a fonte única da capa (ADR013; tarefa #218).
 - O `gerar-capa.sh` passa a ser a cópia do script do repositório central (ADR013): o `dados.env` deixa de ser executado e passa a ser validado, e a capa gerada é a mesma. De dentro de `capa/`, o comando é `sh gerar-capa.sh volume-1` (tarefas #212 e #214).
@@ -20,6 +20,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- O índice do EPUB passa a mostrar as seis partes do livro, com os capítulos dentro, como o sumário do PDF (tarefa #231).
 - No índice do PDF, Prefácio, Agradecimentos e Sobre o autor passam a abrir a página de cada um (antes levavam à capa), e Referências deixa de abrir o trecho anterior (tarefa #230).
 - A conferência da palavra repetida antes de referência deixa de acusar, depois de uma palavra no singular, a referência seguinte, que é de outra frase; a lista de referências só continua com a palavra no plural, como no repositório central (tarefa #227).
 - As tabelas dos apêndices passam a ser numeradas pela letra de cada um (A.1, B.1, D.1); antes o EPUB as numerava como se fossem do capítulo 19, e o PDF recomeçava do 1 em cada apêndice. As seções dos apêndices também ganham a letra (A.1, A.2), e o PDF deixa de pôr um ponto depois do número de tabelas, figuras e seções (tarefa #226).
