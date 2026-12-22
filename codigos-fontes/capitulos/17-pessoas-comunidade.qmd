@@ -18,7 +18,7 @@ Quando uma página não traz o autor, o capítulo diz isso e só nomeia o autor 
 
 ### Quem aparece nas fontes
 
-A equipe original de design e a divisão de trabalho de 2003 estão no capítulo @sec-projeto-cool, a partir de uma entrevista de Anders Hejlsberg [@artima-2003-processo]. Aqui entram as pessoas que assinam as postagens e os artigos que o livro cita, e esse é o critério de escolha.
+A equipe original de design e a divisão de trabalho de 2003 estão no capítulo [-@sec-projeto-cool], a partir de uma entrevista de Anders Hejlsberg [@artima-2003-processo]. Aqui entram as pessoas que assinam as postagens e os artigos que o livro cita, e esse é o critério de escolha.
 
 A retrospectiva do primeiro ano de código aberto do Roslyn, de 6 de abril de 2015, diz que Hejlsberg tornou público o código, ao vivo, no palco, em 3 de abril de 2014 [@green-2015-roslyn-ano-aberto]. As postagens dos anos seguintes mudam de voz. Mads Torgersen assina como *C# Lead Designer* (projetista-chefe do C#) a postagem do blog do .NET sobre o C# 7.0, de 24 de agosto de 2016, e a que anuncia o C# 11, de 8 de novembro de 2022 [@torgersen-2016-csharp7-previa; @torgersen-2022-csharp-11]. As páginas não dizem desde quando nem até quando ele ocupou o cargo; o que elas dão é o cargo na assinatura de cada postagem, e o capítulo não conclui nada sobre o intervalo.
 
@@ -45,7 +45,7 @@ A página inicial do `csharplang` diz, em dezembro de 2026, que o C# é desenhad
 
 ### Blogs e artigos: quem explica
 
-Boa parte do que o livro sabe do porquê dos recursos vem de blogs e artigos. O capítulo @sec-csharp-4 cita uma série sobre variância cujas páginas não trazem autor e cujo endereço indica o blog de Eric Lippert, com comentários mais antigos de 16 de outubro de 2007 [@lippert-variancia-1]. O capítulo @sec-csharp-5 cita uma postagem sobre o *Async CTP* (*Community Technology Preview*, visão prévia da comunidade) cujo endereço indica o blog de Lucian Wischik, também sem autor e sem data na página [@lucian-async-ctp-refresh], e o artigo de Stephen Cleary na *MSDN Magazine* (*Microsoft Developer Network Magazine*) de março de 2013 [@cleary-2013-boas-praticas].
+Boa parte do que o livro sabe do porquê dos recursos vem de blogs e artigos. O capítulo [-@sec-csharp-4] cita uma série sobre variância cujas páginas não trazem autor e cujo endereço indica o blog de Eric Lippert, com comentários mais antigos de 16 de outubro de 2007 [@lippert-variancia-1]. O capítulo [-@sec-csharp-5] cita uma postagem sobre o *Async CTP* (*Community Technology Preview*, visão prévia da comunidade) cujo endereço indica o blog de Lucian Wischik, também sem autor e sem data na página [@lucian-async-ctp-refresh], e o artigo de Stephen Cleary na *MSDN Magazine* (*Microsoft Developer Network Magazine*) de março de 2013 [@cleary-2013-boas-praticas].
 
 A leitura do livro é que essas fontes têm um traço comum: explicam o recurso pela voz de quem trabalhou nele ou perto dele. Isso ajuda o livro, porque traz o motivo do design, e o limita, porque a maior parte das fontes é do fabricante da linguagem ou escrita por quem lida com ela no dia a dia. Por isso convém ler cada voz como a de quem a escreve, e não como visão neutra.
 
@@ -53,7 +53,7 @@ A leitura do livro é que essas fontes têm um traço comum: explicam o recurso 
 
 O Mono é o projeto de código aberto que as fontes do livro mostram nascendo fora da Microsoft. Em uma mensagem à lista de discussão do Mono, de 13 de outubro de 2003, Miguel de Icaza conta que se interessou pela tecnologia assim que os documentos do .NET saíram, em dezembro de 2000, e que começou por um interpretador de código de bytes e, enquanto esperava as informações que faltavam, passou a escrever, como exercício, um compilador de C# [@icaza-2003-inicio-mono].
 
-Ele diz que, em abril de 2001, a Ecma (*Ecma International*) tinha publicado o formato de arquivo binário, assunto de que o capítulo @sec-csharp-1 trata ao falar da padronização na Ecma, e que o anúncio do projeto estava planejado para 19 de julho de 2001, na conferência da O'Reilly, data em que, segundo ele, o projeto foi lançado oficialmente [@icaza-2003-inicio-mono].
+Ele diz que, em abril de 2001, a Ecma (*Ecma International*) tinha publicado o formato de arquivo binário, assunto de que o capítulo [-@sec-csharp-1] trata ao falar da padronização na Ecma, e que o anúncio do projeto estava planejado para 19 de julho de 2001, na conferência da O'Reilly, data em que, segundo ele, o projeto foi lançado oficialmente [@icaza-2003-inicio-mono].
 
 A mensagem é o relato de um participante, feito mais de dois anos depois dos fatos, e as datas são as que ele dá. Sobre a influência de quem participa, ele diz que o Mono é resultado das contribuições e das opiniões de quem contribui e de quem usa [@icaza-2003-inicio-mono]; é a influência na implementação do Mono, e não no design do C#.
 
@@ -65,9 +65,9 @@ O repositório do padrão da linguagem também fica no GitHub. Ele é o espaço 
 
 ### O que as fontes dizem da influência no design
 
-O capítulo @sec-design-em-aberto descreve o processo: discussões, patrocinadores, o marco `Any Time` aberto à contribuição e os limites que o repositório impõe. O documento do processo, em dezembro de 2026, explica por que o repositório existe: a comunidade é muito ativa e a equipe quer que o retorno dela seja ouvido e possa influenciar o design e o rumo da linguagem [@csharplang-processo]. Isso é a intenção declarada pelo repositório.
+O capítulo [-@sec-design-em-aberto] descreve o processo: discussões, patrocinadores, o marco `Any Time` aberto à contribuição e os limites que o repositório impõe. O documento do processo, em dezembro de 2026, explica por que o repositório existe: a comunidade é muito ativa e a equipe quer que o retorno dela seja ouvido e possa influenciar o design e o rumo da linguagem [@csharplang-processo]. Isso é a intenção declarada pelo repositório.
 
-As fontes do capítulo não medem essa influência: não contam quantos recursos nasceram de uma proposta de fora nem comparam propostas aceitas e rejeitadas. A leitura do livro é que o que se pode afirmar é o desenho do processo e os casos que o capítulo @sec-design-em-aberto documenta, e que um balanço da influência da comunidade exigiria um levantamento nos próprios dados do repositório, que o livro não faz.
+As fontes do capítulo não medem essa influência: não contam quantos recursos nasceram de uma proposta de fora nem comparam propostas aceitas e rejeitadas. A leitura do livro é que o que se pode afirmar é o desenho do processo e os casos que o capítulo [-@sec-design-em-aberto] documenta, e que um balanço da influência da comunidade exigiria um levantamento nos próprios dados do repositório, que o livro não faz.
 
 ### Eventos
 

@@ -22,19 +22,19 @@ A @fig-seis-licoes-e-episodios mostra cada lição com o seu episódio.
 
 ### Primeira lição: um contrato publicado é difícil de mudar
 
-O episódio está no capítulo @sec-csharp-1. Anders Hejlsberg explicou em 2003 que o C# não torna os métodos virtuais por padrão, em parte por uma razão de versionamento: declarar um método virtual em uma interface de programação (API) é prometer um contrato de saída, e não só de entrada [@artima-2003-virtual]. Sobre as exceções verificadas, ele apontou o mesmo tipo de problema: acrescentar uma exceção à declaração de um método já publicado quebra quem o chama, do mesmo modo que acrescentar um método a uma interface publicada [@artima-2003-excecoes].
+O episódio está no capítulo [-@sec-csharp-1]. Anders Hejlsberg explicou em 2003 que o C# não torna os métodos virtuais por padrão, em parte por uma razão de versionamento: declarar um método virtual em uma interface de programação (API) é prometer um contrato de saída, e não só de entrada [@artima-2003-virtual]. Sobre as exceções verificadas, ele apontou o mesmo tipo de problema: acrescentar uma exceção à declaração de um método já publicado quebra quem o chama, do mesmo modo que acrescentar um método a uma interface publicada [@artima-2003-excecoes].
 
-O mesmo problema reaparece no capítulo @sec-csharp-8. Os métodos de interface padrão, do C# 8.0, existem para acrescentar membros a uma interface já publicada [@msl-interfaces-padrao]. A leitura do livro é que a lição é a mesma nos três casos: o que a linguagem ou a biblioteca promete para fora é custoso de mudar depois, e por isso as decisões de 2003 e o recurso de 2019 giram em torno de como evoluir um contrato sem quebrar quem já o usa.
+O mesmo problema reaparece no capítulo [-@sec-csharp-8]. Os métodos de interface padrão, do C# 8.0, existem para acrescentar membros a uma interface já publicada [@msl-interfaces-padrao]. A leitura do livro é que a lição é a mesma nos três casos: o que a linguagem ou a biblioteca promete para fora é custoso de mudar depois, e por isso as decisões de 2003 e o recurso de 2019 giram em torno de como evoluir um contrato sem quebrar quem já o usa.
 
 ### Segunda lição: um recurso geral vale mais que um recurso especial
 
-O episódio está no capítulo @sec-csharp-3. O LINQ (*Language-Integrated Query*, consulta integrada à linguagem) foi anunciado em 2005 [@ms-2005-pdc-anuncio]. O capítulo @sec-csharp-3 conta que ele se apoia em recursos de uso geral: inferência de tipo, inicializadores, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
+O episódio está no capítulo [-@sec-csharp-3]. O LINQ (*Language-Integrated Query*, consulta integrada à linguagem) foi anunciado em 2005 [@ms-2005-pdc-anuncio]. O capítulo [-@sec-csharp-3] conta que ele se apoia em recursos de uso geral: inferência de tipo, inicializadores, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 
 Em uma entrevista de 2016 a Tim Anderson, do *The Register*, Mads Torgersen, que a página apresenta como *Program Manager* (gerente de programa) da linguagem C#, descreveu a mesma preferência como regra de trabalho: quando há a opção de fazer um recurso com sintaxe nova ou generalizando uma sintaxe existente, a equipe escolhe a que tem menos impacto novo [@register-2016-torgersen-campbell]. A leitura do livro é que o LINQ é um exemplo dessa preferência em prática, e que a fala de 2016 é a formulação dela, onze anos depois do anúncio.
 
 ### Terceira lição: o design em aberto muda o resultado
 
-O episódio está nos capítulos @sec-design-em-aberto, @sec-csharp-9-10 e @sec-csharp-13-14-15, e tem três exemplos. O primeiro: o `nameof` teve ao menos cinco versões de especificação até outubro de 2014, nas notas públicas do LDM (*Language Design Meeting*, reunião de design da linguagem) [@ldm-2014-10-15].
+O episódio está nos capítulos [-@sec-design-em-aberto], [-@sec-csharp-9-10] e [-@sec-csharp-13-14-15], e tem três exemplos. O primeiro: o `nameof` teve ao menos cinco versões de especificação até outubro de 2014, nas notas públicas do LDM (*Language Design Meeting*, reunião de design da linguagem) [@ldm-2014-10-15].
 
 O segundo: a postagem de maio de 2020 sobre o C# 9 usava `data class`, e a de novembro de 2020 usa `record` [@torgersen-2020-csharp-9-previa; @torgersen-2020-csharp-9]. O terceiro: a postagem de julho de 2024 adiou os tipos de extensão para as prévias do C# 14 [@dollard-2024-csharp-13-previa].
 
@@ -42,13 +42,13 @@ Na mesma entrevista, Torgersen disse que a equipe praticamente abriu o código d
 
 ### Quarta lição: uma premissa de design pode envelhecer
 
-O episódio está no capítulo @sec-csharp-4. A documentação da Microsoft Learn apresenta o `dynamic` como um tipo estático cujos objetos contornam a verificação estática, e parte da motivação foi o acesso ao COM (*Component Object Model*, modelo de objetos de componentes) e ao Office [@msl-tipo-dynamic; @msl-interop-office].
+O episódio está no capítulo [-@sec-csharp-4]. A documentação da Microsoft Learn apresenta o `dynamic` como um tipo estático cujos objetos contornam a verificação estática, e parte da motivação foi o acesso ao COM (*Component Object Model*, modelo de objetos de componentes) e ao Office [@msl-tipo-dynamic; @msl-interop-office].
 
 Em 2016, Torgersen disse que o `dynamic` foi o último recurso desenhado ainda sob a premissa de que os computadores do ano seguinte seriam maiores. Disse também que, por ser um recurso pesado, ficou menos útil do que poderia ter sido, porque pouco depois a revolução dos dispositivos móveis fez os aparelhos ficarem menores [@register-2016-torgersen-campbell]. Ele resumiu que não se prevê o futuro certo todas as vezes. É a avaliação de quem desenhou, sobre um recurso da própria equipe, e não uma medição de uso. A leitura do livro é que a lição é a humildade de datar a premissa junto com a decisão.
 
 ### Quinta lição: corrigir um erro antigo leva anos e passa por avisos
 
-O episódio está no capítulo @sec-csharp-8. Na entrevista de 2016, Torgersen disse que o `null` era uma das coisas de que a equipe se arrependia e lembrou a fala de Tony Hoare sobre o próprio erro. Descreveu a ideia de marcar com um ponto de interrogação o tipo que aceita nulo e de usar análise de fluxo para checar o uso. Disse também que o recurso não estaria na versão seguinte, mas na posterior [@register-2016-torgersen-campbell]. Os tipos de referência anuláveis chegaram ao C# 8.0, de setembro de 2019 [@msl-historia-csharp].
+O episódio está no capítulo [-@sec-csharp-8]. Na entrevista de 2016, Torgersen disse que o `null` era uma das coisas de que a equipe se arrependia e lembrou a fala de Tony Hoare sobre o próprio erro. Descreveu a ideia de marcar com um ponto de interrogação o tipo que aceita nulo e de usar análise de fluxo para checar o uso. Disse também que o recurso não estaria na versão seguinte, mas na posterior [@register-2016-torgersen-campbell]. Os tipos de referência anuláveis chegaram ao C# 8.0, de setembro de 2019 [@msl-historia-csharp].
 
 O compilador aplica o recurso por avisos, e não por erros [@torgersen-2017-referencias-anulaveis], e a adoção em código existente avança por contexto, com a propriedade `Nullable` e a diretiva `#nullable` [@msl-anulaveis-migracao]. A leitura do livro é que o caminho de 2016 a 2019 e a escolha por avisos mostram a mesma lição: corrigir um erro que o código existente já carrega exige um design que deixe cada projeto escolher quando entrar.
 
@@ -115,7 +115,7 @@ Com `dotnet build -p:Nullable=disable`, o mesmo código compila com zero avisos.
 
 ### Sexta lição: abrir o compilador como plataforma deixa as ferramentas fora dele
 
-O episódio está nos capítulos @sec-roslyn-csharp-6 e @sec-ferramentas. O código do Roslyn foi aberto em 3 de abril de 2014 [@green-2015-roslyn-ano-aberto], e o SDK (*software development kit*, kit de desenvolvimento de software) do Roslyn dá a quem escreve ferramentas o que o compilador sabe do código [@msl-roslyn-sdk]. Na entrevista de 2016, Dustin Campbell, que a página apresenta como *Program Manager* da equipe do Visual Studio, disse que o Roslyn tornou muito mais fácil introduzir as mudanças pequenas, porque baixou o custo delas [@register-2016-torgersen-campbell]. O capítulo @sec-ferramentas mostra o resultado, em um analisador, uma correção de código e um gerador de código-fonte.
+O episódio está nos capítulos [-@sec-roslyn-csharp-6] e [-@sec-ferramentas]. O código do Roslyn foi aberto em 3 de abril de 2014 [@green-2015-roslyn-ano-aberto], e o SDK (*software development kit*, kit de desenvolvimento de software) do Roslyn dá a quem escreve ferramentas o que o compilador sabe do código [@msl-roslyn-sdk]. Na entrevista de 2016, Dustin Campbell, que a página apresenta como *Program Manager* da equipe do Visual Studio, disse que o Roslyn tornou muito mais fácil introduzir as mudanças pequenas, porque baixou o custo delas [@register-2016-torgersen-campbell]. O capítulo [-@sec-ferramentas] mostra o resultado, em um analisador, uma correção de código e um gerador de código-fonte.
 
 A leitura do livro é que, a partir do Roslyn, parte do que se espera de uma linguagem passou a ser feita fora do compilador, por analisadores e geradores de código-fonte. As fontes não dizem que isso tenha sido planejado como estratégia; elas mostram a abertura e o que se construiu depois.
 
@@ -123,7 +123,7 @@ A leitura do livro é que, a partir do Roslyn, parte do que se espera de uma lin
 
 A página da estratégia da linguagem diz que a equipe prefere melhorias que beneficiem todos ou a maioria dos desenvolvedores e mantém um alto compromisso com a compatibilidade, e que qualquer mudança incompatível é considerada com cuidado, diante da escala e do impacto da perturbação na comunidade do C# [@msl-estrategia-csharp].
 
-O compromisso não quer dizer que nada mude. A Learn mantém uma página de mudanças incompatíveis do Roslyn entre o .NET 9 e o .NET 10. Ela traz, por exemplo, uma mudança que a página diz ter sido aceita ao introduzir os modificadores em parâmetros de expressões lambda do C# 14: o `scoped` passa a ser sempre tratado como modificador, mesmo onde antes poderia ser lido como nome de tipo [@msl-mudancas-incompativeis-net10]. O capítulo @sec-csharp-13-14-15 traz outro caso, o `field`, que a Learn avisa poder mudar a leitura do código que já tem um símbolo com esse nome [@msl-csharp-14].
+O compromisso não quer dizer que nada mude. A Learn mantém uma página de mudanças incompatíveis do Roslyn entre o .NET 9 e o .NET 10. Ela traz, por exemplo, uma mudança que a página diz ter sido aceita ao introduzir os modificadores em parâmetros de expressões lambda do C# 14: o `scoped` passa a ser sempre tratado como modificador, mesmo onde antes poderia ser lido como nome de tipo [@msl-mudancas-incompativeis-net10]. O capítulo [-@sec-csharp-13-14-15] traz outro caso, o `field`, que a Learn avisa poder mudar a leitura do código que já tem um símbolo com esse nome [@msl-csharp-14].
 
 A leitura do livro é que o desafio aberto não é "mudar ou não mudar", e sim quanta quebra a comunidade aceita em troca de cada recurso novo. As fontes registram que a equipe pesa cada caso e que existem casos aceitos; elas não trazem uma conta de quantos nem um limite.
 
@@ -137,7 +137,7 @@ Os números das páginas de novidades dão uma medida do ritmo, não da complexi
 
 ### Fechamento: o que o livro não prevê
 
-O C# 15 foi lançado em novembro de 2026, segundo a página de histórico [@msl-historia-csharp]; como o capítulo @sec-csharp-13-14-15 registra, a página de novidades do C# 14 ainda chama o C# 14 de versão mais recente. Esse é o ponto em que o livro para. As propostas em andamento no repositório do Roslyn não são promessa de versão, como o capítulo @sec-csharp-13-14-15 registra a partir da página de estado dos recursos [@roslyn-estado-recursos], e por isso o livro não diz quais delas chegarão ao C# 16 nem quando.
+O C# 15 foi lançado em novembro de 2026, segundo a página de histórico [@msl-historia-csharp]; como o capítulo [-@sec-csharp-13-14-15] registra, a página de novidades do C# 14 ainda chama o C# 14 de versão mais recente. Esse é o ponto em que o livro para. As propostas em andamento no repositório do Roslyn não são promessa de versão, como o capítulo [-@sec-csharp-13-14-15] registra a partir da página de estado dos recursos [@roslyn-estado-recursos], e por isso o livro não diz quais delas chegarão ao C# 16 nem quando.
 
 O que as fontes sustentam é menos do que uma previsão e mais do que um palpite: um processo aberto, com decisão final da equipe de design [@msl-estrategia-csharp], e um histórico que vai de janeiro de 2002 a novembro de 2026, em que o design mudou muitas vezes em público [@msl-historia-csharp]. Quem quiser saber o que vem depois deve ler as páginas da equipe, que mudam, e não este livro, que é um retrato de 18 de dezembro de 2026.
 
@@ -196,7 +196,7 @@ Resposta: que qualquer mudança incompatível em potencial é considerada com cu
 
 1. Que razão Hejlsberg deu, em 2003, para o C# não tornar os métodos virtuais por padrão?
 2. Que problema os métodos de interface padrão, do C# 8.0, resolvem?
-3. Quais recursos de uso geral sustentam o LINQ, segundo as fontes do capítulo @sec-csharp-3?
+3. Quais recursos de uso geral sustentam o LINQ, segundo as fontes do capítulo [-@sec-csharp-3]?
 4. Que três casos mostram o design mudando em público?
 5. O que a abertura do Roslyn, em 3 de abril de 2014, mudou para quem escreve ferramentas, segundo o capítulo?
 6. Em que ano os tipos de referência anuláveis chegaram ao C#, e de que arrependimento de Torgersen eles vêm?
@@ -209,7 +209,7 @@ Resposta: que qualquer mudança incompatível em potencial é considerada com cu
 
 1. O versionamento: declarar um método virtual em uma API é prometer um contrato de saída, e não só de entrada [@artima-2003-virtual].
 2. Permitem acrescentar membros a uma interface já publicada [@msl-interfaces-padrao]. A leitura do livro é que é o mesmo problema de evoluir um contrato sem quebrar quem o usa, que Hejlsberg descreve em 2003 para as exceções verificadas [@artima-2003-excecoes].
-3. A inferência de tipo, os inicializadores, os tipos anônimos, os métodos de extensão, as expressões lambda e as árvores de expressão, como o capítulo @sec-csharp-3 conta [@box-hejlsberg-2007-linq; @msl-recursos-linq].
+3. A inferência de tipo, os inicializadores, os tipos anônimos, os métodos de extensão, as expressões lambda e as árvores de expressão, como o capítulo [-@sec-csharp-3] conta [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 4. O `nameof`, com ao menos cinco versões de especificação até outubro de 2014; o `data class` de maio de 2020, que virou `record` em novembro; e os tipos de extensão, adiados em julho de 2024 [@ldm-2014-10-15; @torgersen-2020-csharp-9; @dollard-2024-csharp-13-previa].
 5. O SDK do Roslyn dá a quem escreve ferramentas o que o compilador sabe do código [@msl-roslyn-sdk]; a leitura do livro é que parte do que se espera de uma linguagem passou a ser feita fora do compilador, por analisadores e geradores de código-fonte [@green-2015-roslyn-ano-aberto].
 6. Em 2019, no C# 8.0; Torgersen disse em 2016 que o `null` era uma das coisas de que a equipe se arrependia [@msl-historia-csharp; @register-2016-torgersen-campbell].
