@@ -24,6 +24,7 @@ jobs:
       capa-do-epub: capa/volume-1/capa.jpg
       referencia-nao-resolvida-reprova: true
       citacao-nao-resolvida-reprova: true
+      epubcheck-reprova: true
 
   # Unitários (testes/unitarios/, os testar.sh dos scripts de conferência), integração (testes/integracoes/, os
   # exemplos de código do livro) e arquitetura (regras do repositório central; a regra-capa liga a regra 9, que

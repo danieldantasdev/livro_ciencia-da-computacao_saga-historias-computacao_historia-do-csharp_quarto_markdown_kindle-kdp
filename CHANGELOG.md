@@ -20,6 +20,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- O Exemplo 2 do capítulo 10 volta a mostrar os resultados da pauta de 7 de outubro de 2013, que sumiam no PDF e deixavam o EPUB inválido; o erro do EPUBCheck passa a reprovar o PR (tarefa #235).
 - O índice do EPUB passa a mostrar as seis partes do livro, com os capítulos dentro, como o sumário do PDF (tarefa #231).
 - No índice do PDF, Prefácio, Agradecimentos e Sobre o autor passam a abrir a página de cada um (antes levavam à capa), e Referências deixa de abrir o trecho anterior (tarefa #230).
 - A conferência da palavra repetida antes de referência deixa de acusar, depois de uma palavra no singular, a referência seguinte, que é de outra frase; a lista de referências só continua com a palavra no plural, como no repositório central (tarefa #227).
