@@ -4,7 +4,7 @@ A capa de cada volume é um SVG gerado a partir de um modelo comum, exportado em
 
 ## Pastas
 
-- `modelo.svg` e `gerar-capa.sh`: a estrutura fixa da capa (título no alto, bloco de código, faixa da saga e autor), com marcas `@@...@@` no lugar do que muda por volume, e o script que a gera; têm o mesmo código do volume 2 (só o exemplo de uso do script é do volume 1)
+- `modelo.svg` e `gerar-capa.sh`: a estrutura fixa da capa (título no alto, bloco de código, faixa da saga e autor), com marcas `@@...@@` no lugar do que muda por volume, e o script que a gera; o `modelo.svg` é igual ao do volume 2, e o `gerar-capa.sh` é cópia do script do repositório central, o mesmo dos outros livros da saga
 - `fontes/`: Source Serif 4 (só a capa usa), Inter e JetBrains Mono (só as variantes de código usam), com as licenças OFL 1.1
 - `alternativas/`: as capas do volume 1 que foram propostas (a em uso, a `b4-trocadilho-programa-roxa`, é a mesma que o modelo gera, e a capa anterior está lá como `d-degraus-das-versoes`), cada uma com o SVG e a prévia em JPEG; veja o [README dela](alternativas/README.md)
 - `volume-1/`: `dados.env` (textos e cores), `codigo.svg` (o bloco de código da capa, com os números de linha, o destaque e o `dotnet run`) e `capa.jpg` (o resultado)
@@ -13,10 +13,12 @@ A capa de cada volume é um SVG gerado a partir de um modelo comum, exportado em
 
 ```sh
 cd codigos-fontes/capa
-sh gerar-capa.sh volume-1
+sh gerar-capa.sh . volume-1
 ```
 
-O script embute as três fontes no SVG e exporta pelo Quick Look do macOS (`qlmanage` e `sips`); em outro sistema, troque essa etapa por outra ferramenta de rasterização. Para refazer a prévia de uma alternativa, `sh gerar-capa.sh alternativas/NOME`.
+O script embute as três fontes no SVG e exporta pelo Quick Look do macOS (`qlmanage` e `sips`); em outro sistema, troque essa etapa por outra ferramenta de rasterização. Para refazer a prévia de uma alternativa, `sh gerar-capa.sh . alternativas/NOME`. O `.` é a pasta da capa. É um contorno temporário: a cópia atual do script recusa, de dentro de `capa/`, um argumento só que seja uma pasta do diretório atual, e o repositório central já corrige isso; quando a correção sair, o script é recopiado e o comando volta a ser `sh gerar-capa.sh volume-1`. De outra pasta, `sh codigos-fontes/capa/gerar-capa.sh volume-1` vale.
+
+O `gerar-capa.sh` é uma cópia igual à do repositório central, que é a fonte única (ADR013); não se edita aqui. Ele não executa o `dados.env`: lê uma linha `CHAVE="valor"` por vez, com o valor entre aspas duplas, e para na linha fora desse formato, na chave que não conhece e no valor com aspas duplas, barra invertida ou `@@`. Comentário só em linha própria, começada por `#`.
 
 **A capa não entra no EPUB da KDP.** O `_quarto.yml` não tem `epub-cover-image`, porque a Amazon KDP não converteu o EPUB com a capa dentro no volume 2 (decisão "Capa no EPUB" em `documentacoes/publicacao-kdp.md`). O `capa.jpg` é enviado à parte, na etapa de capa do painel da KDP. O EPUB só para leitura, com a capa dentro, sai pela linha de comando (`quarto render --to epub -M epub-cover-image:capa/volume-1/capa.jpg --output-dir _book/com-capa`, dentro de `codigos-fontes/`), com o mesmo nome do EPUB da KDP, só em `_book/com-capa/`; só o de `_book/` vai ao painel. Na CI e na release, o `capa-do-epub` do `livro.yml` e do `publicar.yml` gera o mesmo arquivo com `-com-capa` no nome, e esse nome também nunca vai ao painel.
 

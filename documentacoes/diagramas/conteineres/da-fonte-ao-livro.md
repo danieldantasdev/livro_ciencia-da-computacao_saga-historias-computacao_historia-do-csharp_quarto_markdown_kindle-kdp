@@ -4,7 +4,7 @@
 - **Tipo:** contêineres
 - **Assunto:** geração do livro
 - **Descreve:** `codigos-fontes/_quarto.yml`, `codigos-fontes/capitulos/`, `codigos-fontes/apendices/`, `codigos-fontes/figuras/`, `codigos-fontes/codigo/`, `codigos-fontes/referencias.bib`, `codigos-fontes/templates/`, `codigos-fontes/capa/`, `codigos-fontes/scripts/`
-- **Última conferência:** 2026-12-20
+- **Última conferência:** 2026-12-21
 
 ```mermaid
 flowchart TD
@@ -14,7 +14,7 @@ flowchart TD
         texto["<b>Texto</b><br/>capitulos/ e apendices/, em .qmd<br/>19 capítulos, 4 apêndices e o prefácio"]
         refs["<b>Referências</b><br/>referencias.bib<br/>213 entradas, citadas com [@chave]"]
         estilo["<b>Estilo do EPUB</b><br/>templates/epub.css<br/>Roxo da saga em títulos, links e tabelas; figuras centralizadas"]
-        capa["<b>Capa</b><br/>capa/<br/>Modelo, fontes, volume-1/ (dados, bloco de código e capa.jpg) e alternativas/ (prévias das capas alternativas), gerados por gerar-capa.sh; a capa vai à parte para o painel da KDP"]
+        capa["<b>Capa</b><br/>capa/<br/>Modelo, fontes, volume-1/ (dados, bloco de código e capa.jpg) e alternativas/ (prévias das capas alternativas), gerados por gerar-capa.sh (cópia do script do repositório central); a capa vai à parte para o painel da KDP"]
         quarto["<b>Quarto</b><br/>_quarto.yml<br/>Ordem dos capítulos e os formatos EPUB e PDF"]
         conferencia["<b>Conferência do texto</b><br/>scripts/, em sh<br/>Termos, aspas, fontes, versões, citações, siglas e glossário (a pasta traz também o renderizar-diagramas.sh, de apoio)"]
         livro["<b>Livro gerado</b><br/>_book/<br/>O EPUB e o PDF; o EPUB com capa, só para leitura, sai em com-capa/ no comando local e com -com-capa no nome na release"]

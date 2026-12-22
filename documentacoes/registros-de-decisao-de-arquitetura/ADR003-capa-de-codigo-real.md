@@ -31,7 +31,7 @@ A gravura de domínio público, que o volume 2 avaliou, não foi feita: nenhuma 
 ## Consequências
 
 - Substitui o ADR001 no que toca à capa (forma, degradê e paleta); o que ele fixou para o miolo continua valendo, e o [ADR002](ADR002-estilo-dos-diagramas-da-saga.md), que se apoia nele, não muda.
-- O `modelo.svg` e o `gerar-capa.sh` passam a ter o mesmo código do volume 2 (o `modelo.svg` é idêntico; no script, só o exemplo de uso muda); o volume 1 troca a `forma.svg` por um `codigo.svg` (o programa em C#) e o `dados.env` ganha as cores (`FUNDO`, `TINTA`, `DESTAQUE`, `FILETE`, `REALCE`, `COMENTARIO` e `NUMERO`).
+- O `modelo.svg` e o `gerar-capa.sh` passam a ter o mesmo código do volume 2 (o `modelo.svg` é idêntico; no script, só o exemplo de uso muda; desde a tarefa #212, o script é a cópia do repositório central, a fonte única, conforme o ADR013 do central); o volume 1 troca a `forma.svg` por um `codigo.svg` (o programa em C#) e o `dados.env` ganha as cores (`FUNDO`, `TINTA`, `DESTAQUE`, `FILETE`, `REALCE`, `COMENTARIO` e `NUMERO`).
 - O PDF segue abrindo com a capa em página inteira sobre o índigo `#1A0F3D`, que agora é o fundo liso da capa; nada muda no `_quarto.yml`.
 - A miniatura de 200 x 320 px foi vista: o título lê e o código fica como textura; a miniatura da loja da Amazon só pode ser vista no painel da KDP, e a versão clara é a troca à mão se o lilás sobre índigo perder contraste.
 - A declaração de IA da KDP sobre a capa segue como decisão do Daniel (`documentacoes/publicacao-kdp.md`); a capa é gerada por um script a partir de um SVG escrito à mão no repositório, sem imagem de terceiros.
