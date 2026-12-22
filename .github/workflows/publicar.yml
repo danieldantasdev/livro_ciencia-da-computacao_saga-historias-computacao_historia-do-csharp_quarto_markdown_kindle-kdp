@@ -27,5 +27,6 @@ jobs:
     with:
       pasta: codigos-fontes
       capa-do-epub: capa/volume-1/capa.jpg
+      epubcheck-reprova: true
       publicar-release: true
       tag: ${{ needs.publicar.outputs.tag }}
