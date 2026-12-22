@@ -43,4 +43,4 @@ flowchart TD
     revisao --> noar
 ```
 
-**Legenda:** losango é decisão. Todo passo das raias "Daniel" e "Painel da KDP" é manual: nada no repositório envia o livro à KDP, e é o `publicar.yml` que gera o EPUB, o EPUB com capa (`-com-capa` no nome, que nunca sobe ao painel) e o PDF do release (em `processos/da-tarefa-ao-release.md`). A ordem dos campos no painel é a do volume 2 e não foi conferida na tela para este livro. Em dezembro de 2026, nenhum dos passos do painel aconteceu: o rascunho é a tarefa #28, e o envio para revisão é a tarefa #69. O PDF não vai ao painel.
+**Legenda:** losango é decisão. Todo passo das raias "Daniel" e "Painel da KDP" é manual: nada no repositório envia o livro à KDP, e é o `publicar.yml` que gera o EPUB, o EPUB com capa (`-com-capa` no nome, que nunca sobe ao painel) e o PDF do release, e não os anexa quando o EPUBCheck aponta erro (em `processos/da-tarefa-ao-release.md`). A ordem dos campos no painel é a do volume 2 e não foi conferida na tela para este livro. Em dezembro de 2026, nenhum dos passos do painel aconteceu: o rascunho é a tarefa #28, e o envio para revisão é a tarefa #69. O PDF não vai ao painel.
