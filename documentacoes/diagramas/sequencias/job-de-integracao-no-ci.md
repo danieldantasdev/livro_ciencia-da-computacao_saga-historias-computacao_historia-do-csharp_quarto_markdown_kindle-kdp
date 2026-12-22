@@ -4,7 +4,7 @@
 - **Tipo:** sequência
 - **Assunto:** testes
 - **Descreve:** `.github/workflows/livro.yml`, `testes/integracoes/`, `codigos-fontes/codigo/`
-- **Última conferência:** 2026-12-18
+- **Última conferência:** 2026-12-22
 
 ```mermaid
 sequenceDiagram
@@ -35,4 +35,4 @@ sequenceDiagram
     runner-->>pr: Checagem testes / integracao
 ```
 
-**Legenda:** cada seta cheia é uma chamada, e a tracejada é uma resposta. Os jobs de testes unitários e de arquitetura do mesmo modelo rodam em paralelo com este, e não aparecem aqui (em `conteineres/testes.md`). Os exemplos do capítulo 18 em Java, Kotlin, TypeScript e Rust passam pelo mesmo laço, mas a cópia roda num contêiner do Docker, e não no `dotnet`. O executor também roda os `testar*.sh` de `testes/integracoes/`, que este livro não tem.
+**Legenda:** cada seta cheia é uma chamada, e a tracejada é uma resposta. Os jobs de testes unitários, de arquitetura e de diagramas do mesmo modelo rodam em paralelo com este, e não aparecem aqui (em `conteineres/testes.md`). Os exemplos do capítulo 18 em Java, Kotlin, TypeScript e Rust passam pelo mesmo laço, mas a cópia roda num contêiner do Docker, e não no `dotnet`. O executor também roda os `testar*.sh` de `testes/integracoes/`, que este livro não tem.

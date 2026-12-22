@@ -27,12 +27,14 @@ jobs:
 
   # Unitários (testes/unitarios/, os testar.sh dos scripts de conferência), integração (testes/integracoes/, os
   # exemplos de código do livro) e arquitetura (regras do repositório central; a regra-capa liga a regra 9, que
-  # confere que a cópia do gerar-capa.sh deste livro é igual à do central).
+  # confere que a cópia do gerar-capa.sh deste livro é igual à do central; diagramas liga o job que renderiza com o
+  # mmdc cada diagrama Mermaid de documentacoes/diagramas/).
   testes:
     uses: danieldantasdev/claude-code-vertical_marketplace-skills-agents-hooks_personal-toolkit_github-actions_posix-sh-2024/.github/workflows/modelo-testes-livro.yml@v2
     with:
       pasta: codigos-fontes
       regra-capa: true
+      diagramas: true
       dotnet-versoes: |
         10.0.x
 
