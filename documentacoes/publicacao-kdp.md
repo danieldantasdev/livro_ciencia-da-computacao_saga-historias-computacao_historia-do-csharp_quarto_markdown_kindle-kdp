@@ -32,7 +32,7 @@ Título e subtítulo são os da capa ("A História do C#" e "da Origem ao Presen
 
 ## Descrição da página
 
-Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem cerca de 2.590 caracteres (conferido em 22/12/2026), e o painel mostra o limite de 4.000. Os títulos das seções ("O que você vai encontrar", "O que o livro faz de diferente" e "Para quem é") vão em negrito pela barra de formatação do campo.
+Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem cerca de 2.580 caracteres (conferido em 22/12/2026), sem os sinais de menor e maior, que o painel lê como HTML, e o painel mostra o limite de 4.000. Os títulos das seções ("O que você vai encontrar", "O que o livro faz de diferente" e "Para quem é") vão em negrito pela barra de formatação do campo.
 
 > Quem escreve em C# usa, todo dia, decisões que alguém tomou antes: a sintaxe que parece natural, os recursos que chegaram versão após versão, o compilador que aceita ou recusa o que se digita. Poucas vezes a pessoa pergunta por que o C# é assim. Este livro faz essa pergunta e responde a ela com fontes, do mundo que existia antes da linguagem até o presente.
 >
@@ -44,7 +44,7 @@ Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem ce
 >
 > Parte III, A linguagem amadurece. O C# 2.0 a 5.0: genéricos, iteradores, tipos de valor anuláveis, LINQ, expressões lambda, métodos de extensão, `dynamic`, argumentos nomeados, variância e programação assíncrona (`async` e `await`).
 >
-> Parte IV, Roslyn e a abertura. O compilador como serviço, o C# 6, o design em aberto no GitHub (as reuniões de design da linguagem, o repositório `csharplang` e as propostas da comunidade) e o C# 7.x: tuplas, correspondência de padrões, `ref` e `Span<T>`.
+> Parte IV, Roslyn e a abertura. O compilador como serviço, o C# 6, o design em aberto no GitHub (as reuniões de design da linguagem, o repositório `csharplang` e as propostas da comunidade) e o C# 7.x: tuplas, correspondência de padrões, `ref` e `Span`.
 >
 > Parte V, C# moderno. Do C# 8 ao C# 15: tipos de referência anuláveis, fluxos assíncronos, registros, instruções de nível superior, literais de texto bruto, matemática genérica, construtores primários e o que está em discussão.
 >
@@ -81,7 +81,7 @@ Configuração no painel, em Biblioteca, "Criar série":
 
 Em 19/12/2026, a série já existe no painel por causa do volume 2. Ao criar o rascunho do C#, conferir a ordem: o C# é o volume 1 e o .NET é o volume 2, e o painel pode mostrar o número que o primeiro livro criado recebeu.
 
-Descrição da série (a do volume 2, com a lista de volumes do ponto de vista do volume 1; 1.492 caracteres, e o painel mostra o limite de 4.000). Os três títulos ("O que a saga faz de diferente", "Os volumes" e "Para quem é") vão em negrito se o campo da série oferecer formatação; se não oferecer, ficam como linhas soltas.
+Descrição da série (uma só para os dois volumes, com o resumo de cada um; 1.856 caracteres, e o painel mostra o limite de 4.000). Os três títulos ("O que a saga faz de diferente", "Os volumes" e "Para quem é") vão em negrito se o campo da série oferecer formatação; se não oferecer, ficam como linhas soltas.
 
 > Histórias da Computação é uma saga que conta de onde vêm as linguagens e as plataformas de que quem programa depende todo dia. Em vez de ensinar a usar uma tecnologia, a saga pergunta por que ela é como é: quem tomou as decisões, em que contexto, o que existia antes e o que mudou depois.
 >
@@ -95,7 +95,7 @@ Descrição da série (a do volume 2, com a lista de volumes do ponto de vista d
 >
 > Volume 1: A História do C#, da Origem ao Presente. Conta o mundo anterior à linguagem (C, C++, Java, Delphi e a disputa com a Sun), o projeto COOL e o C# 1.0, o amadurecimento do C# 2.0 ao 5.0, o Roslyn e o design em aberto, o C# moderno até o C# 15, e as ferramentas, as pessoas e a comparação com Java, Kotlin, TypeScript e Rust.
 >
-> Volume 2: sobre o .NET.
+> Volume 2: A História do .NET, da Origem ao Presente. Conta o mundo anterior à plataforma (COM, Visual Basic e a disputa com a Sun), o lançamento em 2002, o .NET Framework, o Mono, o Xamarin e o Unity, a abertura do código em 2014, o .NET Core, o .NET Standard e a unificação no .NET 5, o ciclo anual de versões, as pessoas e a comunidade, e a comparação com a JVM, o Node, o Go e o Rust.
 >
 > Para quem é
 >

@@ -13,6 +13,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- O documento de publicação traz a descrição da série e a do livro como estão no painel da KDP (tarefa #249).
 - O livro e os textos do painel citam o volume 2 sem dizer que ele ainda não foi publicado (tarefa #245).
 - Diagramas do livro conferidos contra o repositório: sete corrigidos ou completados (tarefa #241).
 - A publicação passa a reprovar quando o EPUBCheck aponta erro num dos EPUBs, como já acontece nos PRs (tarefa #237).
