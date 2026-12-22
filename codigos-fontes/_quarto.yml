@@ -4,6 +4,9 @@ project:
   post-render: templates/ajustar-epub.sh
 
 lang: pt-BR
+crossref:
+  appendix-title: "Apêndice"
+  appendix-delim: "."
 
 serie:
   colecao: "Biblioteca de Computação"
@@ -65,6 +68,7 @@ format:
     toc: true
   pdf:
     documentclass: scrbook
+    classoption: [numbers=noenddot, appendixprefix=true]
     papersize: a5
     toc: true
     columns: 30
