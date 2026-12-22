@@ -32,7 +32,7 @@ Título e subtítulo são os da capa ("A História do C#" e "da Origem ao Presen
 
 ## Descrição da página
 
-Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem cerca de 2.620 caracteres (conferido em 20/12/2026), e o painel mostra o limite de 4.000. Os títulos das seções ("O que você vai encontrar", "O que o livro faz de diferente" e "Para quem é") vão em negrito pela barra de formatação do campo.
+Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem cerca de 2.590 caracteres (conferido em 22/12/2026), e o painel mostra o limite de 4.000. Os títulos das seções ("O que você vai encontrar", "O que o livro faz de diferente" e "Para quem é") vão em negrito pela barra de formatação do campo.
 
 > Quem escreve em C# usa, todo dia, decisões que alguém tomou antes: a sintaxe que parece natural, os recursos que chegaram versão após versão, o compilador que aceita ou recusa o que se digita. Poucas vezes a pessoa pergunta por que o C# é assim. Este livro faz essa pergunta e responde a ela com fontes, do mundo que existia antes da linguagem até o presente.
 >
@@ -62,9 +62,9 @@ Texto a colar no painel. É um rascunho do texto, a revisar com o Daniel; tem ce
 >
 > Para quem programa em C# e quer saber por que a linguagem é como é, e para quem estuda ou ensina computação e procura uma narrativa com fontes. Você não precisa conhecer o C# para acompanhar a história, mas ela fica mais viva se você já escreveu algumas linhas nele. O livro conta a história da linguagem; não ensina a programar.
 >
-> Este é o volume 1 da saga Histórias da Computação. O volume 2, sobre o .NET, está previsto e ainda não publicado.
+> Este é o volume 1 da saga Histórias da Computação. O volume 2 é sobre o .NET.
 
-Envelhece com o tempo: a frase do volume 2 ("previsto e ainda não publicado"), que aparece também na descrição da série e na página do autor, e a menção ao C# 15 na Parte V. Quando o volume 2 sair, atualizar o texto no painel e aqui. A contagem de capítulos (19) confere com o `_quarto.yml`. Este texto não cita as 32 figuras do livro (em 18 capítulos, tarefas #159 a #164); o Daniel decide se vale citá-las na descrição.
+Envelhece com o tempo: a menção ao C# 15 na Parte V. A contagem de capítulos (19) confere com o `_quarto.yml`. Este texto não cita as 32 figuras do livro (em 18 capítulos, tarefas #159 a #164); o Daniel decide se vale citá-las na descrição.
 
 ## Série
 
@@ -81,7 +81,7 @@ Configuração no painel, em Biblioteca, "Criar série":
 
 Em 19/12/2026, a série já existe no painel por causa do volume 2. Ao criar o rascunho do C#, conferir a ordem: o C# é o volume 1 e o .NET é o volume 2, e o painel pode mostrar o número que o primeiro livro criado recebeu.
 
-Descrição da série (a do volume 2, com a lista de volumes do ponto de vista do volume 1; 1.516 caracteres, e o painel mostra o limite de 4.000). Os três títulos ("O que a saga faz de diferente", "Os volumes" e "Para quem é") vão em negrito se o campo da série oferecer formatação; se não oferecer, ficam como linhas soltas.
+Descrição da série (a do volume 2, com a lista de volumes do ponto de vista do volume 1; 1.492 caracteres, e o painel mostra o limite de 4.000). Os três títulos ("O que a saga faz de diferente", "Os volumes" e "Para quem é") vão em negrito se o campo da série oferecer formatação; se não oferecer, ficam como linhas soltas.
 
 > Histórias da Computação é uma saga que conta de onde vêm as linguagens e as plataformas de que quem programa depende todo dia. Em vez de ensinar a usar uma tecnologia, a saga pergunta por que ela é como é: quem tomou as decisões, em que contexto, o que existia antes e o que mudou depois.
 >
@@ -95,7 +95,7 @@ Descrição da série (a do volume 2, com a lista de volumes do ponto de vista d
 >
 > Volume 1: A História do C#, da Origem ao Presente. Conta o mundo anterior à linguagem (C, C++, Java, Delphi e a disputa com a Sun), o projeto COOL e o C# 1.0, o amadurecimento do C# 2.0 ao 5.0, o Roslyn e o design em aberto, o C# moderno até o C# 15, e as ferramentas, as pessoas e a comparação com Java, Kotlin, TypeScript e Rust.
 >
-> Volume 2: sobre o .NET. Previsto e ainda não publicado.
+> Volume 2: sobre o .NET.
 >
 > Para quem é
 >
@@ -141,7 +141,7 @@ Ficou sem conferir: o código de exemplo contra licenças de terceiros, trecho a
 
 ## Página do autor
 
-O texto da página do autor é um só para a saga: o da seção "Página do autor" do [documento do volume 2](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md). A biografia vem dos dados pessoais que o Daniel passou ao volume 2 e não é repetida aqui; a #28 abre o texto lá e cola no painel o que o Daniel aprovar. O que muda para o volume 1 é a parte sobre os livros: em "Por que escrevi este livro", sai o motivo do .NET e entra o do C# (o Daniel escreve ou aprova), e a frase "o volume 1, sobre o C#, será publicado depois" vira "o volume 2, sobre o .NET, está previsto e ainda não publicado". O livro tem o prefácio, e a tarefa #156 acrescenta a seção "Sobre o autor".
+O texto da página do autor é um só para a saga: o da seção "Página do autor" do [documento do volume 2](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md). A biografia vem dos dados pessoais que o Daniel passou ao volume 2 e não é repetida aqui; a #28 abre o texto lá e cola no painel o que o Daniel aprovar. O que muda para o volume 1 é a parte sobre os livros: em "Por que escrevi este livro", sai o motivo do .NET e entra o do C# (o Daniel escreve ou aprova), e a frase "o volume 1, sobre o C#, será publicado depois" vira "o volume 2 é sobre o .NET". O livro tem o prefácio, e a tarefa #156 acrescenta a seção "Sobre o autor".
 
 ## Roteiro de envio no painel da KDP
 
