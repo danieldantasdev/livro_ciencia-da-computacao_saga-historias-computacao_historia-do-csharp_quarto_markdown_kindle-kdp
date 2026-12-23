@@ -15,6 +15,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- O livro passa à saga Histórias das Linguagens de Programação, com o número do volume por definir ("[a verificar]"), e as remissões ao .NET citam o outro livro pelo título (tarefa #267).
 - Os Agradecimentos ficam mais completos e ligam aos capítulos que contam o que se agradece (tarefa #265).
 - A seção "Sobre o autor" detalha a atuação em análise, arquitetura e desenvolvimento, a trajetória e a formação (tarefa #263).
 - A palavra e o número de uma referência ("capítulo 3", "Tabela 2.1") são um link só, no EPUB e no PDF; em listas ("capítulos 2 e 3"), cada número continua sendo o seu link (tarefa #253).

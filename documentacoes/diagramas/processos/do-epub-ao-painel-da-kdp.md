@@ -4,7 +4,7 @@
 - **Tipo:** processo
 - **Assunto:** publicação
 - **Descreve:** `codigos-fontes/_quarto.yml`, `.github/workflows/publicar.yml`, `documentacoes/publicacao-kdp.md`
-- **Última conferência:** 2026-12-22
+- **Última conferência:** 2026-12-23
 
 ```mermaid
 flowchart TD

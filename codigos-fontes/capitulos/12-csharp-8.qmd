@@ -16,7 +16,7 @@ A página de histórico de versões da Microsoft Learn dá o C# 8.0 como lançad
 
 A mesma página lista, entre as novidades, os membros somente leitura, os métodos de interface padrão, melhorias na correspondência de padrões, as declarações `using`, as funções locais estáticas, os tipos de referência anuláveis, os fluxos assíncronos, os índices e intervalos e a atribuição com coalescência de nulos [@msl-historia-csharp]. Este capítulo trata de quatro desses itens: os tipos de referência anuláveis; os fluxos assíncronos; os índices e intervalos; e os métodos de interface padrão. Os demais ficam para a leitura da página de histórico.
 
-A postagem de 2018 avisa que os fluxos assíncronos, os índices e os intervalos dependem de tipos novos que fariam parte do .NET Standard 2.1, e que os métodos de interface padrão dependem de melhorias no ambiente de execução [@torgersen-2018-construindo-csharp-8]. A plataforma é assunto do volume 2 (*A História do .NET*), e este capítulo fica na linguagem.
+A postagem de 2018 avisa que os fluxos assíncronos, os índices e os intervalos dependem de tipos novos que fariam parte do .NET Standard 2.1, e que os métodos de interface padrão dependem de melhorias no ambiente de execução [@torgersen-2018-construindo-csharp-8]. A plataforma é assunto de *A História do .NET*, e este capítulo fica na linguagem.
 
 Antes do lançamento, em novembro de 2018, Mads Torgersen escreveu que o plano era lançar o C# 8.0 junto com o .NET Core 3.0 e que as novidades começariam a funcionar nas versões prévias do Visual Studio 2019 [@torgersen-2018-construindo-csharp-8].
 

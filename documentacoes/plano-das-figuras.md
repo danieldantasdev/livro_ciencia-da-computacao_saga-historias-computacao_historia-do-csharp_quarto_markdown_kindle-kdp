@@ -39,7 +39,7 @@ Tabelas que saem, por serem redesenhadas por uma figura: `tbl-linha` (cap. 2), `
 
 - Linha do tempo das versões do C#: a `tbl-linha-tempo` já traz 16 linhas com datas, "Acompanhou" e "Destaque", passaria de 12 elementos, e o resumo e os exercícios 5 e 9 dependem das colunas dela.
 - Mapa das seis partes (`tbl-partes`): é estrutura do próprio livro, sem fonte externa; a tabela basta.
-- O programa de abertura e a fronteira com o volume 2: código e duas frases.
+- O programa de abertura e a fronteira com *A História do .NET*: código e duas frases.
 
 ## Capítulo 2. O mundo antes
 

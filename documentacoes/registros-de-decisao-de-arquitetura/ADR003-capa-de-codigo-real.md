@@ -4,6 +4,8 @@
 - **Data:** 2026-12-20
 - **Tarefa:** #200
 
+> Alterado pelo [ADR004](ADR004-tres-sagas.md): o número do volume passa para a linha do autor, e o `modelo.svg` deixa de ser igual ao do livro do .NET até ele receber a mesma mudança.
+
 ## Contexto
 
 O [ADR001](ADR001-identidade-visual-da-saga.md) fixou a capa como tipografia sobre fundo índigo em degradê, com uma forma geométrica por volume (no volume 1, os degraus das versões do C#). O volume 2 já trocou essa capa por uma de código real (o ADR003 dele, tarefa #245), com um programa no lugar da forma, e os dois volumes devem manter a mesma identidade: a saga é uma só, e depois que o volume 1 for publicado mudá-la fica caro. A KDP ainda está em rascunho, então trocar a capa agora não obriga a refazer capa publicada.

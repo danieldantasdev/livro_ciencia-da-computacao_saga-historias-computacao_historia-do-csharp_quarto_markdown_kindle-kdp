@@ -11,8 +11,8 @@ crossref:
 serie:
   colecao: "Biblioteca de Computação"
   categoria: "Ciência da Computação"
-  saga: "Histórias da Computação"
-  volume: 1
+  saga: "Histórias das Linguagens de Programação"
+  volume: "[a verificar]"
 
 book:
   title: "A História do C#: da Origem ao Presente"

@@ -1,6 +1,6 @@
 # A História do C#: da Origem ao Presente
 
-Livro 1 da saga Histórias da Computação: a história completa e detalhada da linguagem C#, da origem às versões atuais, com as decisões de design, o ecossistema, as pessoas e o contexto de mercado.
+Livro da saga Histórias das Linguagens de Programação, volume [a verificar]: a história completa e detalhada da linguagem C#, da origem às versões atuais, com as decisões de design, o ecossistema, as pessoas e o contexto de mercado.
 
 ## Lugar na série
 
@@ -8,8 +8,8 @@ Livro 1 da saga Histórias da Computação: a história completa e detalhada da 
 | --- | --- |
 | Coleção | Biblioteca de Computação |
 | Categoria | Ciência da Computação |
-| Saga | Histórias da Computação |
-| Volume | 1 |
+| Saga | Histórias das Linguagens de Programação |
+| Volume | [a verificar] |
 
 Livro em português do Brasil, escrito em Quarto (Markdown) e publicado como e-book Kindle (Amazon KDP). A série tem identidade própria e não reproduz a marca nem a identidade visual de nenhuma editora.
 

@@ -4,9 +4,9 @@ A capa de cada volume é um SVG gerado a partir de um modelo comum, exportado em
 
 ## Pastas
 
-- `modelo.svg` e `gerar-capa.sh`: a estrutura fixa da capa (título no alto, bloco de código, faixa da saga e autor), com marcas `@@...@@` no lugar do que muda por volume, e o script que a gera; o `modelo.svg` é igual ao do volume 2, e o `gerar-capa.sh` é cópia do script do repositório central, o mesmo dos outros livros da saga
+- `modelo.svg` e `gerar-capa.sh`: a estrutura fixa da capa (título no alto, bloco de código, faixa da saga e autor), com marcas `@@...@@` no lugar do que muda por volume, e o script que a gera; o `modelo.svg` difere do do livro do .NET só na posição do número do volume, que fica na linha do autor para o nome da saga caber (ADR004), e o `gerar-capa.sh` é cópia do script do repositório central, o mesmo dos outros livros
 - `fontes/`: Source Serif 4 (só a capa usa), Inter e JetBrains Mono (só as variantes de código usam), com as licenças OFL 1.1
-- `alternativas/`: as capas do volume 1 que foram propostas (a em uso, a `b4-trocadilho-programa-roxa`, é a mesma que o modelo gera, e a capa anterior está lá como `d-degraus-das-versoes`), cada uma com o SVG e a prévia em JPEG; veja o [README dela](alternativas/README.md)
+- `alternativas/`: as capas do volume 1 que foram propostas (a em uso é a `b4-trocadilho-programa-roxa`, de que o modelo hoje difere na saga e na posição do número, e a capa anterior está lá como `d-degraus-das-versoes`), cada uma com o SVG e a prévia em JPEG; veja o [README dela](alternativas/README.md)
 - `volume-1/`: `dados.env` (textos e cores), `codigo.svg` (o bloco de código da capa, com os números de linha, o destaque e o `dotnet run`) e `capa.jpg` (o resultado)
 
 ## Gerar a capa
@@ -42,4 +42,4 @@ O `codigo.svg` do volume 1 envolve tudo num `<g>` que desliga as ligaduras da Je
 | Realce da linha de código (`REALCE`, opacidade do destaque) | 0,16 |
 | Roxo do miolo | #5B3BB0 |
 
-O fundo, o texto e as demais cores são os da saga, iguais nos dois volumes; só o bloco de código, a cor do volume (hoje a mesma nos dois) e os textos mudam.
+O fundo, o texto e as demais cores são os mesmos nos dois livros; só o bloco de código, a cor do volume (hoje a mesma nos dois) e os textos mudam.

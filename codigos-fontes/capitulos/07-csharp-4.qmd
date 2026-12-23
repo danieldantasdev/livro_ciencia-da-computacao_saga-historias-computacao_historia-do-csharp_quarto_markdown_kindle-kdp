@@ -20,7 +20,7 @@ A mesma página faz um julgamento: nenhum desses recursos muda o paradigma da li
 
 A página da Learn sobre o acesso a objetos do Office, que usa a interoperabilidade com o COM, diz que o C# tem recursos que simplificam esse acesso: argumentos nomeados e opcionais, o tipo `dynamic` e a passagem de valores diretamente a parâmetros `ref` de métodos do COM [@msl-interop-office]. A página sobre argumentos nomeados e opcionais diz que eles facilitam muito as chamadas a interfaces do COM [@msl-argumentos-nomeados]. A página sobre o tipo `dynamic` acrescenta que o programador não precisa saber se o valor vem do COM, do IronPython, do DOM (*Document Object Model*, modelo de objetos do documento) do HTML (*HyperText Markup Language*, linguagem de marcação de hipertexto) ou de reflexão [@msl-tipo-dynamic].
 
-O DLR (*Dynamic Language Runtime*, ambiente de execução de linguagens dinâmicas) fica para o volume 2; aqui basta saber o que a documentação diz. O DLR acrescenta objetos dinâmicos ao C# e ao Visual Basic, para dar suporte a comportamento dinâmico nessas linguagens e permitir que elas interajam com linguagens dinâmicas. Como o *Common Language Runtime* (CLR, ambiente de execução comum de linguagens), ele é parte do .NET [@msl-dlr].
+O DLR (*Dynamic Language Runtime*, ambiente de execução de linguagens dinâmicas) fica para o livro *A História do .NET*; aqui basta saber o que a documentação diz. O DLR acrescenta objetos dinâmicos ao C# e ao Visual Basic, para dar suporte a comportamento dinâmico nessas linguagens e permitir que elas interajam com linguagens dinâmicas. Como o *Common Language Runtime* (CLR, ambiente de execução comum de linguagens), ele é parte do .NET [@msl-dlr].
 
 ### Argumentos nomeados e opcionais
 
