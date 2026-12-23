@@ -2,7 +2,7 @@
 
 ## Objetivos
 
-Reunir, em tabelas simples e legíveis em tela pequena, os recursos que o livro trata em cada versão do C#, com a data de lançamento, a plataforma que a acompanhou e a fonte. As tabelas resumem os capítulos 4 a 15; o detalhe e as ressalvas de cada linha estão neles.
+Reunir, em tabelas simples e legíveis em tela pequena, os recursos que o livro trata em cada versão do C#, com a data de lançamento, a plataforma que a acompanhou e a fonte. As tabelas resumem os capítulos [-@sec-csharp-1] a [-@sec-csharp-13-14-15]; o detalhe e as ressalvas de cada linha estão neles.
 
 ## Conteúdo
 
@@ -10,7 +10,9 @@ Reunir, em tabelas simples e legíveis em tela pequena, os recursos que o livro 
 
 A coluna "Lançamento e plataforma" traz a data que a página de histórico de versões da Microsoft Learn dá a cada versão e o produto que a acompanhou [@msl-historia-csharp]. A data de cada linha é sempre a da página de histórico, e a coluna "Fonte" cita o que sustenta os recursos. A coluna "Recursos tratados" é uma seleção do livro, e as páginas de novidades listam mais itens em cada versão. O livro fala em versão da linguagem e em versão do *SDK* (*software development kit*, kit de desenvolvimento de software), e não em versão do compilador. A sigla SDK é a usada no .NET.
 
-### C# 1.0 e 1.2 (capítulo 4)
+### C# 1.0 e 1.2
+
+Detalhe no capítulo [-@sec-csharp-1].
 
 | Versão | Lançamento e plataforma | Recursos tratados | Fonte |
 | --- | --- | --- | --- |
@@ -18,7 +20,9 @@ A coluna "Lançamento e plataforma" traz a data que a página de histórico de v
 | 1.2 | abr. 2003, com o Visual Studio .NET 2003 | o `foreach` passa a chamar `Dispose` sobre enumeradores que implementam `IDisposable` | [@msl-historia-csharp] |
 : C# 1.0 e 1.2 {#tbl-apx-b1}
 
-### C# 2.0 a 6.0 (capítulos 5 a 9)
+### C# 2.0 a 6.0
+
+Detalhe nos capítulos [-@sec-csharp-2] a [-@sec-roslyn-csharp-6].
 
 | Versão | Lançamento e plataforma | Recursos tratados | Fonte |
 | --- | --- | --- | --- |
@@ -29,7 +33,9 @@ A coluna "Lançamento e plataforma" traz a data que a página de histórico de v
 | 6.0 | jul. 2015, com o Visual Studio 2015 e o Roslyn | interpolação de cadeias de caracteres, `?.`, `nameof` | [@msl-historia-csharp] |
 : C# 2.0 a 6.0 {#tbl-apx-b2}
 
-### C# 7.x (capítulo 11)
+### C# 7.x
+
+Detalhe no capítulo [-@sec-csharp-7].
 
 | Versão | Lançamento e plataforma | Recursos tratados | Fonte |
 | --- | --- | --- | --- |
@@ -39,7 +45,9 @@ A coluna "Lançamento e plataforma" traz a data que a página de histórico de v
 | 7.3 | maio 2018, versão pontual | desempenho de código seguro, `==` e `!=` em tuplas | [@msl-historia-csharp] |
 : C# 7.x {#tbl-apx-b3}
 
-### C# 8.0 a 10 (capítulos 12 e 13)
+### C# 8.0 a 10
+
+Detalhe nos capítulos [-@sec-csharp-8] e [-@sec-csharp-9-10].
 
 | Versão | Lançamento e plataforma | Recursos tratados | Fonte |
 | --- | --- | --- | --- |
@@ -48,7 +56,9 @@ A coluna "Lançamento e plataforma" traz a data que a página de histórico de v
 | 10 | nov. 2021, com o .NET 6 | `global using`, *namespace* de escopo de arquivo | [@msl-historia-csharp] |
 : C# 8.0 a 10 {#tbl-apx-b4}
 
-### C# 11 a 15 (capítulos 14 e 15)
+### C# 11 a 15
+
+Detalhe nos capítulos [-@sec-csharp-11-12] e [-@sec-csharp-13-14-15].
 
 A plataforma do C# 13 ao C# 15 e os recursos dessas versões são os da página de novidades de cada uma, no estado de 18 de dezembro de 2026; a data continua sendo a da página de histórico.
 

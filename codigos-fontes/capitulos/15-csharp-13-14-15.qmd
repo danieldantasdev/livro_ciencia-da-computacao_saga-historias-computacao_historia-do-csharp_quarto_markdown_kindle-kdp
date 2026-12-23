@@ -14,13 +14,13 @@ Ao terminar este capítulo, você será capaz de:
 
 Este é o capítulo do livro mais sujeito a mudança, porque descreve uma linguagem que continua em desenvolvimento. Tudo o que ele diz sobre o estado das versões vale para 18 de dezembro de 2026.
 
-A página de histórico de versões da Microsoft Learn dá o C# 13 como lançado em novembro de 2024, o C# 14 em novembro de 2025 e o C# 15 em novembro de 2026 [@msl-historia-csharp]. Com o C# 11 e o C# 12 do capítulo 14, as cinco versões mais recentes foram lançadas todas em novembro, de 2022 a 2026 [@msl-historia-csharp].
+A página de histórico de versões da Microsoft Learn dá o C# 13 como lançado em novembro de 2024, o C# 14 em novembro de 2025 e o C# 15 em novembro de 2026 [@msl-historia-csharp]. Com o C# 11 e o C# 12 do capítulo [-@sec-csharp-11-12], as cinco versões mais recentes foram lançadas todas em novembro, de 2022 a 2026 [@msl-historia-csharp].
 
 As listas de recursos vêm das páginas da Learn sobre as novidades de cada versão: a do C# 13 [@msl-csharp-13], a do C# 14 [@msl-csharp-14] e a do C# 15 [@msl-csharp-15]. Elas estão em inglês, e o que o capítulo diz delas vale para o estado de 18 de dezembro de 2026.
 
 As postagens do blog do .NET dão o contexto. Para o C# 13, a de 9 de julho de 2024, de Kathleen Dollard [@dollard-2024-csharp-13-previa]. Para o C# 14, a de 17 de novembro de 2025, de Bill Wagner [@wagner-2025-csharp-14]. Para as uniões do C# 15, a de 2 de abril de 2026, também de Wagner [@wagner-2026-unioes-csharp-15].
 
-As propostas em andamento vêm do documento de estado de recursos do Roslyn, o compilador do capítulo 9 [@roslyn-estado-recursos]. Esse documento se descreve como vivo, e por isso a data importa: foi consultado em 18 de dezembro de 2026. As propostas em si ficam no repositório `csharplang`, em arquivos próprios, sem data própria.
+As propostas em andamento vêm do documento de estado de recursos do Roslyn, o compilador do capítulo [-@sec-roslyn-csharp-6] [@roslyn-estado-recursos]. Esse documento se descreve como vivo, e por isso a data importa: foi consultado em 18 de dezembro de 2026. As propostas em si ficam no repositório `csharplang`, em arquivos próprios, sem data própria.
 
 O arquivo de histórico de versões do repositório `csharplang` associa o C# 13 ao .NET 9, o C# 14 ao .NET 10 e o C# 15 ao .NET 11 [@csharplang-versoes]. O capítulo não consultou notas de versão congeladas na data de cada lançamento: as páginas da Learn e esse arquivo são documentos vivos, consultados em 18 de dezembro de 2026.
 
@@ -45,7 +45,7 @@ A postagem de julho de 2024 mostra o C# 13 ainda em formação, nas prévias do 
 
 A primeira novidade é a extensão do `params`. Antes, o modificador valia para vetores. No C# 13, vale para qualquer tipo reconhecido como coleção, como `Span<T>`, `ReadOnlySpan<T>` e tipos que implementam `IEnumerable<T>` e têm um método `Add` [@msl-csharp-13]. Valem também as interfaces `IEnumerable<T>`, `IReadOnlyCollection<T>`, `IReadOnlyList<T>`, `ICollection<T>` e `IList<T>`, e, quando se usa uma interface, o compilador cria o armazenamento dos argumentos [@msl-csharp-13].
 
-A postagem de julho de 2024 descreve a mudança como estender o `params` a qualquer tipo que se possa construir com uma expressão de coleção [@dollard-2024-csharp-13-previa]. É a ligação com o capítulo 14.
+A postagem de julho de 2024 descreve a mudança como estender o `params` a qualquer tipo que se possa construir com uma expressão de coleção [@dollard-2024-csharp-13-previa]. É a ligação com o capítulo [-@sec-csharp-11-12].
 
 A segunda novidade é o tipo `System.Threading.Lock`, que o .NET 9 trouxe para a sincronização de linhas de execução (*threads*). Quando o alvo de um `lock` é um objeto desse tipo, o compilador usa o método `EnterScope()` em vez da interface de programação de aplicações (*application programming interface*, API) tradicional baseada em `Monitor`, e nenhum outro código precisa mudar [@msl-csharp-13].
 
@@ -125,7 +125,7 @@ O `field` é uma palavra contextual que o compilador troca por um campo de apoio
 
 A atribuição condicional nula permite usar `?.` e `?[]` no lado esquerdo de uma atribuição ou de uma atribuição composta, e o lado direito só é avaliado quando o lado esquerdo não é nulo. O incremento e o decremento, `++` e `--`, não são permitidos [@msl-csharp-14].
 
-As conversões implícitas para `Span<T>` e `ReadOnlySpan<T>` dão a esses tipos, que o capítulo 11 apresentou, suporte nativo na linguagem, com conversões entre `ReadOnlySpan<T>`, `Span<T>` e `T[]` [@msl-csharp-14].
+As conversões implícitas para `Span<T>` e `ReadOnlySpan<T>` dão a esses tipos, que o capítulo [-@sec-csharp-7] apresentou, suporte nativo na linguagem, com conversões entre `ReadOnlySpan<T>`, `Span<T>` e `T[]` [@msl-csharp-14].
 
 ### O programa do C# 14
 
@@ -214,7 +214,7 @@ No estado de 18 de dezembro de 2026, o conjunto de trabalho do C# tem onze linha
 
 Os outros cinco são a ordem de modificadores mais livre (*relax modifier ordering*), a atribuição composta em inicializadores (*compound assignment in initializers*), os membros de extensão em receptores sem tipo (*extension members on typeless receivers*), as constantes de extensão (*extension constants*) e a inferência de parâmetro de tipo a partir de restrições (*type parameter inference from constraints*) [@roslyn-estado-recursos].
 
-As expressões de dicionário têm uma história que o capítulo 14 já tocou. Em novembro de 2023, a postagem de lançamento do C# 12 dizia que o time considerava estender as expressões de coleção a dicionários [@dollard-2023-csharp-12]. A proposta no `csharplang` se descreve como uma continuação das expressões de coleção do C# 12, com uma sintaxe curta para criar dicionários [@csharplang-expressoes-dicionario]. A leitura do livro é que a ideia, três anos depois, aparece como trabalho em andamento no Roslyn.
+As expressões de dicionário têm uma história que o capítulo [-@sec-csharp-11-12] já tocou. Em novembro de 2023, a postagem de lançamento do C# 12 dizia que o time considerava estender as expressões de coleção a dicionários [@dollard-2023-csharp-12]. A proposta no `csharplang` se descreve como uma continuação das expressões de coleção do C# 12, com uma sintaxe curta para criar dicionários [@csharplang-expressoes-dicionario]. A leitura do livro é que a ideia, três anos depois, aparece como trabalho em andamento no Roslyn.
 
 A postagem de abril de 2026 sobre as uniões citava também as enumerações fechadas (*closed enums*), uma proposta que impediria criar valores além dos membros declarados, e dizia que as propostas relacionadas, as hierarquias fechadas e as enumerações fechadas, estavam ativas, mas ainda sem versão definida [@wagner-2026-unioes-csharp-15]. A página de novidades do C# 15 lista as hierarquias fechadas e não lista as enumerações fechadas [@msl-csharp-15]. A leitura do livro é que as hierarquias fechadas receberam versão entre a postagem de abril e a página de novembro.
 

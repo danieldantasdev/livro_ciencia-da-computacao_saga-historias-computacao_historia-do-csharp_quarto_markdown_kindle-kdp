@@ -15,7 +15,7 @@ Ao terminar este capítulo, você será capaz de:
 
 Nem todo capítulo de história tem a sorte de contar com o depoimento do protagonista. Este tem. Entre agosto de 2003 e fevereiro de 2004, Bill Venners e Bruce Eckel, da Artima, publicaram uma série de entrevistas com Anders Hejlsberg, feita em Redmond em 30 de julho de 2003. A primeira parte, "The C# Design Process", é a fonte principal desta seção [@artima-2003-processo].
 
-Hejlsberg enumera a equipe original de design do C#: Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e ele mesmo [@artima-2003-processo]. Na mesma entrevista, ele lista a equipe do C# 2.0, formada por Peter Hallam, Shon Katzenberger e Todd Proebsting, além dele, e dá o crédito principal dos *generics* (genéricos) a Don Syme e Andrew Kennedy, da Microsoft Research [@artima-2003-processo]. Os genéricos são assunto do capítulo 5.
+Hejlsberg enumera a equipe original de design do C#: Scott Wiltamuth, Peter Golde, Peter Sollich, Eric Gunnerson e ele mesmo [@artima-2003-processo]. Na mesma entrevista, ele lista a equipe do C# 2.0, formada por Peter Hallam, Shon Katzenberger e Todd Proebsting, além dele, e dá o crédito principal dos *generics* (genéricos) a Don Syme e Andrew Kennedy, da Microsoft Research [@artima-2003-processo]. Os genéricos são assunto do capítulo [-@sec-csharp-2].
 
 A especificação oficial da linguagem traz uma lista mais curta, com outra finalidade: ela nomeia como inventores principais da linguagem Anders Hejlsberg, Scott Wiltamuth e Peter Golde [@msl-especificacao-introducao]. As duas listas não se contradizem. Uma descreve o grupo que se reunia para projetar; a outra, quem a especificação reconhece como inventor.
 
@@ -41,9 +41,9 @@ Uma ressalva também sobre a expansão da sigla: a fonte é uma entrevista de 20
 
 ### O anúncio de 2000, só o necessário
 
-O capítulo 4 conta o anúncio e a padronização em detalhe. Aqui bastam três fatos para marcar a fronteira do capítulo. Primeiro, o comunicado de 26 de junho de 2000 apresenta o C# como uma linguagem moderna e orientada a objetos, feita desde a base para aproveitar os serviços Web baseados em XML (linguagem de marcação extensível) da plataforma .NET [@ms-2000-anuncio-csharp]. Segundo, o mesmo texto liga a linguagem à herança do Visual C++ e diz que ela permitiria a milhões de desenvolvedores de C e C++ reaproveitar o que já sabiam [@ms-2000-anuncio-csharp]. Terceiro, ele anuncia que os detalhes e uma versão técnica preliminar seriam apresentados na *Professional Developers Conference* (PDC), em 11 de julho, em Orlando [@ms-2000-anuncio-csharp].
+O capítulo [-@sec-csharp-1] conta o anúncio e a padronização em detalhe. Aqui bastam três fatos para marcar a fronteira do capítulo. Primeiro, o comunicado de 26 de junho de 2000 apresenta o C# como uma linguagem moderna e orientada a objetos, feita desde a base para aproveitar os serviços Web baseados em XML (linguagem de marcação extensível) da plataforma .NET [@ms-2000-anuncio-csharp]. Segundo, o mesmo texto liga a linguagem à herança do Visual C++ e diz que ela permitiria a milhões de desenvolvedores de C e C++ reaproveitar o que já sabiam [@ms-2000-anuncio-csharp]. Terceiro, ele anuncia que os detalhes e uma versão técnica preliminar seriam apresentados na *Professional Developers Conference* (PDC), em 11 de julho, em Orlando [@ms-2000-anuncio-csharp].
 
-A especificação oficial acrescenta que a primeira implementação amplamente distribuída saiu da Microsoft em julho de 2000, como parte da iniciativa do .NET Framework, e que o grupo de tarefa TG2 da Ecma, encarregado de padronizar o C#, foi formado em setembro de 2000 [@msl-especificacao-introducao]. O comunicado e a especificação falam, portanto, de dois momentos em 2000: o anúncio de junho e a distribuição de julho. A tabela de versões do capítulo 1 (@tbl-linha-tempo) usa outra data para o C# 1.0, janeiro de 2002, que é a que a página de histórico da Microsoft atribui à versão; o capítulo 4 trata dessa diferença.
+A especificação oficial acrescenta que a primeira implementação amplamente distribuída saiu da Microsoft em julho de 2000, como parte da iniciativa do .NET Framework, e que o grupo de tarefa TG2 da Ecma, encarregado de padronizar o C#, foi formado em setembro de 2000 [@msl-especificacao-introducao]. O comunicado e a especificação falam, portanto, de dois momentos em 2000: o anúncio de junho e a distribuição de julho. A tabela de versões do capítulo [-@sec-introducao] (@tbl-linha-tempo) usa outra data para o C# 1.0, janeiro de 2002, que é a que a página de histórico da Microsoft atribui à versão; o capítulo [-@sec-csharp-1] trata dessa diferença.
 
 ### As metas de design
 
@@ -56,7 +56,7 @@ A introdução da especificação lista as metas da linguagem. A paráfrase, em 
 - apoio à internacionalização;
 - adequação a sistemas hospedados e embarcados [@msl-especificacao-introducao].
 
-Essa lista descreve a linguagem como ela foi especificada, e não, necessariamente, o que a equipe escreveu no primeiro dia. Como o capítulo 2 mostrou, a Microsoft diz, em dezembro de 2026, que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]; as metas acima são o que a própria especificação declara.
+Essa lista descreve a linguagem como ela foi especificada, e não, necessariamente, o que a equipe escreveu no primeiro dia. Como o capítulo [-@sec-mundo-antes] mostrou, a Microsoft diz, em dezembro de 2026, que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]; as metas acima são o que a própria especificação declara.
 
 ### Quatro decisões de design
 

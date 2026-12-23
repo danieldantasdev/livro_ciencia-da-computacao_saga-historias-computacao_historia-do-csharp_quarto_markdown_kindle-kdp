@@ -26,6 +26,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- Toda menção a capítulo e a apêndice usa a referência automática, que vira link, e uma conferência reprova número digitado (tarefa #252).
 - No EPUB, as figuras ocupam a largura toda da tela, para a letra ser legível no celular (tarefa #244).
 - Revisão final do livro: título de seção do capítulo 9, gabarito sobre variância no capítulo 7, datas, contagens do apêndice D, a retirada da ISO/IEC 23270:2018, o arquivamento do repositório `roslyn-analyzers` e correções de redação (tarefa #243).
 - No painel de marcadores do PDF, Prefácio, Agradecimentos, Sobre o autor e Referências passam a abrir a página de cada um; antes abriam o item anterior (tarefa #239).

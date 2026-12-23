@@ -61,7 +61,7 @@ Agora acrescente ao arquivo de projeto, dentro de `PropertyGroup`, a linha `<Lan
 Este é o volume 1 da saga Histórias da Computação e conta a história da linguagem de programação C#. O escopo tem quatro frentes:
 
 - **A linguagem.** De onde ela veio, que decisões de design a moldaram e o que cada versão acrescentou.
-- **O compilador.** Em especial o Roslyn, o compilador do C# escrito em C#, tratado em detalhe no capítulo 9.
+- **O compilador.** Em especial o Roslyn, o compilador do C# escrito em C#, tratado em detalhe no capítulo [-@sec-roslyn-csharp-6].
 - **O processo de design.** Como as mudanças são propostas, discutidas e decididas publicamente no repositório `csharplang` (estado em dezembro de 2026).
 - **As pessoas.** Quem desenhou, implementou e discutiu a linguagem, sempre com fonte pública.
 
@@ -128,21 +128,21 @@ Cinco observações ajudam a ler a tabela.
 
 A primeira: a numeração pula o 1.1. Depois do C# 1.0 vem o 1.2; a documentação registra o 1.2 como a versão que acompanhou o Visual Studio .NET 2003 [@msl-historia-csharp]. O livro registra o fato sem tentar explicá-lo.
 
-A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O comunicado da Microsoft de 13 de fevereiro de 2002 diz que a versão final do Visual Studio .NET estava disponível desde janeiro para assinantes do MSDN (*Microsoft Developer Network*, o programa de assinatura de ferramentas para desenvolvedores da Microsoft) e que o lançamento oficial foi nesse dia [@ms-2002-lancamento-vsnet]; o capítulo 4 detalha isso, e as datas da plataforma ficam para o volume 2.
+A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O comunicado da Microsoft de 13 de fevereiro de 2002 diz que a versão final do Visual Studio .NET estava disponível desde janeiro para assinantes do MSDN (*Microsoft Developer Network*, o programa de assinatura de ferramentas para desenvolvedores da Microsoft) e que o lançamento oficial foi nesse dia [@ms-2002-lancamento-vsnet]; o capítulo [-@sec-csharp-1] detalha isso, e as datas da plataforma ficam para o volume 2.
 
 A terceira: as "versões pontuais" começaram no C# 7.1, em agosto de 2017, e é por isso que o C# 7 ocupa quatro versões, de 7.0 a 7.3 [@msl-historia-csharp]. A tabela as reúne em uma linha para caber em uma página.
 
 A quarta: até o C# 7.3, a linguagem acompanhava o Visual Studio; a partir do C# 8.0, a documentação passa a ligar cada versão à plataforma .NET, e o recorte de um C# novo por ano, em novembro, se estabelece [@msl-historia-csharp]. A tabela de padrões (@tbl-padrao) mostra a consequência prática: quem mira o .NET Framework fica, por padrão, no C# 7.3.
 
-A quinta: a última linha é de novembro de 2026. A página "What's new in C#" descreve o C# 15 como a versão padrão para projetos que miram o `net11.0` no SDK do .NET 11, e marca um de seus recursos, a segurança de memória, como prévia (em inglês, *preview*) que exige `<LangVersion>preview</LangVersion>` [@msl-novidades-csharp]. O capítulo 15 do livro parte desse estado e cobre o C# 13, o 14 e o 15.
+A quinta: a última linha é de novembro de 2026. A página "What's new in C#" descreve o C# 15 como a versão padrão para projetos que miram o `net11.0` no SDK do .NET 11, e marca um de seus recursos, a segurança de memória, como prévia (em inglês, *preview*) que exige `<LangVersion>preview</LangVersion>` [@msl-novidades-csharp]. O capítulo [-@sec-csharp-13-14-15] do livro parte desse estado e cobre o C# 13, o 14 e o 15.
 
 ### Padrões e especificação
 
-Uma peculiaridade do C# é ser, desde cedo, uma linguagem padronizada. Segundo a documentação oficial, a especificação da linguagem C# passou por padronização na Ecma International, e a primeira edição do padrão foi publicada em dezembro de 2001; as revisões seguintes foram desenvolvidas por um grupo de trabalho dedicado à linguagem e adotadas depois pela ISO/IEC (*International Organization for Standardization* e *International Electrotechnical Commission*, Organização Internacional de Normalização e Comissão Eletrotécnica Internacional) por um processo acelerado (*Fast-Track*, via rápida) [@msl-padroes-ecma]. Na leitura de dezembro de 2026, a mesma página lista como padrão da Ecma o ECMA-334 (sétima edição, dezembro de 2023), e a versão ISO/IEC 23270:2018 [@msl-padroes-ecma]. O catálogo da IEC, porém, registra essa versão como retirada desde 17 de março de 2025 [@iec-23270-2018-retirada]. O capítulo 4 conta essa padronização; por ora, basta saber que existe uma especificação formal, com edições próprias.
+Uma peculiaridade do C# é ser, desde cedo, uma linguagem padronizada. Segundo a documentação oficial, a especificação da linguagem C# passou por padronização na Ecma International, e a primeira edição do padrão foi publicada em dezembro de 2001; as revisões seguintes foram desenvolvidas por um grupo de trabalho dedicado à linguagem e adotadas depois pela ISO/IEC (*International Organization for Standardization* e *International Electrotechnical Commission*, Organização Internacional de Normalização e Comissão Eletrotécnica Internacional) por um processo acelerado (*Fast-Track*, via rápida) [@msl-padroes-ecma]. Na leitura de dezembro de 2026, a mesma página lista como padrão da Ecma o ECMA-334 (sétima edição, dezembro de 2023), e a versão ISO/IEC 23270:2018 [@msl-padroes-ecma]. O catálogo da IEC, porém, registra essa versão como retirada desde 17 de março de 2025 [@iec-23270-2018-retirada]. O capítulo [-@sec-csharp-1] conta essa padronização; por ora, basta saber que existe uma especificação formal, com edições próprias.
 
 ### Onde a história é escrita (dezembro de 2026)
 
-Quem quiser acompanhar a linguagem enquanto ela muda tem dois lugares públicos. As notas de cada versão e o estado dos recursos em andamento ficam na documentação e no repositório do compilador, e o histórico de qual recurso entrou em qual versão fica no arquivo `Language-Version-History.md` do repositório `csharplang` [@msl-historia-csharp; @csharplang-versoes]. As propostas e as notas das reuniões de design (LDM, *Language Design Meeting*) também ficam no `csharplang`. O capítulo 10 mostra como esse processo funciona. Neste capítulo, importa apenas a regra de leitura: uma proposta não é uma promessa, porque pode ser alterada, adiada ou descartada [@csharplang-processo], e este livro nunca trata como entregue o que ainda está em discussão.
+Quem quiser acompanhar a linguagem enquanto ela muda tem dois lugares públicos. As notas de cada versão e o estado dos recursos em andamento ficam na documentação e no repositório do compilador, e o histórico de qual recurso entrou em qual versão fica no arquivo `Language-Version-History.md` do repositório `csharplang` [@msl-historia-csharp; @csharplang-versoes]. As propostas e as notas das reuniões de design (LDM, *Language Design Meeting*) também ficam no `csharplang`. O capítulo [-@sec-design-em-aberto] mostra como esse processo funciona. Neste capítulo, importa apenas a regra de leitura: uma proposta não é uma promessa, porque pode ser alterada, adiada ou descartada [@csharplang-processo], e este livro nunca trata como entregue o que ainda está em discussão.
 
 ### O mapa do livro
 
@@ -150,16 +150,16 @@ O livro tem seis partes, mais os apêndices.
 
 | Parte | Tema | Capítulos |
 | --- | --- | --- |
-| I. Antes do C# | O mundo anterior à linguagem (1969–2001) | 1 e 2 |
-| II. Nascimento | O projeto *COOL* (linguagem orientada a objetos tipo C), o C# 1.0 e a padronização (2000–2002) | 3 e 4 |
-| III. A linguagem amadurece | C# 2.0 a 5.0 (2005–2012) | 5 a 8 |
-| IV. Roslyn e a abertura | Roslyn, o design em aberto e o C# 7 (2014–2017) | 9 a 11 |
-| V. C# moderno | C# 8.0 em diante (2019 a dezembro de 2026) | 12 a 15 |
-| VI. Ao redor da linguagem | Ferramentas, pessoas, comparações e lições | 16 a 19 |
+| I. Antes do C# | O mundo anterior à linguagem (1969–2001) | [-@sec-introducao] e [-@sec-mundo-antes] |
+| II. Nascimento | O projeto *COOL* (linguagem orientada a objetos tipo C), o C# 1.0 e a padronização (2000–2002) | [-@sec-projeto-cool] e [-@sec-csharp-1] |
+| III. A linguagem amadurece | C# 2.0 a 5.0 (2005–2012) | [-@sec-csharp-2] a [-@sec-csharp-5] |
+| IV. Roslyn e a abertura | Roslyn, o design em aberto e o C# 7 (2014–2017) | [-@sec-roslyn-csharp-6] a [-@sec-csharp-7] |
+| V. C# moderno | C# 8.0 em diante (2019 a dezembro de 2026) | [-@sec-csharp-8] a [-@sec-csharp-13-14-15] |
+| VI. Ao redor da linguagem | Ferramentas, pessoas, comparações e lições | [-@sec-ferramentas] a [-@sec-licoes-futuro] |
 
 : As seis partes do livro {#tbl-partes}
 
-A ordem é cronológica na maior parte do caminho. Duas exceções são deliberadas: o capítulo 9 junta o Roslyn ao C# 6.0 porque os dois chegaram juntos, e o capítulo 10 interrompe a sequência de versões para explicar o processo de design aberto antes de seguir para o C# 7. Atrás das partes há quatro apêndices: a linha do tempo, os recursos por versão, o glossário e as fontes.
+A ordem é cronológica na maior parte do caminho. Duas exceções são deliberadas: o capítulo [-@sec-roslyn-csharp-6] junta o Roslyn ao C# 6.0 porque os dois chegaram juntos, e o capítulo [-@sec-design-em-aberto] interrompe a sequência de versões para explicar o processo de design aberto antes de seguir para o C# 7. Atrás das partes há quatro apêndices: a linha do tempo, os recursos por versão, o glossário e as fontes.
 
 ### Convenções do livro
 

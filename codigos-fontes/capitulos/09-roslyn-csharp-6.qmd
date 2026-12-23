@@ -44,7 +44,7 @@ A documentação do SDK descreve uma API que espelha o caminho do código pelo c
 
 Segundo a mesma página, o SDK tem quatro camadas de API: a do compilador, a de diagnósticos, na qual se ligam analisadores escritos pelo usuário, a de *scripting*, para o REPL (*read-eval-print loop*, laço de leitura, avaliação e impressão) do C#, e a de espaços de trabalho (*workspaces*), que trata soluções inteiras [@msl-roslyn-modelo].
 
-Pelo SDK também se criam analisadores e correções de código, que entendem a sintaxe e a semântica, e geradores de código-fonte, que criam código durante a compilação [@msl-roslyn-sdk]. O capítulo 16 volta a analisadores e geradores.
+Pelo SDK também se criam analisadores e correções de código, que entendem a sintaxe e a semântica, e geradores de código-fonte, que criam código durante a compilação [@msl-roslyn-sdk]. O capítulo [-@sec-ferramentas] volta a analisadores e geradores.
 
 ### A sintaxe e a semântica
 
@@ -54,7 +54,7 @@ O tutorial de semântica diz que a árvore dá a estrutura do código, e o signi
 
 ### Um verificador de `async void`
 
-O programa abaixo junta as duas APIs e retoma o capítulo 8. Ele examina um trecho de código em uma cadeia de caracteres e avisa de todo método `async void` que não parece tratador de evento, a diretriz do capítulo 8, que vem do artigo de Stephen Cleary [@cleary-2013-boas-praticas]. O critério é uma heurística simples: dois parâmetros, o primeiro `object` e o segundo de um tipo cujo nome termina em `EventArgs`.
+O programa abaixo junta as duas APIs e retoma o capítulo [-@sec-csharp-5]. Ele examina um trecho de código em uma cadeia de caracteres e avisa de todo método `async void` que não parece tratador de evento, a diretriz do capítulo [-@sec-csharp-5], que vem do artigo de Stephen Cleary [@cleary-2013-boas-praticas]. O critério é uma heurística simples: dois parâmetros, o primeiro `object` e o segundo de um tipo cujo nome termina em `EventArgs`.
 
 É um programa de console que usa o Roslyn como biblioteca, e não um analisador empacotado e ligado à compilação pela API de diagnósticos, caso que a documentação do SDK trata à parte [@msl-roslyn-sdk]. Ele usa a versão 5.13.0 do pacote `Microsoft.CodeAnalysis.CSharp` e o `net10.0`.
 

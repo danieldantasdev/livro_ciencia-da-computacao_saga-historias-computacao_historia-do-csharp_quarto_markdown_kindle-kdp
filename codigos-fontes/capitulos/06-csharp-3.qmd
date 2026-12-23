@@ -36,9 +36,9 @@ O artigo "LINQ: .NET Language-Integrated Query", de Don Box e Anders Hejlsberg, 
 
 **Tipos anônimos.** São objetos com propriedades somente de leitura, sem declarar um tipo nomeado antes; o compilador gera o nome, e a página diz que eles aparecem com mais frequência na cláusula `select` [@msl-tipos-anonimos].
 
-**Métodos de extensão.** São métodos estáticos chamados como se fossem de instância, e a página diz que os mais comuns são os operadores de consulta padrão do LINQ [@msl-metodos-extensao]. Box e Hejlsberg mostram o `Where` como método estático de uma classe estática, com `this` no primeiro parâmetro, aplicável a qualquer `IEnumerable<T>`, e dizem que um método de instância tem prioridade sobre o de extensão [@box-hejlsberg-2007-linq]. No programa, `EhPar` estende o `int` e `Primeiros` estende qualquer sequência, com um iterador do C# 2.0 (capítulo 5) por dentro.
+**Métodos de extensão.** São métodos estáticos chamados como se fossem de instância, e a página diz que os mais comuns são os operadores de consulta padrão do LINQ [@msl-metodos-extensao]. Box e Hejlsberg mostram o `Where` como método estático de uma classe estática, com `this` no primeiro parâmetro, aplicável a qualquer `IEnumerable<T>`, e dizem que um método de instância tem prioridade sobre o de extensão [@box-hejlsberg-2007-linq]. No programa, `EhPar` estende o `int` e `Primeiros` estende qualquer sequência, com um iterador do C# 2.0 (capítulo [-@sec-csharp-2]) por dentro.
 
-**Expressões lambda.** Segundo Box e Hejlsberg, são a evolução natural dos métodos anônimos do C# 2.0, vistos no capítulo 5 [@box-hejlsberg-2007-linq]. A Learn diz que uma expressão lambda converte, em tempo de compilação, para um delegado ou para uma árvore de expressão [@msl-recursos-linq].
+**Expressões lambda.** Segundo Box e Hejlsberg, são a evolução natural dos métodos anônimos do C# 2.0, vistos no capítulo [-@sec-csharp-2] [@box-hejlsberg-2007-linq]. A Learn diz que uma expressão lambda converte, em tempo de compilação, para um delegado ou para uma árvore de expressão [@msl-recursos-linq].
 
 **Árvores de expressão.** Representam código como dado, em uma estrutura de nós em que cada nó é uma expressão. O compilador monta uma árvore quando a expressão lambda é atribuída a um `Expression<TDelegado>`, e só a partir de expressões lambda com corpo de expressão, não das de bloco de instruções [@msl-arvores-expressao].
 
@@ -54,7 +54,7 @@ O programa mostra a equivalência: as duas formas devolvem os mesmos três nomes
 
 ### Execução adiada
 
-Uma consulta é uma descrição, e não um resultado. Segundo Box e Hejlsberg, ela só é avaliada quando se percorre o resultado, e é avaliada de novo a cada percurso; `ToArray` e `ToList` forçam a avaliação imediata [@box-hejlsberg-2007-linq]. A Learn diz o mesmo de outro modo: a variável da consulta guarda a consulta, e não os dados [@msl-consulta-basico]. A linha "Execução adiada" do programa mostra isso: a consulta é definida, conta 2 itens, ganha mais um produto na lista e passa a contar 3, enquanto a cópia feita antes por `ToList` continua com 2. Essa é a mesma ideia da execução adiada dos iteradores do capítulo 5.
+Uma consulta é uma descrição, e não um resultado. Segundo Box e Hejlsberg, ela só é avaliada quando se percorre o resultado, e é avaliada de novo a cada percurso; `ToArray` e `ToList` forçam a avaliação imediata [@box-hejlsberg-2007-linq]. A Learn diz o mesmo de outro modo: a variável da consulta guarda a consulta, e não os dados [@msl-consulta-basico]. A linha "Execução adiada" do programa mostra isso: a consulta é definida, conta 2 itens, ganha mais um produto na lista e passa a contar 3, enquanto a cópia feita antes por `ToList` continua com 2. Essa é a mesma ideia da execução adiada dos iteradores do capítulo [-@sec-csharp-2].
 
 ### Delegados e árvores de expressão
 
