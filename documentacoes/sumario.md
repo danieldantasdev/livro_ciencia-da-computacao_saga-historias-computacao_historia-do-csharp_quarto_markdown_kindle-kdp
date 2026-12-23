@@ -1,6 +1,6 @@
 # Sumário
 
-Sumário aprovado pelo Daniel em 14/12/2026. Escopo: a linguagem C#, o compilador, o processo de design e as pessoas. A plataforma (.NET, CLR, BCL, Mono, Xamarin, Unity, Blazor, MAUI) fica no volume [a verificar], [A História do .NET](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp), e aqui entra só como parágrafo com remissão. O Roslyn é detalhado neste livro; o volume [a verificar] só o cita como marco.
+Sumário aprovado pelo Daniel em 14/12/2026. Escopo: a linguagem C#, o compilador, o processo de design e as pessoas. A plataforma (.NET, CLR, BCL, Mono, Xamarin, Unity, Blazor, MAUI) fica no volume [a verificar], [A História do .NET](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-plataformas_historia-do-dotnet_quarto_markdown_kindle-kdp), e aqui entra só como parágrafo com remissão. O Roslyn é detalhado neste livro; o volume [a verificar] só o cita como marco.
 
 **Todas as datas e números de versão abaixo são hipóteses de planejamento e estão a verificar** na pesquisa de cada capítulo (ver [fontes a pesquisar](fontes-a-pesquisar.md)). Os objetivos descrevem o que o capítulo deve cumprir, não fatos já conferidos.
 

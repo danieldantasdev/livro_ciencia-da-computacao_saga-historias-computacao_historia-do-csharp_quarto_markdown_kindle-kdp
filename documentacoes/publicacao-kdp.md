@@ -1,6 +1,6 @@
 # Publicação na Amazon KDP
 
-Dados que vão ao painel da KDP para o volume [a verificar], *A História do C#*. A versão 1.4.0 · Rascunho na KDP (tarefa #28) deixa o livro como **rascunho** no painel, sem enviá-lo para a revisão da Amazon; a publicação em produção é a tarefa #69, na versão 1.5.0. O documento segue o molde do [livro do .NET](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md), que já passou pelo painel.
+Dados que vão ao painel da KDP para o volume [a verificar], *A História do C#*. A versão 1.4.0 · Rascunho na KDP (tarefa #28) deixa o livro como **rascunho** no painel, sem enviá-lo para a revisão da Amazon; a publicação em produção é a tarefa #69, na versão 1.5.0. O documento segue o molde do [livro do .NET](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-plataformas_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md), que já passou pelo painel.
 
 **O repositório é público hoje (20/12/2026)**, por causa da cota do GitHub Actions, e voltará a ser privado. Por decisão do Daniel de 20/12/2026, o preço e o plano de royalties ficam registrados aqui, como no livro do .NET, mesmo com o repositório público. Continuam fora do arquivo as notas do painel e o ASIN de um rascunho: o Daniel os anota fora do repositório. O que está aqui são os campos, o que o livro já permite preencher e o que falta decidir. Onde a tabela diz "A decidir", o valor é do Daniel.
 
@@ -142,7 +142,7 @@ Ficou sem conferir: o código de exemplo contra licenças de terceiros, trecho a
 
 ## Página do autor
 
-O texto da página do autor é um só para os livros do autor: o da seção "Página do autor" do [documento do livro do .NET](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md). A biografia vem dos dados pessoais que o Daniel passou ao livro do .NET e não é repetida aqui; a #28 abre o texto lá e cola no painel o que o Daniel aprovar. Para este livro, muda a parte sobre os livros: em "Por que escrevi este livro", sai o motivo do .NET e entra o do C# (o Daniel escreve ou aprova), e o texto cita os dois livros pelo título, cada um na sua saga. O livro tem o prefácio, e a tarefa #156 acrescenta a seção "Sobre o autor".
+O texto da página do autor é um só para os livros do autor: o da seção "Página do autor" do [documento do livro do .NET](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-plataformas_historia-do-dotnet_quarto_markdown_kindle-kdp/blob/main/documentacoes/publicacao-kdp.md). A biografia vem dos dados pessoais que o Daniel passou ao livro do .NET e não é repetida aqui; a #28 abre o texto lá e cola no painel o que o Daniel aprovar. Para este livro, muda a parte sobre os livros: em "Por que escrevi este livro", sai o motivo do .NET e entra o do C# (o Daniel escreve ou aprova), e o texto cita os dois livros pelo título, cada um na sua saga. O livro tem o prefácio, e a tarefa #156 acrescenta a seção "Sobre o autor".
 
 ## Roteiro de envio no painel da KDP
 
