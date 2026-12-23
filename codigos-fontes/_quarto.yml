@@ -9,10 +9,9 @@ crossref:
   appendix-delim: "."
 
 serie:
-  colecao: "Biblioteca de Computação"
   categoria: "Ciência da Computação"
-  saga: "Histórias da Computação"
-  volume: 1
+  saga: "Histórias das Linguagens de Programação"
+  volume: "[a verificar]"
 
 book:
   title: "A História do C#: da Origem ao Presente"
@@ -107,7 +106,7 @@ format:
             \thispagestyle{empty}%
             \pagecolor[HTML]{1A0F3D}%
             \begin{tikzpicture}[remember picture,overlay]
-            \node[inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight]{capa/volume-1/capa.jpg}};
+            \node[inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight]{capa/volume-a-verificar/capa.jpg}};
             \end{tikzpicture}%
             \clearpage
             \nopagecolor

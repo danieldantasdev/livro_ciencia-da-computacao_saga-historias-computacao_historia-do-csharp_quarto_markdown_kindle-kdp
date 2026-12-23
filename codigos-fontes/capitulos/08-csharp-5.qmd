@@ -48,7 +48,7 @@ O `await` produz o resultado da tarefa: `TResult` para `Task<TResult>` e nenhum 
 
 Os tipos de retorno de um método `async` são `Task`, `Task<TResult>` e `void` (este para tratadores de evento); a página lista ainda outros tipos, entre eles o `ValueTask<TResult>` e o `IAsyncEnumerable<T>`; os fluxos assíncronos (`await foreach`) são tema do capítulo [-@sec-csharp-8] [@msl-tipos-retorno-async].
 
-Uma exceção lançada em um método `async Task` fica guardada na tarefa devolvida e é relançada quando a tarefa é aguardada [@msl-tipos-retorno-async; @msl-operador-await]. A biblioteca de tarefas (TPL, *Task Parallel Library*), que a Learn apresenta como o modelo novo a partir do .NET Framework 4 [@msl-apm], é só citada aqui; o detalhe fica para o volume 2.
+Uma exceção lançada em um método `async Task` fica guardada na tarefa devolvida e é relançada quando a tarefa é aguardada [@msl-tipos-retorno-async; @msl-operador-await]. A biblioteca de tarefas (TPL, *Task Parallel Library*), que a Learn apresenta como o modelo novo a partir do .NET Framework 4 [@msl-apm], é só citada aqui; o detalhe fica para o volume [a verificar].
 
 O programa do capítulo mostra o comportamento em três momentos. O `TaskCompletionSource` cria uma tarefa que o próprio programa conclui, com `SetResult`, e faz aqui o papel de uma operação demorada. Os momentos são estes: o método `DobrarAsync` imprime "antes do await", devolve o controle ao chamador (que vê a tarefa ainda incompleta) e só imprime "depois do await" quando o `TaskCompletionSource` recebe o resultado (`SetResult`). Já o método que lança uma exceção entrega ao chamador uma tarefa com falha, e é o `await` que a relança.
 

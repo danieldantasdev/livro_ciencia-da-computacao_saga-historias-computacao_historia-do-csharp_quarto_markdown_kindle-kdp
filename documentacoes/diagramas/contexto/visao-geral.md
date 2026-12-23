@@ -1,10 +1,10 @@
 # Visão geral do repositório do livro
 
-- **Pergunta que responde:** quem e o que fica ao redor do repositório do volume 1, *A História do C#*?
+- **Pergunta que responde:** quem e o que fica ao redor do repositório do livro *A História do C#*?
 - **Tipo:** contexto
 - **Assunto:** visão geral
 - **Descreve:** `README.md`, `CLAUDE.md`, `.github/workflows/`, `codigos-fontes/_quarto.yml`
-- **Última conferência:** 2026-12-22
+- **Última conferência:** 2026-12-23
 
 ```mermaid
 ---
@@ -25,7 +25,7 @@ C4Context
         System_Ext(kdp, "Amazon KDP", "Painel que recebe o EPUB e a capa")
         System_Ext(github, "GitHub", "Guarda os repositórios, o CI, as tarefas e os releases")
         Person_Ext(leitor, "Leitor", "Compra e lê o e-book")
-        System(volume2, "Livro .NET", "Volume 2 da saga, com a mesma estrutura")
+        System(volume2, "Livro .NET", "Outro livro do autor, com a mesma estrutura")
     }
 
     Rel_L(daniel, claude, "Conversa e aprova")

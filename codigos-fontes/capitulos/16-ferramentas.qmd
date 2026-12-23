@@ -397,9 +397,9 @@ O Rider é da JetBrains. A postagem de 3 de agosto de 2017, assinada com o apeli
 
 As fontes dos três ambientes são do fabricante de cada um, e cada uma descreve o produto pelo que ele quer destacar. Por isso a comparação lista o que cada fonte afirma, não ordena os três e não diz qual é o melhor. A escolha de um ambiente depende do sistema operacional, da licença, do tipo de projeto e do hábito de quem programa, e o capítulo não decide isso por ninguém.
 
-### O que fica no volume 2
+### O que fica no volume [a verificar]
 
-O SDK do .NET e a CLI (*command-line interface*, interface de linha de comando) `dotnet`, que os exemplos deste capítulo usam para compilar e rodar, ficam para o volume 2 da saga. Neste capítulo, o `dotnet run` aparece só como o comando que roda cada exemplo.
+O SDK do .NET e a CLI (*command-line interface*, interface de linha de comando) `dotnet`, que os exemplos deste capítulo usam para compilar e rodar, ficam para o volume [a verificar]. Neste capítulo, o `dotnet run` aparece só como o comando que roda cada exemplo.
 
 ## Exemplos
 
@@ -430,7 +430,7 @@ Resposta: a correção responde a um diagnóstico de um analisador ou do compila
 - Um gerador de código-fonte roda durante a compilação e acrescenta arquivos a ela; a primeira prévia é de 29 de abril de 2020 [@carter-2020-geradores].
 - No estado de 18 de dezembro de 2026, o gerador incremental substitui o gerador da versão 1 [@github-geradores-incrementais].
 - Visual Studio, Visual Studio Code com o C# Dev Kit e Rider têm fabricantes e datas diferentes, e o livro não ordena os três [@msl-visual-studio; @msl-csharp-dev-kit; @jetbrains-2017-rider].
-- O SDK e a CLI do .NET ficam no volume 2.
+- O SDK e a CLI do .NET ficam no volume [a verificar].
 
 ## Exercícios
 

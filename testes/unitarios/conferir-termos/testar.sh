@@ -176,7 +176,7 @@ contem "acusa o primeiro item" "$saida" '01.qmd:2: termo a evitar "lambdas"'
 contem "acusa o segundo item" "$saida" '01.qmd:3: termo a evitar "extension method"'
 case "$saida" in *01.qmd:4*) echo "FALHOU: acusou o termo com condição entre parênteses"; falhas=$((falhas + 1)) ;; *) echo "ok: termo com condição entre parênteses fica de fora" ;; esac
 
-# Fonte lida e "não leu" são formas a evitar; "consultada em" e a frase de lacuna do volume 2 passam.
+# Fonte lida e "não leu" são formas a evitar; "consultada em" e a frase de lacuna do livro do .NET passam.
 cat >"$tmp/glossario-fonte.md" <<'GLO'
 | Termo | O que é | Evitar |
 | --- | --- | --- |
