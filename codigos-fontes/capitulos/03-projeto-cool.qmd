@@ -160,9 +160,9 @@ Execute o programa do capítulo. Para cada linha impressa, diga qual das quatro 
 
 Resposta: a linha 1 (`int como object: 42 (Int32)`) mostra o sistema de tipos unificado, pelo `int` tratado como `object`; a linha 2 (`Texto de um literal: 42`), o mesmo, porque até um literal `int` tem métodos; a linha 3 (`Celsius: 25, Fahrenheit: 77`), as propriedades; e a linha 4 mostra o evento `Mudou` disparado, e o delegado `AvisoDeMudanca` é o tipo que descreve o método que o assinante liga.
 
-### Exemplo 2: ler a @tbl-linha-cool
+### Exemplo 2: ler as datas das fontes
 
-Pergunta: a entrevista em que Hejlsberg fala do nome COOL é de antes ou de depois do anúncio do C#? De quantos anos?
+Pergunta: pela @tbl-linha-cool, a entrevista em que Hejlsberg fala do nome COOL é de antes ou de depois do anúncio do C#? De quantos anos?
 
 Resposta: é de depois. O anúncio foi em 26 de junho de 2000, e a entrevista foi publicada em 19 de março de 2009, quase nove anos mais tarde [@ms-2000-anuncio-csharp; @redgate-2009-hejlsberg]. É por isso que o livro registra a expansão da sigla como o que ele recorda, e não como documento de época.
 

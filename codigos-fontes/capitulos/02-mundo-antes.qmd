@@ -144,9 +144,9 @@ A @fig-linha-do-tempo-antes-do-csharp reúne as datas deste capítulo. As datas 
 
 ## Exemplos
 
-### Exemplo 1: ler uma data da @fig-linha-do-tempo-antes-do-csharp
+### Exemplo 1: ler uma data da linha do tempo
 
-Pergunta: quantos meses separam o anúncio do Java no SunWorld da disponibilização do Java 1.0?
+Pergunta: pela @fig-linha-do-tempo-antes-do-csharp, quantos meses separam o anúncio do Java no SunWorld da disponibilização do Java 1.0?
 
 Resposta: o anúncio foi em 23 de maio de 1995 e a versão 1.0 em 23 de janeiro de 1996, o que dá 8 meses [@sun-1995-java; @javasoft-1996-java10].
 
