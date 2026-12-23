@@ -2,7 +2,7 @@
 
 ## Modelo
 
-livro_ciencia-da-computacao_saga-historias-computacao_historia-do-csharp_quarto_markdown_kindle-kdp segue o modelo de **mantenedor único**: as decisões finais são do mantenedor listado em [MAINTAINERS.md](MAINTAINERS.md).
+livro_ciencia-da-computacao_saga-historias-linguagens_historia-do-csharp_quarto_markdown_kindle-kdp segue o modelo de **mantenedor único**: as decisões finais são do mantenedor listado em [MAINTAINERS.md](MAINTAINERS.md).
 
 ## Como as decisões são tomadas
 
