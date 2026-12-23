@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Tocar numa citação leva à entrada dela na lista de referências, no EPUB e no PDF (tarefa #254).
 - Contatos do autor na página "Sobre o autor" (tarefa #251).
 - Dois diagramas: o mapa do fluxo de ponta a ponta e a verificação semanal de links (tarefa #241).
 - EPUB com a capa dentro, só para ler em qualquer leitor: `quarto render --to epub -M epub-cover-image:capa/volume-1/capa.jpg --output-dir _book/com-capa` (dentro de `codigos-fontes/`) o gera, com o mesmo nome do EPUB da KDP, só em `_book/com-capa/`. O EPUB que vai à KDP continua sem a capa dentro, e o `publicacao-kdp.md` diz qual dos dois enviar. A CI e a release geram o mesmo arquivo pela entrada `capa-do-epub` do modelo central, com `-com-capa` no nome, e o anexam à release ao lado do EPUB e do PDF (tarefas #204, #206 e #208).

@@ -61,6 +61,7 @@ book:
     - apendices/d-fontes.qmd
 
 bibliography: referencias.bib
+link-citations: true
 
 format:
   epub:
