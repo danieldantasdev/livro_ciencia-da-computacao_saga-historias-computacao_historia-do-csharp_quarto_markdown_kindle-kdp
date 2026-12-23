@@ -177,9 +177,9 @@ A ordem é cronológica na maior parte do caminho. Duas exceções são delibera
 
 ## Exemplos
 
-### Exemplo 1: ler uma linha da @tbl-linha-tempo
+### Exemplo 1: ler uma linha da tabela de versões
 
-Pergunta: qual era a versão mais recente do C# em dezembro de 2019, e a que plataforma ela estava ligada?
+Pergunta: pela @tbl-linha-tempo, qual era a versão mais recente do C# em dezembro de 2019, e a que plataforma ela estava ligada?
 
 Resposta: a linha "C# 8.0, set. 2019, .NET Core 3.0" mostra que a versão 8.0 saiu em setembro de 2019, e a seguinte, o C# 9, só em novembro de 2020; logo, o C# 8.0 era a mais recente em dezembro de 2019 [@msl-historia-csharp].
 
