@@ -1,6 +1,6 @@
 # Sumário
 
-Sumário aprovado pelo Daniel em 14/12/2026. Escopo: a linguagem C#, o compilador, o processo de design e as pessoas. A plataforma (.NET, CLR, BCL, Mono, Xamarin, Unity, Blazor, MAUI) fica em *A História do .NET*, [A História do .NET](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp), e aqui entra só como parágrafo com remissão. O Roslyn é detalhado neste livro; o livro *A História do .NET* só o cita como marco.
+Sumário aprovado pelo Daniel em 14/12/2026. Escopo: a linguagem C#, o compilador, o processo de design e as pessoas. A plataforma (.NET, CLR, BCL, Mono, Xamarin, Unity, Blazor, MAUI) fica no volume [a verificar], [A História do .NET](https://github.com/danieldantasdev/livro_ciencia-da-computacao_saga-historias-computacao_historia-do-dotnet_quarto_markdown_kindle-kdp), e aqui entra só como parágrafo com remissão. O Roslyn é detalhado neste livro; o volume [a verificar] só o cita como marco.
 
 **Todas as datas e números de versão abaixo são hipóteses de planejamento e estão a verificar** na pesquisa de cada capítulo (ver [fontes a pesquisar](fontes-a-pesquisar.md)). Os objetivos descrevem o que o capítulo deve cumprir, não fatos já conferidos.
 
@@ -59,7 +59,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 - Páginas: ~15. Cronograma: 04/01/2027 a 08/01/2027.
 - Arquivo: `codigos-fontes/capitulos/01-introducao.qmd`
 - Objetivos de aprendizagem:
-  - Explicar o que o livro cobre, para quem é e como está organizado, incluindo a fronteira com o livro A História do .NET.
+  - Explicar o que o livro cobre, para quem é e como está organizado, incluindo a fronteira com o volume [a verificar] (A História do .NET).
   - Apresentar a linha do tempo da linguagem em uma página, como mapa para o restante do livro.
   - Definir a convenção do livro para versões, datas e termos em inglês.
 - Fontes a pesquisar: Notas de versão "What's new in C#" (Microsoft Learn), repositório dotnet/csharplang, especificação da linguagem.
@@ -88,7 +88,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Explicar as decisões iniciais de design (sistema de tipos unificado, propriedades, eventos, delegados) e o que cada uma buscava resolver.
   - Registrar como e quando o nome COOL virou C#.
 - Fontes a pesquisar: Entrevistas e artigos de Hejlsberg, Scott Wiltamuth, Peter Golde, Eric Gunnerson e colegas da época; primeiras especificações públicas; ECMA-334.
-- Fronteira: CLR e BCL só em remissão ao livro *A História do .NET*.
+- Fronteira: CLR e BCL só em remissão ao volume [a verificar].
 
 ### Capítulo 4. C# 1.0, o anúncio de 2000 e a padronização ECMA/ISO
 
@@ -99,7 +99,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Contar o anúncio de 2000 e o lançamento da primeira versão.
   - Explicar a padronização na ECMA (ECMA-334) e na ISO/IEC (23270), o que ela cobre e quem a conduziu.
 - Fontes a pesquisar: ECMA-334 e ISO/IEC 23270, material do lançamento e da conferência de 2000, primeira edição da especificação.
-- Fronteira: Visual Studio .NET e o .NET Framework 1.0 ficam em *A História do .NET*, só com remissão.
+- Fronteira: Visual Studio .NET e o .NET Framework 1.0 ficam no volume [a verificar], só com remissão.
 
 ## Parte III. A linguagem amadurece (2005–2012)
 
@@ -112,7 +112,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Descrever iteradores (`yield`), tipos anuláveis, métodos anônimos e classes parciais, com exemplo mínimo executável de cada.
   - Mostrar o que cada recurso tornou possível nas versões seguintes.
 - Fontes a pesquisar: Notas de versão do C# 2.0, especificação do C# 2.0, artigos do time de design, dotnet/csharplang (histórico).
-- Fronteira: Mudanças do CLR para generics ficam em *A História do .NET*.
+- Fronteira: Mudanças do CLR para generics ficam no volume [a verificar].
 
 ### Capítulo 6. C# 3.0: LINQ, expressões lambda, métodos de extensão
 
@@ -133,7 +133,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Mostrar argumentos nomeados e opcionais e a variância em generics, com exemplos.
   - Discutir o que `dynamic` mudou na identidade estática da linguagem.
 - Fontes a pesquisar: Notas de versão do C# 4.0, especificação, artigos de Mads Torgersen e Eric Lippert sobre variância e `dynamic`.
-- Fronteira: DLR só em remissão ao livro *A História do .NET*.
+- Fronteira: DLR só em remissão ao volume [a verificar].
 
 ### Capítulo 8. C# 5.0: async/await
 
@@ -144,7 +144,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Descrever `async`/`await` e a transformação feita pelo compilador em uma máquina de estados, com exemplo.
   - Registrar os erros comuns de uso (bloqueio de contexto, `async void`) e como os evitar.
 - Fontes a pesquisar: Notas de versão do C# 5.0, especificação, artigos de Lucian Wischik, Stephen Toub e Mads Torgersen, blog do .NET.
-- Fronteira: A biblioteca de tarefas (TPL) é só citada; seu detalhe é de *A História do .NET*.
+- Fronteira: A biblioteca de tarefas (TPL) é só citada; seu detalhe é do volume [a verificar].
 
 ## Parte IV. Roslyn e a abertura (2014–2017)
 
@@ -157,7 +157,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Descrever a arquitetura em fases (sintaxe, semântica, geração) e a API pública, com um exemplo de analisador.
   - Apresentar os recursos do C# 6 (interpolação de strings, `?.`, `nameof`, entre outros) e a relação com o Roslyn.
 - Fontes a pesquisar: Repositório dotnet/roslyn, documentação do Roslyn, notas de versão do C# 6, palestras da equipe do compilador.
-- Fronteira: Roslyn é tratado em detalhe aqui; o livro *A História do .NET* só o cita como marco.
+- Fronteira: Roslyn é tratado em detalhe aqui; o volume [a verificar] só o cita como marco.
 
 ### Capítulo 10. O design em aberto: LDM, csharplang e propostas da comunidade
 
@@ -233,7 +233,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Descrever analisadores, geradores de código-fonte e *code fixes*, com um exemplo simples.
   - Comparar os ambientes mais usados sem tomar partido.
 - Fontes a pesquisar: Documentação do Visual Studio, do VS Code (C# Dev Kit) e do Rider, repositório dotnet/roslyn-analyzers.
-- Fronteira: SDK e CLI do .NET ficam em *A História do .NET*.
+- Fronteira: SDK e CLI do .NET ficam no volume [a verificar].
 
 ### Capítulo 17. Pessoas e comunidade
 

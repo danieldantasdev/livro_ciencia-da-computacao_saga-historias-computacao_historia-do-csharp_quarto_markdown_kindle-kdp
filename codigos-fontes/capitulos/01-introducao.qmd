@@ -4,7 +4,7 @@
 
 Ao terminar este capítulo, você será capaz de:
 
-- Explicar o que o livro cobre, para quem ele é e como está organizado, incluindo a fronteira com o livro *A História do .NET*
+- Explicar o que o livro cobre, para quem ele é e como está organizado, incluindo a fronteira com o volume [a verificar] (*A História do .NET*)
 - Apresentar a linha do tempo da linguagem em uma página, como mapa para o restante do livro, distinguindo a versão da linguagem da versão da plataforma e da versão do SDK (kit de desenvolvimento de software)
 - Definir a convenção do livro para versões, datas e termos em inglês
 
@@ -67,11 +67,11 @@ Este é o volume [a verificar] da saga Histórias das Linguagens de Programaçã
 
 O livro é escrito para quem programa, ou quer entender como se programa, e se interessa pelo porquê de as coisas serem como são. Não é preciso conhecer C# para acompanhar a narrativa, mas quem já o conhece reconhecerá recursos do dia a dia e descobrirá de onde cada um veio. Os trechos de código são curtos, executados de verdade e servem para ilustrar uma ideia, não para ensinar a programar.
 
-### A fronteira com *A História do .NET*
+### A fronteira com o volume [a verificar]
 
-A linguagem C# nasceu junto com uma plataforma, e as duas histórias se cruzam o tempo todo. A plataforma é assunto do livro *A História do .NET*. A plataforma reúne o .NET, o CLR (*Common Language Runtime*, ambiente de execução comum de linguagens), as bibliotecas, as implementações como Mono, Xamarin e Unity, e as pilhas de aplicação como o Blazor e o MAUI.
+A linguagem C# nasceu junto com uma plataforma, e as duas histórias se cruzam o tempo todo. A plataforma é assunto do volume [a verificar], *A História do .NET*. A plataforma reúne o .NET, o CLR (*Common Language Runtime*, ambiente de execução comum de linguagens), as bibliotecas, as implementações como Mono, Xamarin e Unity, e as pilhas de aplicação como o Blazor e o MAUI.
 
-A regra que seguimos é simples. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste livro. Se é "onde e como o programa roda, e quem mantém a plataforma?", é de *A História do .NET*. Quando um tema pertence às duas histórias, este livro dá um parágrafo e indica a remissão. O Roslyn é a única peça "de plataforma" que recebe tratamento detalhado aqui, porque é o compilador da própria linguagem.
+A regra que seguimos é simples. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste volume. Se é "onde e como o programa roda, e quem mantém a plataforma?", é do volume [a verificar]. Quando um tema pertence às duas histórias, este livro dá um parágrafo e indica a remissão. O Roslyn é a única peça "de plataforma" que recebe tratamento detalhado aqui, porque é o compilador da própria linguagem.
 
 A documentação oficial reconhece o vínculo: a linguagem depende de tipos e métodos que a especificação chama de biblioteca padrão, entregues pela plataforma .NET em vários pacotes, e cada versão da linguagem pode acrescentar exigências [@msl-historia-csharp]. É por isso que a fronteira, nítida no papel, é porosa na prática.
 
@@ -128,7 +128,7 @@ Cinco observações ajudam a ler a tabela.
 
 A primeira: a numeração pula o 1.1. Depois do C# 1.0 vem o 1.2; a documentação registra o 1.2 como a versão que acompanhou o Visual Studio .NET 2003 [@msl-historia-csharp]. O livro registra o fato sem tentar explicá-lo.
 
-A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O comunicado da Microsoft de 13 de fevereiro de 2002 diz que a versão final do Visual Studio .NET estava disponível desde janeiro para assinantes do MSDN (*Microsoft Developer Network*, o programa de assinatura de ferramentas para desenvolvedores da Microsoft) e que o lançamento oficial foi nesse dia [@ms-2002-lancamento-vsnet]; o capítulo [-@sec-csharp-1] detalha isso, e as datas da plataforma ficam para o livro *A História do .NET*.
+A segunda: o C# 1.0 aparece como janeiro de 2002 porque é a data que a página de histórico atribui à versão [@msl-historia-csharp]. O comunicado da Microsoft de 13 de fevereiro de 2002 diz que a versão final do Visual Studio .NET estava disponível desde janeiro para assinantes do MSDN (*Microsoft Developer Network*, o programa de assinatura de ferramentas para desenvolvedores da Microsoft) e que o lançamento oficial foi nesse dia [@ms-2002-lancamento-vsnet]; o capítulo [-@sec-csharp-1] detalha isso, e as datas da plataforma ficam para o volume [a verificar].
 
 A terceira: as "versões pontuais" começaram no C# 7.1, em agosto de 2017, e é por isso que o C# 7 ocupa quatro versões, de 7.0 a 7.3 [@msl-historia-csharp]. A tabela as reúne em uma linha para caber em uma página.
 
@@ -197,8 +197,8 @@ Volte ao programa da abertura e experimente três valores de `LangVersion`, um d
 
 ## Resumo
 
-- Este é o volume [a verificar] e conta a história da linguagem C#: a linguagem, o compilador, o processo de design e as pessoas. A plataforma .NET é assunto de *A História do .NET*.
-- A regra de fronteira: "o que a linguagem permite escrever?" é deste livro; "onde e como o programa roda?" é de *A História do .NET*. O Roslyn é a exceção que recebe tratamento detalhado aqui.
+- Este é o volume [a verificar] e conta a história da linguagem C#: a linguagem, o compilador, o processo de design e as pessoas. A plataforma .NET é assunto do volume [a verificar].
+- A regra de fronteira: "o que a linguagem permite escrever?" é deste volume; "onde e como o programa roda?" é do volume [a verificar]. O Roslyn é a exceção que recebe tratamento detalhado aqui.
 - Três números não se confundem: a versão da linguagem, a da plataforma e a do SDK. Sem `LangVersion`, o compilador escolhe a versão da linguagem pela plataforma de destino.
 - A @tbl-linha-tempo reúne as versões de 2002 a 2026 e serve de mapa do livro. O C# teve uma versão por ano, em novembro, desde o C# 9; o C# 15, de novembro de 2026, é a mais recente em dezembro de 2026.
 - O livro tem seis partes e quatro apêndices, em ordem em geral cronológica.
@@ -214,7 +214,7 @@ Volte ao programa da abertura e experimente três valores de `LangVersion`, um d
 5. Usando a @tbl-linha-tempo, quantos anos separam o C# 2.0 do C# 5.0, em anos completos?
 6. Por que o livro diz que "uma proposta não é uma promessa"? Onde ficam as propostas?
 7. Classifique cada número como versão da linguagem, da plataforma ou do SDK: (a) `net9.0`; (b) C# 13; (c) 10.0.202.
-8. Descreva com suas palavras a regra usada neste livro para decidir se um assunto pertence a este livro ou ao livro *A História do .NET*.
+8. Descreva com suas palavras a regra usada neste livro para decidir se um assunto pertence a este volume ou ao volume [a verificar].
 9. Segundo a @tbl-linha-tempo, qual versão do C# acompanhou o .NET 7, quando saiu e que dois destaques a tabela lhe atribui?
 
 ## Gabarito dos exercícios {.unnumbered}
@@ -226,5 +226,5 @@ Volte ao programa da abertura e experimente três valores de `LangVersion`, um d
 5. O C# 2.0 saiu em novembro de 2005 e o C# 5.0 em agosto de 2012; são 6 anos completos (6 anos e 9 meses) [@msl-historia-csharp].
 6. Porque uma proposta descreve uma mudança possível e pode ser alterada, adiada ou descartada. As propostas ficam no repositório `csharplang` [@csharplang-versoes].
 7. (a) plataforma; (b) linguagem; (c) SDK.
-8. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste livro; se é "onde e como o programa roda, e quem mantém a plataforma?", é de *A História do .NET*.
+8. Se a pergunta é "o que a linguagem permite escrever, e por que foi desenhada assim?", o assunto é deste volume; se é "onde e como o programa roda, e quem mantém a plataforma?", é do volume [a verificar].
 9. O C# 11, em novembro de 2022; os destaques são os literais de texto bruto e a matemática genérica [@msl-historia-csharp; @csharplang-versoes].
