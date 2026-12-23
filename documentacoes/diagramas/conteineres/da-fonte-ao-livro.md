@@ -14,6 +14,7 @@ flowchart TD
         texto["<b>Texto</b><br/>capitulos/, apendices/ e .qmd da raiz<br/>19 capítulos, 4 apêndices, prefácio, agradecimentos, sobre o autor e referências"]
         refs["<b>Referências</b><br/>referencias.bib<br/>214 entradas, citadas com [@chave]"]
         estilo["<b>Estilo do EPUB</b><br/>templates/epub.css<br/>Roxo da saga em títulos, links e tabelas; figuras centralizadas"]
+        filtro["<b>Filtro da referência</b><br/>templates/referencia-inteira.lua<br/>Junta a palavra e o número da referência num link só"]
         capa["<b>Capa</b><br/>capa/<br/>Modelo, fontes, volume-1/ (dados, bloco de código e capa.jpg) e alternativas/ (prévias das capas alternativas), gerados por gerar-capa.sh (cópia do script do repositório central); a capa vai à parte para o painel da KDP"]
         quarto["<b>Quarto</b><br/>_quarto.yml<br/>Partes, ordem dos capítulos e os formatos EPUB e PDF"]
         conferencia["<b>Conferência do texto</b><br/>scripts/, em sh<br/>Termos, aspas, fontes, versões, citações, siglas, glossário, apêndices e status do README (a pasta traz também o renderizar-diagramas.sh, de apoio)"]
@@ -27,6 +28,7 @@ flowchart TD
     texto -->|"lido na ordem do _quarto.yml"| quarto
     refs -->|"bibliografia"| quarto
     estilo -->|"usado no formato EPUB"| quarto
+    filtro -->|"usado no EPUB e no PDF"| quarto
     capa -->|"capa.jpg abre o PDF"| quarto
     capa -.->|"fora do EPUB da KDP"| livro
     quarto -->|"gera o EPUB e o PDF"| livro

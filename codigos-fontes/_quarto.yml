@@ -62,6 +62,9 @@ book:
 
 bibliography: referencias.bib
 link-citations: true
+filters:
+  - at: post-quarto
+    path: templates/referencia-inteira.lua
 
 format:
   epub:

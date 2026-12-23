@@ -20,7 +20,7 @@ flowchart TD
         arquitetura["<b>Job de arquitetura</b><br/>testes/arquiteturas/ está vazio<br/>Roda as regras do central sobre este livro"]
         integracao["<b>Testes de integração</b><br/>testes/integracoes/, em xUnit<br/>Copia cada exemplo, roda o dotnet e confere a saída do capítulo"]
         scripts["<b>Scripts de conferência</b><br/>codigos-fontes/scripts/, em sh<br/>Dez scripts que leem o texto e o referencias.bib"]
-        geracao["<b>Scripts da geração e de apoio</b><br/>templates/ajustar-epub.sh e scripts/renderizar-diagramas.sh<br/>Ajuste do EPUB e desenho dos diagramas"]
+        geracao["<b>Scripts da geração e de apoio</b><br/>templates/ajustar-epub.sh, templates/referencia-inteira.lua e scripts/renderizar-diagramas.sh<br/>Ajuste do EPUB, link da referência e desenho dos diagramas"]
         exemplos["<b>Exemplos de código</b><br/>codigo/<br/>32 pastas: 28 projetos .NET e 4 em outras linguagens"]
         docker["<b>Contêineres do Docker</b><br/>ExecutorDeContainers.cs<br/>Java, Kotlin, TypeScript e Rust do capítulo 18"]
     end
