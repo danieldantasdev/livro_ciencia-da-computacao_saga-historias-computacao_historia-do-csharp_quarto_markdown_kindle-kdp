@@ -1,6 +1,6 @@
 # livro_ciencia-da-computacao_saga-historias-computacao_historia-do-csharp_quarto_markdown_kindle-kdp
 
-Biblioteca de Computação › Ciência da Computação › Saga Histórias das Linguagens de Programação, vol. [a verificar]: A História do C#: da Origem ao Presente (Quarto, Kindle KDP, pt-BR)
+Ciência da Computação › Saga Histórias das Linguagens de Programação, vol. [a verificar]: A História do C#: da Origem ao Presente (Quarto, Kindle KDP, pt-BR)
 
 GitHub Project: 20 (Project próprio deste repositório; os comandos do plugin o encontram sozinhos pelo vínculo com o repositório)
 

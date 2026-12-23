@@ -6,7 +6,6 @@ Livro da saga Histórias das Linguagens de Programação, volume [a verificar]: 
 
 | Nível | Nome |
 | --- | --- |
-| Coleção | Biblioteca de Computação |
 | Categoria | Ciência da Computação |
 | Saga | Histórias das Linguagens de Programação |
 | Volume | [a verificar] |

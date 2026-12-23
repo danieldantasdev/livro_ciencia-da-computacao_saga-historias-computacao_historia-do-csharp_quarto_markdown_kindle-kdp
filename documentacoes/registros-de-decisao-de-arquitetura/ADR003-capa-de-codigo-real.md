@@ -4,7 +4,7 @@
 - **Data:** 2026-12-20
 - **Tarefa:** #200
 
-> Alterado pelo [ADR004](ADR004-tres-sagas.md): o número do volume passa para a linha do autor, e o `modelo.svg` deixa de ser igual ao do livro do .NET até ele receber a mesma mudança.
+> Alterado pelo [ADR004](ADR004-tres-sagas.md): a linha do alto traz só a categoria, sem "Biblioteca de Computação"; o número do volume passa para a linha do autor, e o `modelo.svg` deixa de ser igual ao do livro do .NET até ele receber a mesma mudança.
 
 ## Contexto
 

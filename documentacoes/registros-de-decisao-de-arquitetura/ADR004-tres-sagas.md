@@ -1,4 +1,4 @@
-# ADR004: três sagas na Biblioteca de Computação
+# ADR004: três sagas em Ciência da Computação
 
 - **Situação:** Aceito
 - **Data:** 2026-12-23
@@ -25,3 +25,4 @@ Os volumes são numerados. Enquanto o número de um livro não é definido, o te
 - O nome do repositório não muda por esta decisão.
 - Na capa, o número do volume passa para a linha do autor, para o nome da saga caber numa linha só; o `modelo.svg` deixa de ser idêntico ao do livro do .NET até ele receber a mesma mudança.
 - A pasta da capa passa de `capa/volume-1/` para `capa/volume-a-verificar/`, e muda de novo quando o número for definido.
+- "Biblioteca de Computação" deixa de aparecer na capa, nos dados do livro e no repositório: a hierarquia começa em Ciência da Computação.
