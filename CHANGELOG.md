@@ -15,6 +15,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- A seção "Sobre o autor" detalha a atuação em análise, arquitetura e desenvolvimento, a trajetória e a formação (tarefa #263).
 - A palavra e o número de uma referência ("capítulo 3", "Tabela 2.1") são um link só, no EPUB e no PDF; em listas ("capítulos 2 e 3"), cada número continua sendo o seu link (tarefa #253).
 - O documento de publicação traz a descrição da série e a do livro como estão no painel da KDP (tarefa #249).
 - O livro e os textos do painel citam o volume 2 sem dizer que ele ainda não foi publicado (tarefa #245).
