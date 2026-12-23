@@ -1,11 +1,14 @@
 #!/bin/sh
 # Testa codigos-fontes/templates/referencia-inteira.lua com árvores do Pandoc, como o Quarto as entrega ao filtro.
-# Uso, a partir da raiz do repositório: sh testes/unitarios/referencia-inteira/testar.sh (exige o pandoc ou o quarto).
+# Uso, a partir da raiz do repositório: sh testes/unitarios/referencia-inteira/testar.sh (precisa do pandoc ou do quarto).
+# Sem nenhum dos dois o teste é pulado, porque o job de unitários do modelo central não os tem; o job `termos` do livro.yml
+# instala o Quarto e o roda com EXIGIR_PANDOC=1, e aí a falta deles reprova.
 
 filtro=codigos-fontes/templates/referencia-inteira.lua
 if command -v pandoc >/dev/null 2>&1; then p() { pandoc "$@"; }
 elif command -v quarto >/dev/null 2>&1; then p() { quarto pandoc "$@"; }
-else echo "FALHOU: sem pandoc nem quarto para testar o filtro"; exit 1; fi
+elif [ -n "$EXIGIR_PANDOC" ]; then echo "FALHOU: sem pandoc nem quarto para testar o filtro"; exit 1
+else echo "pulado: sem pandoc nem quarto para testar o filtro"; exit 0; fi
 falhas=0
 
 caso() { # descrição, formato de saída, trecho esperado, árvore de um parágrafo
