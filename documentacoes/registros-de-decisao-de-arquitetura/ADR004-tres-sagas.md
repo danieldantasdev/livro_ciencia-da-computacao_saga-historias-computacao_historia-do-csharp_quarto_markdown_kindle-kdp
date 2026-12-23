@@ -24,3 +24,4 @@ Os volumes são numerados. Enquanto o número de um livro não é definido, o te
 - O ADR001 e o ADR002 continuam valendo para a identidade visual e o estilo das figuras; o nome de saga que citam é o da época.
 - O nome do repositório não muda por esta decisão.
 - Na capa, o número do volume passa para a linha do autor, para o nome da saga caber numa linha só; o `modelo.svg` deixa de ser idêntico ao do livro do .NET até ele receber a mesma mudança.
+- A pasta da capa passa de `capa/volume-1/` para `capa/volume-a-verificar/`, e muda de novo quando o número for definido.
