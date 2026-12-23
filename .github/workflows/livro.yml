@@ -45,6 +45,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Testar o filtro da referência inteira (precisa do Pandoc do Quarto)
+        run: EXIGIR_PANDOC=1 sh testes/unitarios/referencia-inteira/testar.sh
       - name: Conferir os termos que o glossário manda evitar
         run: sh codigos-fontes/scripts/conferir-termos.sh
       - name: Conferir as aspas em prosa
