@@ -12,7 +12,7 @@ Ao terminar este capítulo, você será capaz de:
 
 ### As versões 7.x
 
-A página de histórico de versões da Microsoft Learn dá o C# 7.0 como lançado em março de 2017, com o Visual Studio 2017 [@msl-historia-csharp]. O C# 6.0, do capítulo 9, é de julho de 2015 [@msl-historia-csharp], e o capítulo 10 mostrou como o design da linguagem passou a ser público. Segundo a postagem de Mads Torgersen sobre o C# 7.0, quem quiser conhecer o processo de design que levou a esse conjunto de recursos encontra notas, propostas e discussões no site do GitHub do design da linguagem C# [@torgersen-2017-csharp7].
+A página de histórico de versões da Microsoft Learn dá o C# 7.0 como lançado em março de 2017, com o Visual Studio 2017 [@msl-historia-csharp]. O C# 6.0, do capítulo [-@sec-roslyn-csharp-6], é de julho de 2015 [@msl-historia-csharp], e o capítulo [-@sec-design-em-aberto] mostrou como o design da linguagem passou a ser público. Segundo a postagem de Mads Torgersen sobre o C# 7.0, quem quiser conhecer o processo de design que levou a esse conjunto de recursos encontra notas, propostas e discussões no site do GitHub do design da linguagem C# [@torgersen-2017-csharp7].
 
 Segundo Mads Torgersen, o C# 7.0 trouxe foco em consumo de dados, simplificação do código e desempenho, e talvez os maiores recursos fossem as tuplas e a correspondência de padrões [@torgersen-2017-csharp7]. A página de histórico lista os recursos da versão 7.0: variáveis `out`, tuplas e desconstrução, correspondência de padrões, funções locais, mais membros com corpo de expressão, `ref` locais e `ref` de retorno, além de descartes (*discards*), literais binários, separadores de dígitos e expressões `throw` [@msl-historia-csharp].
 
@@ -61,7 +61,7 @@ Uma função local é uma função nomeada declarada dentro de outro membro, e o
 
 A postagem dá um uso clássico: métodos iteradores costumam precisar de um método envoltório que confira os argumentos na hora da chamada, porque o iterador só começa a rodar em `MoveNext`. Com uma função local, o auxiliar não fica disponível por engano para outros membros [@torgersen-2017-csharp7].
 
-Como o capítulo 10 mostrou, as notas do LDM (*Language Design Meeting*, reunião de design da linguagem) de 7 de outubro de 2013 deram às funções locais o resultado de cenários insuficientes (*not enough scenarios*) [@ldm-2013-10-07]. O histórico de versões do `csharplang` as lista no C# 7.0 [@csharplang-versoes].
+Como o capítulo [-@sec-design-em-aberto] mostrou, as notas do LDM (*Language Design Meeting*, reunião de design da linguagem) de 7 de outubro de 2013 deram às funções locais o resultado de cenários insuficientes (*not enough scenarios*) [@ldm-2013-10-07]. O histórico de versões do `csharplang` as lista no C# 7.0 [@csharplang-versoes].
 
 ### Correspondência de padrões, na forma inicial
 
@@ -300,7 +300,7 @@ A versão 7.3 reuniu dois temas: segundo a página de histórico, um deles foi d
 
 ### O que veio depois
 
-O C# 7.1 também permitiu um ponto de entrada assíncrono (`async Main`) [@msl-historia-csharp]. Segundo o capítulo 8, o `Main` não podia ser assíncrono na época do C# 5.0. O próximo capítulo abre a Parte V com o C# 8.0.
+O C# 7.1 também permitiu um ponto de entrada assíncrono (`async Main`) [@msl-historia-csharp]. Segundo o capítulo [-@sec-csharp-5], o `Main` não podia ser assíncrono na época do C# 5.0. O próximo capítulo abre a Parte V com o C# 8.0.
 
 ## Exemplos
 

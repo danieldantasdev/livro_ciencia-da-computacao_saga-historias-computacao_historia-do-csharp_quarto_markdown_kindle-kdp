@@ -37,7 +37,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Par de palavras-chave para programação assíncrona. Grafia `async`/`await` em código
 
 **_boxing_ e _unboxing_ (empacotamento e desempacotamento)**
-:   Conversão de um tipo de valor para `object`, que o coloca no *heap*, e a conversão de volta. Capítulo 3
+:   Conversão de um tipo de valor para `object`, que o coloca no *heap*, e a conversão de volta. Capítulo [-@sec-projeto-cool]
 
 **C#**
 :   A linguagem de programação do livro. Grafia sempre `C#` (nunca "C Sharp" nem "CSharp" no texto; em nome de arquivo e código, `csharp`)
@@ -70,7 +70,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Sugestão que corrige o problema que um analisador ou o compilador aponta; costuma vir no mesmo projeto do analisador. Em inglês, *code fix*
 
 **corrotina (_coroutine_)**
-:   Mecanismo do Kotlin para computações que se suspendem e retomam, usado para programação assíncrona e geradores. Capítulo 18
+:   Mecanismo do Kotlin para computações que se suspendem e retomam, usado para programação assíncrona e geradores. Capítulo [-@sec-comparacoes]
 
 **covariância e contravariância**
 :   Os dois sentidos da variância: preservar ou inverter a relação entre os tipos; no C# 4.0, marcadas com `out` e `in`
@@ -82,7 +82,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Tipo que representa uma referência a um método com uma assinatura. Base dos eventos no C#. Grafia `delegado`, do inglês *delegate*
 
 **Delphi**
-:   Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Lançado em 14 de fevereiro de 1995, segundo a Embarcadero, que é fonte interessada; detalhado no capítulo 2
+:   Ambiente e linguagem da Borland que sucedeu o Turbo Pascal, com Hejlsberg como arquiteto-chefe. Lançado em 14 de fevereiro de 1995, segundo a Embarcadero, que é fonte interessada; detalhado no capítulo [-@sec-mundo-antes]
 
 **diretiva `global using`**
 :   Diretiva `using` que vale para o projeto inteiro, do C# 10
@@ -103,7 +103,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Membro que permite a uma classe avisar assinantes por meio de um delegado. Grafia `evento`
 
 **exceção verificada (_checked exception_)**
-:   Exceção que o compilador obriga a declarar e tratar, como em Java. O C# não as tem. Capítulo 4
+:   Exceção que o compilador obriga a declarar e tratar, como em Java. O C# não as tem. Capítulo [-@sec-csharp-1]
 
 **execução adiada**
 :   A consulta só é avaliada quando se percorre o resultado, e de novo a cada percurso
@@ -121,7 +121,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Expressão com `switch` e braços `=>` que devolve um valor, do C# 8.0
 
 **_Fast-Track_ (via rápida)**
-:   Processo pelo qual a ISO/IEC JTC 1 adota um padrão já aprovado pela Ecma. Capítulo 4
+:   Processo pelo qual a ISO/IEC JTC 1 adota um padrão já aprovado pela Ecma. Capítulo [-@sec-csharp-1]
 
 **fonte consultada**
 :   A fonte que o livro abriu e conferiu antes de citar. O texto dá a data da consulta ("consultada em"), e o que nenhuma fonte documenta vira uma frase de lacuna no próprio capítulo
@@ -196,13 +196,13 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Membro de interface com corpo, do C# 8.0, que permite acrescentar membros a uma interface publicada. Plural: métodos de interface padrão
 
 **método virtual**
-:   Método que uma classe derivada pode sobrescrever. No C# exige `virtual` na base e `override` na derivada. Capítulo 4
+:   Método que uma classe derivada pode sobrescrever. No C# exige `virtual` na base e `override` na derivada. Capítulo [-@sec-csharp-1]
 
 **modelo semântico**
 :   O que o Roslyn responde sobre o significado do código (símbolos e tipos), a partir de uma compilação com as referências. `SemanticModel` é o tipo
 
 **monomorfização (_monomorphization_)**
-:   Técnica do Rust em que o compilador troca o código genérico por código específico, com os tipos concretos usados no programa. Capítulo 18
+:   Técnica do Rust em que o compilador troca o código genérico por código específico, com os tipos concretos usados no programa. Capítulo [-@sec-comparacoes]
 
 **_namespace_ de escopo de arquivo**
 :   Declaração `namespace X;` sem chaves, que vale para o arquivo inteiro, do C# 10
@@ -229,7 +229,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Documento que descreve uma mudança possível na linguagem, no `csharplang`. A proposta não é promessa
 
 **propriedade**
-:   Membro de uma classe que se usa como campo e se executa como método (`get` e `set`). Decisão de design do C# 1.0, capítulo 3. Grafia `propriedade`, não "property"
+:   Membro de uma classe que se usa como campo e se executa como método (`get` e `set`). Decisão de design do C# 1.0, capítulo [-@sec-projeto-cool]. Grafia `propriedade`, não "property"
 
 **_record_ (registro)**
 :   Tipo com igualdade por valor e sintaxe curta, do C# 9. Em código, `record`
@@ -238,7 +238,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Condição que o C# exige de um argumento de tipo, escrita com `where` (por exemplo, `where T : IComparable<T>`)
 
 **Roslyn**
-:   O compilador do C# (e do Visual Basic) escrito em C#, aberto como plataforma de serviços de compilador. Detalhado no capítulo 9
+:   O compilador do C# (e do Visual Basic) escrito em C#, aberto como plataforma de serviços de compilador. Detalhado no capítulo [-@sec-roslyn-csharp-6]
 
 **_SDK_ (_software development kit_, kit de desenvolvimento de software)**
 :   Conjunto de ferramentas instalado na máquina, com o compilador e o comando `dotnet`. A "versão do SDK" é o número dessa ferramenta (por exemplo, 10.0.202)
@@ -265,7 +265,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Programa sem classe `Main` explícita, do C# 9
 
 **traço (_trait_)**
-:   Conjunto de comportamentos que um tipo do Rust implementa. Capítulo 18
+:   Conjunto de comportamentos que um tipo do Rust implementa. Capítulo [-@sec-comparacoes]
 
 **tupla**
 :   Agrupamento leve de valores, do C# 7. Plural: tuplas
@@ -277,7 +277,7 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 :   Tipo declarado com `union`, de valor de um entre vários tipos de caso, do C# 15. Em inglês, *union type*
 
 **união discriminada (TypeScript)**
-:   União de tipos do TypeScript em que todos os membros têm uma propriedade comum de tipo literal, o que permite estreitar o tipo. Não é a *union* do C# 15. Capítulo 18
+:   União de tipos do TypeScript em que todos os membros têm uma propriedade comum de tipo literal, o que permite estreitar o tipo. Não é a *union* do C# 15. Capítulo [-@sec-comparacoes]
 
 **variância**
 :   Regra sobre quando um tipo genérico construído com um tipo pode ser usado no lugar de outro construído com um tipo relacionado

@@ -150,7 +150,7 @@ Os projetos criados a partir dos modelos do .NET 6 já trazem `<Nullable>enable<
 
 ### Fluxos assíncronos
 
-O capítulo 8 mostrou que o `async`/`await` do C# 5.0 devolve um único resultado. A postagem de 2018 diz que isso não ajuda quando se quer consumir ou produzir fluxos contínuos de resultados, como os de um dispositivo de IoT (*Internet of Things*, internet das coisas) ou de um serviço na nuvem, e que os fluxos assíncronos vêm para isso [@torgersen-2018-construindo-csharp-8].
+O capítulo [-@sec-csharp-5] mostrou que o `async`/`await` do C# 5.0 devolve um único resultado. A postagem de 2018 diz que isso não ajuda quando se quer consumir ou produzir fluxos contínuos de resultados, como os de um dispositivo de IoT (*Internet of Things*, internet das coisas) ou de um serviço na nuvem, e que os fluxos assíncronos vêm para isso [@torgersen-2018-construindo-csharp-8].
 
 Segundo a mesma postagem, o C# 8.0 introduz `IAsyncEnumerable<T>`, uma versão assíncrona de `IEnumerable<T>`. A linguagem permite consumir os elementos com `await foreach` e produzi-los com `yield return` num método `async` [@torgersen-2018-construindo-csharp-8].
 
@@ -215,7 +215,7 @@ A Learn detalha as regras. O índice `^n` equivale a `comprimento - n`, de modo 
 
 ![Um vetor de dez posições, com o índice contado do início e do fim e o trecho que `inicio..fim` seleciona. Fonte: elaborada a partir de [@msl-indices-intervalos; @torgersen-2018-construindo-csharp-8] e da saída do programa do capítulo.](../figuras/indices-e-intervalos.png){#fig-indices-e-intervalos width=85% fig-alt="Uma faixa de dez caixas, sem valores escritos. Só as posições 3 a 6 têm rótulo: em cima, os índices 3, 4, 5 e 6; embaixo, ^7, ^6, ^5 e ^4. A caixa 3 leva o rótulo inicio igual a 3, e a caixa 6, o rótulo fim igual a ^4. Uma moldura grossa cobre as caixas 3, 4 e 5, que formam o trecho, e a caixa 6 fica em linha tracejada, fora do trecho: o início é inclusivo e o fim é exclusivo."}
 
-Índices e intervalos valem também para texto (`string`), `Span<T>` e `ReadOnlySpan<T>`, segundo a Learn [@msl-indices-intervalos]. O `Span<T>` é o tipo do capítulo 11.
+Índices e intervalos valem também para texto (`string`), `Span<T>` e `ReadOnlySpan<T>`, segundo a Learn [@msl-indices-intervalos]. O `Span<T>` é o tipo do capítulo [-@sec-csharp-7].
 
 ### Métodos de interface padrão
 

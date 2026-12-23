@@ -4,7 +4,7 @@
 
 Ao terminar este capítulo, você será capaz de:
 
-- Situar C, C++ e Java como as linguagens do entorno imediato do C#, dizendo de cada uma o que as fontes afirmam e o que fica para o capítulo 3
+- Situar C, C++ e Java como as linguagens do entorno imediato do C#, dizendo de cada uma o que as fontes afirmam e o que fica para o capítulo [-@sec-projeto-cool]
 - Contar a trajetória de Anders Hejlsberg do Turbo Pascal e do Delphi até a Microsoft, conforme as páginas da Microsoft e, para as datas do Turbo Pascal e do Delphi, o Computer History Museum e a Embarcadero
 - Situar o contrato de licença do Java, o processo da Sun e o acordo de janeiro de 2001, e o lugar do Visual J++ nessa história
 - Apontar o que cada linguagem anterior se propunha a resolver e o que deixava em aberto, separando fato de interpretação
@@ -70,7 +70,7 @@ Segundo Ritchie, o C foi criado no início da década de 1970 como linguagem par
 
 Ritchie classifica BCPL, B e C na mesma família procedural de Fortran e Algol 60: linguagens voltadas à programação de sistemas, pequenas e de descrição compacta, que podem ser traduzidas por compiladores simples e que ficam próximas da máquina, no sentido de que suas abstrações correspondem bem ao hardware [@ritchie-1993-c]. Essa é a herança que o programa em C da abertura carrega: poucos conceitos, quase nenhuma cerimônia além do cabeçalho, nenhuma biblioteca embutida na linguagem.
 
-Mais tarde vieram a descrição e a padronização. Em 1978, Brian Kernighan e Ritchie publicaram *The C Programming Language*, que serviu como definição da linguagem por mais de dez anos [@ritchie-1993-c]. O comitê X3J11 do *American National Standards Institute* (ANSI, Instituto Nacional Americano de Padrões) foi criado no verão de 1983 para produzir um padrão, concluiu o seu relatório no fim de 1989, e o padrão foi depois aceito pela *International Organization for Standardization* (ISO, Organização Internacional de Normalização) [@ritchie-1993-c]. Esse caminho, de uma linguagem usada por um grupo pequeno até um padrão de comitê, será retomado quando falarmos da padronização do próprio C# no capítulo 4.
+Mais tarde vieram a descrição e a padronização. Em 1978, Brian Kernighan e Ritchie publicaram *The C Programming Language*, que serviu como definição da linguagem por mais de dez anos [@ritchie-1993-c]. O comitê X3J11 do *American National Standards Institute* (ANSI, Instituto Nacional Americano de Padrões) foi criado no verão de 1983 para produzir um padrão, concluiu o seu relatório no fim de 1989, e o padrão foi depois aceito pela *International Organization for Standardization* (ISO, Organização Internacional de Normalização) [@ritchie-1993-c]. Esse caminho, de uma linguagem usada por um grupo pequeno até um padrão de comitê, será retomado quando falarmos da padronização do próprio C# no capítulo [-@sec-csharp-1].
 
 ### C++: as classes do Simula sobre a eficiência do C
 
@@ -88,7 +88,7 @@ O anúncio público veio em 23 de maio de 1995. Segundo o artigo, John Gage, da 
 
 A versão 1.0 do ambiente de programação veio em 23 de janeiro de 1996, quando a JavaSoft, empresa operacional recém-criada da Sun, anunciou que o Java 1.0 estava disponível para baixar, com o Java Applet Viewer, o compilador, um depurador protótipo, a máquina virtual e bibliotecas para gráficos, áudio, animação e rede [@javasoft-1996-java10]. No comunicado, o presidente recém-nomeado da JavaSoft, Alan Baratz, fala da capacidade de escrever uma vez e rodar em toda parte (*write-once-run-everywhere*) como uma das razões da adoção do Java [@javasoft-1996-java10].
 
-Para este livro, importa o que o Java passou a ser a partir daí: uma linguagem orientada a objetos, com um ambiente de execução que roda sobre uma máquina virtual, apresentada ao mercado como solução para programar para a Internet [@sun-1995-java]. O C# vai nascer, poucos anos depois, em concorrência direta com ela, e a documentação da Microsoft, em dezembro de 2026, afirma que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]. O capítulo 3 volta a esse ponto.
+Para este livro, importa o que o Java passou a ser a partir daí: uma linguagem orientada a objetos, com um ambiente de execução que roda sobre uma máquina virtual, apresentada ao mercado como solução para programar para a Internet [@sun-1995-java]. O C# vai nascer, poucos anos depois, em concorrência direta com ela, e a documentação da Microsoft, em dezembro de 2026, afirma que o C# 1.0 se parecia muito com o Java [@msl-historia-csharp]. O capítulo [-@sec-projeto-cool] volta a esse ponto.
 
 ### Anders Hejlsberg: Turbo Pascal, Delphi e a Microsoft
 
@@ -100,7 +100,7 @@ Mais tarde, segundo as mesmas páginas, ele foi promovido a *Distinguished Engin
 
 O Computer History Museum guarda um disquete do Turbo Pascal, da Borland International, fabricado em 1983; o registro data o objeto, não o lançamento [@chm-turbo-pascal-1983]. Numa postagem de fevereiro de 2025, a Embarcadero, que é fonte interessada, data o lançamento do Delphi 1.0 em 14 de fevereiro de 1995, num evento em San Francisco [@embarcadero-2025-delphi-30-anos]. Nenhuma fonte institucional do capítulo documenta o mês de lançamento do Turbo Pascal, e o capítulo não consultou uma entrevista legível de Hejlsberg sobre a saída da Borland.
 
-Duas observações sobre o que não afirmamos. Primeiro: o livro não afirma que o Delphi tenha influenciado tal ou qual recurso do C#. É uma hipótese comum, e o capítulo 3 a examina com as falas dos próprios projetistas, quando houver fonte. Segundo: as páginas descrevem o Visual J++ como uma ferramenta em cuja arquitetura Hejlsberg trabalhou, o que liga o personagem ao assunto da próxima seção.
+Duas observações sobre o que não afirmamos. Primeiro: o livro não afirma que o Delphi tenha influenciado tal ou qual recurso do C#. É uma hipótese comum, e o capítulo [-@sec-projeto-cool] a examina com as falas dos próprios projetistas, quando houver fonte. Segundo: as páginas descrevem o Visual J++ como uma ferramenta em cuja arquitetura Hejlsberg trabalhou, o que liga o personagem ao assunto da próxima seção.
 
 ### Visual J++ e a disputa com a Sun
 
@@ -114,7 +114,7 @@ O comunicado também não menciona o Visual J++, e é por isso que ele aparece a
 
 A liminar de 17 de novembro de 1998, em cópia do texto num site de terceiros, diz que a Sun mostrou probabilidade razoável de provar que o contrato de licença não autorizava as extensões da Microsoft à linguagem Java e que o contrato exigia conformidade com a tecnologia Java conforme razoavelmente atualizada pela Sun [@sun-v-microsoft-1998-liminar]. A ordem não obrigava a Microsoft a recolher produto algum, e o Visual J++ 6.0 está entre os produtos em disputa [@sun-v-microsoft-1998-liminar]. Era uma decisão provisória [@sun-v-microsoft-1998-liminar]. O capítulo não consultou as decisões posteriores nem o texto integral do acordo de 2001, e por isso não diz o que ele prevê sobre o Visual J++ e o futuro .NET.
 
-O que o comunicado permite dizer com segurança é o seguinte, e é suficiente para o argumento do capítulo. Em janeiro de 2001, o C# já existia: a página da Microsoft sobre Hejlsberg fala em um lançamento inicial da linguagem em 2000 [@msl-hejlsberg-perfil], data que difere da de janeiro de 2002 da página de histórico de versões, e o capítulo 4 trata dessa diferença. A disputa com a Sun foi, portanto, contemporânea do surgimento do C#. A relação de causa entre as duas coisas é uma hipótese frequente, mas não é um fato documentado nas fontes do capítulo, e o capítulo 3 a tratará com as falas dos envolvidos.
+O que o comunicado permite dizer com segurança é o seguinte, e é suficiente para o argumento do capítulo. Em janeiro de 2001, o C# já existia: a página da Microsoft sobre Hejlsberg fala em um lançamento inicial da linguagem em 2000 [@msl-hejlsberg-perfil], data que difere da de janeiro de 2002 da página de histórico de versões, e o capítulo [-@sec-csharp-1] trata dessa diferença. A disputa com a Sun foi, portanto, contemporânea do surgimento do C#. A relação de causa entre as duas coisas é uma hipótese frequente, mas não é um fato documentado nas fontes do capítulo, e o capítulo [-@sec-projeto-cool] a tratará com as falas dos envolvidos.
 
 ### O que cada linguagem resolvia e o que deixava em aberto
 
@@ -128,13 +128,13 @@ Podemos agora resumir, em uma tabela, o que as fontes do capítulo dizem que cad
 
 : O que cada linguagem anterior se propunha a resolver {#tbl-propostas}
 
-A tabela registra as intenções declaradas pelos autores. Quanto ao que cada linguagem deixava em aberto, tratamos como interpretação, porque as fontes primárias do capítulo não discutem as falhas das suas próprias linguagens do ponto de vista de quem faria o C# depois. Duas leituras, apresentadas como nossas, ajudam a organizar o resto do livro. A primeira: o C era propositalmente pequeno e voltado a sistemas, de modo que não oferecia, na própria linguagem, os recursos de organização de programas que o C++ foi buscar no Simula. A segunda: o C++ preservou a eficiência do C e, por isso mesmo, manteve o modelo de compilação e de execução do C; o Java, por contraste, foi apresentado pela Sun com um ambiente de execução próprio, a máquina virtual, e voltado à rede. O que o C# fez com cada uma dessas heranças é a pergunta do capítulo 3.
+A tabela registra as intenções declaradas pelos autores. Quanto ao que cada linguagem deixava em aberto, tratamos como interpretação, porque as fontes primárias do capítulo não discutem as falhas das suas próprias linguagens do ponto de vista de quem faria o C# depois. Duas leituras, apresentadas como nossas, ajudam a organizar o resto do livro. A primeira: o C era propositalmente pequeno e voltado a sistemas, de modo que não oferecia, na própria linguagem, os recursos de organização de programas que o C++ foi buscar no Simula. A segunda: o C++ preservou a eficiência do C e, por isso mesmo, manteve o modelo de compilação e de execução do C; o Java, por contraste, foi apresentado pela Sun com um ambiente de execução próprio, a máquina virtual, e voltado à rede. O que o C# fez com cada uma dessas heranças é a pergunta do capítulo [-@sec-projeto-cool].
 
 ### Da família ao C#
 
-Em dezembro de 2026, a documentação da Microsoft registra que o C# 1.0, lançado em janeiro de 2002 com o Visual Studio .NET, se parecia muito com o Java, e que isso, na época, significava atingir os objetivos iniciais de projeto, que o texto descreve como uma linguagem orientada a objetos simples, moderna e de propósito geral [@msl-historia-csharp]. A mesma página afirma que o C# 1.0 foi uma alternativa viável ao Java na plataforma Windows [@msl-historia-csharp]. Como o capítulo 1 já avisou, essa data de janeiro de 2002 é a que a página atribui, e o evento de lançamento do Visual Studio .NET é tema do volume 2.
+Em dezembro de 2026, a documentação da Microsoft registra que o C# 1.0, lançado em janeiro de 2002 com o Visual Studio .NET, se parecia muito com o Java, e que isso, na época, significava atingir os objetivos iniciais de projeto, que o texto descreve como uma linguagem orientada a objetos simples, moderna e de propósito geral [@msl-historia-csharp]. A mesma página afirma que o C# 1.0 foi uma alternativa viável ao Java na plataforma Windows [@msl-historia-csharp]. Como o capítulo [-@sec-introducao] já avisou, essa data de janeiro de 2002 é a que a página atribui, e o evento de lançamento do Visual Studio .NET é tema do volume 2.
 
-Sobre a influência direta do C e do C++ na sintaxe do C#, o que se pode ler com segurança é o que o próprio exemplo da abertura mostra: as três linguagens compartilham a forma dos blocos, das instruções e das expressões. Que isso seja herança deliberada, e em que grau cada uma pesou, é matéria de depoimento dos projetistas, e o capítulo 3 é o lugar de buscá-lo; ele diz que a influência de C, C++ e Java continua sem fonte de época.
+Sobre a influência direta do C e do C++ na sintaxe do C#, o que se pode ler com segurança é o que o próprio exemplo da abertura mostra: as três linguagens compartilham a forma dos blocos, das instruções e das expressões. Que isso seja herança deliberada, e em que grau cada uma pesou, é matéria de depoimento dos projetistas, e o capítulo [-@sec-projeto-cool] é o lugar de buscá-lo; ele diz que a influência de C, C++ e Java continua sem fonte de época.
 
 ### Linha do tempo do capítulo
 

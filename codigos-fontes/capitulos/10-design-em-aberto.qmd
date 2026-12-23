@@ -13,7 +13,7 @@ Ao terminar este capítulo, você será capaz de:
 
 ### Do compilador aberto ao design aberto
 
-O capítulo 9 contou a abertura do código do Roslyn. Este conta a abertura do desenho da linguagem. Segundo a página inicial do `dotnet/csharplang`, o repositório oficial do design do C#, é ali que os novos recursos são desenvolvidos, adotados e especificados [@csharplang-leiame].
+O capítulo [-@sec-roslyn-csharp-6] contou a abertura do código do Roslyn. Este conta a abertura do desenho da linguagem. Segundo a página inicial do `dotnet/csharplang`, o repositório oficial do design do C#, é ali que os novos recursos são desenvolvidos, adotados e especificados [@csharplang-leiame].
 
 A mesma página diz que o C# é desenhado pela equipe de design da linguagem (LDT, *Language Design Team*), em estreita coordenação com o Roslyn, que implementa a linguagem. No repositório ficam as propostas de recursos, as notas das reuniões de design e um resumo do histórico de versões [@csharplang-leiame].
 
@@ -62,7 +62,7 @@ O processo também muda. O documento cita, entre as notas de 5 de outubro de 202
 
 ### O caminho do `nameof`
 
-O `nameof` é um bom exemplo, porque as notas públicas cobrem desde a discussão de 2013 até as mudanças depois do lançamento, e o capítulo 9 já o usou em um programa. O operador devolve o nome de uma variável, tipo ou membro como constante de cadeia, avaliada na compilação [@msl-nameof].
+O `nameof` é um bom exemplo, porque as notas públicas cobrem desde a discussão de 2013 até as mudanças depois do lançamento, e o capítulo [-@sec-roslyn-csharp-6] já o usou em um programa. O operador devolve o nome de uma variável, tipo ou membro como constante de cadeia, avaliada na compilação [@msl-nameof].
 
 **A ideia, em 2013.** As notas de 7 de outubro de 2013 tratam o `nameof` como uma ideia que fora dispensada junto de um recurso maior e mais difícil, o `infoof`, operador que devolveria informação de reflexão sobre um elemento da linguagem. O `nameof` só devolveria o nome. As notas dizem que muita gente que pede o `infoof` quer, de fato, só o nome, por exemplo para o parâmetro de uma exceção de argumento nulo [@ldm-2013-10-07].
 
@@ -80,7 +80,7 @@ O mesmo documento resume o que cada versão ensinou: as v1 e v2 tinham o problem
 
 ### Outros caminhos
 
-Nem toda ideia segue o caminho do `nameof`. Nas mesmas notas de 7 de outubro de 2013, as funções locais receberam o resultado de cenários insuficientes (*not enough scenarios*), e a conclusão foi não adicionar nem funções locais nem inferência de tipo para expressões lambda [@ldm-2013-10-07]. O histórico de versões lista as funções locais no C# 7.0 [@csharplang-versoes]. O capítulo 11 trata dessa versão.
+Nem toda ideia segue o caminho do `nameof`. Nas mesmas notas de 7 de outubro de 2013, as funções locais receberam o resultado de cenários insuficientes (*not enough scenarios*), e a conclusão foi não adicionar nem funções locais nem inferência de tipo para expressões lambda [@ldm-2013-10-07]. O histórico de versões lista as funções locais no C# 7.0 [@csharplang-versoes]. O capítulo [-@sec-csharp-7] trata dessa versão.
 
 Há também o caminho do corte. Nas notas de 7 de maio de 2014, a LDT cortou os parâmetros de campo em construtores primários, porque, com o novo escopo de inicialização, a maior parte da motivação sumira [@ldm-2014-05-07]. O histórico de versões lista os construtores primários (*primary constructors*) no C# 12 [@csharplang-versoes]. A nota de 2014 e a entrada do C# 12 são documentos diferentes, e as fontes do capítulo não dizem se o desenho é o mesmo.
 
