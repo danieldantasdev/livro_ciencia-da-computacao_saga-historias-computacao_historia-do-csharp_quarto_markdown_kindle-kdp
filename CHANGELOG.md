@@ -28,6 +28,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- Os links do PDF (sumário, referências, citações e endereços) saem na cor roxa (tarefa #260).
 - Os marcadores do PDF mostram o título inteiro: três exemplos perdiam o número da tabela ou da figura (tarefa #259).
 - Toda menção a capítulo e a apêndice usa a referência automática, que vira link, e uma conferência reprova número digitado (tarefa #252).
 - No EPUB, as figuras ocupam a largura toda da tela, para a letra ser legível no celular (tarefa #244).
