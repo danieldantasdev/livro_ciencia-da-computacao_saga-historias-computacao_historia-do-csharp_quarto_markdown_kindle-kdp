@@ -8,6 +8,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Adicionado
 
+- Plano de lançamento (`documentacoes/plano-de-lancamento.md`): o que falta fazer antes, no dia e depois da publicação (tarefa #270).
 - Tocar numa citação leva à entrada dela na lista de referências, no EPUB e no PDF (tarefa #254).
 - Contatos do autor na página "Sobre o autor" (tarefa #251).
 - Dois diagramas: o mapa do fluxo de ponta a ponta e a verificação semanal de links (tarefa #241).
