@@ -36,7 +36,7 @@ A postagem de Bruce D. Kyle, da Microsoft, diz que o anúncio saiu em uma postag
 - o código com muitos *callbacks* é difícil de ler, e o objetivo é que o código assíncrono seja tão simples de escrever e manter quanto o síncrono [@csharpfaq-async; @kyle-async-ctp];
 - `await` marca as chamadas assíncronas, `async` aparece na assinatura do método, os métodos devolvem `Task` ou `Task<TResult>`, e o compilador faz o trabalho pesado [@csharpfaq-async].
 
-Uma postagem cuja página não traz o autor, e que o endereço indica ser do blog de Lucian Wischik, lista as limitações da visão prévia: o CTP tinha cerca de metade do suporte de linguagem, sem suporte oficial, para uso por conta e risco de quem o instalasse; faltavam depurador e *IntelliSense* (completamento de código), era preciso usar o tipo `TaskEx` em toda parte, e o código teria de mudar na versão final [@lucian-async-ctp-refresh].
+Uma postagem cuja página não traz o autor, e que o endereço indica ser do blog de Lucian Wischik, lista as limitações da visão prévia: o CTP tinha cerca de metade do suporte de linguagem, sem suporte oficial, para uso por conta e risco de quem o instalasse; faltavam depurador e IntelliSense (completamento de código), era preciso usar o tipo `TaskEx` em toda parte, e o código teria de mudar na versão final [@lucian-async-ctp-refresh].
 
 A mesma postagem diz também que a versão final viria na versão seguinte do Visual Studio e que o F# já trazia o recurso no Visual Studio 2010 [@lucian-async-ctp-refresh]. A versão final da linguagem foi o C# 5.0, de agosto de 2012 [@msl-historia-csharp].
 

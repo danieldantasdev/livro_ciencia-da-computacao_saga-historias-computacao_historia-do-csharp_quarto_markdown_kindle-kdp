@@ -27,6 +27,9 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 **árvore sintática**
 :   Representação em árvore do texto do código, produzida pela fase de análise do compilador; no Roslyn guarda todo o texto e não muda depois de criada. Em inglês, *syntax tree*; o tipo é `SyntaxTree`
 
+**_assembly_ (unidade compilada)**
+:   Arquivo que resulta da compilação de um projeto .NET e que outros projetos referenciam
+
 **_async streams_ (fluxos assíncronos)**
 :   Sequências produzidas e consumidas de forma assíncrona, com `IAsyncEnumerable<T>`, `await foreach` e `yield return` em método `async`, do C# 8.0
 
@@ -50,6 +53,9 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 
 **classe parcial**
 :   Classe declarada com `partial`, cuja definição se divide em dois ou mais arquivos e se junta na compilação
+
+**CLI (_Common Language Infrastructure_, infraestrutura comum de linguagens)**
+:   Especificação do formato dos programas compilados e do ambiente que os executa, padronizada pelo ECMA-335. O comando `dotnet` não leva a sigla: é a interface de linha de comando
 
 **CLR (_Common Language Runtime_, ambiente de execução comum de linguagens)**
 :   Ambiente de execução do .NET. Este livro não detalha o CLR, que fica para o volume [a verificar]
@@ -129,6 +135,9 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 **_generics_ (genéricos)**
 :   Parâmetros de tipo em classes, métodos e interfaces (`List<T>`)
 
+**_heap_ (área de memória dinâmica)**
+:   Área de memória em que os objetos são alocados
+
 **hierarquia fechada**
 :   Classe com o modificador `closed`, que só se deriva no *assembly* que a declara, do C# 15
 
@@ -143,6 +152,9 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 
 **instrução `switch`**
 :   Instrução com `switch` e cláusulas `case`, desde o C# 1.0
+
+**interpolação de cadeias de caracteres**
+:   Sintaxe `$"..."` do C# 6.0, que põe o valor de expressões dentro de uma cadeia de caracteres
 
 **ISO/IEC 23270**
 :   Padrão ISO para a linguagem C#. Grafia `ISO/IEC 23270`
@@ -255,11 +267,8 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 **tipo anônimo**
 :   Tipo sem nome escrito no código, criado pelo compilador a partir de `new { ... }`, com propriedades somente de leitura
 
-**tipo anulável**
-:   Tipo de valor que aceita `null` (`int?`), do C# 2.0. Distinto dos tipos de referência anuláveis
-
 **tipo de valor anulável**
-:   Tipo `T?` sobre um tipo de valor (`int?`), instância do *struct* genérico `System.Nullable<T>`. Não confundir com tipo de referência anulável (C# 8.0)
+:   Tipo `T?` sobre um tipo de valor (`int?`), do C# 2.0, instância do *struct* genérico `System.Nullable<T>`. Não confundir com tipo de referência anulável (C# 8.0)
 
 **_top-level statements_ (instruções de nível superior)**
 :   Programa sem classe `Main` explícita, do C# 9
@@ -291,10 +300,13 @@ Reunir os termos do livro, com a grafia adotada. Os termos estão em ordem alfab
 **versão pontual**
 :   Versão intermediária da linguagem, como o C# 7.1, 7.2 e 7.3, lançadas entre duas versões principais
 
+**vetor (_array_)**
+:   Sequência de elementos do mesmo tipo e de tamanho fixo (`int[]`)
+
 **Visual J++**
 :   A ferramenta de desenvolvimento Java da Microsoft, da qual Hejlsberg foi arquiteto. Grafia `Visual J++`
 
 ## Resumo
 
-- São 96 termos, na grafia que o livro adotou.
+- São 100 termos, na grafia que o livro adotou.
 - O livro usa cada termo com a grafia indicada no verbete.

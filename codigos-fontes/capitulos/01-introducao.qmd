@@ -107,7 +107,7 @@ A @tbl-linha-tempo reúne as versões da linguagem em uma só tabela. É o mapa 
 | --- | --- | --- | --- |
 | C# 1.0 | jan. 2002 | Visual Studio .NET 2002 | classes, *structs* (estruturas), interfaces, eventos, propriedades, delegados |
 | C# 1.2 | abr. 2003 | Visual Studio .NET 2003 | pequenos ajustes (como o `foreach` chamar `Dispose`) |
-| C# 2.0 | nov. 2005 | Visual Studio 2005 | genéricos, iteradores, tipos anuláveis, métodos anônimos |
+| C# 2.0 | nov. 2005 | Visual Studio 2005 | genéricos, iteradores, tipos de valor anuláveis, métodos anônimos |
 | C# 3.0 | nov. 2007 | Visual Studio 2008 | LINQ, expressões lambda, métodos de extensão |
 | C# 4.0 | abr. 2010 | Visual Studio 2010 | `dynamic`, argumentos nomeados e opcionais, variância |
 | C# 5.0 | ago. 2012 | Visual Studio 2012 | `async`/`await` |
@@ -169,7 +169,7 @@ A ordem é cronológica na maior parte do caminho. Duas exceções são delibera
 
 **Termos em inglês.** Na primeira vez que um termo técnico em inglês aparece, ele vem em *itálico*, seguido da tradução ou de uma explicação entre parênteses. Depois disso, usamos a tradução quando ela é de uso corrente, ou a sigla quando ela é o nome consagrado (LINQ, de *Language-Integrated Query*, consulta integrada à linguagem; LDM, vista acima). Em código, a grafia é sempre a original (`async`, `await`, `record`). A linguagem se escreve `C#`, e o nome de pasta e de arquivo usa `csharp`. Os termos e a grafia adotada estão no glossário.
 
-**Código.** Só entra código que foi executado. Cada exemplo indica a versão do SDK e da linguagem com que foi testado, e o código completo fica em `codigos-fontes/codigo/`, organizado por capítulo.
+**Código.** Só entra código que foi executado. Os exemplos em C# foram executados com o SDK do .NET 10, e cada capítulo diz a versão da linguagem quando ela importa para o exemplo. O código completo fica em `codigos-fontes/codigo/`, organizado por capítulo.
 
 **Fatos e interpretações.** Quando contamos o que aconteceu, citamos a fonte. Quando interpretamos, por exemplo ao explicar por que uma decisão foi tomada, dizemos que é interpretação. Intenções que nenhuma fonte documenta não são atribuídas a ninguém, e sobre pessoas só registramos o que é público e relevante para a história.
 

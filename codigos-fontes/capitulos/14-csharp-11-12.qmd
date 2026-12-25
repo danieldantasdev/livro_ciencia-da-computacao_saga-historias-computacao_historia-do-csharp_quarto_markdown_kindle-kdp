@@ -251,19 +251,19 @@ Na classe, `numero` e `titular` não viram propriedades automaticamente: as prop
 
 A postagem de lançamento do C# 12 lembra que, antes dele, criar coleções exigia uma sintaxe diferente para cada caso: uma para `int[]`, outra para `List<int>`, outra para `Span<int>` [@dollard-2023-csharp-12]. As expressões de coleção são uma sintaxe única, com colchetes, e o compilador gera código rápido para elas [@dollard-2023-csharp-12].
 
-O elemento de espalhamento (*spread element*), escrito com `..` antes da expressão, inclui na coleção os elementos de outras coleções [@msl-historia-csharp]. No programa, `[.. primeiros, .. ultimos, 7]` junta dois vetores e mais um valor. Em novembro de 2023, a postagem dizia que o time considerava, para uma versão futura, estender as expressões de coleção a dicionários e ao uso de `var` [@dollard-2023-csharp-12].
+O elemento de espalhamento (*spread element*), escrito com `..` antes da expressão, inclui na coleção os elementos de outras coleções [@msl-historia-csharp]. No programa, `[.. primeiros, .. ultimos, 7]` junta dois vetores e mais um valor. Em novembro de 2023, a postagem dizia que a equipe considerava, para uma versão futura, estender as expressões de coleção a dicionários e ao uso de `var` [@dollard-2023-csharp-12].
 
 ### As discussões que levaram aos construtores primários
 
 A nota de 4 de maio de 2020 registra o retorno de uma revisão de design feita em 29 de abril. O retorno foi negativo quanto a fazer os parâmetros de um construtor primário diferentes dos parâmetros dos registros posicionais [@ldm-2020-05-04]. A proposta da reunião era que o parâmetro ficasse capturado no escopo da classe, enquanto o registro geraria propriedades públicas, e isso criaria uma divergência grande de significado [@ldm-2020-05-04].
 
-A nota traz duas saídas para unificar os dois casos: tratar o construtor primário como um espaço de sintaxe que aceita também declarações de membros, ou gerar sempre propriedades públicas. O time não chegou a uma conclusão, mas tinha a impressão de que gerar sempre as propriedades era o preferido [@ldm-2020-05-04]. A nota usa o `data class` do capítulo [-@sec-csharp-9-10] num de seus exemplos [@ldm-2020-05-04].
+A nota traz duas saídas para unificar os dois casos: tratar o construtor primário como um espaço de sintaxe que aceita também declarações de membros, ou gerar sempre propriedades públicas. A equipe não chegou a uma conclusão, mas tinha a impressão de que gerar sempre as propriedades era o preferido [@ldm-2020-05-04]. A nota usa o `data class` do capítulo [-@sec-csharp-9-10] num de seus exemplos [@ldm-2020-05-04].
 
-A nota de 22 de fevereiro de 2023 revisa a especificação que seria lançada em prévia, com poucos comentários. O time viu espaço para trabalhos futuros, como corpos de construtor primário e a geração de propriedades públicas, e disse que nenhum deles era impedido pelo estado da proposta [@ldm-2023-02-22]. A conclusão foi seguir com a prévia [@ldm-2023-02-22].
+A nota de 22 de fevereiro de 2023 revisa a especificação que seria lançada em prévia, com poucos comentários. A equipe viu espaço para trabalhos futuros, como corpos de construtor primário e a geração de propriedades públicas, e disse que nenhum deles era impedido pelo estado da proposta [@ldm-2023-02-22]. A conclusão foi seguir com a prévia [@ldm-2023-02-22].
 
-A leitura do livro é que o C# 12 lançou a proposta que a revisão de 2020 criticou: parâmetros no escopo do tipo e propriedades públicas só nos registros [@dollard-2023-csharp-12]. Segundo a nota de 2020, o time tinha a impressão de que gerar sempre as propriedades era o preferido [@ldm-2020-05-04], e as fontes do capítulo não explicam por que o time mudou.
+A leitura do livro é que o C# 12 lançou a proposta que a revisão de 2020 criticou: parâmetros no escopo do tipo e propriedades públicas só nos registros [@dollard-2023-csharp-12]. Segundo a nota de 2020, a equipe tinha a impressão de que gerar sempre as propriedades era o preferido [@ldm-2020-05-04], e as fontes do capítulo não explicam por que a equipe mudou.
 
-Em novembro de 2023, a postagem de lançamento dizia que o time considerava deixar marcar o parâmetro como `readonly` e indicar que uma propriedade pública seja criada [@dollard-2023-csharp-12]. A leitura do livro é que a discussão seguia aberta.
+Em novembro de 2023, a postagem de lançamento dizia que a equipe considerava deixar marcar o parâmetro como `readonly` e indicar que uma propriedade pública seja criada [@dollard-2023-csharp-12]. A leitura do livro é que a discussão seguia aberta.
 
 ### Dois pontos de setembro de 2023
 

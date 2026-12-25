@@ -43,7 +43,7 @@ Segundo Torgersen, devolver mais de um valor era ruim nas opções antigas: os p
 
 O C# 7.0 acrescenta tipos de tupla e literais de tupla. Os elementos têm os nomes padrão `Item1`, `Item2` e assim por diante, e se pode dar nomes melhores. As tuplas são tipos de valor, os elementos são campos públicos e mutáveis, e a igualdade é por valor [@torgersen-2017-csharp7].
 
-A implementação usa uma família de tipos genéricos chamada `ValueTuple<...>`. Se o *framework* (arcabouço) de destino não os traz, a postagem manda instalar o pacote `System.ValueTuple` pelo NuGet (gerenciador de pacotes do .NET) [@torgersen-2017-csharp7].
+A implementação usa uma família de tipos genéricos chamada `ValueTuple<...>`. Se a plataforma de destino não os traz, a postagem manda instalar o pacote `System.ValueTuple` pelo NuGet (gerenciador de pacotes do .NET) [@torgersen-2017-csharp7].
 
 A Learn dá o uso mais comum das tuplas como tipo de retorno de método, no lugar de parâmetros `out`, e recomenda, em interfaces de programação (API, *application programming interface*) públicas, considerar uma classe ou uma estrutura [@msl-tuplas].
 
@@ -71,7 +71,7 @@ Duas construções existentes ganharam padrões: a expressão `is`, que passa a 
 
 A postagem lista o que muda na instrução `switch`: a ordem das cláusulas passa a importar, porque vale a primeira que casar; a cláusula `default` é sempre avaliada por último; e a cláusula `null` no fim não é inalcançável, porque o padrão de tipo não casa com `null` [@torgersen-2017-csharp7].
 
-Em dezembro de 2026, a Learn lista muitos outros padrões, entre eles os relacionais, os de propriedade, os de lista e os combinadores `and`, `or` e `not`, e diz que a correspondência vale na expressão `is`, na instrução `switch` e na expressão `switch` [@msl-padroes]. A página não diz em que versão cada padrão surgiu, e o livro não detalha esses padrões. A página de histórico lista, no C# 7.1, a correspondência de padrões em parâmetros de tipo genéricos [@msl-historia-csharp].
+Em dezembro de 2026, a Learn lista muitos outros padrões, entre eles os relacionais, os de propriedade, os de lista e os combinadores `and`, `or` e `not`, e diz que a correspondência vale na expressão `is`, na instrução `switch` e na expressão `switch` [@msl-padroes]. A página não diz em que versão cada padrão surgiu, e o livro não detalha esses padrões. A página de histórico lista, no C# 7.1, a correspondência de padrões em parâmetros de tipo genéricos e, no C# 8.0, a expressão `switch` [@msl-historia-csharp]. Ela é a forma que devolve um valor: cada braço traz um padrão, a seta `=>` e o resultado, e a expressão é exaustiva quando os braços cobrem todos os valores possíveis.
 
 ### `ref` locais e `ref` de retorno
 
@@ -223,7 +223,7 @@ O programa compila no modo de linguagem do C# 7.0. No modo do C# 6.0, o compilad
 
 A página de histórico lista, no C# 7.2, o `ref struct`: um tipo de estrutura que acessa a memória gerenciada diretamente e precisa estar sempre na pilha [@msl-historia-csharp].
 
-Segundo a Learn, o .NET tem tipos interligados que representam uma região contígua e tipada de memória, pensados para algoritmos que evitam copiar memória ou alocar no *heap* (área de memória gerenciada) além do necessário. Criar um trecho de memória (`Span<T>`) não duplica o *buffer* (área de memória): só se atualizam a referência e os deslocamentos, que formam a visão da memória [@msl-memoria-spans].
+Segundo a Learn, o .NET tem tipos interligados que representam uma região contígua e tipada de memória, pensados para algoritmos que evitam copiar memória ou alocar no *heap* (área de memória dinâmica) além do necessário. Criar um trecho de memória (`Span<T>`) não duplica o *buffer* (área de memória): só se atualizam a referência e os deslocamentos, que formam a visão da memória [@msl-memoria-spans].
 
 O `Span<T>` pode ser apoiado por um vetor, por uma área de memória alocada com `stackalloc` ou por um ponteiro para memória não gerenciada. Como precisa ficar na pilha, tem restrições: um campo de classe não pode ser do tipo `Span<T>`, e um `Span<T>` não pode ser usado em operações assíncronas [@msl-memoria-spans]. O `ReadOnlySpan<T>` é a versão imutável, e o `Memory<T>` é o tipo que pode ficar no *heap*, sem as restrições do `Span<T>` [@msl-memoria-spans]. A postagem de Rich Lander de 30 de maio de 2018, que anunciou o .NET Core 2.1, diz que o .NET Core 2.1 acrescentou o `Span<T>`, um tipo primitivo novo que opera sobre dados sem alocações [@lander-2018-dotnet-core-2-1]. Nenhuma fonte do capítulo diz em que versões de outras implementações do .NET ele chegou.
 
@@ -338,7 +338,7 @@ Resposta: o método `Dobrar` alterou os elementos do `Span<int>` `meio`, e os me
 2. Cite três recursos da versão 7.0 listados na página de histórico.
 3. Que novidade o C# 7.1 trouxe para escolher a versão da linguagem?
 4. Cite duas das opções antigas para devolver mais de um valor que Torgersen considerava ruins.
-5. Como as tuplas são implementadas, e o que fazer se o *framework* de destino não traz os tipos necessários?
+5. Como as tuplas são implementadas, e o que fazer se a plataforma de destino não traz os tipos necessários?
 6. Por que a desconstrução usa parâmetros `out` no método `Deconstruct`?
 7. Que dois padrões, além do padrão de constante, a postagem dá como exemplos do C# 7.0, e em quais duas construções eles passaram a valer?
 8. Para que serve a função local no caso do iterador que confere argumentos?
@@ -351,7 +351,7 @@ Resposta: o método `Dobrar` alterou os elementos do `Span<int>` `meio`, e os me
 2. Por exemplo: variáveis `out`, tuplas e desconstrução, correspondência de padrões, funções locais e `ref` locais [@msl-historia-csharp].
 3. Um elemento de configuração para escolher a versão da linguagem [@msl-historia-csharp].
 4. Por exemplo: os parâmetros `out` e o `System.Tuple<...>`, que é verboso e exige a alocação de um objeto [@torgersen-2017-csharp7].
-5. Com uma família de tipos genéricos chamada `ValueTuple<...>`; se o *framework* não os traz, instala-se o pacote `System.ValueTuple` pelo NuGet [@torgersen-2017-csharp7].
+5. Com uma família de tipos genéricos chamada `ValueTuple<...>`; se a plataforma de destino não os traz, instala-se o pacote `System.ValueTuple` pelo NuGet [@torgersen-2017-csharp7].
 6. Para permitir várias sobrecargas com números diferentes de valores [@torgersen-2017-csharp7].
 7. O padrão de tipo (`T x`) e o padrão `var`, na expressão `is` e nas cláusulas `case` da instrução `switch` [@torgersen-2017-csharp7].
 8. O iterador só começa a rodar em `MoveNext`; o método envoltório confere os argumentos na hora da chamada, e a função local guarda o auxiliar, sem deixá-lo disponível por engano para outros membros [@torgersen-2017-csharp7].

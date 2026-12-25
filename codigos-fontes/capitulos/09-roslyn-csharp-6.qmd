@@ -50,7 +50,7 @@ Pelo SDK também se criam analisadores e correções de código, que entendem a 
 
 O tutorial de sintaxe diz que as árvores sintáticas guardam todo o texto do arquivo, ou seja, são de fidelidade total: escrever a árvore de volta em texto reproduz o texto original. Diz também que são imutáveis. Os blocos de construção são quatro tipos: `SyntaxTree`, `SyntaxNode`, `SyntaxToken` e `SyntaxTrivia` [@msl-roslyn-sintaxe].
 
-O tutorial de semântica diz que a árvore dá a estrutura do código, e o significado vem do modelo semântico. A classe `Compilation` (no exemplo, `CSharpCompilation`) representa um projeto como o compilador o vê, com os arquivos de código, as referências a *assemblies* (montagens) e as opções. No tutorial, a lista de *namespaces* mostra só os dos *assemblies* referenciados. Associar nomes e expressões a símbolos se chama ligação (*binding*), e o `SemanticModel` responde por ela, com métodos como `GetSymbolInfo` e `GetTypeInfo` [@msl-roslyn-semantica].
+O tutorial de semântica diz que a árvore dá a estrutura do código, e o significado vem do modelo semântico. A classe `Compilation` (no exemplo, `CSharpCompilation`) representa um projeto como o compilador o vê, com os arquivos de código, as referências a *assemblies* (unidades compiladas) e as opções. No tutorial, a lista de *namespaces* mostra só os dos *assemblies* referenciados. Associar nomes e expressões a símbolos se chama ligação (*binding*), e o `SemanticModel` responde por ela, com métodos como `GetSymbolInfo` e `GetTypeInfo` [@msl-roslyn-semantica].
 
 ### Um verificador de `async void`
 
@@ -172,11 +172,11 @@ Modo CSharp5: CS8026
 Modo CSharp6: sem erros
 ```
 
-As três primeiras linhas usam a sintaxe: a raiz, os métodos e o aviso, com o número da linha obtido do próprio nó. O método `AoClicar` não recebe aviso, porque casa com a heurística, e `Correto` devolve `Task`. A quarta linha usa a semântica: o modelo liga a chamada ao método `WriteLine` de `System.Console`, o que só é possível porque a compilação recebeu as referências aos *assemblies* de `object` e de `Console` [@msl-roslyn-semantica]. As duas últimas mostram o próprio Roslyn recusando uma interpolação de cadeias no modo do C# 5.0 e a aceitando no do C# 6.0, tema da próxima seção.
+As três primeiras linhas usam a sintaxe: a raiz, os métodos e o aviso, com o número da linha obtido do próprio nó. O método `AoClicar` não recebe aviso, porque casa com a heurística, e `Correto` devolve `Task`. A quarta linha usa a semântica: o modelo liga a chamada ao método `WriteLine` de `System.Console`, o que só é possível porque a compilação recebeu as referências aos *assemblies* de `object` e de `Console` [@msl-roslyn-semantica]. As duas últimas mostram o próprio Roslyn recusando uma interpolação de cadeias de caracteres no modo do C# 5.0 e a aceitando no do C# 6.0, tema da próxima seção.
 
 ### O C# 6.0
 
-A página de histórico lista os recursos do C# 6.0: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão, o operador de propagação de `null`, a interpolação de cadeias e o `nameof`, além de inicializadores de índice, `await` em blocos `catch` e `finally` e valores padrão para propriedades somente de leitura. Segundo ela, o padrão que une os recursos é eliminar código repetitivo, para o texto ficar mais curto e legível [@msl-historia-csharp].
+A página de histórico lista os recursos do C# 6.0: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão, o operador de propagação de `null`, a interpolação de cadeias de caracteres e o `nameof`, além de inicializadores de índice, `await` em blocos `catch` e `finally` e valores padrão para propriedades somente de leitura. Segundo ela, o padrão que une os recursos é eliminar código repetitivo, para o texto ficar mais curto e legível [@msl-historia-csharp].
 
 Mads Torgersen declarou o objetivo de design em uma postagem de 2014 ou anterior: melhorar cenários simples do dia a dia, sem acrescentar muita bagagem conceitual. A página não traz a data, e os comentários mais antigos são de 20 de novembro de 2014. Ela descreve a visão prévia do Visual Studio 2015 e avisa que alguns desenhos mudaram depois [@csharpfaq-csharp6]. Por isso, para a lista de recursos, o livro usa a página de histórico.
 
@@ -184,7 +184,7 @@ A @tbl-recursos-csharp6 mostra onde cada recurso aparece no programa abaixo e on
 
 | Recurso | No programa | Fonte |
 | --- | --- | --- |
-| Interpolação de cadeias | `$"Olá, {Nome}!"` | [@msl-interpolacao] |
+| Interpolação de cadeias de caracteres | `$"Olá, {Nome}!"` | [@msl-interpolacao] |
 | Operador `?.` | `Apelido?.Length` | [@msl-acesso-membros] |
 | `nameof` | `nameof(parametro)` | [@msl-nameof] |
 | Membro com corpo de expressão | `Saudacao => ...` | [@msl-operador-lambda] |
@@ -326,7 +326,7 @@ Resposta: a página de histórico diz que o C# 6.0 saiu em julho de 2015 e que o
 
 ## Exercícios
 
-1. Reescreva `"Olá, " + Nome + "!"` com interpolação de cadeias e diga o que `Apelido?.Length` devolve quando `Apelido` é `null`.
+1. Reescreva `"Olá, " + Nome + "!"` com interpolação de cadeias de caracteres e diga o que `Apelido?.Length` devolve quando `Apelido` é `null`.
 2. Qual é a missão das APIs do Roslyn, segundo a documentação do SDK?
 3. Cite as quatro fases do compilador que o Roslyn expõe e o que a API expõe em cada uma.
 4. Que duas propriedades o texto atribui às árvores sintáticas, e o que significa a primeira?
@@ -348,4 +348,4 @@ Resposta: a página de histórico diz que o C# 6.0 saiu em julho de 2015 e que o
 7. Por exemplo: o CTP aceitava só um subconjunto de cada linguagem [@somasegar-roslyn-ctp]; a análise semântica estava longe de pronta, e a versão era de qualidade anterior à beta [@lippert-roslyn-preview].
 8. O aviso é "Exemplo.Dispara é async void e não parece tratador de evento"; o `AoClicar` tem dois parâmetros, `object` e um tipo terminado em `EventArgs`, e por isso a heurística o trata como tratador de evento.
 9. O nome de uma variável, tipo ou membro, como constante de cadeia, avaliada na compilação [@msl-nameof].
-10. Por exemplo: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão e interpolação de cadeias [@msl-historia-csharp].
+10. Por exemplo: importações estáticas, filtros de exceção, inicializadores de propriedades automáticas, membros com corpo de expressão e interpolação de cadeias de caracteres [@msl-historia-csharp].

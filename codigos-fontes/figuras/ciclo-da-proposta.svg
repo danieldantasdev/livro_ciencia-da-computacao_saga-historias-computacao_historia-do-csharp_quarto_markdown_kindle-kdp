@@ -6,7 +6,7 @@ text{font-family:"Inter",sans-serif}
 </style>
 </defs>
 <title>O ciclo de uma proposta no csharplang</title>
-<desc>Cinco caixas em sequência, de cima para baixo, ligadas por setas: proposta, uma ideia que vira uma discussão aberta; patrocinada, com uma issue e um modelo de proposta preenchido; triada, aprovada pelo LDM e atribuída a um marco de desenvolvimento; implementada, no Roslyn e em uma versão oficial; e especificada, na especificação ECMA-334, estado final. As setas dizem como cada etapa termina: um membro da LDT decide patrocinar; o LDM aprova; sai em uma versão do C#; a ECMA-334 a incorpora. À direita, a caixa rejeitada, ligada por linhas tracejadas à patrocinada e à triada: o LDM a rejeitou, com o marco Likely Never.</desc>
+<desc>Cinco caixas em sequência, de cima para baixo, ligadas por setas: proposta, uma ideia que vira uma discussão aberta; patrocinada, com uma issue e um modelo de proposta preenchido; triada, aprovada pelo LDM e atribuída a um marco de desenvolvimento; implementada, no Roslyn e em uma versão oficial; e especificada, na especificação ECMA-334, estado final. As setas dizem como cada etapa termina: um membro da LDT decide patrocinar; o LDM aprova; sai em uma versão do C#; o ECMA-334 a incorpora. À direita, a caixa rejeitada, ligada por linhas tracejadas à patrocinada e à triada: o LDM a rejeitou, com o marco Likely Never.</desc>
 <rect width="1000" height="1550" fill="#FFFFFF"/>
 <rect x="40" y="40" width="580" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="5"/>
 <text x="70" y="102" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Proposta</text>
@@ -36,7 +36,7 @@ text{font-family:"Inter",sans-serif}
 <text x="70" y="1150" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">uma versão oficial</text>
 <line x1="120" y1="1194" x2="120" y2="1278" stroke="#5B3BB0" stroke-width="6"/>
 <polygon points="104,1274 136,1274 120,1302" fill="#5B3BB0"/>
-<text x="160" y="1261" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">a ECMA-334 a incorpora</text>
+<text x="160" y="1261" text-anchor="start" font-size="34" font-weight="400" fill="#1F1535">o ECMA-334 a incorpora</text>
 <rect x="40" y="1304" width="580" height="206" rx="12" fill="#FFFFFF" stroke="#5B3BB0" stroke-width="10"/>
 <text x="70" y="1366" text-anchor="start" font-size="34" font-weight="700" fill="#5B3BB0">Especificada</text>
 <text x="70" y="1422" text-anchor="start" font-size="34" font-weight="700" fill="#1F1535">Está na especificação</text>

@@ -14,7 +14,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 | 2 | O mundo antes: C, C++, Java, Delphi e Anders Hejlsberg, Visual J++ e a disputa com a Sun | Parte I | ~30 | 11/01/2027 | 22/01/2027 | v0.2.0 · Parte I |
 | 3 | O projeto COOL, a equipe e as decisões de design iniciais | Parte II | ~25 | 01/02/2027 | 05/02/2027 | v0.3.0 · Parte II |
 | 4 | C# 1.0, o anúncio de 2000 e a padronização ECMA/ISO | Parte II | ~25 | 08/02/2027 | 12/02/2027 | v0.3.0 · Parte II |
-| 5 | C# 2.0: generics, iteradores, tipos anuláveis | Parte III | ~30 | 22/02/2027 | 05/03/2027 | v0.4.0 · Parte III |
+| 5 | C# 2.0: generics, iteradores, tipos de valor anuláveis | Parte III | ~30 | 22/02/2027 | 05/03/2027 | v0.4.0 · Parte III |
 | 6 | C# 3.0: LINQ, expressões lambda, métodos de extensão | Parte III | ~35 | 08/03/2027 | 19/03/2027 | v0.4.0 · Parte III |
 | 7 | C# 4.0: dynamic, argumentos nomeados, variância | Parte III | ~25 | 22/03/2027 | 26/03/2027 | v0.4.0 · Parte III |
 | 8 | C# 5.0: async/await | Parte III | ~30 | 29/03/2027 | 09/04/2027 | v0.4.0 · Parte III |
@@ -103,15 +103,15 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
 
 ## Parte III. A linguagem amadurece (2005–2012)
 
-### Capítulo 5. C# 2.0: generics, iteradores, tipos anuláveis
+### Capítulo 5. C# 2.0: generics, iteradores, tipos de valor anuláveis
 
 - Páginas: ~30. Cronograma: 22/02/2027 a 05/03/2027.
 - Arquivo: `codigos-fontes/capitulos/05-csharp-2.qmd`
 - Objetivos de aprendizagem:
   - Explicar generics (genéricos) em C# e a diferença para templates de C++ e para generics de Java.
-  - Descrever iteradores (`yield`), tipos anuláveis, métodos anônimos e classes parciais, com exemplo mínimo executável de cada.
+  - Descrever iteradores (`yield`), tipos de valor anuláveis, métodos anônimos e classes parciais, com exemplo mínimo executável de cada.
   - Mostrar o que cada recurso tornou possível nas versões seguintes.
-- Fontes a pesquisar: Notas de versão do C# 2.0, especificação do C# 2.0, artigos do time de design, dotnet/csharplang (histórico).
+- Fontes a pesquisar: Notas de versão do C# 2.0, especificação do C# 2.0, artigos da equipe de design, dotnet/csharplang (histórico).
 - Fronteira: Mudanças do CLR para generics ficam no volume [a verificar].
 
 ### Capítulo 6. C# 3.0: LINQ, expressões lambda, métodos de extensão
@@ -233,7 +233,7 @@ Cada capítulo segue a estrutura do repositório: objetivos, conteúdo, exemplos
   - Descrever analisadores, geradores de código-fonte e *code fixes*, com um exemplo simples.
   - Comparar os ambientes mais usados sem tomar partido.
 - Fontes a pesquisar: Documentação do Visual Studio, do VS Code (C# Dev Kit) e do Rider, repositório dotnet/roslyn-analyzers.
-- Fronteira: SDK e CLI do .NET ficam no volume [a verificar].
+- Fronteira: SDK e interface de linha de comando do .NET ficam no volume [a verificar].
 
 ### Capítulo 17. Pessoas e comunidade
 

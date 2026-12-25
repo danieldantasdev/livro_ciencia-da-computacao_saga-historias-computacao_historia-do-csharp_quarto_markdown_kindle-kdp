@@ -63,7 +63,7 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | 13 set. 2005 | O LINQ (*Language-Integrated Query*, consulta integrada à linguagem) é anunciado na PDC, em Los Angeles, com a primeira demonstração pública de Hejlsberg | [-@sec-csharp-3], [-@sec-pessoas-comunidade] e [-@sec-licoes-futuro] | [@ms-2005-pdc-anuncio; @blog-2005-linq-demo] |
 | nov. 2005 | C# 2.0, com o Visual Studio 2005 | [-@sec-csharp-2] | [@msl-historia-csharp] |
 | fev. 2007 | Box e Hejlsberg publicam o artigo "LINQ: .NET Language-Integrated Query" | [-@sec-csharp-3] | [@box-hejlsberg-2007-linq] |
-| out. 2007 | Primeiros comentários na série de Lippert sobre variância | [-@sec-csharp-4] | [@lippert-variancia-1] |
+| 16 out. 2007 | Primeira parte da série de Lippert sobre variância | [-@sec-csharp-4] | [@lippert-2007-variancia-parte-1] |
 | nov. 2007 | C# 3.0, com o Visual Studio 2008 | [-@sec-csharp-3] | [@msl-historia-csharp] |
 | 19 mar. 2009 | Simple-Talk publica a entrevista em que Hejlsberg fala do *COOL* (linguagem orientada a objetos tipo C) | [-@sec-projeto-cool] | [@redgate-2009-hejlsberg] |
 | abr. 2010 | C# 4.0, com o Visual Studio 2010 | [-@sec-csharp-4] | [@msl-historia-csharp] |
