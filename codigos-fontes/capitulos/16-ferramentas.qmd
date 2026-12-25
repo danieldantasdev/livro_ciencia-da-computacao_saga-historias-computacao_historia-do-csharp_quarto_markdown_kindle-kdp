@@ -14,7 +14,7 @@ Ao terminar este capítulo, você será capaz de:
 
 O estado das fontes neste capítulo é o de 18 de dezembro de 2026, salvo onde o texto traz outra data. A página de histórico de versões da Microsoft Learn dá o C# 1.0 como lançado em janeiro de 2002, com o Visual Studio .NET 2002, e o C# 6.0 como lançado em julho de 2015, com o Visual Studio 2015 [@msl-historia-csharp]. A mesma página diz que, junto do C# 6.0, a Microsoft lançou o Roslyn, o compilador como serviço, e que o compilador do C# passou a ser escrito em C# [@msl-historia-csharp]. O capítulo [-@sec-roslyn-csharp-6] conta como o Roslyn chegou até aí.
 
-O que o Roslyn mudou para as ferramentas está na página do SDK (*software development kit*, kit de desenvolvimento de software) da plataforma de compiladores. Ela lista recursos do ambiente de desenvolvimento integrado que dependem do modelo de código que só o compilador constrói, como o IntelliSense (a sugestão de código enquanto se digita), a refatoração, a renomeação inteligente, a busca de todas as referências e a navegação até a definição, e diz que abrir essa caixa-preta para as ferramentas é a missão central das APIs (*application programming interface*, interface de programação) do Roslyn [@msl-roslyn-sdk].
+O que o Roslyn mudou para as ferramentas está na página do SDK (*software development kit*, kit de desenvolvimento de software) da plataforma de compiladores. Ela lista recursos do ambiente de desenvolvimento integrado que dependem do modelo de código que só o compilador constrói, como o IntelliSense (o completamento de código enquanto se digita), a refatoração, a renomeação inteligente, a busca de todas as referências e a navegação até a definição, e diz que abrir essa caixa-preta para as ferramentas é a missão central das APIs (*application programming interface*, interface de programação) do Roslyn [@msl-roslyn-sdk].
 
 Para o Visual Studio, o tutorial de analisadores da Learn descreve a divisão de trabalho assim: a plataforma de compiladores fornece o arcabouço que roda a análise enquanto a pessoa escreve o código, e fornece também os recursos de interface do Visual Studio para corrigi-lo, como os sublinhados no editor, a lista de erros, as sugestões da lâmpada e a prévia das correções [@msl-tutorial-analisador]. A leitura do livro é que essas duas páginas sugerem que parte da inteligência do editor passou a vir do próprio compilador, e que por isso analisadores e geradores são extensões do compilador. As fontes do capítulo não descrevem as ferramentas anteriores ao Roslyn.
 
@@ -399,7 +399,7 @@ As fontes dos três ambientes são do fabricante de cada um, e cada uma descreve
 
 ### O que fica no volume [a verificar]
 
-O SDK do .NET e a CLI (*command-line interface*, interface de linha de comando) `dotnet`, que os exemplos deste capítulo usam para compilar e rodar, ficam para o volume [a verificar]. Neste capítulo, o `dotnet run` aparece só como o comando que roda cada exemplo.
+O SDK do .NET e a interface de linha de comando `dotnet`, que os exemplos deste capítulo usam para compilar e rodar, ficam para o volume [a verificar]. Neste capítulo, o `dotnet run` aparece só como o comando que roda cada exemplo.
 
 ## Exemplos
 
@@ -430,7 +430,7 @@ Resposta: a correção responde a um diagnóstico de um analisador ou do compila
 - Um gerador de código-fonte roda durante a compilação e acrescenta arquivos a ela; a primeira prévia é de 29 de abril de 2020 [@carter-2020-geradores].
 - No estado de 18 de dezembro de 2026, o gerador incremental substitui o gerador da versão 1 [@github-geradores-incrementais].
 - Visual Studio, Visual Studio Code com o C# Dev Kit e Rider têm fabricantes e datas diferentes, e o livro não ordena os três [@msl-visual-studio; @msl-csharp-dev-kit; @jetbrains-2017-rider].
-- O SDK e a CLI do .NET ficam no volume [a verificar].
+- O SDK e a interface de linha de comando do .NET ficam no volume [a verificar].
 
 ## Exercícios
 

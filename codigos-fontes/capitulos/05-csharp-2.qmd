@@ -66,7 +66,7 @@ A propriedade que o programa mostra é a execução adiada. A Learn diz que cham
 
 ### Tipos de valor anuláveis
 
-Um tipo de valor não pode ser `null`. O C# 2.0 resolveu isso com `T?`: segundo a Learn, um tipo de valor anulável representa todos os valores do tipo de valor subjacente mais o valor `null`, e é uma instância do *struct* genérico `System.Nullable<T>`, de modo que `int?` e `Nullable<int>` são intercambiáveis [@msl-anulaveis]. Os dois recursos da versão se encontram aqui: o tipo anulável é construído sobre um tipo genérico.
+Um tipo de valor não pode ser `null`. O C# 2.0 resolveu isso com `T?`: segundo a Learn, um tipo de valor anulável representa todos os valores do tipo de valor subjacente mais o valor `null`, e é uma instância do *struct* genérico `System.Nullable<T>`, de modo que `int?` e `Nullable<int>` são intercambiáveis [@msl-anulaveis]. Os dois recursos da versão se encontram aqui: o tipo de valor anulável é construído sobre um tipo genérico.
 
 A mesma página descreve o que se faz com ele: testar com `HasValue`, obter o valor com `Value`, que lança `InvalidOperationException` quando não há valor, e usar o operador `??` ou `GetValueOrDefault` para escolher um valor padrão. Os operadores comuns passam a ser *operadores elevados* (*lifted operators*): devolvem `null` se um ou os dois operandos forem `null` [@msl-anulaveis]. No programa, `idade + outra`, com `idade` nulo, não tem valor, e `outra + outra` vale 14. Sobre o empacotamento, a página diz que, havendo valor, o empacotamento (*boxing*) coloca o valor do tipo subjacente em um objeto, e, não havendo, o resultado é a referência nula [@msl-anulaveis].
 
@@ -98,7 +98,7 @@ Os fatos da tabela vêm da página de histórico [@msl-historia-csharp]. Duas ob
 
 ### O programa do capítulo
 
-O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 2.0, sem `var`, sem expressões lambda e sem interpolação de texto. O teste automatizado compila os três arquivos no modo de linguagem do C# 2.0 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
+O programa abaixo reúne os cinco recursos. Foi executado com o SDK (*software development kit*, kit de desenvolvimento de software) 10.0.202, com C# 14 e alvo `net10.0`. O programa compila no modo de linguagem do C# 2.0, sem `var`, sem expressões lambda e sem interpolação de cadeias de caracteres. O teste automatizado compila os três arquivos no modo de linguagem do C# 2.0 (`LangVersion` igual a `ISO-2`) e passa, e o mesmo teste confere que uma lambda é recusada nesse modo.
 
 Arquivo `Program.cs`:
 

@@ -104,7 +104,7 @@ Tabelas que saem, por serem redesenhadas por uma figura: `tbl-linha` (cap. 2), `
 
 | Arquivo | Tipo | O que mostra e onde entra | Fontes e tabela |
 | --- | --- | --- | --- |
-| `variancia-onde-vale` | Diagrama de comparação | Três blocos: *arrays* de tipo de referência (covariantes desde o C# 1.0, com verificação em execução), conversão de grupo de métodos para delegado (variância desde o C# 2.0) e interfaces e delegados genéricos (`out` e `in`, só tipos de referência, no C# 4.0), com um eixo de versões. Seção "Variância" | `[@lippert-variancia-2]`, `[@msl-variancia-csharp]`, `[@csharpfaq-variancia]`, `[@msl-variancia-genericos]` |
+| `variancia-onde-vale` | Diagrama de comparação | Três blocos: vetores de tipo de referência (covariantes desde o C# 1.0, com verificação em execução), conversão de grupo de métodos para delegado (variância desde o C# 2.0) e interfaces e delegados genéricos (`out` e `in`, só tipos de referência, no C# 4.0), com um eixo de versões. Seção "Variância" | `[@lippert-variancia-2]`, `[@msl-variancia-csharp]`, `[@csharpfaq-variancia]`, `[@msl-variancia-genericos]` |
 
 **Opcional:** `dynamic-compilacao-e-execucao` (fluxo: o compilador não confere, a resolução fica para a execução, o `dynamic` vira `object`, o erro só aparece em execução; `[@msl-tipo-dynamic]`, `[@msl-tipos-referencia]`). É a ideia mais curta do capítulo.
 

@@ -41,7 +41,6 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | delegado (*delegate*) | Tipo que representa uma referência a um método com uma assinatura. Base dos eventos no C#. Grafia `delegado`, com *delegate* em itálico na primeira ocorrência | ponteiro de função (só como comparação) |
 | evento (*event*) | Membro que permite a uma classe avisar assinantes por meio de um delegado. Grafia `evento` | event |
 | *boxing* e *unboxing* (empacotamento e desempacotamento) | Conversão de um tipo de valor para `object`, que o coloca no *heap*, e a conversão de volta. Capítulo 3 | encaixotamento |
-| tipo anulável | Tipo de valor que aceita `null` (`int?`), do C# 2.0. Distinto dos tipos de referência anuláveis | nullable |
 | *record* (registro) | Tipo com igualdade por valor e sintaxe curta, do C# 9. "registro" no texto, `record` em código | struct de dados (como sinônimo) |
 | *pattern matching* (correspondência de padrões) | Recurso para testar a forma de um valor (`is`, `switch`). "correspondência de padrões" no texto corrido | casamento de padrões |
 | expressão `switch` | Expressão com `switch` e braços `=>` que devolve um valor, do C# 8.0. "expressão `switch`" no texto | switch expression |
@@ -70,7 +69,7 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | restrição (*constraint*) | Condição que o C# exige de um argumento de tipo, escrita com `where` (por exemplo, `where T : IComparable<T>`) | limite |
 | apagamento de tipo (*type erasure*) | Técnica do Java em que o compilador tira os parâmetros de tipo e usa `Object` no bytecode; o C# não faz isso | eliminação de tipo |
 | iterador | Método com `yield return` que produz uma sequência de valores, um de cada vez, e só executa quando alguém a percorre | gerador (outro nome, de outras linguagens) |
-| tipo de valor anulável | Tipo `T?` sobre um tipo de valor (`int?`), instância do *struct* genérico `System.Nullable<T>`. Não confundir com tipo de referência anulável (C# 8.0) | nullable (sem tradução) |
+| tipo de valor anulável | Tipo `T?` sobre um tipo de valor (`int?`), do C# 2.0, instância do *struct* genérico `System.Nullable<T>`. Não confundir com tipo de referência anulável (C# 8.0) | nullable (sem tradução), tipo anulável (para o recurso do C# 2.0) |
 | método anônimo | Bloco escrito com `delegate` e convertido em um delegado, sem nome próprio; as expressões lambda são a forma recomendada a partir do C# 3.0 | função anônima |
 | classe parcial | Classe declarada com `partial`, cuja definição se divide em dois ou mais arquivos e se junta na compilação | classe dividida |
 | expressão de consulta | Consulta escrita na sintaxe de consulta do C# (`from`, `where`, `select`), traduzida pelo compilador em chamadas de métodos | consulta LINQ (como termo geral) |
@@ -99,6 +98,11 @@ Uma palavra para cada ideia. O agente usa estes termos em código, textos, taref
 | corrotina (*coroutine*) | Mecanismo do Kotlin para computações que se suspendem e retomam, usado para programação assíncrona e geradores. Capítulo 18 | coroutine (sem tradução) |
 | união discriminada (TypeScript) | União de tipos do TypeScript em que todos os membros têm uma propriedade comum de tipo literal, o que permite estreitar o tipo. Não é a *union* do C# 15. Capítulo 18 | discriminated union |
 | traço (*trait*) | Conjunto de comportamentos que um tipo do Rust implementa. Capítulo 18 | trait (sem tradução) |
+| interpolação de cadeias de caracteres | Sintaxe `$"..."` do C# 6.0, que põe o valor de expressões dentro de uma cadeia de caracteres | interpolação de texto, interpolação de string |
+| *heap* (área de memória dinâmica) | Área de memória em que os objetos são alocados. *Heap* em itálico, com a tradução na primeira ocorrência | área de memória gerenciada |
+| *assembly* (unidade compilada) | Arquivo que resulta da compilação de um projeto .NET e que outros projetos referenciam. *Assembly* em itálico, com a tradução na primeira ocorrência | montagem (para o *assembly*) |
+| vetor (*array*) | Sequência de elementos do mesmo tipo e de tamanho fixo (`int[]`). "vetor" no texto, *array* em itálico só na primeira ocorrência | *arrays* (depois da primeira ocorrência) |
+| CLI (*Common Language Infrastructure*, infraestrutura comum de linguagens) | Especificação do formato dos programas compilados e do ambiente que os executa, padronizada pelo ECMA-335. Só essa ideia leva a sigla; o comando `dotnet` é "interface de linha de comando" | CLI (para a interface de linha de comando) |
 | fonte consultada | A fonte que o livro abriu e conferiu antes de citar; o texto dá a data da consulta ("consultada em"). A lacuna sai como "Nenhuma fonte do capítulo documenta X." ou "O capítulo não consultou X.". O livro não conta que leu a fonte | fonte lida, fontes lidas, não leu, não lido, não lida, não lidos, não lidas, foi lido em, foi lida em, foram lidos em, foram lidas em |
 | Figura | Imagem do miolo do livro (SVG e PNG, com legenda, fonte e texto alternativo), no estilo do ADR002; pode ser um diagrama, uma linha do tempo ou um gráfico de barras. Grafia: figura | diagrama de arquitetura (esse é o de `documentacoes/diagramas/`) |
 | Faixa da saga | A linha da capa com o nome da saga, entre o bloco de código e o nome do autor; o número do volume fica na linha do autor. Grafia: faixa da saga. | "cabeçalho da capa" |

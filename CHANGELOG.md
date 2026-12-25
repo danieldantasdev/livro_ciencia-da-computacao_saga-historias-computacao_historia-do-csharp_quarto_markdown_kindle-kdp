@@ -33,6 +33,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Corrigido
 
+- Achados da leitura do livro inteiro: a data da primeira parte da série de Lippert é a mesma em todo o livro, as remissões entre capítulos levam ao que o capítulo citado conta, a expressão `switch` é explicada antes de ser usada, e cada termo tem uma só tradução (tarefa #273).
 - Os links do PDF (sumário, referências, citações e endereços) saem na cor roxa (tarefa #260).
 - Os marcadores do PDF mostram o título inteiro: três exemplos perdiam o número da tabela ou da figura (tarefa #259).
 - Toda menção a capítulo e a apêndice usa a referência automática, que vira link, e uma conferência reprova número digitado (tarefa #252).

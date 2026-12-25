@@ -5,7 +5,7 @@
 Ao terminar este capítulo, você será capaz de:
 
 - Dizer quem fez parte da equipe original de design do C# e como essa equipe trabalhava, conforme o próprio Hejlsberg
-- Contar o que se sabe, nas fontes do capítulo, sobre o codinome *COOL* (*C-style Object Oriented Language*, linguagem orientada a objetos de estilo C) e sobre a escolha do nome C#
+- Contar o que se sabe, nas fontes do capítulo, sobre o codinome *COOL* (*C-style Object Oriented Language*, linguagem orientada a objetos tipo C) e sobre a escolha do nome C#
 - Explicar quatro decisões iniciais de design (sistema de tipos unificado, propriedades, eventos e delegados) e o problema que cada uma buscava resolver
 - Separar o que as fontes documentam do que ainda é pergunta em aberto, como a data de início do projeto
 
@@ -31,7 +31,7 @@ Uma ressalva de método: esse é o processo que Hejlsberg descreve em 2003, depo
 
 ### COOL: o codinome e o nome C#
 
-O nome COOL aparece em uma única fonte deste capítulo: uma entrevista de Richard Morris com Hejlsberg, publicada em 2009 na seção "Geek of the Week" do Simple-Talk [@redgate-2009-hejlsberg]. Segundo o que ele diz ali, COOL era o codinome da linguagem e queria dizer *C-style Object Oriented Language* (linguagem orientada a objetos no estilo do C) [@redgate-2009-hejlsberg].
+O nome COOL aparece em uma única fonte deste capítulo: uma entrevista de Richard Morris com Hejlsberg, publicada em 2009 na seção "Geek of the Week" do Simple-Talk [@redgate-2009-hejlsberg]. Segundo o que ele diz ali, COOL era o codinome da linguagem e queria dizer *C-style Object Oriented Language* (linguagem orientada a objetos tipo C) [@redgate-2009-hejlsberg].
 
 A equipe gostou do nome e chegou a considerar mantê-lo no produto final, mas os advogados de marca registrada não aprovaram: nas palavras de Hejlsberg, "the trademark lawyers weren't, um, cool with it" [@redgate-2009-hejlsberg]. Foi então formado um comitê para escolher o nome. Ele queria uma referência à herança do C e chegou a C#. Hejlsberg recorda outros candidatos, entre eles e-C, Safe C, C-square, C-cube, C-prime, C-star e Cesium, e diz estar satisfeito com a escolha final [@redgate-2009-hejlsberg].
 
@@ -70,7 +70,7 @@ Hejlsberg explica, nas entrevistas da Artima, o raciocínio por trás de várias
 
 **Delegados.** Ainda na parte III, Hejlsberg contrasta o Java, em que os eventos exigem interfaces de ouvintes e adaptadores, com o C#, em que basta que as assinaturas sejam compatíveis [@artima-2003-delegados]. Ele afirma que a chamada por um delegado pode ser mais eficiente que o despacho por interface (a escolha, em tempo de execução, de qual método atende à chamada), porque a busca do método virtual é feita uma só vez, na criação do delegado, e que o envio a vários destinos (*multicast*, chamar vários métodos de uma só vez) é uma questão à parte [@artima-2003-delegados]. Para ele, os delegados acrescentam um tipo de expressividade que classes e interfaces não oferecem [@artima-2003-delegados].
 
-O programa abaixo mostra as quatro decisões em poucas linhas. Os quatro recursos já existiam no C# 1.0, mas a sintaxe do programa usa recursos posteriores ao C# 1.0 (instruções de nível superior e interpolação de texto), por isso ele exige um *SDK* (kit de desenvolvimento de software) com suporte a esses recursos. Foi executado com o SDK 10.0.202 (C# 14, alvo `net10.0`). O projeto completo está em `codigos-fontes/codigo/cap03-decisoes-iniciais/`.
+O programa abaixo mostra as quatro decisões em poucas linhas. Os quatro recursos já existiam no C# 1.0, mas a sintaxe do programa usa recursos posteriores ao C# 1.0 (instruções de nível superior e interpolação de cadeias de caracteres), por isso ele exige um *SDK* (kit de desenvolvimento de software) com suporte a esses recursos. Foi executado com o SDK 10.0.202 (C# 14, alvo `net10.0`). O projeto completo está em `codigos-fontes/codigo/cap03-decisoes-iniciais/`.
 
 ```csharp
 int idade = 42;
