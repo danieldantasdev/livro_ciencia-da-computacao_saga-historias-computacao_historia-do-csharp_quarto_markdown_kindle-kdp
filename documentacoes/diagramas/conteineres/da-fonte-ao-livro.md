@@ -4,20 +4,20 @@
 - **Tipo:** contêineres
 - **Assunto:** geração do livro
 - **Descreve:** `codigos-fontes/_quarto.yml`, `codigos-fontes/capitulos/`, `codigos-fontes/apendices/`, `codigos-fontes/figuras/`, `codigos-fontes/codigo/`, `codigos-fontes/referencias.bib`, `codigos-fontes/templates/`, `codigos-fontes/capa/`, `codigos-fontes/scripts/`, `codigos-fontes/index.qmd`, `codigos-fontes/agradecimentos.qmd`, `codigos-fontes/sobre-o-autor.qmd`, `codigos-fontes/referencias.qmd`
-- **Última conferência:** 2026-12-23
+- **Última conferência:** 2026-12-25
 
 ```mermaid
 flowchart TD
     subgraph fonte["codigos-fontes"]
         exemplos["<b>Exemplos de código</b><br/>codigo/<br/>32 pastas: 28 projetos .NET e 4 em outras linguagens (capítulo 18); o EPUB não as inclui"]
-        figuras["<b>Figuras</b><br/>figuras/<br/>32 figuras em SVG e PNG; o gerar-figura.sh exporta o PNG"]
+        figuras["<b>Figuras</b><br/>figuras/<br/>32 figuras em SVG e PNG; o gerar-figura.sh do repositório central exporta o PNG"]
         texto["<b>Texto</b><br/>capitulos/, apendices/ e .qmd da raiz<br/>19 capítulos, 4 apêndices, prefácio, agradecimentos, sobre o autor e referências"]
         refs["<b>Referências</b><br/>referencias.bib<br/>214 entradas, citadas com [@chave]"]
         estilo["<b>Estilo do EPUB</b><br/>templates/epub.css<br/>Roxo da saga em títulos, links e tabelas; figuras centralizadas"]
         filtro["<b>Filtro da referência</b><br/>templates/referencia-inteira.lua<br/>Junta a palavra e o número da referência num link só"]
         capa["<b>Capa</b><br/>capa/<br/>Modelo, fontes, volume-a-verificar/ (dados, bloco de código e capa.jpg) e alternativas/ (prévias das capas alternativas), gerados por gerar-capa.sh (cópia do script do repositório central); a capa vai à parte para o painel da KDP"]
         quarto["<b>Quarto</b><br/>_quarto.yml<br/>Partes, ordem dos capítulos e os formatos EPUB e PDF"]
-        conferencia["<b>Conferência do texto</b><br/>scripts/, em sh<br/>Termos, aspas, fontes, versões, citações, siglas, glossário, apêndices e status do README (a pasta traz também o renderizar-diagramas.sh, de apoio)"]
+        conferencia["<b>Conferência do texto</b><br/>scripts/, em sh<br/>Termos, aspas, fontes, versões, citações, siglas, glossário e status do README; apêndices e referências vêm do repositório central (a pasta traz também o renderizar-diagramas.sh, de apoio)"]
         livro["<b>Livro gerado</b><br/>_book/<br/>O EPUB e o PDF; o EPUB com capa, só para leitura, sai em com-capa/ no comando local e com -com-capa no nome na release"]
     end
 

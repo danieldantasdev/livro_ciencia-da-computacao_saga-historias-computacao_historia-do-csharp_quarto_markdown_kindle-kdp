@@ -6,13 +6,13 @@ Diagramas do miolo, no estilo do [ADR002](../../documentacoes/registros-de-decis
 
 - `nome.svg`: a fonte da figura, com a marca `@@FONTE_SANS@@` no lugar da fonte (ela só entra na exportação); aberto sozinho, cai numa fonte genérica, então só o PNG vai para o livro
 - `nome.png`: o resultado, na mesma largura do SVG (1x) e com fundo branco; é o que os capítulos usam
-- `gerar-figura.sh`: gera o PNG de um SVG
+
+O PNG de um SVG é gerado pelo `gerar-figura.sh` do repositório central, que não é copiado para cá.
 
 ## Gerar uma figura
 
 ```sh
-cd codigos-fontes/figuras
-sh gerar-figura.sh linha-do-tempo-2000-2002
+sh <clone-do-central>/codigos-fontes/testes-de-livro/gerar-figura.sh codigos-fontes/figuras antes-e-depois-em-linhas
 ```
 
 O script embute a Inter (de `../capa/fontes/`) e exporta pelo Quick Look do macOS (`qlmanage` e `sips`).
