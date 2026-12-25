@@ -232,7 +232,7 @@ Resposta: a variável `caros` guarda a consulta, e não o resultado; ela foi ava
 
 Considere a frase "O LINQ foi inspirado na programação funcional". Separe o que as fontes do capítulo sustentam do que elas não sustentam e reescreva a frase de modo que só contenha o que as fontes dizem.
 
-Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp], e a Learn descreve o LINQ como uma API de funções de ordem superior [@msl-linq-visao-geral]. As fontes não dizem que a programação funcional inspirou o desenho do LINQ. A frase reescrita: a Learn descreve o LINQ como uma API de funções de ordem superior e o C# 3.0 como o início de uma linguagem híbrida, mas as fontes do capítulo não dizem que o desenho do LINQ tenha sido inspirado pelas linguagens funcionais.
+Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma linguagem híbrida, orientada a objetos e funcional [@msl-historia-csharp], e a Learn descreve o LINQ como uma API de funções de ordem superior [@msl-linq-visao-geral]. Erik Meijer diz, num texto de 2007, que a ideia de consultar fontes de dados com mônadas e compreensões, introduzida em Haskell, é também a base do LINQ [@meijer-2007-xtech-linq]. Meijer fala em base, e não em inspiração, e nenhuma fonte do capítulo documenta o que Hejlsberg diz das influências. A frase reescrita: segundo Meijer, a base do LINQ é o uso de mônadas e compreensões, introduzido antes em Haskell, uma linguagem funcional.
 
 ## Resumo
 
@@ -241,7 +241,7 @@ Resposta: a página de histórico diz que o C# 3.0 começou a preparar uma lingu
 - O LINQ se apoia em recursos de uso geral: inferência de tipo, inicializadores, tipos anônimos, métodos de extensão, expressões lambda e árvores de expressão [@box-hejlsberg-2007-linq; @msl-recursos-linq].
 - A expressão de consulta é traduzida de forma mecânica em chamadas de métodos, e as duas sintaxes descrevem a mesma consulta [@box-hejlsberg-2007-linq; @msl-consulta-basico].
 - A consulta só é avaliada quando se percorre o resultado; a mesma expressão lambda pode virar delegado, em LINQ sobre objetos, ou árvore de expressão, em LINQ sobre bancos de dados [@box-hejlsberg-2007-linq; @msl-lambdas].
-- As fontes do capítulo não dizem que o LINQ tenha sido inspirado pela programação funcional; a conclusão de que o LINQ não elimina o SQL é leitura do livro, e não afirmação das fontes.
+- Segundo Erik Meijer, a base do LINQ é uma ideia introduzida antes na linguagem funcional Haskell [@meijer-2007-xtech-linq], e nenhuma fonte do capítulo documenta o que Hejlsberg diz das influências; a conclusão de que o LINQ não elimina o SQL é leitura do livro, e não afirmação das fontes.
 
 ## Exercícios
 

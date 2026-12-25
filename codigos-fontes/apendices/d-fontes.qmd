@@ -40,7 +40,7 @@ A @tbl-apx-d2 mostra, por capítulo, quantas entradas diferentes ele cita e quai
 | [-@sec-mundo-antes] | 13 | Padrões, comunicados e arquivos históricos; Microsoft Learn |
 | [-@sec-projeto-cool] | 8 | Entrevistas e artigos de Hejlsberg e da equipe original; Microsoft Learn |
 | [-@sec-csharp-1] | 14 | Microsoft Learn; Padrões, comunicados e arquivos históricos |
-| [-@sec-csharp-2] | 14 | Microsoft Learn; Entrevistas e artigos de Hejlsberg e da equipe original |
+| [-@sec-csharp-2] | 15 | Microsoft Learn; Entrevistas e artigos de Hejlsberg e da equipe original |
 | [-@sec-csharp-3] | 19 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | [-@sec-csharp-4] | 16 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | [-@sec-csharp-5] | 16 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
@@ -49,10 +49,10 @@ A @tbl-apx-d2 mostra, por capítulo, quantas entradas diferentes ele cita e quai
 | [-@sec-csharp-7] | 13 | Microsoft Learn; Repositórios do GitHub e notas de design |
 | [-@sec-csharp-8] | 11 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 | [-@sec-csharp-9-10] | 9 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
-| [-@sec-csharp-11-12] | 14 | Postagens de blog da equipe da linguagem e do .NET; Repositórios do GitHub e notas de design |
+| [-@sec-csharp-11-12] | 16 | Postagens de blog da equipe da linguagem e do .NET; Repositórios do GitHub e notas de design |
 | [-@sec-csharp-13-14-15] | 14 | Repositórios do GitHub e notas de design; Microsoft Learn |
 | [-@sec-ferramentas] | 16 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
-| [-@sec-pessoas-comunidade] | 22 | Postagens de blog da equipe da linguagem e do .NET; Artigos e entrevistas de terceiros |
+| [-@sec-pessoas-comunidade] | 23 | Postagens de blog da equipe da linguagem e do .NET; Artigos e entrevistas de terceiros |
 | [-@sec-comparacoes] | 26 | Documentação das outras linguagens; Microsoft Learn |
 | [-@sec-licoes-futuro] | 24 | Microsoft Learn; Postagens de blog da equipe da linguagem e do .NET |
 

@@ -26,7 +26,7 @@ Detalhe nos capítulos [-@sec-csharp-2] a [-@sec-roslyn-csharp-6].
 
 | Versão | Lançamento e plataforma | Recursos tratados | Fonte |
 | --- | --- | --- | --- |
-| 2.0 | nov. 2005, com o Visual Studio 2005 | genéricos, classes parciais, métodos anônimos, tipos de valor anuláveis, iteradores, covariância e contravariância | [@msl-historia-csharp] |
+| 2.0 | nov. 2005, com o Visual Studio 2005 | genéricos, classes parciais, métodos anônimos, tipos de valor anuláveis, iteradores; covariância e contravariância, só como menção | [@msl-historia-csharp] |
 | 3.0 | nov. 2007, com o Visual Studio 2008 e o .NET Framework 3.5 | expressão de consulta (LINQ, *Language-Integrated Query*, consulta integrada à linguagem), expressões lambda, métodos de extensão e outros recursos de uso geral em que o LINQ se apoia | [@msl-historia-csharp] |
 | 4.0 | abr. 2010, com o Visual Studio 2010 | ligação dinâmica (`dynamic`), argumentos nomeados e opcionais, variância genérica e tipos de interoperabilidade embutidos | [@msl-historia-csharp] |
 | 5.0 | ago. 2012, com o Visual Studio 2012 | `async` e `await` | [@msl-historia-csharp] |

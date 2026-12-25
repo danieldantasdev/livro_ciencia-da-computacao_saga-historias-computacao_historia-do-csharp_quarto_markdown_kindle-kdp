@@ -60,7 +60,7 @@ O estado -1 indica execução, ou antes da primeira chamada; zero ou mais indica
 
 A divisão de trabalho, para o autor, é esta: o compilador reescreve o fluxo de controle comum, e as bibliotecas fornecem uma representação universal para qualquer operação assíncrona [@toub-2023-async].
 
-Na seção sobre o `SynchronizationContext` e o `ConfigureAwait`, Toub explica que o `await`, por padrão, consulta o `SynchronizationContext` em uso e também o `TaskScheduler`, e que o `ConfigureAwait(false)` faz o `await` deixar de consultar o `SynchronizationContext` e o `TaskScheduler` [@toub-2023-async]. Em outubro de 2011, Torgersen descreveu na *MSDN Magazine* (*Microsoft Developer Network*) o recurso como uma forma de escrever código sequencial descontínuo, e disse que os métodos assíncronos não agendam *threads* novas, e sim multiplexam as que já existem [@torgersen-2011-pause-play-await]. O capítulo não consultou os artigos de época de Lucian Wischik sobre o design.
+Na seção sobre o `SynchronizationContext` e o `ConfigureAwait`, Toub explica que o `await`, por padrão, consulta o `SynchronizationContext` em uso e também o `TaskScheduler`, e que o `ConfigureAwait(false)` faz o `await` deixar de consultar o `SynchronizationContext` e o `TaskScheduler` [@toub-2023-async]. Em outubro de 2011, Torgersen descreveu na *MSDN Magazine* (*Microsoft Developer Network*) o recurso como uma forma de escrever código sequencial descontínuo, e disse que os métodos assíncronos não agendam linhas de execução novas, e sim multiplexam as que já existem [@torgersen-2011-pause-play-await]. O capítulo não consultou os artigos de época de Lucian Wischik sobre o design.
 
 ### Erros comuns de uso
 

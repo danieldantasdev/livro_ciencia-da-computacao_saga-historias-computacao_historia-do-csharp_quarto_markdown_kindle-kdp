@@ -16,6 +16,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- O livro liga os capítulos que tratam do mesmo assunto (genéricos, operadores em interfaces e construtores primários), o apêndice A ganha os marcos da Ecma e da ISO, o capítulo 17 diz quando cada fonte dá o cargo de uma pessoa, porque o do blog do .NET vem do perfil atual do autor, e o capítulo 6 diz o que Erik Meijer escreveu sobre a base do LINQ (tarefa #276).
 - A geração das figuras e as conferências dos apêndices e das referências cruzadas passam a usar os scripts do repositório central, no lugar das cópias do livro (tarefa #272).
 - O livro passa à saga Histórias das Linguagens de Programação, com o número do volume por definir ("[a verificar]"), e as remissões ao livro do .NET citam o volume dele, também por definir (tarefa #267).
 - Os Agradecimentos ficam mais completos e ligam aos capítulos que contam o que se agradece (tarefa #265).
