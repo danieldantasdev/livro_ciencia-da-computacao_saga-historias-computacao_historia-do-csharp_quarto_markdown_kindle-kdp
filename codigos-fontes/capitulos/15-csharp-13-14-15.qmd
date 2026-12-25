@@ -202,7 +202,7 @@ A postagem de abril de 2026 explica o problema que as uniões resolvem. Antes do
 
 Em abril de 2026, as uniões estavam em prévia desde o .NET 11 Preview 2 e exigiam `<LangVersion>preview</LangVersion>` [@wagner-2026-unioes-csharp-15]. Em dezembro de 2026, a página de novidades do C# 15 lista as uniões entre os recursos da versão e diz que só a segurança de memória pede `<LangVersion>preview</LangVersion>` [@msl-csharp-15]. A leitura do livro é que as uniões passaram de recurso em prévia a recurso padrão no intervalo entre as duas fontes.
 
-As hierarquias fechadas completam a ideia. O modificador `closed` numa classe só deixa derivar dela dentro do *assembly* (unidade compilada) que a declara, o que fixa em tempo de compilação o conjunto de descendentes diretos, e uma expressão `switch` que trata todos eles é exaustiva sem `default` [@msl-csharp-15]. A classe fechada é implicitamente abstrata, e a derivação não é transitiva [@msl-csharp-15].
+As hierarquias fechadas completam a ideia. O modificador `closed` numa classe só deixa derivar dela dentro do *assembly* (unidade compilada) que a declara, o que fixa em tempo de compilação o conjunto de descendentes diretos, e uma expressão `switch` que trata todos eles é exaustiva sem o braço `_`, que casa com qualquer valor [@msl-csharp-15]. A classe fechada é implicitamente abstrata, e a derivação não é transitiva [@msl-csharp-15].
 
 Os argumentos de expressões de coleção usam um elemento `with(...)` no começo da expressão para passar argumentos ao construtor ou ao método de fábrica da coleção, como a capacidade de uma lista ou o comparador de um conjunto [@msl-csharp-15]. Os indexadores de extensão permitem declarar indexadores num bloco `extension` [@msl-csharp-15]. O `break` com rótulo sai do laço ou da instrução `switch` nomeada, e o `continue` com rótulo passa à próxima iteração do laço nomeado [@msl-csharp-15].
 
@@ -242,7 +242,7 @@ Resposta: porque, com o `?.` no lado esquerdo, o lado direito só é avaliado qu
 
 ### Exemplo 3: o que o `closed` poupa
 
-Numa hierarquia com uma classe `closed`, por que a expressão `switch` que trata todos os descendentes diretos não precisa de `default`?
+Numa hierarquia com uma classe `closed`, por que a expressão `switch` que trata todos os descendentes diretos não precisa do braço `_`?
 
 Resposta: porque a classe só pode ser derivada no *assembly* que a declara, e o compilador conhece todos os descendentes diretos [@msl-csharp-15].
 

@@ -24,6 +24,8 @@ A matemática genérica tem ainda a postagem de Tanner Gooding, de 10 de agosto 
 
 As discussões de projeto vêm de três notas das reuniões de design da linguagem (*Language Design Meeting*, LDM), publicadas no repositório `csharplang`: as de 4 de maio de 2020 [@ldm-2020-05-04], 22 de fevereiro de 2023 [@ldm-2023-02-22] e 25 de setembro de 2023 [@ldm-2023-09-25]. As notas não indicam um autor individual, foram consultadas em 17 de dezembro de 2026, e o capítulo usa só as partes sobre construtores primários e expressões de coleção.
 
+Uma quarta nota, a de 7 de maio de 2014, entra só como antecedente [@ldm-2014-05-07].
+
 As propostas do repositório `csharplang` descrevem os literais de texto bruto e os membros estáticos abstratos em interfaces, no C# 11, e as expressões de coleção, no C# 12 [@csharplang-proposta-literal-bruto; @csharplang-proposta-estaticos-abstratos; @csharplang-proposta-expressoes-colecao]. São documentos vivos, consultados em 18 de dezembro de 2026, sem data própria. O capítulo não consultou as propostas dos demais recursos do C# 11 e do C# 12.
 
 ### Literais de texto bruto
@@ -100,7 +102,7 @@ A mesma postagem avisa que, no .NET 6, o recurso era uma prévia e não tinha su
 
 ### Matemática genérica
 
-No estado de 17 de dezembro de 2026, a Learn diz que o .NET 7 trouxe para a biblioteca de classes base interfaces genéricas de matemática, que permitem restringir um parâmetro de tipo a ser parecido com um número [@msl-matematica-generica]. Como os operadores são estáticos, o recurso do C# 11 de definir membros estáticos abstratos em interfaces é o que permite declarar os operadores nessas interfaces [@msl-matematica-generica].
+No estado de 17 de dezembro de 2026, a Learn diz que o .NET 7 trouxe para a biblioteca de classes base interfaces genéricas de matemática, que permitem restringir um parâmetro de tipo a ser parecido com um número [@msl-matematica-generica]. Como os operadores são estáticos, o recurso do C# 11 de definir membros estáticos abstratos em interfaces é o que permite declarar os operadores nessas interfaces [@msl-matematica-generica]. Em 2004, como mostra o capítulo [-@sec-csharp-2], Hejlsberg dizia que um operador, por ser estático, não podia ser membro de uma interface [@artima-2004-generics]. A leitura do livro é que o C# 11 tirou esse limite.
 
 O efeito prático é descrito pela mesma página. Antes, somar dois números exigia uma sobrecarga do método para cada tipo, como `Add(int, int)` e `Add(float, float)`; agora um único método genérico, restrito a `INumber<T>`, serve aos tipos numéricos reais [@msl-matematica-generica]. A postagem do C# 11 acrescenta que todos os tipos numéricos do .NET implementam as novas interfaces do *namespace* `System.Numerics`, e que os tipos do próprio programa também podem implementá-las [@torgersen-2022-csharp-11].
 
@@ -254,6 +256,8 @@ A postagem de lançamento do C# 12 lembra que, antes dele, criar coleções exig
 O elemento de espalhamento (*spread element*), escrito com `..` antes da expressão, inclui na coleção os elementos de outras coleções [@msl-historia-csharp]. No programa, `[.. primeiros, .. ultimos, 7]` junta dois vetores e mais um valor. Em novembro de 2023, a postagem dizia que a equipe considerava, para uma versão futura, estender as expressões de coleção a dicionários e ao uso de `var` [@dollard-2023-csharp-12].
 
 ### As discussões que levaram aos construtores primários
+
+Os construtores primários já estavam em discussão em 2014. O capítulo [-@sec-design-em-aberto] conta que, em 7 de maio daquele ano, a equipe de design cortou uma parte deles, os parâmetros de campo, em que o parâmetro criaria também um campo da classe [@ldm-2014-05-07]. As fontes do capítulo não dizem se o desenho de 2014 é o mesmo do C# 12.
 
 A nota de 4 de maio de 2020 registra o retorno de uma revisão de design feita em 29 de abril. O retorno foi negativo quanto a fazer os parâmetros de um construtor primário diferentes dos parâmetros dos registros posicionais [@ldm-2020-05-04]. A proposta da reunião era que o parâmetro ficasse capturado no escopo da classe, enquanto o registro geraria propriedades públicas, e isso criaria uma divergência grande de significado [@ldm-2020-05-04].
 

@@ -8,7 +8,7 @@ Reunir, em uma só linha do tempo, os marcos contados nos capítulos, com a data
 
 ### Como ler
 
-As tabelas são divididas por período, e dentro de cada uma as linhas seguem a ordem do tempo. A coluna "Cap." indica o capítulo em que o marco é contado. As datas aparecem como o capítulo as escreveu, com o dia quando a fonte o dá e só com o mês ou o ano quando ela não dá mais do que isso. Ficaram de fora as linhas sem data na fonte, como as versões do Java do capítulo [-@sec-comparacoes]. As versões do C# vêm da página de histórico de versões da Microsoft Learn [@msl-historia-csharp], e o estado das páginas é o de 17 e 18 de dezembro de 2026.
+As tabelas são divididas por período, e dentro de cada uma as linhas seguem a ordem do tempo. A coluna "Cap." indica o capítulo em que o marco é contado. As datas aparecem como o capítulo as escreveu, com o dia quando a fonte o dá e só com o mês ou o ano quando ela não dá mais do que isso. Ficaram de fora as linhas sem data na fonte, como as versões do Java do capítulo [-@sec-comparacoes]. As versões do C# vêm da página de histórico de versões da Microsoft Learn [@msl-historia-csharp], e o estado das páginas é o de 17, 18 e 22 de dezembro de 2026.
 
 ### Antes do C# (1969 a 1999)
 
@@ -36,6 +36,7 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | 26 jun. 2000 | A Microsoft apresenta o C# em comunicado de imprensa | [-@sec-projeto-cool] e [-@sec-csharp-1] | [@ms-2000-anuncio-csharp] |
 | jul. 2000 | Primeira implementação amplamente distribuída | [-@sec-projeto-cool] e [-@sec-csharp-1] | [@msl-especificacao-introducao] |
 | 11 jul. 2000 | *Professional Developers Conference* (PDC) em Orlando, prevista no comunicado para detalhes e versão preliminar | [-@sec-projeto-cool] | [@ms-2000-anuncio-csharp] |
+| set. 2000 | A Ecma forma os grupos TG2, do C#, e TG3, da CLI (*Common Language Infrastructure*, infraestrutura comum de linguagens) | [-@sec-projeto-cool] e [-@sec-csharp-1] | [@msl-especificacao-introducao] |
 | dez. 2000 | Saem os documentos do .NET, segundo Icaza | [-@sec-pessoas-comunidade] | [@icaza-2003-inicio-mono] |
 | 2001 | Kennedy e Syme publicam o desenho de genéricos para o CLR (*Common Language Runtime*, ambiente de execução comum de linguagens) | [-@sec-csharp-2] | [@kennedy-syme-2001] |
 | 23 jan. 2001 | A Microsoft e a Sun encerram por acordo a disputa sobre a licença do Java | [-@sec-mundo-antes] | [@ms-2001-acordo-sun] |
@@ -60,8 +61,11 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 
 | Data | Marco | Cap. | Fonte |
 | --- | --- | --- | --- |
+| jun. 2005 | A Ecma publica a 3ª edição do ECMA-334 | [-@sec-csharp-1] | [@ecma-334-pagina] |
 | 13 set. 2005 | O LINQ (*Language-Integrated Query*, consulta integrada à linguagem) é anunciado na PDC, em Los Angeles, com a primeira demonstração pública de Hejlsberg | [-@sec-csharp-3], [-@sec-pessoas-comunidade] e [-@sec-licoes-futuro] | [@ms-2005-pdc-anuncio; @blog-2005-linq-demo] |
 | nov. 2005 | C# 2.0, com o Visual Studio 2005 | [-@sec-csharp-2] | [@msl-historia-csharp] |
+| 2006 | ISO/IEC 23270:2006, na tabela de correspondência da Ecma | [-@sec-csharp-1] | [@ecma-334-pagina] |
+| jun. 2006 | A Ecma publica a 4ª edição do ECMA-334 | [-@sec-csharp-1] | [@ecma-334-pagina; @ecma-334-4a-edicao] |
 | fev. 2007 | Box e Hejlsberg publicam o artigo "LINQ: .NET Language-Integrated Query" | [-@sec-csharp-3] | [@box-hejlsberg-2007-linq] |
 | 16 out. 2007 | Primeira parte da série de Lippert sobre variância | [-@sec-csharp-4] | [@lippert-2007-variancia-parte-1] |
 | nov. 2007 | C# 3.0, com o Visual Studio 2008 | [-@sec-csharp-3] | [@msl-historia-csharp] |
@@ -82,7 +86,7 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | 3 abr. 2014 | Hejlsberg abre o código do Roslyn | [-@sec-roslyn-csharp-6] e [-@sec-licoes-futuro] | [@green-2015-roslyn-ano-aberto] |
 | 3 abr. 2014 | Postagem "The Next Generation of .NET" | [-@sec-roslyn-csharp-6] | [@dotnet-2014-proxima-geracao] |
 | 3 abr. 2014 | Código do Roslyn aberto e anúncio da .NET Foundation (fatos; a retrospectiva é de 2015) | [-@sec-pessoas-comunidade] | [@green-2015-roslyn-ano-aberto; @somasegar-2014-fundacao-dotnet] |
-| 7 maio 2014 | O LDM corta os parâmetros de campo | [-@sec-design-em-aberto] | [@ldm-2014-05-07] |
+| 7 maio 2014 | O LDM corta os parâmetros de campo | [-@sec-design-em-aberto] e [-@sec-csharp-11-12] | [@ldm-2014-05-07] |
 | 21 maio 2014 | O LDM mantém o `nameof` com ambiguidades | [-@sec-design-em-aberto] | [@ldm-2014-05-21] |
 | 9 jul. 2014 | Detalhes do `nameof` fechados | [-@sec-design-em-aberto] | [@ldm-2014-07-09] |
 | out. 2014 | Versão 5 da especificação do `nameof` | [-@sec-design-em-aberto] e [-@sec-licoes-futuro] | [@ldm-2014-10-15] |
@@ -92,7 +96,7 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | jul. 2015 | C# 6.0, com o Visual Studio 2015 e o Roslyn | [-@sec-roslyn-csharp-6] | [@msl-historia-csharp] |
 | 30 nov. 2015 | TypeScript 1.7 habilita `async` e `await` para alvos ECMAScript 6 | [-@sec-comparacoes] | [@typescript-2015-versao-1-7] |
 | fev. 2016 | Kotlin 1.0 | [-@sec-comparacoes] | [@kotlin-2016-versao-1-0] |
-| 19 maio 2016 | Entrevista de Torgersen e Campbell a Tim Anderson, do *The Register* | [-@sec-licoes-futuro] | [@register-2016-torgersen-campbell] |
+| 19 maio 2016 | Entrevista de Torgersen e Campbell a Tim Anderson, do *The Register* | [-@sec-pessoas-comunidade] e [-@sec-licoes-futuro] | [@register-2016-torgersen-campbell] |
 | 24 ago. 2016 | Postagem de prévia sobre o C# 7.0 | [-@sec-csharp-7] e [-@sec-pessoas-comunidade] | [@torgersen-2016-csharp7-previa] |
 | 22 set. 2016 | TypeScript 2.0 traz tipos não anuláveis, com `--strictNullChecks` | [-@sec-comparacoes] | [@typescript-2016-versao-2-0] |
 | 9 fev. 2017 | Notas de 2013 e de 2014 entram no `csharplang` | [-@sec-design-em-aberto] | [@csharplang-commit-notas-2017] |
@@ -102,9 +106,11 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | 3 ago. 2017 | Rider 2017.1 em disponibilidade geral | [-@sec-ferramentas] | [@jetbrains-2017-rider] |
 | nov. 2017 | C# 7.2 (versão pontual) | [-@sec-csharp-7] | [@msl-historia-csharp] |
 | 15 nov. 2017 | Protótipo dos tipos de referência anuláveis | [-@sec-csharp-8] | [@torgersen-2017-referencias-anulaveis] |
+| dez. 2017 | A Ecma publica a 5ª edição do ECMA-334 | [-@sec-csharp-1] | [@ecma-334-pagina] |
 | 30 mar. 2018 | A RFC (*Request for Comments*, pedido de comentários) 2394 do Rust cita o C# como precedente | [-@sec-comparacoes] | [@rust-rfc-2394] |
 | maio 2018 | C# 7.3 (versão pontual) | [-@sec-csharp-7] | [@msl-historia-csharp] |
 | 12 nov. 2018 | Visão geral do que viria no C# 8.0 | [-@sec-csharp-8] | [@torgersen-2018-construindo-csharp-8] |
+| 13 dez. 2018 | Publicação da ISO/IEC 23270:2018, segundo o catálogo da IEC | [-@sec-csharp-1] | [@iec-23270-2018-retirada] |
 | set. 2019 | C# 8.0, com o .NET Core 3.0 | [-@sec-csharp-8] | [@msl-historia-csharp] |
 | 7 nov. 2019 | Rust 1.39.0 traz `async` e `await` estáveis | [-@sec-comparacoes] | [@rust-2019-async-await] |
 : Roslyn, design aberto e os C# 7.0 e 8.0 (2013 a 2019) {#tbl-apx-a4}
@@ -122,8 +128,10 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | nov. 2021 | C# 10, com o .NET 6 | [-@sec-csharp-9-10] | [@msl-historia-csharp] |
 | 8 nov. 2021 | Postagem do lançamento do C# 10 | [-@sec-csharp-9-10] e [-@sec-pessoas-comunidade] | [@dollard-2021-csharp-10] |
 | 18 abr. 2022 | Postagem de prévia do C# 11 | [-@sec-csharp-11-12] | [@dollard-2022-csharp-11-previa] |
+| jun. 2022 | A Ecma publica a 6ª edição do ECMA-334 | [-@sec-csharp-1] | [@ecma-334-pagina] |
 | nov. 2022 | C# 11, com o .NET 7 | [-@sec-csharp-11-12] | [@msl-historia-csharp] |
 | 8 nov. 2022 | Postagem do lançamento do C# 11 | [-@sec-csharp-11-12] | [@torgersen-2022-csharp-11] |
+| 2023 | ISO/IEC 20619:2023, na tabela de correspondência da Ecma | [-@sec-csharp-1] | [@ecma-334-pagina] |
 | 22 fev. 2023 | Nota do LDM que segue com a prévia dos construtores primários | [-@sec-csharp-11-12] | [@ldm-2023-02-22] |
 | mar. 2023 | Toub publica o artigo sobre como o `async` e o `await` funcionam | [-@sec-csharp-5] | [@toub-2023-async] |
 | 11 abr. 2023 | Postagem de prévia do C# 12 | [-@sec-csharp-11-12] | [@dollard-2023-csharp-12-previa] |
@@ -132,8 +140,10 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 | 4 out. 2023 | C# Dev Kit em disponibilidade geral | [-@sec-ferramentas] | [@breiding-2023-csharp-dev-kit] |
 | nov. 2023 | C# 12, com o .NET 8 | [-@sec-csharp-11-12] | [@msl-historia-csharp] |
 | 14 nov. 2023 | Postagem do lançamento do C# 12 | [-@sec-csharp-11-12] | [@dollard-2023-csharp-12] |
+| dez. 2023 | A Ecma publica a 7ª edição do ECMA-334 | [-@sec-csharp-1] | [@ecma-334-pagina] |
 | 9 jul. 2024 | Postagem do C# 13 em prévia, com a atualização sobre os tipos de extensão | [-@sec-csharp-13-14-15] e [-@sec-licoes-futuro] | [@dollard-2024-csharp-13-previa] |
 | nov. 2024 | C# 13, com o .NET 9 | [-@sec-csharp-13-14-15] | [@msl-historia-csharp] |
+| 17 mar. 2025 | A ISO/IEC 23270:2018 é retirada, segundo o catálogo da IEC | [-@sec-introducao] e [-@sec-csharp-1] | [@iec-23270-2018-retirada] |
 | nov. 2025 | C# 14, com o .NET 10 | [-@sec-csharp-13-14-15] | [@msl-historia-csharp] |
 | 17 nov. 2025 | Postagem de lançamento do C# 14 | [-@sec-csharp-13-14-15] | [@wagner-2025-csharp-14] |
 | 2 abr. 2026 | Postagem sobre as uniões em prévia | [-@sec-csharp-13-14-15] | [@wagner-2026-unioes-csharp-15] |
@@ -145,6 +155,6 @@ As tabelas são divididas por período, e dentro de cada uma as linhas seguem a 
 
 ## Resumo
 
-- A linha do tempo reúne 103 linhas, de 1969 (o C) a dezembro de 2026, em cinco períodos; alguns fatos aparecem em mais de uma linha, porque cada capítulo os conta com a sua fonte.
+- A linha do tempo reúne 113 linhas, de 1969 (o C) a dezembro de 2026, em cinco períodos; alguns fatos aparecem em mais de uma linha, porque cada capítulo os conta com a sua fonte.
 - Toda linha tem capítulo e fonte; o contexto e as ressalvas de cada data ficam no capítulo.
 - As versões do C# seguem a página de histórico, e cada data é a que ela dá.

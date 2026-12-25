@@ -165,7 +165,7 @@ A ordem é cronológica na maior parte do caminho. Duas exceções são delibera
 
 **Versões.** Sempre dizemos de qual versão se fala. "C# 12" é a linguagem; "`net8.0`" ou ".NET 8" é a plataforma; "SDK 10.0.202" é a ferramenta. Quando o número é ambíguo, escrevemos a palavra: "versão da linguagem", "versão da plataforma".
 
-**Datas.** Toda data do livro vem de uma fonte, citada no texto. Quando duas fontes divergem, dizemos qual escolhemos e por quê. Quando as fontes do capítulo não confirmam uma data ou um fato, o livro diz isso ao leitor como lacuna, e a frase de lacuna é trocada pelo fato quando a fonte é lida e citada. A lista de referências traz a data de acesso de cada fonte na internet.
+**Datas.** Toda data do livro vem de uma fonte, citada no texto. Quando duas fontes divergem, dizemos qual escolhemos e por quê. Quando as fontes do capítulo não confirmam uma data ou um fato, o livro diz isso ao leitor como lacuna, e a frase de lacuna é trocada pelo fato quando uma fonte que o documente é consultada e citada. A lista de referências traz a data de acesso de cada fonte na internet.
 
 **Termos em inglês.** Na primeira vez que um termo técnico em inglês aparece, ele vem em *itálico*, seguido da tradução ou de uma explicação entre parênteses. Depois disso, usamos a tradução quando ela é de uso corrente, ou a sigla quando ela é o nome consagrado (LINQ, de *Language-Integrated Query*, consulta integrada à linguagem; LDM, vista acima). Em código, a grafia é sempre a original (`async`, `await`, `record`). A linguagem se escreve `C#`, e o nome de pasta e de arquivo usa `csharp`. Os termos e a grafia adotada estão no glossário.
 

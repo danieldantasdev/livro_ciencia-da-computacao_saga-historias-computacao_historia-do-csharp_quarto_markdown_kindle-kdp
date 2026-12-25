@@ -301,7 +301,7 @@ O TypeScript faz o mesmo com uniões discriminadas. O manual diz que, quando tod
 
 No Rust, os braços de um `match` precisam cobrir todas as possibilidades, e uma versão que deixa um caso de fora não compila, segundo o livro oficial [@rust-livro-match]. No programa, `Forma` é um `enum` com duas variantes e o `match` as cobre.
 
-O programa em C# é o único dos cinco que termina com o braço `_`. A leitura do livro é que o braço existe porque `Forma` é um `record` abstrato que qualquer tipo pode estender, e por isso o `switch` não conhece todos os casos. O capítulo [-@sec-csharp-13-14-15] mostra que, no C# 15, uma classe `closed` torna o `switch` exaustivo sem `default` [@msl-csharp-15]. O programa roda em C# 14, o modo de linguagem que o `Comparacao.csproj` usa, e por isso mantém o braço.
+O programa em C# é o único dos cinco que termina com o braço `_`. A leitura do livro é que o braço existe porque `Forma` é um `record` abstrato que qualquer tipo pode estender, e por isso o `switch` não conhece todos os casos. O capítulo [-@sec-csharp-13-14-15] mostra que, no C# 15, uma classe `closed` torna o `switch` exaustivo sem esse braço [@msl-csharp-15]. O programa roda em C# 14, o modo de linguagem que o `Comparacao.csproj` usa, e por isso mantém o braço.
 
 A @fig-exaustividade-nos-padroes compara como as cinco linguagens fecham os casos.
 
