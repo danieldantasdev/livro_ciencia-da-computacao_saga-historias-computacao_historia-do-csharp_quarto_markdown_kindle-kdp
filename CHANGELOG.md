@@ -16,6 +16,7 @@ Cada versão corresponde a uma milestone `vX.Y.Z · Tema` e a uma release no Git
 
 ### Alterado
 
+- A geração das figuras e as conferências dos apêndices e das referências cruzadas passam a usar os scripts do repositório central, no lugar das cópias do livro (tarefa #272).
 - O livro passa à saga Histórias das Linguagens de Programação, com o número do volume por definir ("[a verificar]"), e as remissões ao livro do .NET citam o volume dele, também por definir (tarefa #267).
 - Os Agradecimentos ficam mais completos e ligam aos capítulos que contam o que se agradece (tarefa #265).
 - A seção "Sobre o autor" detalha a atuação em análise, arquitetura e desenvolvimento, a trajetória e a formação (tarefa #263).
